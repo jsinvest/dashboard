@@ -13,3 +13,15 @@
 실행: Python scripts/build_leader_mapping.py --trade-date YYYYMMDD --source-root 원천폴더 --integration-dir 통합후처리폴더 --calendar KRX검증JSON
 
 별도 최신 원격 main 작업 폴더에서 생성하고 index.html, leader-mapping/validation_latest.json 및 변경한 주도주 스크립트만 게시합니다.
+
+## 독립 검증된 신고가 가격 보조층 복구
+
+`leader_mapping_integrated.py --from-validated-cache`는 같은 기준일의 검증 캐시에서만 가격을 재계산합니다. 주도주 생성기 증빙이 없으면 통합 `data_status=자료 불일치`와 합의·충돌 보류는 유지합니다. `new_high_usable=true`는 독립 검증된 신고가 가격층만 사용할 수 있다는 뜻입니다.
+
+기존 게시 맵과 같은 날짜·원본 해시·행수인 경우 `attach_leader_new_high.py`로 접힌 가격 보조자료를 붙일 수 있습니다. 기존 맵의 날짜·생성시각·종가 미확정 표시·점수·누적·추천·현금은 변경하지 않습니다. 마지막 확보일을 명시하며 과거 자료를 오늘 자료로 표시하지 않습니다. 원본 입력 대시보드는 해시 증거로 보존하고 별도의 출력 경로를 사용합니다.
+
+```text
+python scripts/attach_leader_new_high.py --integration-dir 통합후처리폴더 --published-validation 기존게시검증JSON --input 보존할기존index.html --output 별도게시준비폴더/index.html
+```
+
+추가 게시 범위는 기존 `index.html`의 단일 접힘 블록과 `leader-mapping/new-high-report.html`, `leader-mapping/new-high-validation.json`입니다. 이 검증은 기존 주도주 생성기의 원시봉·종가·종료코드 검증을 대체하지 않습니다.

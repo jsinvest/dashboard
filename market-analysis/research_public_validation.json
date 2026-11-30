@@ -1,0 +1,36 @@
+{
+  "trade_date": "20261127",
+  "expected_trade_date": "20261130",
+  "snapshot_kind": "DATED_SNAPSHOT_WITH_MIXED_INPUT_TIMES",
+  "status": "VERIFIED_RESEARCH_EXPORT",
+  "current_signal_usable": false,
+  "source_hashes_match": true,
+  "source_count_verified": 209,
+  "missing_current_required_sources": [
+    "breadth_board_20261130.csv",
+    "kospi_adr_compare_20261130.csv",
+    "kosdaq_adr_compare_20261130.csv"
+  ],
+  "can_use_for_decision": false,
+  "can_use_for_order": false,
+  "note": "일부 입력은 당시 수집시각의 스냅샷이며 기준일 일치가 장마감 확정을 뜻하지 않아요. 장중 공포탐욕과 저녁 지수의 입력 시점이 섞인 당시 연구 스냅샷이에요.",
+  "automatic_effect": "NONE; 연구 결과를 자동 추천·비중·주문에 연결하지 않음",
+  "schema_version": 1,
+  "current_combined_research_status": "WAITING_SOURCE",
+  "research_status": "RESEARCH_ONLY",
+  "current_squeeze_trade_date": "20261130",
+  "current_squeeze_source_hashes_match": true,
+  "squeeze_source_count_verified": 17,
+  "source_original_sha256": {
+    "source-file://d3c569510ab8bf57/index_direction_research_latest.json": "311f13bf9611146f4ee6c3a49e210af4b50c9e96c0c32889bfc71a9e799a2c00",
+    "source-file://2fca8497a739cc91/squeeze_signal_latest.json": "06bb9c37ef50c2295cb5ff3d97b5b342d67b7f93e0abb509b4e232e1616d45fe",
+    "source-file://722a85a5994f1175/validation_latest.json": "5647341f4563339ea411ce65e3ee0ad23f8961e27a4f63d19abd477f3888ee43"
+  },
+  "source_validation_scope": "Hashes of private originals were checked before privacy transformation.",
+  "export_validation_scope": "output_sha256 describes the exact three privacy-transformed public data files.",
+  "output_sha256": {
+    "index_direction_research_latest.json": "7e6918d457b051d08ba1a2d6fe0df4ad6a1e86866350c6486533aa118b56ac8d",
+    "index_direction_research.json": "7e6918d457b051d08ba1a2d6fe0df4ad6a1e86866350c6486533aa118b56ac8d",
+    "squeeze_signal_latest.json": "5b0fb80008ccca3842115ea411e86bf425398e414a623924bbe3819415a36f43"
+  }
+}

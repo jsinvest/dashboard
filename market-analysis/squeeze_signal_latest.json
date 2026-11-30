@@ -1,0 +1,1075 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-01T01:50:00+09:00",
+  "trade_date": "20261130",
+  "status": "OK_RESEARCH_ONLY",
+  "signal_name": "KOSPI_10M_SQUEEZE_RELEASE",
+  "rule": {
+    "bars": "verified Kiwoom ka20005 historical 1m and latest 5m -> session-aware 10m OHLCV",
+    "squeeze_on": "BB(20,2.0) completely inside KC(20,1.5,True Range)",
+    "event": "Squeeze ON -> OFF within the final three completed 10m bars",
+    "direction": "sign of final completed 10m LazyBear-style linear-regression momentum",
+    "target": "signal close to next complete KRX session close"
+  },
+  "latest_signals": {
+    "KOSPI": {
+      "trade_date": "2026-11-30",
+      "last_completed_bar": "2026-11-30T15:20:00",
+      "ten_minute_bars": 39,
+      "direction": "NEUTRAL",
+      "momentum": 28.975175,
+      "squeeze_on": false,
+      "squeeze_release_within_last_3_bars": false,
+      "source_quality": "OK"
+    },
+    "KOSDAQ": {
+      "trade_date": "2026-11-30",
+      "last_completed_bar": "2026-11-30T15:20:00",
+      "ten_minute_bars": 39,
+      "direction": "NEUTRAL",
+      "momentum": -0.3292,
+      "squeeze_on": true,
+      "squeeze_release_within_last_3_bars": false,
+      "source_quality": "OK"
+    }
+  },
+  "metrics": {
+    "KOSPI": {
+      "pre_discovery_holdback": {
+        "signals": 9,
+        "wins": 4,
+        "losses": 5,
+        "accuracy_pct": 44.44,
+        "by_direction": {
+          "UP": {
+            "signals": 6,
+            "wins": 3,
+            "accuracy_pct": 50.0
+          },
+          "DOWN": {
+            "signals": 3,
+            "wins": 1,
+            "accuracy_pct": 33.33
+          }
+        }
+      },
+      "reported_discovery_window": {
+        "signals": 13,
+        "wins": 12,
+        "losses": 1,
+        "accuracy_pct": 92.31,
+        "by_direction": {
+          "UP": {
+            "signals": 7,
+            "wins": 7,
+            "accuracy_pct": 100.0
+          },
+          "DOWN": {
+            "signals": 6,
+            "wins": 5,
+            "accuracy_pct": 83.33
+          }
+        }
+      },
+      "post_discovery_forward_available": {
+        "signals": 2,
+        "wins": 0,
+        "losses": 2,
+        "accuracy_pct": 0.0,
+        "by_direction": {
+          "UP": {
+            "signals": 1,
+            "wins": 0,
+            "accuracy_pct": 0.0
+          },
+          "DOWN": {
+            "signals": 1,
+            "wins": 0,
+            "accuracy_pct": 0.0
+          }
+        }
+      },
+      "all_available": {
+        "signals": 24,
+        "wins": 16,
+        "losses": 8,
+        "accuracy_pct": 66.67,
+        "by_direction": {
+          "UP": {
+            "signals": 14,
+            "wins": 10,
+            "accuracy_pct": 71.43
+          },
+          "DOWN": {
+            "signals": 10,
+            "wins": 6,
+            "accuracy_pct": 60.0
+          }
+        }
+      },
+      "all_available_excluding_source_gap_days": {
+        "signals": 22,
+        "wins": 15,
+        "losses": 7,
+        "accuracy_pct": 68.18,
+        "by_direction": {
+          "UP": {
+            "signals": 14,
+            "wins": 10,
+            "accuracy_pct": 71.43
+          },
+          "DOWN": {
+            "signals": 8,
+            "wins": 5,
+            "accuracy_pct": 62.5
+          }
+        }
+      }
+    },
+    "KOSDAQ": {
+      "external_same_rule": {
+        "signals": 10,
+        "wins": 6,
+        "losses": 4,
+        "accuracy_pct": 60.0,
+        "by_direction": {
+          "UP": {
+            "signals": 5,
+            "wins": 4,
+            "accuracy_pct": 80.0
+          },
+          "DOWN": {
+            "signals": 5,
+            "wins": 2,
+            "accuracy_pct": 40.0
+          }
+        }
+      }
+    }
+  },
+  "sensitivity": {
+    "timeframe_and_release_window": [
+      {
+        "minutes": 5,
+        "release_window": 1,
+        "signals": 4,
+        "wins": 2,
+        "losses": 2,
+        "accuracy_pct": 50.0,
+        "by_direction": {
+          "UP": {
+            "signals": 2,
+            "wins": 1,
+            "accuracy_pct": 50.0
+          },
+          "DOWN": {
+            "signals": 2,
+            "wins": 1,
+            "accuracy_pct": 50.0
+          }
+        }
+      },
+      {
+        "minutes": 5,
+        "release_window": 2,
+        "signals": 5,
+        "wins": 2,
+        "losses": 3,
+        "accuracy_pct": 40.0,
+        "by_direction": {
+          "UP": {
+            "signals": 2,
+            "wins": 1,
+            "accuracy_pct": 50.0
+          },
+          "DOWN": {
+            "signals": 3,
+            "wins": 1,
+            "accuracy_pct": 33.33
+          }
+        }
+      },
+      {
+        "minutes": 5,
+        "release_window": 3,
+        "signals": 6,
+        "wins": 2,
+        "losses": 4,
+        "accuracy_pct": 33.33,
+        "by_direction": {
+          "UP": {
+            "signals": 3,
+            "wins": 1,
+            "accuracy_pct": 33.33
+          },
+          "DOWN": {
+            "signals": 3,
+            "wins": 1,
+            "accuracy_pct": 33.33
+          }
+        }
+      },
+      {
+        "minutes": 5,
+        "release_window": 4,
+        "signals": 8,
+        "wins": 3,
+        "losses": 5,
+        "accuracy_pct": 37.5,
+        "by_direction": {
+          "UP": {
+            "signals": 4,
+            "wins": 2,
+            "accuracy_pct": 50.0
+          },
+          "DOWN": {
+            "signals": 4,
+            "wins": 1,
+            "accuracy_pct": 25.0
+          }
+        }
+      },
+      {
+        "minutes": 5,
+        "release_window": 5,
+        "signals": 9,
+        "wins": 4,
+        "losses": 5,
+        "accuracy_pct": 44.44,
+        "by_direction": {
+          "UP": {
+            "signals": 5,
+            "wins": 3,
+            "accuracy_pct": 60.0
+          },
+          "DOWN": {
+            "signals": 4,
+            "wins": 1,
+            "accuracy_pct": 25.0
+          }
+        }
+      },
+      {
+        "minutes": 10,
+        "release_window": 1,
+        "signals": 5,
+        "wins": 5,
+        "losses": 0,
+        "accuracy_pct": 100.0,
+        "by_direction": {
+          "UP": {
+            "signals": 2,
+            "wins": 2,
+            "accuracy_pct": 100.0
+          },
+          "DOWN": {
+            "signals": 3,
+            "wins": 3,
+            "accuracy_pct": 100.0
+          }
+        }
+      },
+      {
+        "minutes": 10,
+        "release_window": 2,
+        "signals": 8,
+        "wins": 7,
+        "losses": 1,
+        "accuracy_pct": 87.5,
+        "by_direction": {
+          "UP": {
+            "signals": 4,
+            "wins": 4,
+            "accuracy_pct": 100.0
+          },
+          "DOWN": {
+            "signals": 4,
+            "wins": 3,
+            "accuracy_pct": 75.0
+          }
+        }
+      },
+      {
+        "minutes": 10,
+        "release_window": 3,
+        "signals": 13,
+        "wins": 12,
+        "losses": 1,
+        "accuracy_pct": 92.31,
+        "by_direction": {
+          "UP": {
+            "signals": 7,
+            "wins": 7,
+            "accuracy_pct": 100.0
+          },
+          "DOWN": {
+            "signals": 6,
+            "wins": 5,
+            "accuracy_pct": 83.33
+          }
+        }
+      },
+      {
+        "minutes": 10,
+        "release_window": 4,
+        "signals": 14,
+        "wins": 12,
+        "losses": 2,
+        "accuracy_pct": 85.71,
+        "by_direction": {
+          "UP": {
+            "signals": 8,
+            "wins": 7,
+            "accuracy_pct": 87.5
+          },
+          "DOWN": {
+            "signals": 6,
+            "wins": 5,
+            "accuracy_pct": 83.33
+          }
+        }
+      },
+      {
+        "minutes": 10,
+        "release_window": 5,
+        "signals": 18,
+        "wins": 14,
+        "losses": 4,
+        "accuracy_pct": 77.78,
+        "by_direction": {
+          "UP": {
+            "signals": 9,
+            "wins": 8,
+            "accuracy_pct": 88.89
+          },
+          "DOWN": {
+            "signals": 9,
+            "wins": 6,
+            "accuracy_pct": 66.67
+          }
+        }
+      },
+      {
+        "minutes": 15,
+        "release_window": 1,
+        "signals": 1,
+        "wins": 1,
+        "losses": 0,
+        "accuracy_pct": 100.0,
+        "by_direction": {
+          "UP": {
+            "signals": 0,
+            "wins": 0,
+            "accuracy_pct": null
+          },
+          "DOWN": {
+            "signals": 1,
+            "wins": 1,
+            "accuracy_pct": 100.0
+          }
+        }
+      },
+      {
+        "minutes": 15,
+        "release_window": 2,
+        "signals": 7,
+        "wins": 2,
+        "losses": 5,
+        "accuracy_pct": 28.57,
+        "by_direction": {
+          "UP": {
+            "signals": 2,
+            "wins": 0,
+            "accuracy_pct": 0.0
+          },
+          "DOWN": {
+            "signals": 5,
+            "wins": 2,
+            "accuracy_pct": 40.0
+          }
+        }
+      },
+      {
+        "minutes": 15,
+        "release_window": 3,
+        "signals": 11,
+        "wins": 5,
+        "losses": 6,
+        "accuracy_pct": 45.45,
+        "by_direction": {
+          "UP": {
+            "signals": 4,
+            "wins": 2,
+            "accuracy_pct": 50.0
+          },
+          "DOWN": {
+            "signals": 7,
+            "wins": 3,
+            "accuracy_pct": 42.86
+          }
+        }
+      },
+      {
+        "minutes": 15,
+        "release_window": 4,
+        "signals": 17,
+        "wins": 7,
+        "losses": 10,
+        "accuracy_pct": 41.18,
+        "by_direction": {
+          "UP": {
+            "signals": 7,
+            "wins": 4,
+            "accuracy_pct": 57.14
+          },
+          "DOWN": {
+            "signals": 10,
+            "wins": 3,
+            "accuracy_pct": 30.0
+          }
+        }
+      },
+      {
+        "minutes": 15,
+        "release_window": 5,
+        "signals": 20,
+        "wins": 8,
+        "losses": 12,
+        "accuracy_pct": 40.0,
+        "by_direction": {
+          "UP": {
+            "signals": 10,
+            "wins": 5,
+            "accuracy_pct": 50.0
+          },
+          "DOWN": {
+            "signals": 10,
+            "wins": 3,
+            "accuracy_pct": 30.0
+          }
+        }
+      },
+      {
+        "minutes": 20,
+        "release_window": 1,
+        "signals": 0,
+        "wins": 0,
+        "losses": 0,
+        "accuracy_pct": null,
+        "by_direction": {
+          "UP": {
+            "signals": 0,
+            "wins": 0,
+            "accuracy_pct": null
+          },
+          "DOWN": {
+            "signals": 0,
+            "wins": 0,
+            "accuracy_pct": null
+          }
+        }
+      },
+      {
+        "minutes": 20,
+        "release_window": 2,
+        "signals": 0,
+        "wins": 0,
+        "losses": 0,
+        "accuracy_pct": null,
+        "by_direction": {
+          "UP": {
+            "signals": 0,
+            "wins": 0,
+            "accuracy_pct": null
+          },
+          "DOWN": {
+            "signals": 0,
+            "wins": 0,
+            "accuracy_pct": null
+          }
+        }
+      },
+      {
+        "minutes": 20,
+        "release_window": 3,
+        "signals": 3,
+        "wins": 3,
+        "losses": 0,
+        "accuracy_pct": 100.0,
+        "by_direction": {
+          "UP": {
+            "signals": 3,
+            "wins": 3,
+            "accuracy_pct": 100.0
+          },
+          "DOWN": {
+            "signals": 0,
+            "wins": 0,
+            "accuracy_pct": null
+          }
+        }
+      },
+      {
+        "minutes": 20,
+        "release_window": 4,
+        "signals": 4,
+        "wins": 4,
+        "losses": 0,
+        "accuracy_pct": 100.0,
+        "by_direction": {
+          "UP": {
+            "signals": 4,
+            "wins": 4,
+            "accuracy_pct": 100.0
+          },
+          "DOWN": {
+            "signals": 0,
+            "wins": 0,
+            "accuracy_pct": null
+          }
+        }
+      },
+      {
+        "minutes": 20,
+        "release_window": 5,
+        "signals": 4,
+        "wins": 4,
+        "losses": 0,
+        "accuracy_pct": 100.0,
+        "by_direction": {
+          "UP": {
+            "signals": 4,
+            "wins": 4,
+            "accuracy_pct": 100.0
+          },
+          "DOWN": {
+            "signals": 0,
+            "wins": 0,
+            "accuracy_pct": null
+          }
+        }
+      },
+      {
+        "minutes": 30,
+        "release_window": 1,
+        "signals": 3,
+        "wins": 2,
+        "losses": 1,
+        "accuracy_pct": 66.67,
+        "by_direction": {
+          "UP": {
+            "signals": 2,
+            "wins": 2,
+            "accuracy_pct": 100.0
+          },
+          "DOWN": {
+            "signals": 1,
+            "wins": 0,
+            "accuracy_pct": 0.0
+          }
+        }
+      },
+      {
+        "minutes": 30,
+        "release_window": 2,
+        "signals": 4,
+        "wins": 3,
+        "losses": 1,
+        "accuracy_pct": 75.0,
+        "by_direction": {
+          "UP": {
+            "signals": 3,
+            "wins": 3,
+            "accuracy_pct": 100.0
+          },
+          "DOWN": {
+            "signals": 1,
+            "wins": 0,
+            "accuracy_pct": 0.0
+          }
+        }
+      },
+      {
+        "minutes": 30,
+        "release_window": 3,
+        "signals": 5,
+        "wins": 4,
+        "losses": 1,
+        "accuracy_pct": 80.0,
+        "by_direction": {
+          "UP": {
+            "signals": 4,
+            "wins": 4,
+            "accuracy_pct": 100.0
+          },
+          "DOWN": {
+            "signals": 1,
+            "wins": 0,
+            "accuracy_pct": 0.0
+          }
+        }
+      },
+      {
+        "minutes": 30,
+        "release_window": 4,
+        "signals": 7,
+        "wins": 4,
+        "losses": 3,
+        "accuracy_pct": 57.14,
+        "by_direction": {
+          "UP": {
+            "signals": 4,
+            "wins": 4,
+            "accuracy_pct": 100.0
+          },
+          "DOWN": {
+            "signals": 3,
+            "wins": 0,
+            "accuracy_pct": 0.0
+          }
+        }
+      },
+      {
+        "minutes": 30,
+        "release_window": 5,
+        "signals": 9,
+        "wins": 6,
+        "losses": 3,
+        "accuracy_pct": 66.67,
+        "by_direction": {
+          "UP": {
+            "signals": 6,
+            "wins": 6,
+            "accuracy_pct": 100.0
+          },
+          "DOWN": {
+            "signals": 3,
+            "wins": 0,
+            "accuracy_pct": 0.0
+          }
+        }
+      }
+    ],
+    "parameter_neighbors": [
+      {
+        "variant": "base",
+        "signals": 13,
+        "wins": 12,
+        "losses": 1,
+        "accuracy_pct": 92.31,
+        "by_direction": {
+          "UP": {
+            "signals": 7,
+            "wins": 7,
+            "accuracy_pct": 100.0
+          },
+          "DOWN": {
+            "signals": 6,
+            "wins": 5,
+            "accuracy_pct": 83.33
+          }
+        }
+      },
+      {
+        "variant": "length_18",
+        "signals": 12,
+        "wins": 8,
+        "losses": 4,
+        "accuracy_pct": 66.67,
+        "by_direction": {
+          "UP": {
+            "signals": 4,
+            "wins": 3,
+            "accuracy_pct": 75.0
+          },
+          "DOWN": {
+            "signals": 8,
+            "wins": 5,
+            "accuracy_pct": 62.5
+          }
+        }
+      },
+      {
+        "variant": "length_22",
+        "signals": 7,
+        "wins": 3,
+        "losses": 4,
+        "accuracy_pct": 42.86,
+        "by_direction": {
+          "UP": {
+            "signals": 6,
+            "wins": 3,
+            "accuracy_pct": 50.0
+          },
+          "DOWN": {
+            "signals": 1,
+            "wins": 0,
+            "accuracy_pct": 0.0
+          }
+        }
+      },
+      {
+        "variant": "bb_1.8",
+        "signals": 13,
+        "wins": 8,
+        "losses": 5,
+        "accuracy_pct": 61.54,
+        "by_direction": {
+          "UP": {
+            "signals": 9,
+            "wins": 5,
+            "accuracy_pct": 55.56
+          },
+          "DOWN": {
+            "signals": 4,
+            "wins": 3,
+            "accuracy_pct": 75.0
+          }
+        }
+      },
+      {
+        "variant": "bb_2.2",
+        "signals": 4,
+        "wins": 4,
+        "losses": 0,
+        "accuracy_pct": 100.0,
+        "by_direction": {
+          "UP": {
+            "signals": 1,
+            "wins": 1,
+            "accuracy_pct": 100.0
+          },
+          "DOWN": {
+            "signals": 3,
+            "wins": 3,
+            "accuracy_pct": 100.0
+          }
+        }
+      },
+      {
+        "variant": "kc_1.3",
+        "signals": 6,
+        "wins": 5,
+        "losses": 1,
+        "accuracy_pct": 83.33,
+        "by_direction": {
+          "UP": {
+            "signals": 2,
+            "wins": 2,
+            "accuracy_pct": 100.0
+          },
+          "DOWN": {
+            "signals": 4,
+            "wins": 3,
+            "accuracy_pct": 75.0
+          }
+        }
+      },
+      {
+        "variant": "kc_1.7",
+        "signals": 12,
+        "wins": 7,
+        "losses": 5,
+        "accuracy_pct": 58.33,
+        "by_direction": {
+          "UP": {
+            "signals": 9,
+            "wins": 5,
+            "accuracy_pct": 55.56
+          },
+          "DOWN": {
+            "signals": 3,
+            "wins": 2,
+            "accuracy_pct": 66.67
+          }
+        }
+      },
+      {
+        "variant": "no_true_range",
+        "signals": 12,
+        "wins": 11,
+        "losses": 1,
+        "accuracy_pct": 91.67,
+        "by_direction": {
+          "UP": {
+            "signals": 6,
+            "wins": 6,
+            "accuracy_pct": 100.0
+          },
+          "DOWN": {
+            "signals": 6,
+            "wins": 5,
+            "accuracy_pct": 83.33
+          }
+        }
+      }
+    ]
+  },
+  "usage_policy": {
+    "KOSPI": "supplementary risk flag only; do not override final direction or cash weight",
+    "KOSDAQ": "disabled because same-rule external observations are not supportive",
+    "promotion_gate": "freeze rule and collect at least 20-30 new KOSPI events in a forward ledger",
+    "current_status": "RESEARCH_ONLY"
+  },
+  "data_quality": {
+    "index_validation_status": "OK",
+    "index_can_use_for_decision": true,
+    "historical_ohlcv": {
+      "KOSPI": {
+        "rows": 99763,
+        "first": "2025-08-01T09:00:00",
+        "last": "2026-08-28T15:30:00",
+        "duplicate_timestamps": 0,
+        "missing_ohlcv": 0,
+        "invalid_ohlc_rows": 0,
+        "monotonic_increasing": true
+      },
+      "KOSDAQ": {
+        "rows": 99908,
+        "first": "2025-08-01T09:00:00",
+        "last": "2026-08-28T15:30:00",
+        "duplicate_timestamps": 0,
+        "missing_ohlcv": 0,
+        "invalid_ohlc_rows": 0,
+        "monotonic_increasing": true
+      }
+    },
+    "five_minute_ohlcv": {
+      "KOSPI": {
+        "rows": 2689,
+        "first": "2026-10-13T10:40:00",
+        "last": "2026-11-30T15:30:00",
+        "duplicate_timestamps": 0,
+        "missing_ohlcv": 0,
+        "invalid_ohlc_rows": 0,
+        "monotonic_increasing": true
+      },
+      "KOSDAQ": {
+        "rows": 2689,
+        "first": "2026-10-13T11:05:00",
+        "last": "2026-11-30T15:30:00",
+        "duplicate_timestamps": 0,
+        "missing_ohlcv": 0,
+        "invalid_ohlc_rows": 0,
+        "monotonic_increasing": true
+      }
+    },
+    "historical_daily_crosscheck": {
+      "KOSPI": {
+        "days": 262,
+        "open": {
+          "matched": 262,
+          "maximum_absolute_difference": 0.0
+        },
+        "high": {
+          "matched": 262,
+          "maximum_absolute_difference": 0.0
+        },
+        "low": {
+          "matched": 262,
+          "maximum_absolute_difference": 0.0
+        },
+        "close": {
+          "matched": 262,
+          "maximum_absolute_difference": 0.0
+        }
+      },
+      "KOSDAQ": {
+        "days": 262,
+        "open": {
+          "matched": 262,
+          "maximum_absolute_difference": 0.0
+        },
+        "high": {
+          "matched": 262,
+          "maximum_absolute_difference": 0.0
+        },
+        "low": {
+          "matched": 262,
+          "maximum_absolute_difference": 0.0
+        },
+        "close": {
+          "matched": 262,
+          "maximum_absolute_difference": 0.0
+        }
+      }
+    },
+    "five_minute_daily_crosscheck": {
+      "KOSPI": {
+        "days": 31,
+        "open": {
+          "matched": 31,
+          "maximum_absolute_difference": 0.0
+        },
+        "high": {
+          "matched": 31,
+          "maximum_absolute_difference": 0.0
+        },
+        "low": {
+          "matched": 31,
+          "maximum_absolute_difference": 0.0
+        },
+        "close": {
+          "matched": 31,
+          "maximum_absolute_difference": 0.0
+        }
+      },
+      "KOSDAQ": {
+        "days": 32,
+        "open": {
+          "matched": 32,
+          "maximum_absolute_difference": 0.0
+        },
+        "high": {
+          "matched": 32,
+          "maximum_absolute_difference": 0.0
+        },
+        "low": {
+          "matched": 32,
+          "maximum_absolute_difference": 0.0
+        },
+        "close": {
+          "matched": 32,
+          "maximum_absolute_difference": 0.0
+        }
+      }
+    },
+    "one_to_five_minute_10m_overlap": {
+      "KOSPI": {
+        "complete_overlap_days": 1,
+        "first": "2026-08-28",
+        "last": "2026-08-28",
+        "bars": 39,
+        "matched": true,
+        "details": {
+          "open": {
+            "matched": 39,
+            "bars": 39
+          },
+          "high": {
+            "matched": 39,
+            "bars": 39
+          },
+          "low": {
+            "matched": 39,
+            "bars": 39
+          },
+          "close": {
+            "matched": 39,
+            "bars": 39
+          }
+        },
+        "comparison_source": "VERIFIED_DATED_ARCHIVE",
+        "archive_trade_date": "20261020",
+        "archive_source": "source-file://d864190cc443868e/kospi_5m_20261020.csv",
+        "archive_source_sha256": "f410fe6e30df2a72fc0904d2a964d71bc3f6211ff40bbdd5d203fc70e025e5bb",
+        "target_day_signal_uses_archive": false,
+        "operational_window_overlap": {
+          "complete_overlap_days": 0,
+          "matched": false
+        }
+      },
+      "KOSDAQ": {
+        "complete_overlap_days": 1,
+        "first": "2026-08-28",
+        "last": "2026-08-28",
+        "bars": 39,
+        "matched": true,
+        "details": {
+          "open": {
+            "matched": 39,
+            "bars": 39
+          },
+          "high": {
+            "matched": 39,
+            "bars": 39
+          },
+          "low": {
+            "matched": 39,
+            "bars": 39
+          },
+          "close": {
+            "matched": 39,
+            "bars": 39
+          }
+        },
+        "comparison_source": "VERIFIED_DATED_ARCHIVE",
+        "archive_trade_date": "20261020",
+        "archive_source": "source-file://e2ee34fdc4fb61fe/kosdaq_5m_20261020.csv",
+        "archive_source_sha256": "703c92184fd2bc94ea8e33120a17844ff757e9c64a5b546df5e76e208c5d3fbf",
+        "target_day_signal_uses_archive": false,
+        "operational_window_overlap": {
+          "complete_overlap_days": 0,
+          "matched": false
+        }
+      }
+    },
+    "historical_source_gap_dates": {
+      "KOSPI": [
+        "2026-01-02",
+        "2026-03-04",
+        "2026-03-09",
+        "2026-06-08",
+        "2026-06-23",
+        "2026-06-26",
+        "2026-07-07",
+        "2026-07-13",
+        "2026-07-28",
+        "2026-07-29"
+      ],
+      "KOSDAQ": [
+        "2026-01-02",
+        "2026-03-04",
+        "2026-06-08",
+        "2026-07-28",
+        "2026-07-29"
+      ]
+    }
+  },
+  "files": {
+    "json": "source-file://6af5b1f8e3210917/squeeze_signal_latest.json",
+    "daily_signal_csv": "source-file://b1dd3ca847ffcbef/squeeze_signals_daily_latest.csv",
+    "daily_signal_csv_sha256": "1a6fac1ed9c4993599d009036cf5cc6d3fafa416167177ceca7429da60e756d7",
+    "forward_ledger": "source-file://001edb95fb69432a/squeeze_forward_ledger.json",
+    "forward_ledger_sha256": null,
+    "sources": {
+      "source-file://d8780d336cafa0be/kospi_1m_20250801_20260828.csv": "736ac145593d1a042236e15e7f0a78337dfa23f3b32f7972e88a60dd02568a73",
+      "source-file://35a21b4d8dbde5d7/kosdaq_1m_20250801_20260828.csv": "e805da3cfa92a9342b5ff42ebf5b69656c576cbeea6481eb53d96e813267c35a",
+      "source-file://d340b2ebfa685cb0/kospi_daily_20261130.csv": "82e311eacebb718bd504e685de042930b1656bd71ac7dc3e44b1c03eac304723",
+      "source-file://d4647becc0ce4d83/kosdaq_daily_20261130.csv": "b59e33427ff0f4f7045beecdc3fd288e344455724813f35539657fbd8c03869a",
+      "source-file://eebf410e7c7da458/kospi_5m_20261130.csv": "e1d345d6599119a46e27162098523ce1294f2a890a86fad13e9c1006229cc13d",
+      "source-file://e407c83a1c891af8/kosdaq_5m_20261130.csv": "c96c12ae35717d1a4d1b1b270cb18f416acd4af4c196d37b520c2616cdd62c79",
+      "source-file://ec4015fefb67c46f/validation_20261130.json": "d2dee713cdb245bdac72efaa198ab1f1dd941a91f5850994241117bcabc19fb3",
+      "source-file://c07e7566e42e59f8/validation.json": "13e85be0ffcee4c887c15422fc99134bcf0870f4424984f437157e667c3db1fc",
+      "source-file://d4620af1cd50ea46/validation.json": "ad8f7bd1db5db5b434e63b1cc97506071657c54d2a4075c14f7a570b25c71f62",
+      "source-file://d864190cc443868e/kospi_5m_20261020.csv": "f410fe6e30df2a72fc0904d2a964d71bc3f6211ff40bbdd5d203fc70e025e5bb",
+      "source-file://db0bc468974c0d03/validation_20261020.json": "23b13188fbae081d62e86087110cde3f721ed9b767d205c4ce5121853b230b9b",
+      "source-file://d1ace9fc2c1b4189/manifest_20261020.json": "e043195944a7be74ce10052085e98b5ac0a55e7b944f62f17efc346964b6af69",
+      "source-file://e2ee34fdc4fb61fe/kosdaq_5m_20261020.csv": "703c92184fd2bc94ea8e33120a17844ff757e9c64a5b546df5e76e208c5d3fbf",
+      "source-file://81cb669660ec77e5/index_squeeze_signal.py": "3ad4f0e4523bd60545e8fbc872c00d267945ff6000ab0b2695cb8f3acc0433f6",
+      "source-file://cf71a365971f7714/squeeze.py": "78e18e33525a51952cd67a4f280d91fa5b58491fb1a8d293b597221e4f6f2805",
+      "source-file://48f92c8d47767441/detector.py": "aa002489adba013cbde771f051797ceefc9f7122a5d297fb3c5f3926866b5f40",
+      "source-file://a19332b1689c7670/models.py": "650ca15dfe57abf056dc265c7a52bd7df4e99626975bc11d719355ce5bb41c0e"
+    }
+  },
+  "forward_ledger": {
+    "updated": false,
+    "reason": "--no-forward-ledger"
+  },
+  "limitations": [
+    "The reported 13-event 92.31% result comes from a discovery window and is not an untouched forward test.",
+    "The expanded pre-discovery KOSPI holdback was only 4/9 (44.44%), so the rule is not period-stable.",
+    "The full clean KOSPI history was 15/20 (75.00%), but its period instability prevents production promotion.",
+    "KOSDAQ is a cross-market sensitivity check and is not supportive enough to enable the rule there.",
+    "The signal targets close-to-close direction; it is not an intraday open-to-close direction signal.",
+    "A dated archive is used only for the strict historical 1m/5m overlap check when the rolling operational window no longer overlaps; current signals still use the target bundle alone."
+  ],
+  "publication_validation": {
+    "trade_date": "20261130",
+    "source_hashes_match": true,
+    "source_count_verified": 17,
+    "can_use_for_decision": false,
+    "can_use_for_order": false,
+    "scope": "독립 검증된 현재 Squeeze 연구 보조자료; 이전 종합 연구와 합산하지 않음"
+  }
+}

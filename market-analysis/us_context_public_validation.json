@@ -1,24 +1,57 @@
 {
-  "status": "OK",
-  "trade_date": "20261111",
+  "status": "PARTIAL",
+  "trade_date": "20261130",
+  "can_use_for_context": false,
+  "partial_supplement_validated": true,
   "source_artifacts_verified": 37,
-  "source_analysis_sha256": "cb339a4afaa6ca831370b70532a2a510a38b04bcb5344e7b38bb8bec1bb48bd8",
-  "public_output_sha256": "c79b4a6515b342e52acca63e9dd8a19aa1c4be4c7a1b26fa2dae8adc30cc7fb7",
-  "public_zip_sha256": "1fb88ad9bf5de120148cf7e58108e47faa8e7714918ffcd5c578ffd3d451133e",
+  "source_analysis_sha256": "c816fe2f3517209224428ba1703aeb94f6d8361c3560f40091162b90f691bd6c",
+  "public_output_sha256": "9d2c2c1e7b3dbf77e7e630ed48ae2a45728d0a1e6a1206e2ff1e8243011b3abf",
+  "public_zip_sha256": "e97b8a9e7df65be217e995156a130980d4cf65ea78449aa9a81bca23f7e4b4b3",
   "source_gap_recovered": false,
-  "nikkei_active_window": {
-    "start": "2026-10-16T09:00:00+09:00",
-    "end": "2026-11-11T15:20:00+09:00",
-    "complete_sessions": 18,
-    "bars_10m": 594,
-    "minimum_bars": 140,
-    "gap_excluded_through": "2026-10-15",
-    "source_gap_recovered": false,
-    "filled_bars": 0,
-    "policy": "Only complete sessions after the last source-gap day; indicators restart in this window",
-    "daily_session_crosscheck": "MATCH"
+  "independent_recent_windows": {
+    "NASDAQ": {
+      "start": "2026-11-06T09:30:00-05:00",
+      "end": "2026-11-27T12:50:00-05:00",
+      "complete_sessions": 15,
+      "bars_10m": 567,
+      "minimum_bars": 140,
+      "gap_excluded_through": "2026-11-05",
+      "daily_session_crosscheck": "MATCH",
+      "close_crosscheck_gap_pct": 0.0,
+      "active_window_gaps": [],
+      "filled_bars": 0,
+      "source_gap_recovered": false,
+      "policy": "Independent recent reference only; indicators restart after the last incomplete session. Canonical history remains excluded."
+    },
+    "SOX": {
+      "start": "2026-11-06T09:30:00-05:00",
+      "end": "2026-11-27T12:50:00-05:00",
+      "complete_sessions": 15,
+      "bars_10m": 567,
+      "minimum_bars": 140,
+      "gap_excluded_through": "2026-11-05",
+      "daily_session_crosscheck": "MATCH",
+      "close_crosscheck_gap_pct": 4.2520663179335116e-05,
+      "active_window_gaps": [],
+      "filled_bars": 0,
+      "source_gap_recovered": false,
+      "policy": "Independent recent reference only; indicators restart after the last incomplete session. Canonical history remains excluded."
+    },
+    "DOW": {
+      "start": "2026-11-06T09:30:00-05:00",
+      "end": "2026-11-27T12:50:00-05:00",
+      "complete_sessions": 15,
+      "bars_10m": 567,
+      "minimum_bars": 140,
+      "gap_excluded_through": "2026-11-05",
+      "daily_session_crosscheck": "MATCH",
+      "close_crosscheck_gap_pct": 0.0,
+      "active_window_gaps": [],
+      "filled_bars": 0,
+      "source_gap_recovered": false,
+      "policy": "Independent recent reference only; indicators restart after the last incomplete session. Canonical history remains excluded."
+    }
   },
-  "note": "현재 계산 구간만 검증 통과. 10월 15일 원천 누락 복구를 뜻하지 않음",
-  "upstream_source_analysis_sha256": "f02f8e95b3ad28651c7644c18b4648fbbde8caf242154665330500ead4c47e18",
-  "publication_privacy": "Public byte hashes recalculated after path redaction; no source data recalculation."
+  "producer_sha256": "420d795ea888a3fdc259b3a065914ecf222b7df19c217c1e3fc4e5df0b65a08e",
+  "note": "검증된 독립 자료의 표시 갱신이며 전체 통합 원천 복구가 아닙니다."
 }
