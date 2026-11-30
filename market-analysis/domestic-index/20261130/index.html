@@ -1,0 +1,33 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>국내 지수 독립 참고자료 · 2026-11-30</title><style>
+:root{color-scheme:dark;font:15px/1.7 system-ui,sans-serif;background:#0c121b;color:#e5edf8}*{box-sizing:border-box}body{margin:0;padding:20px;max-width:1500px;margin-inline:auto}h1{font-size:23px}h2{font-size:18px}.note,section{border:1px solid #34455e;padding:14px;border-radius:10px;margin:14px 0}.note{background:#252218}img{display:block;width:100%;height:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;border-bottom:1px solid #34455e;padding:8px}a{color:#67e8f9}nav{display:flex;flex-wrap:wrap;gap:14px}p{overflow-wrap:anywhere}@media(max-width:600px){body{padding:12px}th,td{padding:7px 4px;font-size:11px}h1{font-size:19px}}
+</style><h1>국내 지수 독립 참고자료 · 2026-11-30</h1>
+<p class="note">시장분석·AI·추천·현금 묶음과 별도로 검증한 지수 원자료예요. 이 화면의 11/30 기준일은 시장분석 전체가 11/30로 갱신됐다는 뜻이 아니에요. 자동 방향·추천·비중·주문에는 연결하지 않아요.</p>
+<p id="status">원천과 공개 파일 해시 검증 대기</p><main id="charts"></main>
+<details><summary>검증 자료와 원본 CSV 내려받기</summary><nav id="downloads"></nav></details>
+<script>
+(async()=>{
+ const status=document.getElementById('status'),charts=document.getElementById('charts'),downloads=document.getElementById('downloads');
+ const hash=async raw=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',raw))].map(n=>n.toString(16).padStart(2,'0')).join('');
+ const require=ok=>{if(!ok)throw Error('verification')};
+ try{
+  const fetchBytes=async name=>{const response=await fetch(new URL(name,location.href),{cache:'no-store',redirect:'error'});require(response.ok);return response.arrayBuffer()};
+  const manifest=JSON.parse(new TextDecoder().decode(await fetchBytes('manifest.json')));
+  require(manifest.status==='VERIFIED_DOMESTIC_REFERENCE'&&manifest.trade_date==='20261130'&&manifest.source_hashes_match===true&&manifest.reference_only===true&&manifest.can_use_for_decision===false&&manifest.can_use_for_order===false&&manifest.current_market_bundle_replaced===false);
+  const raw=await fetchBytes('analysis.json'),validationRaw=await fetchBytes('source-validation.json');
+  require(await hash(raw)===manifest.output_sha256['analysis.json']&&await hash(validationRaw)===manifest.output_sha256['source-validation.json']);
+  const data=JSON.parse(new TextDecoder().decode(raw)),validation=JSON.parse(new TextDecoder().decode(validationRaw));
+  require(data.as_of.trade_date===manifest.trade_date&&validation.trade_date===manifest.trade_date&&validation.status==='OK');
+  for(const [market,base] of [['KOSPI','kospi'],['KOSDAQ','kosdaq']]){
+   require(validation.instruments[market].status==='OK'&&validation.instruments[market].can_use_for_decision===true);
+   const imageName=base+'_mtf_20261130.png',imageRaw=await fetchBytes(imageName);require(await hash(imageRaw)===manifest.output_sha256[imageName]);
+   const section=document.createElement('section'),title=document.createElement('h2'),table=document.createElement('table'),thead=document.createElement('thead'),header=document.createElement('tr'),tbody=document.createElement('tbody');title.textContent=market+' · 월·주·일·15분';
+   for(const text of ['주기','완료봉 기준','원자료 판정','진행봉 표시']){const th=document.createElement('th');th.textContent=text;header.append(th)}thead.append(header);table.append(thead,tbody);
+   for(const [key,label] of [['monthly','월봉'],['weekly','주봉'],['daily','일봉'],['intraday_15m','15분봉']]){const frame=data.instruments[market].timeframes[key];require(frame);const row=document.createElement('tr');for(const text of [label,frame.latest_bar,frame.state,frame.display_bar_is_partial?'진행봉 별도 표시':'완료']){const td=document.createElement('td');td.textContent=text;row.append(td)}tbody.append(row)}
+   const image=document.createElement('img');image.alt=market+' 2026-11-30 검증된 다중 시간대 원본 차트';image.src=URL.createObjectURL(new Blob([imageRaw],{type:'image/png'}));section.append(title,table,image);charts.append(section);
+  }
+  for(const name of ['analysis.json','source-validation.json','manifest.json',...['kospi','kosdaq'].flatMap(m=>['daily','15m'].map(tf=>'data/'+m+'_'+tf+'_20261130.csv'))]){const link=document.createElement('a');link.textContent=name.split('/').at(-1);link.href=name;downloads.append(link)}
+  status.textContent='검증 통과 · 지수 기준일 2026-11-30 · 국내 2지수 · 시장분석 전체와 별도 참고자료';
+ }catch(_){charts.replaceChildren();downloads.replaceChildren();status.textContent='검증 대기 · 날짜·원천 또는 공개 파일 해시를 확인하지 못했어요.'}
+})();
+</script></html>

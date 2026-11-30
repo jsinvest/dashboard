@@ -1,0 +1,252 @@
+{
+  "schema_version": "1.0",
+  "trade_date": "20261130",
+  "generated_at_kst": "2026-11-30T22:10:15+09:00",
+  "status": "OK",
+  "can_use_for_decision": true,
+  "source_policy": {
+    "source": "Kiwoom REST (KOSPI/KOSDAQ) + Yahoo Finance/Nikkei official EOD crosscheck (Nikkei225)",
+    "tier": "mixed_primary_secondary",
+    "role": "차트 구조와 동조·괴리 확인용",
+    "kospi": "키움 REST ka20005 5분봉·ka20006 일봉, 주·월봉은 일봉 재표본화; 같은 거래일 ka20001 확정 종가와 교차검증",
+    "kosdaq": "키움 REST ka20005 5분봉·ka20006 일봉, 주·월봉은 일봉 재표본화; ka20005 마지막 분봉 및 날짜별 ka20009 종가와 교차검증",
+    "nikkei225": "Yahoo 지연 보조 시세; 가능한 경우 Nikkei 공식 EOD CSV와 OHLC 교차검증",
+    "limitation": "Nikkei 무료 분봉은 공식 원천이 아니므로 장중 실시간·주문·정산·단독 방향판정에 사용하지 않음"
+  },
+  "instruments": {
+    "KOSPI": {
+      "status": "OK",
+      "can_use_for_decision": true,
+      "issues": [],
+      "history_counts": {
+        "daily": 1800,
+        "weekly": 384,
+        "monthly": 89,
+        "intraday_5m": 2689,
+        "intraday_15m": 933
+      },
+      "latest_complete_bars": {
+        "daily": "2026-11-30",
+        "intraday_15m": "2026-11-30T15:30:00+09:00"
+      },
+      "target_session_bar_counts": {
+        "5m": 78,
+        "15m": 27
+      },
+      "intraday_resampling_check": {
+        "session_open": "09:00:00",
+        "session_close": "15:30:00",
+        "source_rows": 78,
+        "resampled_rows": 27,
+        "open": {
+          "source": 5012.87,
+          "resampled": 5012.87
+        },
+        "high": {
+          "source": 5221.17,
+          "resampled": 5221.17
+        },
+        "low": {
+          "source": 5012.87,
+          "resampled": 5012.87
+        },
+        "close": {
+          "source": 5221.17,
+          "resampled": 5221.17
+        },
+        "volume": {
+          "source": 255468.0,
+          "resampled": 255468.0
+        },
+        "status": "MATCH"
+      },
+      "source_audits": [
+        {
+          "instrument": "KOSPI",
+          "symbol": "001",
+          "interval": "daily",
+          "source": "Kiwoom REST API",
+          "source_tier": "primary_broker",
+          "api_id": "ka20006",
+          "exchange_name": "KRX",
+          "exchange_timezone": "Asia/Seoul",
+          "requested_base_date": "2026-11-30",
+          "pages": 3,
+          "source_rows": 1800,
+          "usable_rows": 1800,
+          "duplicate_rows_removed": 0,
+          "invalid_ohlc_rows_removed": 0,
+          "latest_timestamp": "2026-11-30T00:00:00",
+          "raw_file": "kospi_ka20006_daily_20261130.json",
+          "raw_sha256": "5e7e501350877786e47f906575769771dbb36df27a45953fd8700fbe6c29d21b"
+        },
+        {
+          "instrument": "KOSPI",
+          "symbol": "001",
+          "interval": "intraday_5m",
+          "source": "Kiwoom REST API",
+          "source_tier": "primary_broker",
+          "api_id": "ka20005",
+          "exchange_name": "KRX",
+          "exchange_timezone": "Asia/Seoul",
+          "requested_base_date": "2026-11-30",
+          "pages": 3,
+          "source_rows": 2700,
+          "usable_rows": 2700,
+          "duplicate_rows_removed": 0,
+          "invalid_ohlc_rows_removed": 0,
+          "latest_timestamp": "2026-11-30T15:30:00+09:00",
+          "raw_file": "kospi_ka20005_5m_20261130.json",
+          "raw_sha256": "a8f5016689cf3986f04253130a5e7889392e21a1cfaa172a3d6e5837a3e3af63"
+        }
+      ],
+      "official_close_crosscheck": {
+        "status": "MATCH",
+        "message": "키움 ka20001 5,221.17 / ka20006 5,221.17 / 차이 0.0000% (허용 0.10% 이내)",
+        "file": "source-file://8bdc32ae3dc9cd75/wise_final_latest.json",
+        "file_sha256": "7ce6c63536f8827c2bed214f6bde57d6c17d355f00ba7ecd32e1706b2feeb783",
+        "trade_date": "2026-11-30",
+        "official_source": "Kiwoom REST ka20001 (update_wise final 검증본)",
+        "chart_source": "Kiwoom REST ka20006",
+        "official_close": 5221.17,
+        "chart_close": 5221.17,
+        "absolute_difference_pct": 0.0,
+        "tolerance_pct": 0.1
+      },
+      "daily_intraday_close_crosscheck": {
+        "status": "MATCH",
+        "message": "KOSPI ka20006 5,221.17 / ka20005 5,221.17 / 차이 0.0000%",
+        "trade_date": "2026-11-30",
+        "daily_source": "Kiwoom REST ka20006",
+        "intraday_source": "Kiwoom REST ka20005",
+        "daily_close": 5221.17,
+        "intraday_close": 5221.17,
+        "intraday_latest_timestamp": "2026-11-30T15:30:00+09:00",
+        "absolute_difference_pct": 0.0,
+        "tolerance_pct": 0.1
+      },
+      "daily_report_crosscheck": null,
+      "nikkei_official_daily_crosscheck": null,
+      "volume_note": "지수 거래량은 공급자 정의 차이 때문에 상대비교 점수에 사용하지 않음"
+    },
+    "KOSDAQ": {
+      "status": "OK",
+      "can_use_for_decision": true,
+      "issues": [],
+      "history_counts": {
+        "daily": 1800,
+        "weekly": 384,
+        "monthly": 89,
+        "intraday_5m": 2689,
+        "intraday_15m": 932
+      },
+      "latest_complete_bars": {
+        "daily": "2026-11-30",
+        "intraday_15m": "2026-11-30T15:30:00+09:00"
+      },
+      "target_session_bar_counts": {
+        "5m": 78,
+        "15m": 27
+      },
+      "intraday_resampling_check": {
+        "session_open": "09:00:00",
+        "session_close": "15:30:00",
+        "source_rows": 78,
+        "resampled_rows": 27,
+        "open": {
+          "source": 721.9,
+          "resampled": 721.9
+        },
+        "high": {
+          "source": 736.55,
+          "resampled": 736.55
+        },
+        "low": {
+          "source": 716.02,
+          "resampled": 716.02
+        },
+        "close": {
+          "source": 736.55,
+          "resampled": 736.55
+        },
+        "volume": {
+          "source": 557119.0,
+          "resampled": 557119.0
+        },
+        "status": "MATCH"
+      },
+      "source_audits": [
+        {
+          "instrument": "KOSDAQ",
+          "symbol": "101",
+          "interval": "daily",
+          "source": "Kiwoom REST API",
+          "source_tier": "primary_broker",
+          "api_id": "ka20006",
+          "exchange_name": "KRX",
+          "exchange_timezone": "Asia/Seoul",
+          "requested_base_date": "2026-11-30",
+          "pages": 3,
+          "source_rows": 1800,
+          "usable_rows": 1800,
+          "duplicate_rows_removed": 0,
+          "invalid_ohlc_rows_removed": 0,
+          "latest_timestamp": "2026-11-30T00:00:00",
+          "raw_file": "kosdaq_ka20006_daily_20261130.json",
+          "raw_sha256": "70b1a64b52bff93f71189335c2fcb119a7719072dc0206c390cce7af86338ebf"
+        },
+        {
+          "instrument": "KOSDAQ",
+          "symbol": "101",
+          "interval": "intraday_5m",
+          "source": "Kiwoom REST API",
+          "source_tier": "primary_broker",
+          "api_id": "ka20005",
+          "exchange_name": "KRX",
+          "exchange_timezone": "Asia/Seoul",
+          "requested_base_date": "2026-11-30",
+          "pages": 3,
+          "source_rows": 2700,
+          "usable_rows": 2700,
+          "duplicate_rows_removed": 0,
+          "invalid_ohlc_rows_removed": 0,
+          "latest_timestamp": "2026-11-30T15:30:00+09:00",
+          "raw_file": "kosdaq_ka20005_5m_20261130.json",
+          "raw_sha256": "648f99c55b3df46eadfcaa104216d92394da96c714fb143d7d125dbd4c14b74f"
+        }
+      ],
+      "official_close_crosscheck": null,
+      "daily_intraday_close_crosscheck": {
+        "status": "MATCH",
+        "message": "KOSDAQ ka20006 736.55 / ka20005 736.55 / 차이 0.0000%",
+        "trade_date": "2026-11-30",
+        "daily_source": "Kiwoom REST ka20006",
+        "intraday_source": "Kiwoom REST ka20005",
+        "daily_close": 736.55,
+        "intraday_close": 736.55,
+        "intraday_latest_timestamp": "2026-11-30T15:30:00+09:00",
+        "absolute_difference_pct": 0.0,
+        "tolerance_pct": 0.1
+      },
+      "daily_report_crosscheck": {
+        "trade_date": "2026-11-30",
+        "report_source": "Kiwoom REST ka20009",
+        "chart_source": "Kiwoom REST ka20006",
+        "return_code": 0,
+        "return_msg": "정상적으로 처리되었습니다",
+        "raw_file": "kosdaq_ka20009_daily_report_20261130.json",
+        "raw_sha256": "6da6fac8110bef65b470d4f1c742651c80ae99868769126ff203aee1007be822",
+        "status": "MATCH",
+        "message": "KOSDAQ ka20006 736.55 / ka20009 736.55 / 차이 0.0000%",
+        "chart_close": 736.55,
+        "report_close": 736.55,
+        "absolute_difference_pct": 0.0,
+        "tolerance_pct": 0.1,
+        "row_count": 20
+      },
+      "nikkei_official_daily_crosscheck": null,
+      "volume_note": "지수 거래량은 공급자 정의 차이 때문에 상대비교 점수에 사용하지 않음"
+    }
+  },
+  "export_scope": "Domestic instrument subset; original producer validation hashes are separate from transformed public bytes."
+}
