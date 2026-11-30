@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-11-27T21:09:57+09:00",
+  "generated_at": "2026-11-30T22:14:59+09:00",
   "through_recommendation_date": "20261127",
-  "price_data_through": "20261127",
+  "price_data_through": "20261130",
   "rule": {
     "population": "게시된 KOSPI·KOSDAQ market_views의 추천일별 마지막 게시본",
     "direction": "명확한 절대 방향만 UP/DOWN; 상대우위·충돌·박스는 NEUTRAL",
@@ -16,11 +16,11 @@
   "summary": {
     "views": 124,
     "directional_views": 63,
-    "evaluated": 62,
-    "pending": 1,
-    "wins": 32,
+    "evaluated": 63,
+    "pending": 0,
+    "wins": 33,
     "losses": 30,
-    "accuracy_pct": 51.61,
+    "accuracy_pct": 52.38,
     "neutral_observations": 61,
     "unclassified": 0
   },
@@ -39,11 +39,11 @@
     "KOSDAQ": {
       "views": 62,
       "directional_views": 31,
-      "evaluated": 30,
-      "pending": 1,
-      "wins": 15,
+      "evaluated": 31,
+      "pending": 0,
+      "wins": 16,
       "losses": 15,
-      "accuracy_pct": 50.0,
+      "accuracy_pct": 51.61,
       "neutral_observations": 31,
       "unclassified": 0
     }
@@ -52,11 +52,11 @@
     "UP": {
       "views": 16,
       "directional_views": 16,
-      "evaluated": 15,
-      "pending": 1,
-      "wins": 11,
+      "evaluated": 16,
+      "pending": 0,
+      "wins": 12,
       "losses": 4,
-      "accuracy_pct": 73.33,
+      "accuracy_pct": 75.0,
       "neutral_observations": 0,
       "unclassified": 0
     },
@@ -77,11 +77,11 @@
       "recommendation_date": "20261127",
       "views": 2,
       "directional_views": 1,
-      "evaluated": 0,
-      "pending": 1,
-      "wins": 0,
+      "evaluated": 1,
+      "pending": 0,
+      "wins": 1,
       "losses": 0,
-      "accuracy_pct": null,
+      "accuracy_pct": 100.0,
       "neutral_observations": 1,
       "unclassified": 0
     },
@@ -819,16 +819,16 @@
     }
   ],
   "data_quality": {
-    "index_bundle": "source-file://f3092b3449a4307d/20261127",
+    "index_bundle": "source-file://5d3e989591640b34/20261130",
     "index_validation_status": "OK",
     "index_can_use_for_decision": true,
     "index_files": {
-      "KOSPI": "source-file://639d5ab7be99d413/kospi_daily_20261127.csv",
-      "KOSDAQ": "source-file://2b6bdc760e7eb239/kosdaq_daily_20261127.csv"
+      "KOSPI": "source-file://d340b2ebfa685cb0/kospi_daily_20261130.csv",
+      "KOSDAQ": "source-file://d4647becc0ce4d83/kosdaq_daily_20261130.csv"
     },
     "index_file_sha256": {
-      "KOSPI": "fe8ca6bbdf0e84062ab30b7fbb130965f01cf92a64d316a37c367a92adcb1cb8",
-      "KOSDAQ": "016d26ab9abde8e56c28e3464482134a5e969cd92ef8608d912015de44a5e685"
+      "KOSPI": "82e311eacebb718bd504e685de042930b1656bd71ac7dc3e44b1c03eac304723",
+      "KOSDAQ": "b59e33427ff0f4f7045beecdc3fd288e344455724813f35539657fbd8c03869a"
     },
     "recommendation_dates": 62,
     "records": 124,
@@ -839,34 +839,34 @@
       "id": "20261127:KOSPI",
       "recommendation_date": "20261127",
       "published_at": "2026-11-27T21:09:37+09:00",
-      "base_session": null,
+      "base_session": "20261127",
       "target_session": "20261130",
       "market": "KOSPI",
       "view": "중립 · 단기 회복과 주·일 하락구조 충돌",
       "direction": "NEUTRAL",
       "classification_rationale": "게시 JSON의 구조화 direction",
       "classification_source": "published_structured_direction",
-      "base_close": null,
-      "target_close": null,
-      "next_session_return_pct": null,
-      "outcome": "PENDING",
+      "base_close": 4915.68,
+      "target_close": 5221.17,
+      "next_session_return_pct": 6.2146,
+      "outcome": "NEUTRAL_OBSERVATION",
       "recommendation_source": "WORKTREE"
     },
     {
       "id": "20261127:KOSDAQ",
       "recommendation_date": "20261127",
       "published_at": "2026-11-27T21:09:37+09:00",
-      "base_session": null,
+      "base_session": "20261127",
       "target_session": "20261130",
       "market": "KOSDAQ",
       "view": "상승 우세 · 단기 회복 연장 가설, 추격 자제",
       "direction": "UP",
       "classification_rationale": "게시 JSON의 구조화 direction",
       "classification_source": "published_structured_direction",
-      "base_close": null,
-      "target_close": null,
-      "next_session_return_pct": null,
-      "outcome": "PENDING",
+      "base_close": 708.99,
+      "target_close": 736.55,
+      "next_session_return_pct": 3.8872,
+      "outcome": "WIN",
       "recommendation_source": "WORKTREE"
     },
     {
