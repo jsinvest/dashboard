@@ -19,6 +19,8 @@ import urllib.parse
 import urllib.request
 import zipfile
 
+from verify_cta_trend import due_week as cta_due_week, validate as validate_cta
+
 KST = timezone(timedelta(hours=9))
 SPECS = [
     ("market-raw", "시장 원본", "market-analysis/latest.json", "trade", 21),
@@ -37,6 +39,7 @@ SPECS = [
     ("etf", "ETF 주간 비교", "etf-weights/latest.json", "weekly", 9),
     ("candidate-hit", "후보 성적 계산", "market-analysis/candidate_hit_rate_latest.json", "trade", 21),
     ("market-hit", "시장뷰 성적 계산", "market-analysis/market_view_hit_rate_latest.json", "trade", 21),
+    ("cta", "코스피·나스닥100 CTA", "cta-trend/status.json", "cta-weekly", 10),
 ]
 
 
@@ -77,6 +80,14 @@ def publication_evidence(read, key, legacy_path):
     Follow only known evidence members or the explicitly linked dated review.
     Never select by mtime or turn a stale file into a current research signal.
     """
+    if key == "cta":
+        body = read(legacy_path)
+        status = json.loads(body)
+        html = read("cta-trend/index.html")
+        checked = validate_cta(html, day(status["week_ending"]))
+        if checked != status:
+            raise ValueError("CTA HTML과 검증 상태/해시 불일치")
+        return legacy_path, None, body, {"cta_html_sha256": sha(html)}
     if key == "futures-zip":
         manifest_path = "supply-zone/latest.json"
         manifest_body = read(manifest_path)
@@ -173,6 +184,8 @@ def trading_day_before(value, holidays):
 
 
 def expected_day(cadence, hour, now, holidays):
+    if cadence == "cta-weekly":
+        return cta_due_week(now)
     if cadence == "source":
         return None  # Source publication/no-new-report must be checked separately.
     if cadence == "news":
@@ -187,6 +200,8 @@ def expected_day(cadence, hour, now, holidays):
 
 
 def observed_day(key, d):
+    if key == "cta":
+        return day(d["week_ending"])
     if key == "news":
         return day(max(x["cutoff"] for x in d["reports"]))
     if key == "reports":
@@ -200,6 +215,8 @@ def observed_day(key, d):
 
 def json_issues(key, d, now):
     issues = []
+    if key == "cta" and (d.get("status") != "OK" or set(d.get("markets", {})) != {"kospi", "nasdaq"}):
+        issues.append("CTA_INCOMPLETE")
     if key == "market-ai":
         for name in ("executive_summary", "market_views", "risk_flags", "next_session_checks", "candidate_stocks", "final_picks"):
             if not isinstance(d.get(name), list):
@@ -527,6 +544,12 @@ def audit(root, workspace, source, ref, base, now, calendar_path):
             row.update(public_sha256=sha(published), public_date=observed_day(key, public_d).isoformat(), pages_matches_commit=matches)
             if not row["pages_matches_commit"]:
                 row["issues"].append("PAGES_DIFFERS_FROM_PINNED_COMMIT")
+            if key == "cta":
+                public_html = fetch(base, "cta-trend/index.html", stamp)
+                row["public_cta_html_sha256"] = sha(public_html)
+                if sha(public_html) != d["html_sha256"]:
+                    row["issues"].append("CTA_PUBLIC_HTML_HASH_MISMATCH")
+                validate_cta(public_html, actual)
             if key in ("reports", "report-signals", "daily-report"):
                 row["source_publication_check"] = "REQUIRED_IF_NO_NEW_ROWS; data age alone is not a failure"
             if key == "futures-zip":

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>CTA 추세추종 · 코스피 / 나스닥100</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#152534;font:15px/1.55 "Malgun Gothic",system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:clamp(12px,3vw,32px)}header,.strip,.tools,.filters,.stats{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:12px}h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,34px);letter-spacing:-.055em}h2{font-size:18px;letter-spacing:-.03em}.muted,small{color:#526575}nav{display:flex;gap:6px}button,select{font:inherit;color:inherit;background:white;border:1px solid #cbd5dc;border-radius:6px;padding:5px 12px;cursor:pointer}button[aria-pressed=true]{background:#173844;border-color:#173844;color:white}button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #26799d;outline-offset:2px}.box{background:white;border:1px solid #d7e0e6;border-radius:12px;padding:clamp(12px,2.4vw,24px);margin-top:12px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}.stats small,.stats b{display:block}.stats b{font-size:clamp(18px,3vw,28px);font-variant-numeric:tabular-nums}.score{color:#b32938}.tools{justify-content:space-between;margin-bottom:10px}.filters{gap:4px}.filters button{font-size:13px;padding:3px 9px}svg{display:block;width:100%;height:auto;touch-action:pan-y;background:#fff}svg text{font:12px system-ui,sans-serif;fill:#506374}output{display:block;padding:7px 10px;background:#f0f4f5;border-radius:5px;font-variant-numeric:tabular-nums;font-size:13px;margin-top:5px}.table-wrap{max-height:330px;overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{padding:6px 9px;border-bottom:1px solid #e4eaec}th{position:sticky;top:0;background:#f2f5f6}td:first-child,th:first-child{text-align:left}tbody tr:hover{background:#f3f7f9}.foot{margin:10px 0;font-size:13px}.alert{color:#913b0b}.positive{color:#9a3245}.negative{color:#245b91}summary{cursor:pointer;font-weight:600}.strip{justify-content:space-between}#signals td button{border:none;background:none;padding:1px 0;text-decoration:underline;color:#284c60}@media(max-width:620px){.stats{grid-template-columns:1fr 1fr}.box{padding:11px}td,th{padding:5px;font-size:12px}.filters button{padding:4px 7px}svg text{font-size:15px}}@media print{body{background:white}.box{break-inside:avoid}.table-wrap{max-height:none}nav,.filters{display:none}}
+</style></head><body><main>
+<header id="cta-heading"><h1>CTA 추세추종</h1><nav aria-label="시장 선택"><button data-market="kospi">코스피</button><button data-market="nasdaq">나스닥</button></nav></header>
+<div class="box"><div class="strip"><h2 id="market-title"></h2><span class="muted" id="date"></span></div><p id="stale" class="alert" hidden>이번 주 검증 대기 · 아래 수치는 마지막으로 확인된 주 기준입니다.</p>
+<div class="stats"><div><small>CTA 추세 점수</small><b class="score" id="score"></b></div><div><small>전주 대비</small><b id="delta"></b></div><div><small>2010년 이후 낮은 순위</small><b id="rank"></b></div><div><small>현물 지수 종가</small><b id="close"></b></div></div></div>
+<section class="box"><div class="tools"><h2>추세 점수와 지수 주봉</h2><div class="filters" aria-label="차트 기간"><button data-range="0">전체</button><button data-range="260">5년</button><button data-range="156">3년</button><button data-range="52">1년</button></div></div>
+<svg id="chart" viewBox="0 0 1000 370" tabindex="0" role="img" aria-label="위는 빨간색 CTA 점수, 아래는 같은 주의 현물 캔들입니다. 좌우 방향키로 주를 선택할 수 있습니다."></svg><output id="point"></output>
+<p class="muted foot">동그라미는 점수가 선택한 기준 이하로 처음 내려간 주입니다. 차트에 마우스를 올리거나 좌우 방향키로 해당 주를 확인할 수 있습니다.</p></section>
+<section class="box"><div class="tools"><h2>저점 신호 이후 지수 반응</h2><label>진입 기준 <select id="threshold"><option value="-80">−80점</option><option value="-70">−70점</option></select></label></div>
+<p id="hit" class="foot"></p><div class="table-wrap"><table id="signals"><thead><tr><th>신호 주 마감</th><th>CTA 점수</th><th>다음 주 장중 저가</th><th>다음 주 종가</th><th>4주 후 종가</th></tr></thead><tbody></tbody></table></div>
+<p class="muted foot">수익률 기준은 신호 주의 종가입니다. 다음 주 장중 저가는 그다음 달력 주의 최저가까지 변한 비율입니다. 한 주 내내 신호 주 종가보다 높게 거래되면 양수입니다. 휴장 주는 건너뛰어 대체하지 않으며 아직 끝나지 않은 주는 집계에서 제외합니다.</p></section>
+<details class="box"><summary>빨간 선의 산식과 자료</summary><p class="foot">현물 지수의 21·63·126거래일 로그수익률을 각각 63거래일 일간 변동성과 기간의 제곱근으로 나눈 뒤 tanh를 적용합니다. 세 값을 같은 비중으로 평균해 −100~+100점으로 표시합니다. 2009년 자료는 첫 주 계산에만 사용합니다. 점수가 낮을수록 최근 하락 추세가 강합니다.</p><p class="foot">빨간 선은 이 대시보드의 추세추종 모델입니다. MacroCharts의 산식은 확인되지 않았습니다. 실제 펀드의 계약 수는 별도 CFTC 자료에서 확인합니다.</p><p class="muted foot" id="source"></p></details></main>
+<script type="application/json" id="data">__CTA_DATA__</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('data').textContent);
+const byId=id=>document.getElementById(id);
+const names={kospi:'코스피',nasdaq:'나스닥100'};
+if(location.search==='?embedded=1') byId('cta-heading').style.display='none';
+const group=key=>Array.from(document.querySelectorAll('[data-'+key+']'));
+const fmt=n=>n.toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const signed=(n,places)=> (n>0?'+':'')+n.toFixed(places);
+const weekKey=iso=>Math.floor((Date.parse(iso+'T00:00:00Z')-Date.UTC(1970,0,5))/604800000);
+let market=location.hash==='#nasdaq'?'nasdaq':'kospi',range=0,threshold=-80,visible=[],active=0,geometry,events=[];
+function eventList(rows){
+  const lookup=new Map(rows.map(r=>[weekKey(r[0]),r]));
+  return rows.flatMap((r,i)=>{
+    if(!i || !(rows[i-1][5]>threshold && r[5]<=threshold))return [];
+    const k=weekKey(r[0]),one=lookup.get(k+1),four=lookup.get(k+4);
+    const ret=(row,index)=>row?100*(row[index]/r[4]-1):null;
+    return [{r,k,one:ret(one,4),low:ret(one,3),four:ret(four,4)}];
+  });
+}
+function renderTable(rows){
+  const rate=(n,k)=>n===null?'<td>'+(k>weekKey(rows.at(-1)[0])?'대기':'거래 주 없음')+'</td>':'<td class="'+(n<0?'negative':'positive')+'">'+signed(n,2)+'%</td>';
+  const done=events.filter(e=>e.one!==null),up=done.filter(e=>e.one>0).length;
+  byId('hit').textContent='2010년 이후 신호 '+events.length+'회 · 다음 주 종가 상승 '+up+'/'+done.length+'회'+(done.length?' ('+(100*up/done.length).toFixed(1)+'%)':'');
+  document.querySelector('#signals tbody').innerHTML=events.slice().reverse().map(e=>'<tr><td><button data-date="'+e.r[0]+'">'+e.r[0]+'</button></td><td>'+e.r[5].toFixed(1)+'</td>'+rate(e.low,e.k+1)+rate(e.one,e.k+1)+rate(e.four,e.k+4)+'</tr>').join('');
+}
+function selectPoint(i){
+  active=Math.min(visible.length-1,Math.max(0,i));
+  const r=visible[active],x=geometry.x(r);
+  const cursor=byId('cursor');cursor.setAttribute('x1',x);cursor.setAttribute('x2',x);
+  byId('point').textContent=r[0]+' 마감  ·  CTA '+signed(r[5],1)+'점  ·  시가 '+fmt(r[1])+'  고가 '+fmt(r[2])+'  저가 '+fmt(r[3])+'  종가 '+fmt(r[4]);
+}
+function draw(rows){
+  const end=weekKey(rows.at(-1)[0]);
+  visible=range?rows.filter(r=>weekKey(r[0])>end-range):rows;
+  const start=weekKey(visible[0][0]),left=65,right=975,space=(right-left)/(end-start+1);
+  const x=r=>left+(weekKey(r[0])-start+.5)*space;
+  const low=Math.min(...visible.map(r=>r[3])),high=Math.max(...visible.map(r=>r[2]));
+  const sy=v=>28+(100-v)*.59,py=v=>203+(high-v)/Math.max(high-low,.01)*126;
+  geometry={x};const parts=[];
+  const line=(x1,y1,x2,y2,color,dash='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-dasharray="'+dash+'"/>';
+  const label=(x0,y,t,anchor='end')=>'<text x="'+x0+'" y="'+y+'" text-anchor="'+anchor+'">'+t+'</text>';
+  parts.push('<rect x="'+left+'" y="'+sy(threshold)+'" width="'+(right-left)+'" height="'+(sy(-100)-sy(threshold))+'" fill="#fff0ef"/>');
+  for(const n of [100,0,threshold])parts.push(line(left,sy(n),right,sy(n),'#d7dee3'),label(left-8,sy(n)+4,n));
+  for(const n of [high,(high+low)/2,low])parts.push(line(left,py(n),right,py(n),'#d7dee3'),label(left-8,py(n)+4,Math.round(n).toLocaleString()));
+  parts.push(label(left,16,'CTA 추세 점수','start'),label(left,191,names[market]+' 현물 주봉 · 포인트','start'));
+  for(let j=0;j<=5;j++){const r=visible[Math.round((visible.length-1)*j/5)],x0=x(r);parts.push(line(x0,25,x0,330,'#d9e0e4','2 5'),label(x0,355,r[0].slice(0,7),j===5?'end':j===0?'start':'middle'));}
+  const wick=[[],[]],body=[[],[]],path=[],signalDays=new Set(events.map(e=>e.r[0]));
+  visible.forEach((r,i)=>{
+    const x0=x(r).toFixed(2),side=Number(r[4]<r[1]);
+    wick[side].push('M'+x0+' '+py(r[2]).toFixed(2)+'V'+py(r[3]).toFixed(2));
+    const top=Math.min(py(r[1]),py(r[4]));body[side].push('M'+x0+' '+top.toFixed(2)+'v'+Math.max(.7,Math.abs(py(r[1])-py(r[4]))).toFixed(2));
+    const continuous=i>0 && weekKey(r[0])===weekKey(visible[i-1][0])+1;
+    path.push((continuous?'L':'M')+x0+' '+sy(r[5]).toFixed(2));
+  });
+  ['#ad3849','#326c9a'].forEach((col,i)=>{for(const [series,width] of [[wick,Math.min(1.1,space*.5)],[body,Math.max(.7,space*.64)]])parts.push('<path fill="none" stroke="'+col+'" stroke-width="'+width+'" d="'+series[i].join('')+'"/>');});
+  parts.push('<path d="'+path.join('')+'" stroke="#bf243c" fill="none" stroke-width="2.1"/>');
+  visible.filter(r=>signalDays.has(r[0])).forEach(r=>parts.push('<circle cx="'+x(r)+'" cy="'+sy(r[5])+'" r="3" fill="white" stroke="#a82438"/>'));
+  parts.push('<line id="cursor" y1="24" y2="330" stroke="#496979" stroke-dasharray="3 4"/>');
+  byId('chart').innerHTML=parts.join('');selectPoint(visible.length-1);
+}
+function render(){
+  const rows=data[market].weeks,r=rows.at(-1),prior=rows.at(-2);
+  group('market').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.market===market)));
+  group('range').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.range)===range)));
+  byId('market-title').textContent=names[market];byId('date').textContent=rows[0][0]+' ~ '+r[0]+' 마감';
+  byId('score').textContent=signed(r[5],1);byId('delta').textContent=signed(r[5]-prior[5],1)+'점';
+  byId('rank').textContent=(1+rows.filter(b=>b[5]<r[5]).length)+' / '+rows.length+'주';
+  byId('close').textContent=fmt(r[4]);byId('stale').hidden=data[market].status==='ok';
+  byId('source').textContent=market==='kospi'?'코스피 종합지수 · 키움 REST 001 확정 일봉. 2009년 준비 기간 일부에 LS증권 종가를 사용했습니다.':'나스닥100 현물 NDX · 가격 제공처의 일봉 OHLC, Nasdaq·FRED의 일별 종가로 산출한 점수. 주봉 종가는 기준 종가와 대조했습니다.';
+  events=eventList(rows);renderTable(rows);draw(rows);
+}
+group('market').forEach(b=>b.onclick=()=>{market=b.dataset.market;location.hash=market;render()});
+window.addEventListener('hashchange',()=>{market=location.hash==='#nasdaq'?'nasdaq':'kospi';render()});
+group('range').forEach(b=>b.onclick=()=>{range=Number(b.dataset.range);render()});
+byId('threshold').onchange=e=>{threshold=Number(e.target.value);render()};
+byId('signals').onclick=e=>{const btn=e.target.closest('button[data-date]');if(!btn)return;const day=btn.dataset.date;if(!visible.some(r=>r[0]===day)){range=0;render()}selectPoint(visible.findIndex(r=>r[0]===day));byId('chart').focus()};
+byId('chart').onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();selectPoint(active+(e.key==='ArrowRight'?1:-1))}};
+byId('chart').onpointermove=e=>{const rect=byId('chart').getBoundingClientRect();const x=(e.clientX-rect.left)*1000/rect.width;let a=0,b=visible.length-1;while(a<b){const m=(a+b)>>1;if((geometry.x(visible[m])+geometry.x(visible[m+1]))/2<x)a=m+1;else b=m}selectPoint(a)};
+render();
+</script><script src="../scripts/publication-status.js?v=20261201" data-publication-menu="cta-trend" defer></script>
+</body></html>

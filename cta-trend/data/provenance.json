@@ -1,0 +1,33 @@
+{
+  "through": "2026-11-20",
+  "sha256": {
+    "kospi": "b7ced9c4bd7fc23f5c29e348c8bf991b3b851a149c847c5420df1c1c5d3796f4",
+    "nasdaq": "120b8b1451786ba9f2d9200d4df20ec08273883003a81b4ff49063032fb95c71"
+  },
+  "kospi": {
+    "long": "Kiwoom REST ka20006 001 \u00b7 output/futures_global_research_20260918/long_index_daily_rest",
+    "pages": {
+      "KOSPI_page01.json": "4c67d518707c8c2d96b2a170c3cfc81f104d0517bc56235a97c35382fa40f3b4",
+      "KOSPI_page02.json": "026a7c3b89cf23b0f175b583fca0edab26f4e4dd0ef2d0bd9e29de47ccd8de8f",
+      "KOSPI_page03.json": "7aeb471e78a6cba667881d13363bba8180ca9f85a0a1a30ff705bc7b7a113f80",
+      "KOSPI_page04.json": "5ad3ee2a9031f1bd4489793eab46dd8848074cc986cf7d79c57a213b91ccd1b2",
+      "KOSPI_page05.json": "92c11b0822f509e39b064500bdcb90bbb386daecfbcb97615c13315fb91e342f",
+      "KOSPI_page06.json": "a83156306c380e45a6fb25e1f530a699f1c7c2fd367ffe373a11db38dbf7adcf",
+      "KOSPI_page07.json": "3a3cc6cf4fbfffa51a9dadfef5917c970387a4d78cc5a40ebc8e9f2392dd0bef"
+    },
+    "warmup": "LS t1514 prior to 2009-08-31",
+    "last_kiwoom_raw_sha256": "33a91c74f351758295893c943779073992029d81e83feaf877f9249bae2116b3",
+    "overlap_days": 1758
+  },
+  "nasdaq": {
+    "historical_calendar_crosscheck": "https://github.com/kowaalczyk/quant-invest/blob/ccec5928155e12d298f10455ef0ce8f43f0903c8/input/indices/^ndx.csv",
+    "from_2013_04_08": "https://github.com/azataiot/FE-Data/blob/3489cfc860d912f3ce9910e5c6df9b8e810a3eb4/data/ohlcv/^NDX.csv",
+    "before_2013_04_08_ohlc": "https://github.com/tianhuil/dataprojects/blob/8f7524049592e6bc207b79eaf187f9ad12abef5f/wuyang/data/YAHOO_INDEX_NDX.csv",
+    "latest_ohlc_source": "Yahoo Finance ^NDX",
+    "model_closes": "https://fred.stlouisfed.org/data/NASDAQ100",
+    "nontrading_reference_excluded": "2019-04-19 Good Friday",
+    "midweek_close_differences_over_0.02": {"2016-04-18": [4569.31, 4565.42], "2024-10-22": [20390.46, 20383.65], "2026-10-06": [31224.47, 31224.69]},
+    "close_pair_order": ["OHLC feed", "Nasdaq/FRED model input"],
+    "weekly_final_close_tolerance_points": 0.02
+  }
+}
