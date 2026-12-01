@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,re,hashlib,math
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import argparse, sys
 from zoneinfo import ZoneInfo
@@ -48,6 +48,17 @@ for date in dates:
  assert not st[[f'c{i}' for i in range(16)]].isna().any().any(), f'History null: {date}'
  assert not st.duplicated(['c5','c6']).any(), f'History duplicate: {date}'
  all_stats[date]=data.sector_stats(st); history_hashes[date]=digest(hp)
+# Identify missing sessions against the verified official calendar, without fabricating history.
+calendar_raw=json.loads(Path(calendar['raw_path']).read_text(encoding='utf-8-sig'))
+holidays={row['calnd_dd'].replace('-','') for row in calendar_raw['block1']}
+assert all(int(d[:4])==int(calendar['calendar_year']) for d in dates), 'Historical calendar year coverage required'
+cursor=datetime.strptime(dates[0],'%Y%m%d'); end=datetime.strptime(DATE,'%Y%m%d'); expected_dates=[]
+while cursor<=end:
+ if cursor.weekday()<5 and cursor.strftime('%Y%m%d') not in holidays: expected_dates.append(cursor.strftime('%Y%m%d'))
+ cursor+=timedelta(days=1)
+assert not set(dates)-set(expected_dates), 'Non-trading-day workbook needs review'
+missing_dates=sorted(set(expected_dates)-set(dates))
+coverage_note=(' · 누락 거래일: '+', '.join(datetime.strptime(d,'%Y%m%d').strftime('%Y-%m-%d') for d in missing_dates)+' · 최근 3/5/20일은 확보 자료 기준이며 연속 거래일 통계가 아닙니다') if missing_dates else ''
 cum=data.cumulative(all_stats,dates)
 configs={m:[(prefix+'Center' if i==0 else prefix+str(i),v['sector'],'' if i==0 else '강도 비교') for i,v in enumerate(stats[m][:5])] for m,prefix in [('KOSPI','ks'),('KOSDAQ','kq')]}
 daily={};links={};cards=[];mobile=[];summary={}
@@ -72,7 +83,7 @@ for market,items in configs.items():
   buttons.append(f'<button type="button" data-eco-sector="{key}" data-node-market="{market}">{label} · {names}</button>')
  s=ns['find_sector'](stats,market,items[0][1])
  windows=' / '.join(f"{w}일 {sum(any(x['sector']==s['sector'] for x in all_stats[d][market][:5]) for d in dates[-w:])}/{min(w,len(dates))}회" for w in [3,5,20])
- note=f"{s['sector']}: {s['sample']}종목 중 {round(s['sample']*s['upPct']/100)}상승 · RS 중앙값 {s['medianRs']:+.2f}%p · 합산 {s['tradingValue']:,.1f}억원. 원자료 내 시장별 상대 비교이며 시장 전체 확정 주도 판단은 보류합니다. 종목 우선순위는 원본 주도점수 기준이며 거래대금 순위와 다릅니다. 운영 표본 내 상대순위이며 시장 전체 순위가 아닙니다. 최근 3/5/20일 TOP5 등장: {windows}. 확정 종가 지속성이 아닙니다."
+ note=f"{s['sector']}: {s['sample']}종목 중 {round(s['sample']*s['upPct']/100)}상승 · RS 중앙값 {s['medianRs']:+.2f}%p · 합산 {s['tradingValue']:,.1f}억원. 원자료 내 시장별 상대 비교이며 시장 전체 확정 주도 판단은 보류합니다. 종목 우선순위는 원본 주도점수 기준이며 거래대금 순위와 다릅니다. 운영 표본 내 상대순위이며 시장 전체 순위가 아닙니다. 최근 3/5/20일 TOP5 등장: {windows}. 확정 종가 지속성이 아닙니다.{coverage_note}"
  cards.append(f'<div class="eco-market-card" data-eco-market="{market}"><div class="eco-market-label"><b>{market}</b><span>{short} {clock} · 동반 강세와 단일 급등 구분</span></div><svg viewBox="0 0 600 365" role="img" aria-label="{market} 주도 후보 업종"><g class="eco-links">{"".join(edges)}</g>{"".join(nodes)}</svg><div class="eco-cross-note">{note}</div></div>')
  mobile.append(f'<div data-eco-market="{market}"><b>{market} · {items[0][1]}</b>{"".join(buttons)}</div>')
  passes=list(dict.fromkeys(x[1] for x in ss['pass'] if x[2]==market))
@@ -106,12 +117,16 @@ tops=[]
 for m in configs:
  spans=''.join(f'<span>{s} <strong>{count}회</strong><small>'+ ' · '.join(f'{name} {n}회' for name,n in cum[m]['history'][s]['l'][:3])+'</small></span>' for s,count,t,r in cum[m]['frequency'][:5])
  tops.append(f'<div class="leader-cumulative-market"><b>{m} · 누적 TOP5</b><div class="leader-cumulative-items">{spans}</div></div>')
-sub(r'<div class="daily-v2-audit"><b>누적 기준: .*?<div class="leader-cumulative-controls">',f'<div class="daily-v2-audit"><b>누적 기준: {short}까지 {len(dates)}거래일</b> · 확보한 날짜별 TOP15 등장횟수, TOP5·1위 횟수 별도 · 장중 생성본 포함 · 실제 확보 기간만 집계</div><div class="leader-cumulative-top">{"".join(tops)}</div><div class="leader-cumulative-controls">')
+sub(r'<div class="daily-v2-audit"><b>누적 기준: .*?<div class="leader-cumulative-controls">',f'<div class="daily-v2-audit"><b>누적 기준: {short}까지 {len(dates)}거래일</b> · 확보한 날짜별 TOP15 등장횟수, TOP5·1위 횟수 별도 · 장중 생성본 포함 · 실제 확보 기간만 집계{coverage_note}</div><div class="leader-cumulative-top">{"".join(tops)}</div><div class="leader-cumulative-controls">')
 assert html.count('id="dailySectorDetail"')==1
 assert all(digest(p)==h for p,h in integrated['input_hashes'].items()), 'Sources changed during build'
 assert all(digest(Path(data.BASE)/f'sector_stock_leaders_{date}.xlsx')==h for date,h in history_hashes.items())
 audit={'status':'INTRADAY_CONTENT_VALIDATED','trade_date':DATE,'source_time_kst':source_time.isoformat(),'source_sha256':digest(path),'rows':len(stock),'excluded':len(excluded),'history_start':dates[0],'history_end':DATE,'history_days':len(dates),'history_hashes':history_hashes,'calendar_sha256':calendar['raw_sha256'],'integration_data_status':validation['data_status'],'integration_sha256':validation['latest_sha256'],'new_high_used':False,'evening_stages_required':False,'producer_validation':integrated['leader_validation']['producer_validation'],'scan_rows':ss['rows'],'scan_same_day':ss['sameDate'],'scan_sha256':digest(scans[-1]) if scans else None,'centers':{m:{'sector':stats[m][0]['sector'],'name':stats[m][0]['leader']} for m in configs}}
 args.output.write_text(html,encoding='utf-8')
+audit['missing_trading_dates']=missing_dates
+audit['expected_trading_days']=len(expected_dates)
+audit['calendar_coverage_year']=calendar['calendar_year']
+audit['recent_windows_basis']='available_observations'
 audit['scan_available']=ss['available']
 audit['scan_status']='AVAILABLE' if ss['available'] else 'UNAVAILABLE'
 out=args.output.parent/'leader-mapping';out.mkdir(exist_ok=True)
