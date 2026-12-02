@@ -4,7 +4,7 @@
   const script = document.currentScript;
   const root = new URL('../', script.src);
   if (new URLSearchParams(location.search).get('embedded') === '1' && window.parent !== window) return;
-  const API = 'https://api.github.com/repos/jsinvest/dashboard/actions/workflows/281945579/runs';
+  const API = 'https://api.github.com/repos/jsinvest/dashboard/actions/runs';
   const sources = {
     cash: ['cash-management/latest.json', d => d.as_of],
     'etf-weights': ['etf-weights/latest.json', d => d.end_date],
@@ -75,7 +75,10 @@
       let data;
       try { data = JSON.parse(localStorage.getItem(cacheKey) || 'null'); } catch (_) {}
       if (!data || data.sha !== revision || !data.completed_at) {
-        const runs = await (await get(`${API}?head_sha=${revision}&status=success&per_page=10`)).json();
+        // Anonymous filtered listings can return an empty list even when the
+        // matching Pages run exists. Read recent public runs and match the
+        // deployed SHA, Pages workflow and success together on the client.
+        const runs = await (await get(`${API}?per_page=100&publication_check=${Date.now()}`)).json();
         const run = runs.workflow_runs.find(r => r.head_sha === revision && r.conclusion === 'success' &&
           r.path === 'dynamic/pages/pages-build-deployment');
         if (!run) throw new Error('Deployment completion not yet confirmed');

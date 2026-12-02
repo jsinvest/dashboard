@@ -24,7 +24,7 @@ fs.mkdirSync(output,{recursive:true});
    page.on('pageerror',e=>errors.push(e.message));
    if(mode==='local') {
     await context.route('**/publication-status/build.txt',r=>r.fulfill({body:'5e73004fe6413b5377b74f7658a1f9b4d5750325'}));
-    await context.route('https://api.github.com/**',r=>r.fulfill({contentType:'application/json',body:JSON.stringify({workflow_runs:[{head_sha:'5e73004fe6413b5377b74f7658a1f9b4d5750325',conclusion:'success',path:'dynamic/pages/pages-build-deployment',updated_at:'2026-12-01T00:07:28Z',html_url:'https://github.com/jsinvest/dashboard/actions/runs/46542115371'}]})}));
+    await context.route('https://api.github.com/**',r=>r.fulfill({contentType:'application/json',body:JSON.stringify({workflow_runs:new URL(r.request().url()).searchParams.has('head_sha')?[]:[{head_sha:'5e73004fe6413b5377b74f7658a1f9b4d5750325',conclusion:'success',path:'.github/workflows/update-report-dashboard.yml',updated_at:'2099-01-01T00:00:00Z'},{head_sha:'5e73004fe6413b5377b74f7658a1f9b4d5750325',conclusion:'success',path:'dynamic/pages/pages-build-deployment',updated_at:'2026-12-01T00:07:28Z',html_url:'https://github.com/jsinvest/dashboard/actions/runs/46542115371'}]})}));
    }
    await page.goto(base+'?cta_publication_qa='+Date.now()+'#cta-trend/kospi',{waitUntil:'domcontentloaded',timeout:45000});
    await page.waitForFunction(()=>document.querySelector('#publication-status')?.dataset.revision,{timeout:30000});
@@ -49,6 +49,11 @@ fs.mkdirSync(output,{recursive:true});
    assert.deepEqual(errors,[]);
    results.push({width,all_menu_headers:true,upload_text:info,both_markets:true,week:expected.week_ending,errors});
    if(mode==='local') {
+    await page.evaluate(()=>localStorage.clear());
+    await context.unroute('https://api.github.com/**');
+    await context.route('https://api.github.com/**',r=>r.fulfill({contentType:'application/json',body:JSON.stringify({workflow_runs:[{head_sha:'5e73004fe6413b5377b74f7658a1f9b4d5750325',conclusion:'success',path:'.github/workflows/update-report-dashboard.yml',updated_at:'2099-01-01T00:00:00Z'},{head_sha:'5e73004fe6413b5377b74f7658a1f9b4d5750325',conclusion:'failure',path:'dynamic/pages/pages-build-deployment',updated_at:'2099-01-01T00:00:00Z'}]})}));
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.waitForFunction(()=>document.querySelector('#publication-status')?.textContent.includes('확인 불가'));
     await page.evaluate(()=>localStorage.clear());
     await context.unroute('https://api.github.com/**');
     await context.route('https://api.github.com/**',r=>r.fulfill({status:429,body:'unavailable'}));
