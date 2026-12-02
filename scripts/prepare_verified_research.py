@@ -122,7 +122,7 @@ def prepare(repo, source, expected, allow_prior_snapshot=False):
              'source_hashes_match': True, 'source_count_verified': count,
              'missing_current_required_sources': missing,
              'can_use_for_decision': False, 'can_use_for_order': False,
-             'note': '일부 입력은 당시 수집시각의 스냅샷이며 기준일 일치가 장마감 확정을 뜻하지 않아요. 장중 공포탐욕과 저녁 지수의 입력 시점이 섞인 당시 연구 스냅샷이에요.',
+             'note': '일부 입력은 당시 수집시각의 스냅샷이며 기준일 일치가 장마감 확정을 뜻하지 않아요. 시장 원자료와 저녁 지수의 실제 수집 시점이 다른 연구 스냅샷이며, 장중·장외 여부는 각 원본과 실행 로그를 함께 확인해야 해요.',
              'automatic_effect': 'NONE; 연구 결과를 자동 추천·비중·주문에 연결하지 않음'}
     public_model = copy.deepcopy(model)
     public_model['publication_validation'] = scope

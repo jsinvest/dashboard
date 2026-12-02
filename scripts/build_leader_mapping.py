@@ -101,7 +101,7 @@ def sub(pattern,repl):
  html,n=re.subn(pattern,lambda _:repl,html,count=1,flags=re.S)
  assert n==1,pattern
 sub(r'<span class="daily-leader-date">.*?</span>',f'<span class="daily-leader-date">시장 기준일 {iso} · {clock} 생성본 · 종가 확정 미검증 · V2 {scan_clock} · 누적 {len(dates)}거래일</span>')
-audit_text=f'원본 내용·해시 검증 통과 · {len(sector)}개 섹터 / {len(stock)}행 / 제외 {len(excluded)}행 · 누락·중복 0 · 운영 표본 {len(stock)+len(excluded)}종목 · V2 {ss["rows"]}행 중 당일 {ss["sameDate"]}행 · 장중 자료: 종가 확정·생성기 종료코드 미검증 · 원본 업종분류 유지 · 수급 0은 미조회/중립 구분 불가 · 신고가 합의·충돌 및 저녁 2단계·14단계 연구자료 제외 · 보완분류 후보 미혼합 · 스팩 사업섹터 제외'
+audit_text=f'원본 내용·해시 검증 통과 · {len(sector)}개 섹터 / {len(stock)}행 / 제외 {len(excluded)}행 · 누락·중복 0 · 운영 표본 {len(stock)+len(excluded)}종목 · V2 {ss["rows"]}행 중 당일 {ss["sameDate"]}행 · 수집 스냅샷: 종가 확정·생성기 종료코드 미검증 · 원본 업종분류 유지 · 수급 0은 미조회/중립 구분 불가 · 신고가 합의·충돌 및 저녁 2단계·14단계 연구자료 제외 · 보완분류 후보 미혼합 · 스팩 사업섹터 제외'
 if not ss['available']:
  audit_text=audit_text.replace('V2 None행 중 당일 None행','V2 당일 자료 없음 · 교차신호 판단 불가')
 sub(r'<div class="daily-v2-audit"><b>검증 상태</b>.*?</div>',f'<div class="daily-v2-audit"><b>검증 상태</b> · {audit_text}</div>')
