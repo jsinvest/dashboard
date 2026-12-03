@@ -9,8 +9,12 @@ for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))if(!
 const payload=text=>JSON.parse(text.match(/const LEADER_CUMULATIVE_\d{8}=(.*?);\s*for\(const market/s)[1]);
 const data=payload(html);
 assert.deepStrictEqual(data,payload(baseline),'Weekly view must not modify embedded source data');
-const activeHistory=JSON.parse(html.match(/const LEADER_CUMULATIVE_HISTORY=(.*?);\s*/s)[1]);
-for(const market of ['KOSPI','KOSDAQ'])Object.assign(activeHistory[market],data[market].history);
+// Preserve the complete initialization sequence, including dated legacy
+// Object.assign layers. Equal-score sectors retain this insertion order.
+const initialization=html.slice(html.indexOf('const LEADER_CUMULATIVE_DATA'),html.indexOf('let leaderMode='));
+const initializationContext=vm.createContext({});
+vm.runInContext(initialization,initializationContext);
+const activeHistory=JSON.parse(vm.runInContext('JSON.stringify(LEADER_CUMULATIVE_HISTORY_ACTIVE)',initializationContext));
 const sourceData=Object.fromEntries(Object.entries(data).map(([market,source])=>[market,{...source,history:activeHistory[market]}]));
 function calculate(text,source,market,period){
  const context=vm.createContext({LEADER_CUMULATIVE_HISTORY_ACTIVE:{[market]:source.history},leaderCumulativeMarket:market,leaderCumulativePeriod:period});
