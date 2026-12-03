@@ -1,27 +1,27 @@
 {
-  "as_of": "20261202",
-  "generated_at": "2026-12-02T22:28:43+09:00",
+  "as_of": "20261203",
+  "generated_at": "2026-12-03T21:43:01+09:00",
   "summaries": [
     {
       "market": "KOSPI",
-      "etf_adr_20d": 100.8,
-      "stocks_adr_20d": 75.9,
-      "advance_decline_1d": 120.4,
+      "etf_adr_20d": 113.1,
+      "stocks_adr_20d": 85.0,
+      "advance_decline_1d": 498.0,
       "impulse": "GREEN",
       "judgement": "방어 국면",
-      "fear_greed": 65.6,
-      "fear_stage": "GREED",
+      "fear_greed": 84.3,
+      "fear_stage": "EXTREME_GREED",
       "kosdaq_entry_allowed": null
     },
     {
       "market": "KOSDAQ",
-      "etf_adr_20d": 96.5,
-      "stocks_adr_20d": 83.7,
-      "advance_decline_1d": 118.8,
+      "etf_adr_20d": 101.8,
+      "stocks_adr_20d": 93.5,
+      "advance_decline_1d": 538.9,
       "impulse": "GREEN",
       "judgement": "방어 국면",
-      "fear_greed": 41.9,
-      "fear_stage": "FEAR",
+      "fear_greed": 84.4,
+      "fear_stage": "EXTREME_GREED",
       "kosdaq_entry_allowed": true
     }
   ],
@@ -71,21 +71,21 @@
     "validation": {
       "status": "OK",
       "can_use_for_decision": true,
-      "file": "validation_20261202.json"
+      "file": "validation_20261203.json"
     },
     "assessment": {
-      "conclusion": "KOSPI 하락 · KOSDAQ 하락 · 니케이 확인 동조 하락 확인",
+      "conclusion": "KOSPI 중립-하락 · KOSDAQ 중립-하락 · 니케이 확인 동조 하락 확인",
       "higher_timeframe_context": {
         "monthly": "중립·박스",
         "weekly": "하락"
       },
       "daily_state": "하락",
-      "intraday_state": "중립-하락",
+      "intraday_state": "상승",
       "markets": {
         "KOSPI": {
           "confirmed_mtf": {
-            "score": -43.0,
-            "state": "하락",
+            "score": -30.0,
+            "state": "중립-하락",
             "valid_weight_pct": 100.0,
             "timeframe_conflict": false,
             "confidence_cap": 100,
@@ -94,12 +94,12 @@
           "monthly": "중립·박스",
           "weekly": "하락",
           "daily": "하락",
-          "intraday_15m": "중립-하락"
+          "intraday_15m": "상승"
         },
         "KOSDAQ": {
           "confirmed_mtf": {
-            "score": -59.5,
-            "state": "하락",
+            "score": -16.5,
+            "state": "중립-하락",
             "valid_weight_pct": 100.0,
             "timeframe_conflict": false,
             "confidence_cap": 100,
@@ -107,8 +107,8 @@
           },
           "monthly": "하락",
           "weekly": "하락",
-          "daily": "하락",
-          "intraday_15m": "하락"
+          "daily": "중립·박스",
+          "intraday_15m": "상승"
         }
       },
       "nikkei_confirmation": "동조 하락 확인",
@@ -117,7 +117,7 @@
         4586.8
       ],
       "objective_resistances": [
-        5828.13,
+        5586.46,
         7171.52
       ],
       "kosdaq_objective_supports": [
@@ -125,7 +125,7 @@
         618.74
       ],
       "kosdaq_objective_resistances": [
-        747.55,
+        749.84,
         921.73
       ],
       "invalidation_conditions": [
@@ -142,69 +142,69 @@
     "cross_market": {
       "comparison_definition": "동일 완료 거래일 수익률은 동조 확인, Nikkei(t-1)→KOSPI(t)는 별도 선행성 점검",
       "common_daily_observations": 1699,
-      "latest_common_daily_date": "2026-12-02",
+      "latest_common_daily_date": "2026-12-03",
       "same_day": {
         "20d": {
           "observations": 20,
-          "correlation": 0.8696,
+          "correlation": 0.8708,
           "same_direction_pct": 90.0
         },
         "60d": {
           "observations": 60,
-          "correlation": 0.7714,
-          "same_direction_pct": 70.0
+          "correlation": 0.7774,
+          "same_direction_pct": 71.67
         },
         "120d": {
           "observations": 120,
-          "correlation": 0.8025,
+          "correlation": 0.8037,
           "same_direction_pct": 77.5
         }
       },
       "nikkei_tminus1_to_kospi": {
         "20d": {
           "observations": 20,
-          "correlation": 0.1094,
+          "correlation": 0.1183,
           "same_direction_pct": 65.0
         },
         "60d": {
           "observations": 60,
-          "correlation": 0.083,
+          "correlation": 0.0843,
           "same_direction_pct": 56.67
         },
         "120d": {
           "observations": 120,
-          "correlation": -0.0527,
-          "same_direction_pct": 52.5
+          "correlation": -0.0509,
+          "same_direction_pct": 53.33
         }
       },
       "relative_strength": {
         "5d": {
-          "kospi_return_pct": 13.866,
-          "nikkei_return_pct": 6.352,
-          "kospi_minus_nikkei_pct_points": 7.514
+          "kospi_return_pct": 17.131,
+          "nikkei_return_pct": 7.149,
+          "kospi_minus_nikkei_pct_points": 9.981
         },
         "20d": {
-          "kospi_return_pct": -8.708,
-          "nikkei_return_pct": -3.882,
-          "kospi_minus_nikkei_pct_points": -4.826
+          "kospi_return_pct": -2.912,
+          "nikkei_return_pct": -0.931,
+          "kospi_minus_nikkei_pct_points": -1.982
         },
         "60d": {
-          "kospi_return_pct": -21.435,
-          "nikkei_return_pct": -8.496,
-          "kospi_minus_nikkei_pct_points": -12.939
+          "kospi_return_pct": -20.168,
+          "nikkei_return_pct": -6.838,
+          "kospi_minus_nikkei_pct_points": -13.33
         }
       },
       "beta_adjusted_residual": {
         "observations": 60,
-        "beta_60d": 1.2401,
-        "latest_residual_zscore": 0.418
+        "beta_60d": 1.2508,
+        "latest_residual_zscore": 0.677
       },
       "intraday_alignment": {
         "common_15m_bars": 24,
-        "return_correlation": 0.6133,
-        "kospi_session_return_pct": -0.637,
-        "nikkei_session_return_pct": -0.084,
-        "kospi_minus_nikkei_pct_points": -0.553
+        "return_correlation": 0.6478,
+        "kospi_session_return_pct": 3.039,
+        "nikkei_session_return_pct": 1.277,
+        "kospi_minus_nikkei_pct_points": 1.762
       },
       "state": "동조 하락 확인",
       "role": "confirmation_only",
@@ -216,69 +216,69 @@
       "KOSPI_NIKKEI225": {
         "comparison_definition": "동일 완료 거래일 수익률은 동조 확인, Nikkei(t-1)→KOSPI(t)는 별도 선행성 점검",
         "common_daily_observations": 1699,
-        "latest_common_daily_date": "2026-12-02",
+        "latest_common_daily_date": "2026-12-03",
         "same_day": {
           "20d": {
             "observations": 20,
-            "correlation": 0.8696,
+            "correlation": 0.8708,
             "same_direction_pct": 90.0
           },
           "60d": {
             "observations": 60,
-            "correlation": 0.7714,
-            "same_direction_pct": 70.0
+            "correlation": 0.7774,
+            "same_direction_pct": 71.67
           },
           "120d": {
             "observations": 120,
-            "correlation": 0.8025,
+            "correlation": 0.8037,
             "same_direction_pct": 77.5
           }
         },
         "nikkei_tminus1_to_kospi": {
           "20d": {
             "observations": 20,
-            "correlation": 0.1094,
+            "correlation": 0.1183,
             "same_direction_pct": 65.0
           },
           "60d": {
             "observations": 60,
-            "correlation": 0.083,
+            "correlation": 0.0843,
             "same_direction_pct": 56.67
           },
           "120d": {
             "observations": 120,
-            "correlation": -0.0527,
-            "same_direction_pct": 52.5
+            "correlation": -0.0509,
+            "same_direction_pct": 53.33
           }
         },
         "relative_strength": {
           "5d": {
-            "kospi_return_pct": 13.866,
-            "nikkei_return_pct": 6.352,
-            "kospi_minus_nikkei_pct_points": 7.514
+            "kospi_return_pct": 17.131,
+            "nikkei_return_pct": 7.149,
+            "kospi_minus_nikkei_pct_points": 9.981
           },
           "20d": {
-            "kospi_return_pct": -8.708,
-            "nikkei_return_pct": -3.882,
-            "kospi_minus_nikkei_pct_points": -4.826
+            "kospi_return_pct": -2.912,
+            "nikkei_return_pct": -0.931,
+            "kospi_minus_nikkei_pct_points": -1.982
           },
           "60d": {
-            "kospi_return_pct": -21.435,
-            "nikkei_return_pct": -8.496,
-            "kospi_minus_nikkei_pct_points": -12.939
+            "kospi_return_pct": -20.168,
+            "nikkei_return_pct": -6.838,
+            "kospi_minus_nikkei_pct_points": -13.33
           }
         },
         "beta_adjusted_residual": {
           "observations": 60,
-          "beta_60d": 1.2401,
-          "latest_residual_zscore": 0.418
+          "beta_60d": 1.2508,
+          "latest_residual_zscore": 0.677
         },
         "intraday_alignment": {
           "common_15m_bars": 24,
-          "return_correlation": 0.6133,
-          "kospi_session_return_pct": -0.637,
-          "nikkei_session_return_pct": -0.084,
-          "kospi_minus_nikkei_pct_points": -0.553
+          "return_correlation": 0.6478,
+          "kospi_session_return_pct": 3.039,
+          "nikkei_session_return_pct": 1.277,
+          "kospi_minus_nikkei_pct_points": 1.762
         },
         "state": "동조 하락 확인",
         "role": "confirmation_only",
@@ -292,63 +292,63 @@
           "NIKKEI225"
         ],
         "common_daily_observations": 1699,
-        "latest_common_daily_date": "2026-12-02",
+        "latest_common_daily_date": "2026-12-03",
         "same_day": {
           "20d": {
             "observations": 20,
-            "correlation": 0.8182,
+            "correlation": 0.8202,
             "same_direction_pct": 90.0
           },
           "60d": {
             "observations": 60,
-            "correlation": 0.8071,
-            "same_direction_pct": 85.0
+            "correlation": 0.8117,
+            "same_direction_pct": 86.67
           },
           "120d": {
             "observations": 120,
-            "correlation": 0.6881,
+            "correlation": 0.6903,
             "same_direction_pct": 80.83
           }
         },
         "nikkei225_tminus1_to_kosdaq": {
           "20d": {
             "observations": 20,
-            "correlation": 0.1641,
+            "correlation": 0.1718,
             "same_direction_pct": 55.0
           },
           "60d": {
             "observations": 60,
-            "correlation": 0.0669,
+            "correlation": 0.0689,
             "same_direction_pct": 51.67
           },
           "120d": {
             "observations": 120,
-            "correlation": -0.0696,
-            "same_direction_pct": 47.5
+            "correlation": -0.0673,
+            "same_direction_pct": 48.33
           }
         },
         "relative_strength": {
           "5d": {
-            "kosdaq_return_pct": 12.535,
-            "nikkei225_return_pct": 6.352,
-            "first_minus_second_pct_points": 6.184
+            "kosdaq_return_pct": 15.315,
+            "nikkei225_return_pct": 7.149,
+            "first_minus_second_pct_points": 8.165
           },
           "20d": {
-            "kosdaq_return_pct": -0.294,
-            "nikkei225_return_pct": -3.882,
-            "first_minus_second_pct_points": 3.588
+            "kosdaq_return_pct": 5.76,
+            "nikkei225_return_pct": -0.931,
+            "first_minus_second_pct_points": 6.69
           },
           "60d": {
-            "kosdaq_return_pct": -11.449,
-            "nikkei225_return_pct": -8.496,
-            "first_minus_second_pct_points": -2.954
+            "kosdaq_return_pct": -9.732,
+            "nikkei225_return_pct": -6.838,
+            "first_minus_second_pct_points": -2.894
           }
         },
         "intraday_alignment": {
           "common_15m_bars": 24,
-          "return_correlation": 0.6548,
-          "kosdaq_session_return_pct": -1.129,
-          "nikkei225_session_return_pct": -0.084
+          "return_correlation": 0.1093,
+          "kosdaq_session_return_pct": 2.865,
+          "nikkei225_session_return_pct": 1.277
         },
         "state": "동조 하락",
         "role": "cross_market_confirmation_only",
@@ -360,63 +360,63 @@
           "KOSDAQ"
         ],
         "common_daily_observations": 1800,
-        "latest_common_daily_date": "2026-12-02",
+        "latest_common_daily_date": "2026-12-03",
         "same_day": {
           "20d": {
             "observations": 20,
-            "correlation": 0.8983,
+            "correlation": 0.8909,
             "same_direction_pct": 90.0
           },
           "60d": {
             "observations": 60,
-            "correlation": 0.8524,
+            "correlation": 0.8548,
             "same_direction_pct": 80.0
           },
           "120d": {
             "observations": 120,
-            "correlation": 0.755,
+            "correlation": 0.757,
             "same_direction_pct": 75.83
           }
         },
         "kosdaq_tminus1_to_kospi": {
           "20d": {
             "observations": 20,
-            "correlation": 0.2113,
-            "same_direction_pct": 50.0
+            "correlation": 0.2402,
+            "same_direction_pct": 55.0
           },
           "60d": {
             "observations": 60,
-            "correlation": 0.1414,
-            "same_direction_pct": 48.33
+            "correlation": 0.147,
+            "same_direction_pct": 50.0
           },
           "120d": {
             "observations": 120,
-            "correlation": -0.0521,
-            "same_direction_pct": 49.17
+            "correlation": -0.0363,
+            "same_direction_pct": 50.0
           }
         },
         "relative_strength": {
           "5d": {
-            "kospi_return_pct": 13.866,
-            "kosdaq_return_pct": 12.535,
-            "first_minus_second_pct_points": 1.331
+            "kospi_return_pct": 17.131,
+            "kosdaq_return_pct": 15.315,
+            "first_minus_second_pct_points": 1.816
           },
           "20d": {
-            "kospi_return_pct": -5.893,
-            "kosdaq_return_pct": 2.413,
-            "first_minus_second_pct_points": -8.306
+            "kospi_return_pct": 2.498,
+            "kosdaq_return_pct": 11.456,
+            "first_minus_second_pct_points": -8.959
           },
           "60d": {
-            "kospi_return_pct": -18.704,
-            "kosdaq_return_pct": -7.341,
-            "first_minus_second_pct_points": -11.363
+            "kospi_return_pct": -17.48,
+            "kosdaq_return_pct": -7.052,
+            "first_minus_second_pct_points": -10.428
           }
         },
         "intraday_alignment": {
           "common_15m_bars": 27,
-          "return_correlation": 0.7446,
-          "kospi_session_return_pct": -0.637,
-          "kosdaq_session_return_pct": -1.129
+          "return_correlation": 0.5477,
+          "kospi_session_return_pct": 3.039,
+          "kosdaq_session_return_pct": 2.865
         },
         "state": "동조 하락",
         "role": "domestic_relative_strength",
@@ -428,11 +428,11 @@
   },
   "data_bundle": {
     "file": "market_data_bundle_latest.zip",
-    "as_of": "20261202",
-    "generated_at": "2026-12-02T22:28:42+09:00",
+    "as_of": "20261203",
+    "generated_at": "2026-12-03T21:43:01+09:00",
     "file_count": 62,
-    "bytes": 5322717,
-    "sha256": "57fa91c331f552a3a49badd031ca7d78d528f9b83448b1b75372bb34af0c03d6"
+    "bytes": 5372060,
+    "sha256": "7d85b3cebda0d6bd252358b16c3947e1efd937c045cede3ce8a545724c34e5c6"
   },
   "downloads": [
     {
@@ -480,62 +480,77 @@
       "file": "nikkei225_mtf.png"
     },
     {
-      "title": "12/2 79후보 비교·선정·제외근거",
-      "file": "candidate_comparison_20261202.json"
+      "title": "12/3 103후보 비교·선정·제외근거",
+      "file": "candidate_comparison_20261203.json"
     },
     {
-      "title": "저녁후보일봉비교 1/10",
-      "file": "candidate_charts_20261202_1.png"
+      "title": "저녁후보일봉비교 1/13",
+      "file": "candidate_charts_20261203_1.png"
     },
     {
-      "title": "저녁후보일봉비교 2/10",
-      "file": "candidate_charts_20261202_2.png"
+      "title": "저녁후보일봉비교 2/13",
+      "file": "candidate_charts_20261203_2.png"
     },
     {
-      "title": "저녁후보일봉비교 3/10",
-      "file": "candidate_charts_20261202_3.png"
+      "title": "저녁후보일봉비교 3/13",
+      "file": "candidate_charts_20261203_3.png"
     },
     {
-      "title": "저녁후보일봉비교 4/10",
-      "file": "candidate_charts_20261202_4.png"
+      "title": "저녁후보일봉비교 4/13",
+      "file": "candidate_charts_20261203_4.png"
     },
     {
-      "title": "저녁후보일봉비교 5/10",
-      "file": "candidate_charts_20261202_5.png"
+      "title": "저녁후보일봉비교 5/13",
+      "file": "candidate_charts_20261203_5.png"
     },
     {
-      "title": "저녁후보일봉비교 6/10",
-      "file": "candidate_charts_20261202_6.png"
+      "title": "저녁후보일봉비교 6/13",
+      "file": "candidate_charts_20261203_6.png"
     },
     {
-      "title": "저녁후보일봉비교 7/10",
-      "file": "candidate_charts_20261202_7.png"
+      "title": "저녁후보일봉비교 7/13",
+      "file": "candidate_charts_20261203_7.png"
     },
     {
-      "title": "저녁후보일봉비교 8/10",
-      "file": "candidate_charts_20261202_8.png"
+      "title": "저녁후보일봉비교 8/13",
+      "file": "candidate_charts_20261203_8.png"
     },
     {
-      "title": "저녁후보일봉비교 9/10",
-      "file": "candidate_charts_20261202_9.png"
+      "title": "저녁후보일봉비교 9/13",
+      "file": "candidate_charts_20261203_9.png"
     },
     {
-      "title": "저녁후보일봉비교 10/10",
-      "file": "candidate_charts_20261202_10.png"
+      "title": "저녁후보일봉비교 10/13",
+      "file": "candidate_charts_20261203_10.png"
+    },
+    {
+      "title": "저녁후보일봉비교 11/13",
+      "file": "candidate_charts_20261203_11.png"
+    },
+    {
+      "title": "저녁후보일봉비교 12/13",
+      "file": "candidate_charts_20261203_12.png"
+    },
+    {
+      "title": "저녁후보일봉비교 13/13",
+      "file": "candidate_charts_20261203_13.png"
     }
   ],
   "analysis_phase": "FINAL",
-  "source_generated_at": "2026-12-02T22:28:41.866834+09:00",
-  "source_timing_note": "12/2 정규장 지수/종목 애프터마켓 구분;22시 이후 신규조회",
+  "source_generated_at": "2026-12-03T21:43:00.320696+09:00",
+  "source_timing_note": "12/3 사용자 승인 정전복구 자료·WISE26·정규장 국내지수 및 당일 저녁 새 종목 일봉/수급. 선택14단계와 미국 분봉 통합판단은 제외. 현금 계산은22시 전담. 종목일봉은 애프터마켓 포함 브로커 시계열로 같은 정의의 전일과 비교하며 지수 정규장 종가와 섞지 않는다.",
   "limitations": [
-    "12월 2일 사용자 승인 복구 수집 19:50~20:56 및 22시 이후 저녁 후처리·종목 재조회를 사용. 15시 1차 분석은 미발송.",
-    "종목은 키움 REST 브로커 스냅샷이다. 선정 2종목의 정규장 15:30와 애프터마켓 19:55 가격·전일 세션 차이는 실제 분봉으로 검증했으나 거래소 독립 확정종가 검증은 아니다.",
-    "국내지수는 키움 REST 일봉·분봉과 같은 날짜 지수 조회를 상호 대조한 완료 세션 값이다. 서로 다른 키움 조회의 일치를 거래소 독립 원천 인증으로 확대하지 않는다.",
-    "14단계 선택 연구층과 실패한 의존 결과를 제외했다. 미국 나스닥·SOX·다우는 12/1 완료 세션을 연결했지만 11/5 원천 분봉 갭 때문에 통합 다중시간대 판단에서 제외했다. 국내 필수 지수 검증과 구분한다.",
-    "ETF 비교는 11/20~11/27 주간 보조자료로 당일 매매가 아니다. 증가·감소·편입·편출을 모두 대조했으며 CU당 수량과 가격효과를 운용사 순매수로 단정하지 않는다.",
-    "ADX DOWN·Squeeze NEUTRAL은 단일 연구 경고다. F202609 탐색 26/36과 독립 KOSPI200 30/66 실패, RESEARCH_ONLY를 유지한다. 방향·현금·종목비중을 자동 변경하지 않는다.",
-    "당일 개별 뉴스·공시와 미래 일정의 전수 검증은 미완료다. 미확인 신규 재료·일정 가점은 없으며 TP/SL로 선정하지 않았다.",
-    "종목별 배분은 미확정. 현금비중은 별도 22시 WISE 담당이 게시한 실제 기준일과 기존 값을 보존하며 이 작업에서 다시 계산하지 않는다.",
-    "니케이 가격은 교차시장 확인값이고 오늘 원천 거래량 0은 거래량 확인 불가로 구분한다. 진행 월·주봉 표시와 확정 완료봉 점수를 구분한다."
+    "정전 후 사용자 승인 복구로 장중 파이프라인은20:40부터 늦게 실행됐다. 저녁11~13단계는20:53부터 독립 복구해 실제 종료·원천 해시를 검증했다. 정상 시각 장중 분석으로 표현하지 않으며15시1차는 미발송이다.",
+    "종목은 키움 REST 브로커 스냅샷. 최종 선정 종목은 당일/전일 정규장과 애프터마켓 실제 분봉·마감시각을 대조한다. 거래소 독립 확정종가 인증과 구분한다.",
+    "국내지수는 일봉·분봉과 같은 날짜 키움 지수 조회를 상호 대조한 정규장 완료값이다. 같은 브로커의 조회 일치를 거래소 독립 인증으로 확대하지 않는다.",
+    "선택14단계는2773개 중2772개만 확보하고475250 오류로 실패했다. 전종목 캐시·시장 내부지표·통합 국면/최종 검증표와 의존 연구 결과를 제외하며 과거latest를 대신 쓰지 않는다.",
+    "미국 나스닥·SOX·다우는 한국장 시작 전 끝난12/2 완료 세션.11/5 원천5분봉19개 공백으로 미국 분봉과 통합 다중시간대 판단을 비활성화했다. 검증된 국내·니케이 자료는 유지한다.",
+    "ETF는11/20~11/27 주간 비교 보조자료다. 신규/증가와 편출/감소를 모두 대조했다. 일부 공급 응답의 기준일 미표시와CU당 수량 비교 한계를 유지하며 당일 운용사 순매수로 단정하지 않는다.",
+    "ADX DOWN·Squeeze NEUTRAL은 RESEARCH_ONLY 보조 경고. F202609 탐색26/36과 독립 KOSPI20030/66 실패를 병기하며 방향·현금·종목비중을 자동 변경하지 않는다.",
+    "당일 개별뉴스·공시의 전수검증은 미완료. 프로티나12/3 첫 수주 회사발표는 확인했지만 계약금액·상대기관·매출 이행은 독립 확인 불가. 나머지 미확인 재료·일정 가점과TP/SL 선정은 하지 않았다.",
+    "오늘은 목요일 위클리 옵션 만기 표준일이며12월 월물 선물·옵션 표준 만기는12/10이다. 같은 거래일 파생·막판 주체별 체결·차기월물OI 검증은 미확보로 만기성 매수/청산을 확정하지 않는다.",
+    "LS12월물A016C000 누적 원천은12/2까지로12/3 요청 자료가 없다. 오늘 선물 방향·CVD·포지션으로 재사용하지 않는다.",
+    "현금비중과 종목별 배분은 이 작업에서 계산하지 않는다. 별도22시 WISE 전담의 실제 기준일·값을 보존한다.",
+    "니케이 가격은 교차시장 확인값이고 거래량0은 확인 불가다. 동일일 상관과Nikkei(t-1) 선행 결과, 공통거래일 수익률과 각 시장 자체20관측 수익률을 구분한다."
   ]
 }
