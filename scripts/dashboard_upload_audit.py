@@ -28,7 +28,7 @@ SPECS = [
     ("index-mtf", "국내·니케이 다중 시간대", "market-analysis/index_mtf_validation_latest.json", "trade", 21),
     ("us-index", "미국·니케이 보조자료", "market-analysis/us_index_mtf_analysis.json", "trade", 21),
     ("research", "지수 방향 연구", "market-analysis/index_direction_research_latest.json", "trade", 21),
-    ("cash", "현금비중", "cash-management/latest.json", "trade", 21),
+    ("cash", "현금비중", "cash-management/latest.json", "trade", 22),
     ("leaders", "주도주 맵핑", "leader-mapping/validation_latest.json", "trade", 20),
     ("futures", "선물옵션 본문", "supply-zone/latest.json", "trade", 17),
     ("futures-zip", "선물옵션 공개 ZIP", "supply-zone/data_bundle_latest.json", "trade", 17),

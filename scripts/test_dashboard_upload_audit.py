@@ -11,6 +11,13 @@ import dashboard_upload_audit as a
 
 
 class PublicationDecisions(unittest.TestCase):
+    def test_cash_uses_its_22_hour_deadline_independently_of_market(self):
+        specs = {row[0]: row for row in a.SPECS}
+        for clock, cash_day in [("21:00:00", "2026-12-02"), ("21:59:59", "2026-12-02"), ("22:00:00", "2026-12-03")]:
+            now = a.datetime.fromisoformat("2026-12-03T" + clock + "+09:00")
+            self.assertEqual(a.expected_day(*specs['cash'][3:], now, set()).isoformat(), cash_day)
+            self.assertEqual(a.expected_day(*specs['market-ai'][3:], now, set()).isoformat(), "2026-12-03")
+
     def test_identical_published_bytes_do_not_clear_overdue_cash(self):
         row = {"id": "cash", "expected_date": "2026-11-18", "public_date": "2026-11-12",
                "pages_matches_commit": True, "issues": ["EXPECTED_DATE_NOT_PUBLISHED"]}
