@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-03T20:54:08+09:00",
-  "trade_date": "20261203",
+  "generated_at": "2026-12-04T20:32:03+09:00",
+  "trade_date": "20261204",
   "status": "OK_RESEARCH_ONLY",
   "signal_name": "KOSPI_10M_SQUEEZE_RELEASE",
   "rule": {
@@ -13,21 +13,21 @@
   },
   "latest_signals": {
     "KOSPI": {
-      "trade_date": "2026-12-03",
-      "last_completed_bar": "2026-12-03T15:20:00",
+      "trade_date": "2026-12-04",
+      "last_completed_bar": "2026-12-04T15:20:00",
       "ten_minute_bars": 39,
       "direction": "NEUTRAL",
-      "momentum": -11.204936,
+      "momentum": -108.338161,
       "squeeze_on": false,
       "squeeze_release_within_last_3_bars": false,
       "source_quality": "OK"
     },
     "KOSDAQ": {
-      "trade_date": "2026-12-03",
-      "last_completed_bar": "2026-12-03T15:20:00",
+      "trade_date": "2026-12-04",
+      "last_completed_bar": "2026-12-04T15:20:00",
       "ten_minute_bars": 39,
       "direction": "NEUTRAL",
-      "momentum": 2.052964,
+      "momentum": -12.794704,
       "squeeze_on": false,
       "squeeze_release_within_last_3_bars": false,
       "source_quality": "OK"
@@ -72,15 +72,15 @@
         }
       },
       "post_discovery_forward_available": {
-        "signals": 2,
+        "signals": 1,
         "wins": 0,
-        "losses": 2,
+        "losses": 1,
         "accuracy_pct": 0.0,
         "by_direction": {
           "UP": {
-            "signals": 1,
+            "signals": 0,
             "wins": 0,
-            "accuracy_pct": 0.0
+            "accuracy_pct": null
           },
           "DOWN": {
             "signals": 1,
@@ -90,15 +90,15 @@
         }
       },
       "all_available": {
-        "signals": 24,
+        "signals": 23,
         "wins": 16,
-        "losses": 8,
-        "accuracy_pct": 66.67,
+        "losses": 7,
+        "accuracy_pct": 69.57,
         "by_direction": {
           "UP": {
-            "signals": 14,
+            "signals": 13,
             "wins": 10,
-            "accuracy_pct": 71.43
+            "accuracy_pct": 76.92
           },
           "DOWN": {
             "signals": 10,
@@ -108,15 +108,15 @@
         }
       },
       "all_available_excluding_source_gap_days": {
-        "signals": 22,
+        "signals": 21,
         "wins": 15,
-        "losses": 7,
-        "accuracy_pct": 68.18,
+        "losses": 6,
+        "accuracy_pct": 71.43,
         "by_direction": {
           "UP": {
-            "signals": 14,
+            "signals": 13,
             "wins": 10,
-            "accuracy_pct": 71.43
+            "accuracy_pct": 76.92
           },
           "DOWN": {
             "signals": 8,
@@ -837,8 +837,8 @@
     "five_minute_ohlcv": {
       "KOSPI": {
         "rows": 2689,
-        "first": "2026-10-16T11:05:00",
-        "last": "2026-12-03T15:30:00",
+        "first": "2026-10-19T11:05:00",
+        "last": "2026-12-04T15:30:00",
         "duplicate_timestamps": 0,
         "missing_ohlcv": 0,
         "invalid_ohlc_rows": 0,
@@ -846,8 +846,8 @@
       },
       "KOSDAQ": {
         "rows": 2689,
-        "first": "2026-10-16T11:30:00",
-        "last": "2026-12-03T15:30:00",
+        "first": "2026-10-19T11:30:00",
+        "last": "2026-12-04T15:30:00",
         "duplicate_timestamps": 0,
         "missing_ohlcv": 0,
         "invalid_ohlc_rows": 0,
@@ -1029,17 +1029,17 @@
   "files": {
     "json": "source-file://2fca8497a739cc91/squeeze_signal_latest.json",
     "daily_signal_csv": "source-file://10d101bab2003056/squeeze_signals_daily_latest.csv",
-    "daily_signal_csv_sha256": "d0e26b70f5e959b6af2ff37c500c20103fadb88d0b76757340f88c30e434cabb",
+    "daily_signal_csv_sha256": "9308e25262090797107d5fcee905b6ed13eed3f11b406909f1525be4c2e1a21c",
     "forward_ledger": "source-file://9070d7129d76a774/squeeze_forward_ledger.json",
-    "forward_ledger_sha256": "557aa742aaaee5125c4c329c7a9f2654304a2bd379bdbac1c90acb4173af3298",
+    "forward_ledger_sha256": "426c151624b58492a42da3d062e597e8919f716afbb020a1f974c95162c31c63",
     "sources": {
       "source-file://d8780d336cafa0be/kospi_1m_20250801_20260828.csv": "736ac145593d1a042236e15e7f0a78337dfa23f3b32f7972e88a60dd02568a73",
       "source-file://35a21b4d8dbde5d7/kosdaq_1m_20250801_20260828.csv": "e805da3cfa92a9342b5ff42ebf5b69656c576cbeea6481eb53d96e813267c35a",
-      "source-file://1f43dd5ed4c03c27/kospi_daily_20261203.csv": "834710e688d04e0ee79a82de9e669d9dc1d240069ad3b8cf1b648685f9ff4c9f",
-      "source-file://b175621fb6ae8023/kosdaq_daily_20261203.csv": "517811a60a62d06617b6a6c68f31fe867b1f10429e6e96734c52b2849987fe7e",
-      "source-file://0e49ab3f22944d83/kospi_5m_20261203.csv": "3477967c901e7a349f532ec5e8ae08fdee76cd4987cb8c3d68668fb6d0d54293",
-      "source-file://90302eb724d205a0/kosdaq_5m_20261203.csv": "e659688ea6c320b7a0826deb7c0ac9a7ccfdbd013e846e2b28d489a3e88e7adf",
-      "source-file://6f849701ab5b219f/validation_20261203.json": "5602f458716e83c41aae2878b99a278555a120a03594eefc6475bdb0c51458ba",
+      "source-file://171eb6d0d804f5a2/kospi_daily_20261204.csv": "c9eb4d1584a9e4eb36e14f13ce81ec1acd10c87e8a9ce200569b631f54eaa6d4",
+      "source-file://a077655cf8d9d597/kosdaq_daily_20261204.csv": "e8574df3fecf292b4a2c5aaa31de79d9a9d2b502852f0c5d0184a8424afcc1c9",
+      "source-file://40d3e752c74be816/kospi_5m_20261204.csv": "3c7430cc81d02d286e107b2fef6d51c96b19fc362dae52ac09beaffe242b1279",
+      "source-file://9338b6268e376c7d/kosdaq_5m_20261204.csv": "71770e10495e7da71261f5cb351a62b6fd9e4d8c6b3cd0f98f13198e4d920f05",
+      "source-file://7924b435b2c63ca7/validation_20261204.json": "cfdd9ff25f6bf34bf5e26222f3ab8fc15468d829ac6f455b3fca0445b24ab7f2",
       "source-file://c07e7566e42e59f8/validation.json": "13e85be0ffcee4c887c15422fc99134bcf0870f4424984f437157e667c3db1fc",
       "source-file://d4620af1cd50ea46/validation.json": "ad8f7bd1db5db5b434e63b1cc97506071657c54d2a4075c14f7a570b25c71f62",
       "source-file://d864190cc443868e/kospi_5m_20261020.csv": "f410fe6e30df2a72fc0904d2a964d71bc3f6211ff40bbdd5d203fc70e025e5bb",
@@ -1070,7 +1070,7 @@
     "A dated archive is used only for the strict historical 1m/5m overlap check when the rolling operational window no longer overlaps; current signals still use the target bundle alone."
   ],
   "publication_validation": {
-    "trade_date": "20261203",
+    "trade_date": "20261204",
     "source_hashes_match": true,
     "source_count_verified": 17,
     "can_use_for_decision": false,
