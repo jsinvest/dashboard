@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
   "status": "OK",
-  "as_of": "2026-12-03",
-  "trade_date": "20261203",
+  "as_of": "2026-12-04",
+  "trade_date": "20261204",
   "source_generated_at": {
-    "monthly": "2026-12-03T22:06:42+09:00",
-    "staged_weekly": "2026-12-03T22:06:45.886613+09:00"
+    "monthly": "2026-12-04T22:06:31+09:00",
+    "staged_weekly": "2026-12-04T22:06:34.418956+09:00"
   },
   "combined_guidance": {
     "target_cash_pct": 0.0,
@@ -13,7 +13,7 @@
     "action": "HOLD",
     "action_label": "현금 0% · HOLD",
     "state": "월간·주간 현금 0% · 위험자산 한도 100%",
-    "reason": "현금비중 기준 2026-12-03: 월간 PRIMARY 0%·단계형 0% → 최종 참고 현금 0% / 위험자산 한도 100%. 확정 WISE 26업종과 날짜 일치 KOSPI 일봉을 검증했습니다. 월간 MA10 단계형·MA3 재진입 정책을 적용한 참고 한도이며 실제 포지션·신규매수·자동주문을 뜻하지 않습니다. 월간 신호일 2026-11-30의 지표와 현재 확정 종가를 구분합니다.",
+    "reason": "2026-12-04 WISE 확정. 월간 원모델 0% · MA10 적용 월간 0% · 주간 단계형 0%. 최종 참고 현금 0% · 위험자산 한도 100%. MA3 재진입 대기 없음. 적용 규칙 RAW_ZERO_ALREADY_RISK_ON. 월간 신호일 2026-11-30 기준으로 KOSPI 종가는 5,221.17, MA3는 4,949.35입니다. 수동 경보 X3·RV는 모두 꺼져 있습니다.",
     "automatic_order": false,
     "execution_authority": "ADVISORY_ONLY"
   },
@@ -73,7 +73,7 @@
       "watch": false,
       "status": "DISARMED_RAW_TRUE",
       "raw_entry_condition": true,
-      "rv20_annualized_pct": 60.4604826323782,
+      "rv20_annualized_pct": 59.181989937781445,
       "new_trigger": false,
       "automatic_allocation_change": false
     },
@@ -1088,6 +1088,21 @@
       "applied_risky_pct": 100.0,
       "action": "HOLD",
       "action_label": "현금 0% · HOLD"
+    },
+    {
+      "as_of": "2026-12-04",
+      "daily_model_cash_pct": 0.0,
+      "daily_model_mode": "CONTRARIAN_KOSPI",
+      "monthly_primary_cash_pct": 0.0,
+      "monthly_raw_model_cash_pct": 0.0,
+      "monthly_sizing_rule": "RAW_ZERO_ALREADY_RISK_ON",
+      "monthly_ma3_reentry_pending": false,
+      "monthly_ma3_reentry_event": false,
+      "staged_cash_pct": 0.0,
+      "applied_cash_pct": 0.0,
+      "applied_risky_pct": 100.0,
+      "action": "HOLD",
+      "action_label": "현금 0% · HOLD"
     }
   ],
   "rule_steps": [
@@ -1144,30 +1159,30 @@
   "validation": {
     "monthly_status": "OK",
     "staged_weekly_status": "OK",
-    "workbook_last_date": "2026-12-03",
-    "workbook_rows": 2678,
+    "workbook_last_date": "2026-12-04",
+    "workbook_rows": 2679,
     "workbook_columns": 28,
     "duplicate_date_rows": 0,
     "missing_numeric_cells": 0,
     "latest_row_complete": true,
     "automatic_order_disabled": true,
-    "workbook_sha256": "1cd29ab2e259b7d14f35b689b832d83c89eb7c058ab4924eb39381e67645fa80",
+    "workbook_sha256": "bce740391223e23c8dd4e50b199834d1bfcc26a1cc7cac1d0afe504137917b44",
     "monthly_policy_version": "cash-weight-reference-v1.2.0-ma10-ma3-reentry",
     "monthly_ma10_policy_sha256": "dc7d2b5fa1d995c80d6a7873a31dd45e3853202959347d62b96210b80ad9f448",
     "monthly_runner_sha256": "4a39064a6cec7ee66086f232166bf69bb93a01ded19076c04b84f52cea3526b2",
     "strategy_sha256": "f0e00f80b911007daa7114cbe8bf8f05465e45d78df4f4fadea4f00d82fb1015",
     "staged_runner_sha256": "20b3d9a2ada3276ef34e35fcec82c0bba286c73a5d27f977da53fc0b60d9b405",
     "staged_policy_sha256": "7bc2f0314f871d0ae6bb1f61de3ec5fbe0a3101e91cf8ff57f6c0f284dc1607d",
-    "monthly_result_sha256": "0865800d8a0e8fd430f6b9ab34c6e5e779ef4da04cfc149ae474e157ab0384f9",
-    "staged_result_sha256": "7d138c4cca8fba7eec2f5d299d5b316fef57d77b73c50795d51a38884eec3bf6",
-    "monthly_validation_sha256": "5a7b1d410ec79932e149f3935a48f5008094c65bcf8fcf6d8bb362e80862cc74",
-    "staged_validation_sha256": "de32c1fc62f1d04c6bf9e0c9bce1a4418fa5a2099c1f3c310c3cc426b1be3368",
-    "wise_result_sha256": "ae810a8988e21fe83cf2ec511a88c6f28d2e3346b5273831489d2dff92e82c73",
+    "monthly_result_sha256": "be2586af9df5326eeb601487908fdab2dc72fb6508d14bd7c024bd7c64d4a1ad",
+    "staged_result_sha256": "6b98f71cd0ede34757a952acbd4abd3a19e3c5f1da4e06e259ba4c4033473981",
+    "monthly_validation_sha256": "529d7025d157fc989450acaa5ce202581f17e0e963e5c37899bc722f2dbcfc9c",
+    "staged_validation_sha256": "c906354eae5aa1f983923764d24274bf5c1166e6a9e4c51071b5ebf3fb764a4d",
+    "wise_result_sha256": "1f78dbbb53cf3ab1abcd6f790985d60ade48140aea2b7a28956cf74352d50529",
     "publication_scope": "VALIDATED_CASH_ONLY_RECOVERY",
-    "full_evening_analysis_completed": false,
+    "full_evening_analysis_completed": true,
     "ma3_reentry_gate_validated": true,
     "backfilled_dates": [
-      "20261203"
+      "20261204"
     ],
     "dated_kospi_crosscheck": "ka20006_and_ka20009_MATCH"
   },
