@@ -37,12 +37,55 @@
     root.querySelector('#ewResultCount').textContent=`${filtered.length.toLocaleString()}건 · ETF–종목 쌍 기준 · 신규/편출에는 최소변화 필터를 적용하지 않아요.`;
     root.querySelector('#ewRows').innerHTML=filtered.map(e=>`<tr><td>${esc(e.stock_name)}<span class="ew-code">${esc(e.stock_code)}</span></td><td>${esc(e.etf_name)}<span class="ew-code">${esc(e.etf_code)}</span></td><td><span class="ew-tag">${labels[e.event]}</span></td><td>${n(e.old_weight)}%</td><td>${n(e.new_weight)}%</td><td class="${e.delta_pp>0?'ew-up':'ew-down'}">${signed(e.delta_pp)}%p</td><td>${n(e.old_quantity_per_cu,0)} → ${n(e.new_quantity_per_cu,0)}</td><td>${signed(e.quantity_delta,0)}</td></tr>`).join('') || '<tr><td colspan="8" class="ew-empty">조건에 맞는 변화가 없어요.</td></tr>';
   }
+  const quarterButton='<button type="button" data-ew-tab="leaders" aria-controls="ewLeaders" aria-pressed="false">누적 주도주</button>';
+  let quarterData;
+  async function loadLeaders(){
+    const panel=root.querySelector('#ewLeaders');
+    if(panel.dataset.state==='ready'||panel.dataset.state==='loading')return;
+    panel.dataset.state='loading';
+    panel.textContent='분기별 주도섹터를 불러오는 중입니다.';
+    try{
+      const response=await fetch('etf-weights/quarters.json?t='+Date.now(),{cache:'no-store'});
+      if(!response.ok)throw Error(response.status);
+      quarterData=await response.json();
+      if(quarterData.version!==1||quarterData.as_of!==quarterData.quarters[0].as_of)throw Error('기준일 오류');
+      for(const q of quarterData.quarters){
+        if(!q.days||q.rows.some(x=>!(x.price>=x.ma20&&x.ma20>0&&x.count===x.events.length&&x.count<=q.days)))throw Error('순위 검증 실패');
+      }
+      panel.innerHTML=`<div class="eq-head"><h3>분기 누적 주도섹터</h3><label>분기 선택 <select id="eqQuarter">${quarterData.quarters.map(q=>`<option value="${esc(q.id)}">${esc(q.id.replace('-Q','년 '))}분기</option>`).join('')}</select></label></div><div id="eqResults" aria-live="polite"></div>`;
+      panel.querySelector('select').onchange=showQuarter;
+      showQuarter();
+      panel.dataset.state='ready';
+    }catch(e){panel.dataset.state='error';panel.textContent='분기 자료를 표시할 수 없습니다. '+e.message;}
+  }
+  function showQuarter(){
+    const q=quarterData.quarters.find(v=>v.id===root.querySelector('#eqQuarter').value);
+    root.querySelector('#eqResults').innerHTML=`
+      <p class="ew-muted">자료 기준일 ${esc(q.as_of)} · 국내 섹터 ETF ${n(q.snapshot_etfs,0)}개 · 조회 시점 가격 기준</p>
+      <div class="eq-stats"><span>집계 <b>${q.days}일</b></span><span>표시 <b>${q.rows.length}개</b></span><span>20일선 아래 <b>${q.below}개 숨김</b></span>${q.unknown?`<span>가격 미확인 ${q.unknown}개 숨김</span>`:''}</div>
+      <p>조건충족 TOP10에 자주 든 섹터부터 표시합니다. 동률은 A급 일수, 1위 횟수 순으로 비교합니다.</p>
+      <details class="eq-info"><summary>집계 기준 · 누락 ${q.missing.length}일 · 선정 0개 ${q.zero}일</summary>
+      <p>분기마다 새로 집계하며 A급(주도)과 B급(반등)을 모두 셉니다. 기준일 대표 ETF가 20일선 이상인 섹터만 표시합니다. 대표 ETF가 달라져도 섹터의 과거 진입 기록은 유지합니다. 진입률은 진입일 수를 자료가 있는 거래일 수로 나눈 값입니다. 종가 확정 여부는 검증하지 않았습니다.</p>
+      <p>자료가 없는 거래일은 제외했습니다. ${q.missing.map(esc).join(' · ')||'누락 없음'}</p></details>
+      <div class="eq-list">${q.rows.map(x=>`<details class="eq-item"><summary>
+      <span class="eq-rank">${x.rank}</span><span class="eq-name"><b>${esc(x.sector)}</b><small>${esc(x.etf)} · ${esc(x.code)}</small></span>
+      <span class="eq-count">TOP10 <b>${x.count}일</b> · ${n(100*x.count/q.days,1)}%<small>A급 ${x.a}일 · B급 ${x.count-x.a}일 · 1위 ${x.first}회</small></span>
+      <span class="eq-ma">20일선 대비 ${signed(100*(x.price/x.ma20-1))}%<small>최근 진입 ${esc(x.events.at(-1)[0].slice(5))}</small></span></summary>
+      <div class="eq-history"><p>기준일 가격 ${n(x.price,0)}원 · 20일선 ${n(x.ma20)}원</p>
+      ${x.events.slice().reverse().map(([dt,r,g])=>`<span>${esc(dt.slice(5))} · ${r}위 ${esc(g)}</span>`).join('')}</div></details>`).join('')||'<p>표시 조건에 맞는 섹터가 없습니다.</p>'}</div>`;
+  }
   function selectView(view){
     activeView=view;
     root.querySelectorAll('[data-ew-tab]').forEach(b=>{const on=b.dataset.ewTab===view;b.setAttribute('aria-pressed',String(on));b.classList.toggle('active',on);});
-    root.querySelector('#ewChanges').hidden=view==='portfolio';
+    const leaders=view==='leaders';
+    root.classList.toggle('ew-leaders',leaders);
+    root.querySelector('#ewLeaders').hidden=!leaders;
+    if(leaders)loadLeaders();
+    if(!report)return;
+    root.querySelector('#ewChanges').hidden=leaders||view==='portfolio';
     root.querySelector('#ewPortfolio').hidden=view!=='portfolio';
     root.querySelector('#ewOverlap').hidden=view!=='increase';
+    if(leaders)return;
     if(view==='portfolio'){renderPortfolio();return;}
     const down=view==='decrease', kinds=down?['EXIT','DOWN']:['NEW','UP'];
     root.querySelector('#ewKind').innerHTML=`<option value="">${down?'감소 전체':'증가 전체'}</option>`+kinds.map(k=>`<option value="${k}">${labels[k]}</option>`).join('');
@@ -94,7 +137,7 @@
     }
     const overlap=[...grouped.values()].filter(s=>s.items.length>=2).sort((a,b)=>b.items.length-a.items.length||a.code.localeCompare(b.code));
     root.innerHTML=`<h2>ETF비중</h2><p class="ew-muted">국내 주식 액티브 ETF 순자산 상위 20개 · ${esc(d.start_date)} → ${esc(d.end_date)}${d.partial_week?' · 이번주 진행 중':''}</p>
-      <div class="ew-subnav" role="group" aria-label="ETF비중 하위 메뉴"><button type="button" data-ew-tab="increase" aria-pressed="true" aria-controls="ewChanges">증가</button><button type="button" data-ew-tab="decrease" aria-pressed="false" aria-controls="ewChanges">감소</button><button type="button" data-ew-tab="portfolio" aria-pressed="false" aria-controls="ewPortfolio">현재 포트폴리오</button></div>
+      <div class="ew-subnav" role="group" aria-label="ETF비중 하위 메뉴"><button type="button" data-ew-tab="increase" aria-pressed="true" aria-controls="ewChanges">증가</button><button type="button" data-ew-tab="decrease" aria-pressed="false" aria-controls="ewChanges">감소</button><button type="button" data-ew-tab="portfolio" aria-pressed="false" aria-controls="ewPortfolio">현재 포트폴리오</button>${quarterButton}</div><section id="ewLeaders" hidden></section>
       ${approved?'<p class="ew-note">19/20개 비교 · 20개 현재 포트폴리오. 신규상장 0262B0는 11/6 시작자료가 없어 전주 비교 불가예요. 원천 부분실패와 사용자 승인 예외를 유지하며, 누락을 0이나 신규편입으로 처리하지 않았어요.</p>':''}
       ${age>10?'<p class="ew-note">업데이트 확인 필요: 10일 이상 지난 자료예요.</p>':''}
       <section id="ewChanges" aria-labelledby="ewChangeTitle"><h3 id="ewChangeTitle"></h3><div class="ew-cards ew-change-cards" id="ewSummary"></div>
@@ -120,15 +163,18 @@
     for(const id of ['ewPortfolioFund','ewAssetType'])root.querySelector('#'+id).addEventListener('change',renderPortfolio);
     root.querySelector('#ewPortfolioSearch').addEventListener('input',renderPortfolio);
     root.querySelector('#ewPortfolioDownload').addEventListener('click',download);
-    selectView(location.hash.match(/^#etf-weights\/(increase|decrease|portfolio)$/)?.[1]||'increase');root.dataset.state='ready';
+    selectView(location.hash.match(/^#etf-weights\/(increase|decrease|portfolio|leaders)$/)?.[1]||'increase');root.dataset.state='ready';
   }
   async function load(){
     try{
       const embedded=document.getElementById('etfWeightsData');
       if(embedded)draw(JSON.parse(embedded.textContent));
       else {const response=await fetch('etf-weights/latest.json?t='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error(`자료 요청 실패 (${response.status})`);draw(await response.json());}
-    }catch(e){root.dataset.state='error';root.innerHTML=`<h2>ETF비중</h2><p class="ew-note">비교자료를 표시할 수 없어요: ${esc(e.message)}. 자료 누락을 무변동으로 처리하지 않아요.</p>`;}
+    }catch(e){root.dataset.state='error';root.innerHTML=`<h2>ETF비중</h2><p class="ew-note">비교자료를 표시할 수 없어요: ${esc(e.message)}. 자료 누락을 무변동으로 처리하지 않아요.</p><div class="ew-subnav"><button data-ew-tab="increase">구성비중</button>${quarterButton}</div><section id="ewLeaders" hidden></section>`;
+      report=null;
+      root.querySelectorAll('[data-ew-tab]').forEach(b=>b.onclick=()=>{location.hash='etf-weights/'+b.dataset.ewTab;selectView(b.dataset.ewTab);});
+      selectView(location.hash.endsWith('/leaders')?'leaders':'increase');}
   }
-  const activate=()=>{const match=location.hash.match(/^#etf-weights(?:\/(increase|decrease|portfolio))?$/);if(match){if(typeof window.showDashboardTab==='function')window.showDashboardTab('etf-weights');if(report)selectView(match[1]||'increase');}};
+  const activate=()=>{const match=location.hash.match(/^#etf-weights(?:\/(increase|decrease|portfolio|leaders))?$/);if(match){if(typeof window.showDashboardTab==='function')window.showDashboardTab('etf-weights');if(root.querySelector('#ewLeaders'))selectView(match[1]||'increase');}};
   window.addEventListener('hashchange',activate);activate();load();
 })();
