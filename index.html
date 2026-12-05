@@ -2774,6 +2774,9 @@ function renderCashManagement(data){
   const root = document.getElementById('cashManagementContent');
   if(!root) return;
   const combined = data.combined_guidance || {};
+  const preview = data.contrarian_next_session;
+  const previewValid = preview && preview.status === 'OK' && preview.signal_date === data.as_of && Number.isFinite(preview.cash_pct) && Number.isFinite(preview.risky_pct) && Math.abs(preview.cash_pct + preview.risky_pct - 100) < 0.001;
+  const previewCard = previewValid ? `<section class="cash-card"><div class="cash-card-head"><div><div class="cash-card-title">다음 거래일 예정 비중 · 역추세 분할매수</div><div class="cash-status">${escapeHtml(preview.signal_date)} 확정 종가 → ${escapeHtml(preview.target_session)} 예정</div></div></div><div class="cash-metrics"><div class="cash-metric"><span>예정 현금</span><strong>${cashNumber(preview.cash_pct,1)}%</strong></div><div class="cash-metric"><span>예정 위험자산</span><strong>${cashNumber(preview.risky_pct,1)}%</strong></div><div class="cash-metric"><span>KOSPI 종가</span><strong>${cashNumber(preview.close,2)}</strong></div><div class="cash-metric"><span>5일선 / 10일선</span><strong>${cashNumber(preview.ma5,2)} / ${cashNumber(preview.ma10,2)}</strong></div></div><div class="cash-note">기존 현금 하한 ${cashNumber(preview.base_cash_pct,1)}% 유지 · 5일선 이하 0%, 5일선 위·10일선 이하 25%, 두 선 모두 위 100%의 허용 위험자산을 적용합니다. 새 확정 방어 신호 우선 · 자동주문 없음.</div></section>` : `<section class="cash-card cash-note">다음 거래일 예정 비중: 최신 검증 결과 대기</section>`;
   const monthly = data.monthly_primary || {};
   const staged = data.staged_weekly || {};
   const next = data.next_check || {};
@@ -2810,10 +2813,11 @@ function renderCashManagement(data){
         <div class="cash-reason">${escapeHtml(combined.reason)}</div>
       </div>
       <div class="cash-allocation">
-        <div class="cash-allocation-item cash"><span>종합 현금비중</span><strong>${cashNumber(combined.target_cash_pct,0)}%</strong></div>
-        <div class="cash-allocation-item risky"><span>위험자산 비중</span><strong>${cashNumber(combined.target_risky_pct,0)}%</strong></div>
+        <div class="cash-allocation-item cash"><span>당일 적용 현금비중</span><strong>${cashNumber(combined.target_cash_pct,0)}%</strong></div>
+        <div class="cash-allocation-item risky"><span>당일 적용 위험자산</span><strong>${cashNumber(combined.target_risky_pct,0)}%</strong></div>
       </div>
     </div>
+    ${previewCard}
     <div class="cash-date-grid">
       <div class="cash-date-item primary"><span>데이터 기준일</span><strong>${escapeHtml(data.as_of)}</strong></div>
       <div class="cash-date-item"><span>월간 신호일 → 적용일</span><strong>${escapeHtml(monthly.signal_date)} → ${escapeHtml(monthly.effective_date)}</strong></div>
