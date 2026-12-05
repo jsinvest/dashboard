@@ -2809,14 +2809,15 @@ function renderCashManagement(data){
     <div class="cash-hero">
       <div>
         <div class="cash-kicker"><span>데이터 기준일</span><strong>${escapeHtml(cashKoreanDate(data.as_of))} 종가 기준</strong><em>검증 ${escapeHtml(data.status)}</em></div>
-        <div class="cash-headline">${escapeHtml(combined.action_label || '현금비중 확인')}</div>
+        <div class="cash-headline">${previewValid ? escapeHtml(`${preview.target_session} 예정 현금 ${cashNumber(preview.cash_pct,0)}%`) : escapeHtml(combined.action_label || '현금비중 확인')}</div>
         <div class="cash-reason">${escapeHtml(combined.reason)}</div>
       </div>
       <div class="cash-allocation">
-        <div class="cash-allocation-item cash"><span>당일 적용 현금비중</span><strong>${cashNumber(combined.target_cash_pct,0)}%</strong></div>
-        <div class="cash-allocation-item risky"><span>당일 적용 위험자산</span><strong>${cashNumber(combined.target_risky_pct,0)}%</strong></div>
+        <div class="cash-allocation-item cash"><span>${previewValid ? '다음 거래일 예정 현금' : '당일 적용 현금비중'}</span><strong>${cashNumber(previewValid ? preview.cash_pct : combined.target_cash_pct,0)}%</strong></div>
+        <div class="cash-allocation-item risky"><span>${previewValid ? '다음 거래일 예정 위험자산' : '당일 적용 위험자산'}</span><strong>${cashNumber(previewValid ? preview.risky_pct : combined.target_risky_pct,0)}%</strong></div>
       </div>
     </div>
+    ${previewValid ? `<section class="cash-card cash-note"><strong>${escapeHtml(data.as_of)} 당일 적용 이력:</strong> 현금 ${cashNumber(combined.target_cash_pct,1)}% · 위험자산 ${cashNumber(combined.target_risky_pct,1)}%. 위 예정 목표와 구분합니다.</section>` : ''}
     ${previewCard}
     <div class="cash-date-grid">
       <div class="cash-date-item primary"><span>데이터 기준일</span><strong>${escapeHtml(data.as_of)}</strong></div>
