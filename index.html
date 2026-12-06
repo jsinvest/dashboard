@@ -163,6 +163,8 @@
   .schedule-input-row input{flex:1;background:var(--bg3);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:10px 12px;font-size:14px;outline:none;}
   .schedule-input-row button,.schedule-del-btn,.schedule-edit-btn,.schedule-primary-btn{background:var(--accent);color:#000;border:none;border-radius:6px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:13px;}
   .schedule-del-btn{background:transparent;color:var(--down);border:1px solid var(--border);padding:5px 9px;margin-left:6px;}
+  .schedule-date-delete{display:block;margin:6px 0 0;font-size:12px;white-space:nowrap;}
+  .schedule-card button:disabled{opacity:.55;cursor:default;}
   .schedule-edit-btn{background:transparent;color:var(--accent);border:1px solid var(--border);padding:5px 9px;}
   .schedule-primary-btn{background:transparent;color:var(--text-dim);border:1px solid var(--border);padding:5px 9px;}
   .schedule-primary-btn.is-primary{color:var(--accent);border-color:var(--accent);cursor:default;}
@@ -397,6 +399,7 @@
     .schedule-table td:nth-child(3){grid-column:1/-1;line-height:1.55;overflow-wrap:anywhere;}
     .schedule-detail-item{display:block;}
     .schedule-detail-actions{margin-top:7px;}
+    .schedule-date-delete{min-height:44px;}
     .link-table tr{display:block;padding:11px 0;border-bottom:1px solid var(--border);}
     .link-table td{display:block;border:0;padding:2px 0;min-width:0;overflow-wrap:anywhere;word-break:break-word;}
     .link-table td:first-child{font-weight:700;color:var(--text);}
@@ -2628,6 +2631,15 @@ function loadSchedules(){
     }).join('');
     const tr=document.createElement('tr');
     tr.innerHTML=`<td>${escapeHtml(group.date)}</td><td>${escapeHtml(group.day)}</td><td><details class="schedule-group" data-schedule-key="${escapeHtml(group.key)}"${expandedKeys.has(group.key)?' open':''}><summary><span class="schedule-representative">${escapeHtml(representative.text)}</span><span class="schedule-count">${group.items.length}건</span><span class="schedule-chevron" aria-hidden="true">&#9662;</span></summary><div class="schedule-detail-list">${detailItems}</div></details></td>`;
+    if(IS_EDIT_MODE && /^\d{4}-\d{2}-\d{2}$/.test(group.key) && group.key!=='9999-99-99'){
+      const deleteDateButton=document.createElement('button');
+      deleteDateButton.type='button';
+      deleteDateButton.className='schedule-del-btn schedule-date-delete';
+      deleteDateButton.textContent='날짜 전체 삭제';
+      deleteDateButton.setAttribute('aria-label',`${group.key.slice(0,4)}년 ${group.date} 일정 ${group.items.length}건 모두 삭제`);
+      deleteDateButton.addEventListener('click',()=>deleteScheduleDate(group.key));
+      tr.firstElementChild.appendChild(deleteDateButton);
+    }
     body.appendChild(tr);
   });
 }
@@ -2685,6 +2697,36 @@ async function deleteSchedule(index){
   dashboardData.schedules = items;
   await saveDashboardData();
   loadSchedules();
+}
+let scheduleDateDeletePending=false;
+async function deleteScheduleDate(dateKey){
+  if(!IS_EDIT_MODE || scheduleDateDeletePending) return;
+  if(!ADMIN_KEY){
+    alert('관리자 key가 없습니다. 주소를 ?edit=1&key=관리자키 형태로 열어야 저장됩니다.');
+    return;
+  }
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(dateKey) || dateKey==='9999-99-99') return;
+  const items=getSortedSchedules();
+  const selected=items.filter(item=>item.sortKey===dateKey);
+  if(!selected.length) return;
+  const dateLabel=`${dateKey.slice(0,4)}년 ${selected[0].date}(${selected[0].day})`;
+  if(!confirm(`${dateLabel}의 일정 ${selected.length}건을 모두 삭제할까요?\n삭제 후에는 되돌릴 수 없습니다.`)) return;
+  scheduleDateDeletePending=true;
+  const controls=[...document.querySelectorAll('[data-tab-panel="schedule"] button, [data-tab-panel="schedule"] input')].map(element=>({element,disabled:element.disabled}));
+  controls.forEach(({element})=>{element.disabled=true;});
+  dashboardData.schedules=items.filter(item=>item.sortKey!==dateKey);
+  try{
+    await saveDashboardData();
+    loadSchedules();
+  }catch(error){
+    dashboardData.schedules=items;
+    loadSchedules();
+    console.error('schedule date delete failed',error);
+    alert('날짜 전체 삭제를 완료하지 못했습니다. 새로고침해 저장 상태를 확인해 주세요.');
+  }finally{
+    scheduleDateDeletePending=false;
+    controls.forEach(({element,disabled})=>{element.disabled=disabled;});
+  }
 }
 
 // ── 링크 모음: 서버 저장 ──
