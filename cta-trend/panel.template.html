@@ -6,7 +6,8 @@
 <header id="cta-heading"><h1>CTA 추세추종</h1><nav aria-label="시장 선택"><button data-market="kospi">코스피</button><button data-market="nasdaq">나스닥</button></nav></header>
 <div class="box"><div class="strip"><h2 id="market-title"></h2><span class="muted" id="date"></span></div><p id="stale" class="alert" hidden>이번 주 검증 대기 · 아래 수치는 마지막으로 확인된 주 기준입니다.</p>
 <div class="stats"><div><small>CTA 추세 점수</small><b class="score" id="score"></b></div><div><small>전주 대비</small><b id="delta"></b></div><div><small>2010년 이후 낮은 순위</small><b id="rank"></b></div><div><small>현물 지수 종가</small><b id="close"></b></div></div></div>
-<section class="box"><div class="tools"><h2>추세 점수와 지수 주봉</h2><div class="filters" aria-label="차트 기간"><button data-range="0">전체</button><button data-range="260">5년</button><button data-range="156">3년</button><button data-range="52">1년</button></div></div>
+<section class="box"><div class="tools"><h2>추세 점수와 지수 주봉</h2><div class="filters" aria-label="차트 기간"><button data-range="0">전체</button><button data-range="260">5년</button><button data-range="156">3년</button><button data-range="52">1년</button><button data-range="26">6개월</button><button data-range="13">3개월</button><button data-range="4">1개월</button></div></div>
+<div class="tools"><div class="filters" aria-label="차트 확대 및 이동"><button id="zoom-in" aria-label="확대">＋ 확대</button><button id="zoom-out" aria-label="축소">− 축소</button><button id="pan-back">◀ 이전</button><button id="pan-forward">다음 ▶</button><button id="reset-chart">최신</button></div><label><input type="checkbox" id="auto-scale" checked> CTA 세로 확대</label></div><p id="chart-window" class="muted foot"></p>
 <svg id="chart" viewBox="0 0 1000 370" tabindex="0" role="img" aria-label="위는 빨간색 CTA 점수, 아래는 같은 주의 현물 캔들입니다. 좌우 방향키로 주를 선택할 수 있습니다."></svg><output id="point"></output>
 <p class="muted foot">동그라미는 점수가 선택한 기준 이하로 처음 내려간 주입니다. 차트에 마우스를 올리거나 좌우 방향키로 해당 주를 확인할 수 있습니다.</p></section>
 <section class="box"><div class="tools"><h2>저점 신호 이후 지수 반응</h2><label>진입 기준 <select id="threshold"><option value="-80">−80점</option><option value="-70">−70점</option></select></label></div>
@@ -24,7 +25,8 @@ const group=key=>Array.from(document.querySelectorAll('[data-'+key+']'));
 const fmt=n=>n.toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const signed=(n,places)=> (n>0?'+':'')+n.toFixed(places);
 const weekKey=iso=>Math.floor((Date.parse(iso+'T00:00:00Z')-Date.UTC(1970,0,5))/604800000);
-let market=location.hash==='#nasdaq'?'nasdaq':'kospi',range=0,threshold=-80,visible=[],active=0,geometry,events=[];
+let market=location.hash==='#nasdaq'?'nasdaq':'kospi',range=13,offset=0,threshold=-80,visible=[],active=0,geometry,events=[];
+const ranges=[4,13,26,52,156,260,0];
 function eventList(rows){
   const lookup=new Map(rows.map(r=>[weekKey(r[0]),r]));
   return rows.flatMap((r,i)=>{
@@ -47,20 +49,36 @@ function selectPoint(i){
   byId('point').textContent=r[0]+' 마감  ·  CTA '+signed(r[5],1)+'점  ·  시가 '+fmt(r[1])+'  고가 '+fmt(r[2])+'  저가 '+fmt(r[3])+'  종가 '+fmt(r[4]);
 }
 function draw(rows){
-  const end=weekKey(rows.at(-1)[0]);
-  visible=range?rows.filter(r=>weekKey(r[0])>end-range):rows;
+  const latest=weekKey(rows.at(-1)[0]),first=weekKey(rows[0][0]);
+  offset=range?Math.max(0,Math.min(offset,Math.max(0,latest-first-range+1))):0;
+  const end=latest-offset;
+  visible=range?rows.filter(r=>weekKey(r[0])>end-range&&weekKey(r[0])<=end):rows;
+  if(!visible.length){offset=0;return draw(rows);}
+  byId('chart-window').textContent=visible[0][0]+' ~ '+visible.at(-1)[0]+' · '+visible.length+'주';
+  byId('pan-back').disabled=!range||end-range<first;
+  byId('pan-forward').disabled=!range||offset===0;
+  byId('zoom-in').disabled=range===4;byId('zoom-out').disabled=range===0;
   const start=weekKey(visible[0][0]),left=65,right=975,space=(right-left)/(end-start+1);
   const x=r=>left+(weekKey(r[0])-start+.5)*space;
   const low=Math.min(...visible.map(r=>r[3])),high=Math.max(...visible.map(r=>r[2]));
-  const sy=v=>28+(100-v)*.59,py=v=>203+(high-v)/Math.max(high-low,.01)*126;
+  const zoom=range>0&&range<=52&&byId('auto-scale').checked;
+  const minScore=Math.min(...visible.map(r=>r[5])),maxScore=Math.max(...visible.map(r=>r[5]));
+  const pad=Math.max(5,(maxScore-minScore)*.1);
+  const scoreLo=zoom?Math.max(-100,Math.floor((minScore-pad)/10)*10):-100;
+  const scoreHi=zoom?Math.min(100,Math.ceil((maxScore+pad)/10)*10):100;
+  const sy=v=>28+(scoreHi-v)/Math.max(scoreHi-scoreLo,1)*118,py=v=>203+(high-v)/Math.max(high-low,.01)*126;
   geometry={x};const parts=[];
   const line=(x1,y1,x2,y2,color,dash='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-dasharray="'+dash+'"/>';
   const label=(x0,y,t,anchor='end')=>'<text x="'+x0+'" y="'+y+'" text-anchor="'+anchor+'">'+t+'</text>';
-  parts.push('<rect x="'+left+'" y="'+sy(threshold)+'" width="'+(right-left)+'" height="'+(sy(-100)-sy(threshold))+'" fill="#fff0ef"/>');
-  for(const n of [100,0,threshold])parts.push(line(left,sy(n),right,sy(n),'#d7dee3'),label(left-8,sy(n)+4,n));
+  if(threshold>scoreLo){const top=sy(Math.min(threshold,scoreHi));parts.push('<rect x="'+left+'" y="'+top+'" width="'+(right-left)+'" height="'+(sy(scoreLo)-top)+'" fill="#fff0ef"/>');}
+  const ticks=[scoreHi,Math.round((scoreHi+scoreLo)/2),scoreLo];
+  if(threshold>=scoreLo&&threshold<=scoreHi&&!ticks.some(n=>Math.abs(sy(n)-sy(threshold))<14))ticks.push(threshold);
+  for(const n of [...new Set(ticks)])parts.push(line(left,sy(n),right,sy(n),n===threshold?'#c27380':'#d7dee3',n===threshold?'4 3':''),label(left-8,sy(n)+4,n));
+  if(threshold>=scoreLo&&threshold<=scoreHi&&!ticks.includes(threshold))parts.push(line(left,sy(threshold),right,sy(threshold),'#c27380','4 3'));
   for(const n of [high,(high+low)/2,low])parts.push(line(left,py(n),right,py(n),'#d7dee3'),label(left-8,py(n)+4,Math.round(n).toLocaleString()));
-  parts.push(label(left,16,'CTA 추세 점수','start'),label(left,191,names[market]+' 현물 주봉 · 포인트','start'));
-  for(let j=0;j<=5;j++){const r=visible[Math.round((visible.length-1)*j/5)],x0=x(r);parts.push(line(x0,25,x0,330,'#d9e0e4','2 5'),label(x0,355,r[0].slice(0,7),j===5?'end':j===0?'start':'middle'));}
+  parts.push(label(left,16,'CTA 추세 점수'+(zoom?' · 확대 축':' · 전체 축'),'start'),label(left,191,names[market]+' 현물 주봉 · 포인트','start'));
+  const labels=Math.min(5,visible.length-1);
+  for(let j=0;j<=labels;j++){const r=visible[Math.round((visible.length-1)*j/Math.max(labels,1))],x0=x(r);parts.push(line(x0,25,x0,330,'#d9e0e4','2 5'),label(x0,355,range&&range<=26?r[0].slice(5):r[0].slice(0,7),j===labels?'end':j===0?'start':'middle'));}
   const wick=[[],[]],body=[[],[]],path=[],signalDays=new Set(events.map(e=>e.r[0]));
   visible.forEach((r,i)=>{
     const x0=x(r).toFixed(2),side=Number(r[4]<r[1]);
@@ -69,8 +87,9 @@ function draw(rows){
     const continuous=i>0 && weekKey(r[0])===weekKey(visible[i-1][0])+1;
     path.push((continuous?'L':'M')+x0+' '+sy(r[5]).toFixed(2));
   });
-  ['#ad3849','#326c9a'].forEach((col,i)=>{for(const [series,width] of [[wick,Math.min(1.1,space*.5)],[body,Math.max(.7,space*.64)]])parts.push('<path fill="none" stroke="'+col+'" stroke-width="'+width+'" d="'+series[i].join('')+'"/>');});
+  ['#ad3849','#326c9a'].forEach((col,i)=>{for(const [series,width] of [[wick,Math.min(1.1,space*.5)],[body,Math.min(26,Math.max(.7,space*.64))]])parts.push('<path fill="none" stroke="'+col+'" stroke-width="'+width+'" d="'+series[i].join('')+'"/>');});
   parts.push('<path d="'+path.join('')+'" stroke="#bf243c" fill="none" stroke-width="2.1"/>');
+  if(range&&range<=26)visible.forEach(r=>parts.push('<circle cx="'+x(r)+'" cy="'+sy(r[5])+'" r="3" fill="#bf243c"/>'));
   visible.filter(r=>signalDays.has(r[0])).forEach(r=>parts.push('<circle cx="'+x(r)+'" cy="'+sy(r[5])+'" r="3" fill="white" stroke="#a82438"/>'));
   parts.push('<line id="cursor" y1="24" y2="330" stroke="#496979" stroke-dasharray="3 4"/>');
   byId('chart').innerHTML=parts.join('');selectPoint(visible.length-1);
@@ -88,7 +107,13 @@ function render(){
 }
 group('market').forEach(b=>b.onclick=()=>{market=b.dataset.market;location.hash=market;render()});
 window.addEventListener('hashchange',()=>{market=location.hash==='#nasdaq'?'nasdaq':'kospi';render()});
-group('range').forEach(b=>b.onclick=()=>{range=Number(b.dataset.range);render()});
+group('range').forEach(b=>b.onclick=()=>{range=Number(b.dataset.range);offset=0;render()});
+byId('zoom-in').onclick=()=>{range=ranges[Math.max(0,ranges.indexOf(range)-1)];render()};
+byId('zoom-out').onclick=()=>{range=ranges[Math.min(ranges.length-1,ranges.indexOf(range)+1)];render()};
+byId('pan-back').onclick=()=>{offset+=Math.max(1,Math.floor(range/2));render()};
+byId('pan-forward').onclick=()=>{offset=Math.max(0,offset-Math.max(1,Math.floor(range/2)));render()};
+byId('reset-chart').onclick=()=>{offset=0;render()};
+byId('auto-scale').onchange=render;
 byId('threshold').onchange=e=>{threshold=Number(e.target.value);render()};
 byId('signals').onclick=e=>{const btn=e.target.closest('button[data-date]');if(!btn)return;const day=btn.dataset.date;if(!visible.some(r=>r[0]===day)){range=0;render()}selectPoint(visible.findIndex(r=>r[0]===day));byId('chart').focus()};
 byId('chart').onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();selectPoint(active+(e.key==='ArrowRight'?1:-1))}};

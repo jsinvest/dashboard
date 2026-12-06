@@ -7,8 +7,10 @@ import argparse
 import hashlib
 import json
 import re
+import zipfile
 from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
+from dashboard_upload_audit import verify_review_bundle
 
 KST = timezone(timedelta(hours=9))
 
@@ -84,7 +86,27 @@ def audit(root, as_of):
     add("leaders", "주도주 맵핑", "leaders", "leader-mapping/validation_latest.json", lambda d:d["trade_date"], note="장중 자료. 신고가 보조층의 자료 불일치는 별도 유지")
     add("etf-weights", "ETF비중 주간 비교", "etf-weights", "etf-weights/latest.json", lambda d:d["end_date"])
     add("futures", "선물옵션 검토 본문", "supply", "supply-zone/latest.json", lambda d:d["as_of"])
-    add("futures-zip", "선물옵션 공개 검토 ZIP", "supply", "supply-zone/data_bundle_latest.json", lambda d:d["as_of"])
+    # Prefer the dated reviewed archive actually linked in the futures menu.
+    # The legacy generic ZIP may be old even while the current review is valid.
+    supply = root / "supply-zone"
+    try:
+        futures_body = (supply / "latest.json").read_bytes()
+        futures = json.loads(futures_body)
+        review_date = date_value(futures["as_of"])
+        name = "futures_public_review_" + review_date.replace("-", "") + ".zip"
+        if name not in {item.get("file") for item in futures.get("downloads", [])}:
+            add("futures-zip", "선물옵션 공개 검토 ZIP", "supply", "supply-zone/data_bundle_latest.json", lambda d:d["as_of"])
+        else:
+            body = (supply / name).read_bytes()
+            verify_review_bundle(body, futures_body, name, lambda n:(supply / n).read_bytes())
+            finish(dict(id="futures-zip", label="선물옵션 공개 검토 ZIP", tab="supply",
+                        path="supply-zone/latest.json", data_date=review_date,
+                        archive_path="supply-zone/" + name, archive_sha256=hashlib.sha256(body).hexdigest(),
+                        generated_at=futures.get("generated_at"), note="현재 공개 검토 ZIP과 본문 검증 완료"))
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, zipfile.BadZipFile) as e:
+        finish(dict(id="futures-zip", label="선물옵션 공개 검토 ZIP", tab="supply",
+                    path="supply-zone/latest.json", data_date=None, availability="UNAVAILABLE",
+                    note="현재 공개 ZIP 검증 실패: " + str(e)))
     html = (root / "index.html").read_text(encoding="utf-8")
     found = re.search(r'data-sector-weight-date="([^"]+)"', html)
     if found:

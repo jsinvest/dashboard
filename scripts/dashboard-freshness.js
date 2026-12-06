@@ -34,6 +34,18 @@
       };
       await Promise.all(rows.filter(row=>row.path.endsWith('.json')&&row.availability!=='LIVE_CHECK_REQUIRED').map(async row=>{
         try{
+          if(row.id==='futures-zip'){
+            const current=await fetch('supply-zone/latest.json?freshness='+Date.now(),{cache:'no-store'});
+            if(!current.ok)throw Error('HTTP '+current.status);
+            const review=await current.json(),date=String(review.as_of||'').replace(/-/g,'');
+            const name='futures_public_review_'+date+'.zip';
+            if(/^\d{8}$/.test(date)&&(review.downloads||[]).some(item=>item.file===name)){
+              const archive=await fetch('supply-zone/'+name+'?freshness='+Date.now(),{method:'HEAD',cache:'no-store'});
+              if(!archive.ok)throw Error('공개 ZIP HTTP '+archive.status);
+              row.data_date=review.as_of;row.availability='AVAILABLE';row.note='현재 연결된 공개 검토 ZIP';return;
+            }
+            row.path='supply-zone/data_bundle_latest.json';
+          }
           const res=await fetch(row.path+'?freshness='+Date.now(),{cache:'no-store'});
           if(!res.ok)throw Error('HTTP '+res.status);
           const value=await res.json();row.data_date=pickDate(row,value);
