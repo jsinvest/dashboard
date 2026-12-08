@@ -19,7 +19,8 @@ function series(base,comp,owner,unit){
    v+=foreign?r.fv:r.iv; q+=foreign?r.fq:r.iq;c+=foreign?r.fc:r.ic;
    const a=foreign&&anchors.get(r.d);
    if(a){v=a.netMillion;q=a.contracts;}
-   return {date:r.d,v,q,c,idx:lookup(r.d),moneyStatus:a?'KRX 확정':'복수 마감자료 잠정',month:active};
+   const confirmed=r.d<=(comp.confirmedThrough??'');
+   return {date:r.d,v,q,c,idx:lookup(r.d),moneyStatus:a||confirmed?'KRX 확정':'복수 마감자료 잠정',confirmed,month:active};
  });
  const confirmedRows=published.map(w=>({date:w.through,v:w.netMillion,q:w.contracts,idx:lookup(w.through),moneyStatus:'KRX 확정',month:active}));
  const weeksMap=new Map((foreign&&unit!=='c'?confirmedRows:[]).map(p=>[p.date,p]));
@@ -117,18 +118,18 @@ function drawPage(base,comp,s,width){
  const overlay='<label class="overlay"><input type="checkbox" data-overlay '+(s.overlay?'checked':'')+'> 코스피200 종가 겹쳐보기</label>';
  const ucontrols=pressed('unit','v','선물 금액')+pressed('unit','q','계약 수')+pressed('unit','c','현물 금액');
  const cashBandControls=u==='c'?controller('현물 밴드 기준',pressed('band','percentile','과거 90% 구간')+pressed('band','fixed','±5조 원')):'';
- const spot=Number.isFinite(p.c)?money(p.c):'자료 없음';
+ const spot=Number.isFinite(p.c)?money(p.c):'자료 없음', spotStatus=p.confirmed?'마감 확정':'마감자료 잠정';
  const metric=(t,c,d)=>'<div><small>'+t+'</small><strong>'+c+'</strong><span>'+d+'</span></div>';
  const most=a.shot?a.shot.netEok*100:p.v;
- const hdr='<header><div class="bar"><h1>코스피200 '+n+' 누적 수급</h1>'+controller('투자자',pressed('owner','foreign','외국인')+pressed('owner','institution','기관'))+'</div><p class="subtitle">'+monthName(a.active)+' · '+a.start+' ~ '+lastDate+' 마감</p><div class="metrics">'+metric('선물 누적 순매수',money(most),a.shot?a.shot.observedAt.slice(0,16).replace('T',' ')+' 장중':p.moneyStatus)+metric('선물 누적 계약 수',val(p.q,'q'),lastDate+' 마감')+metric('코스피 현물 누적 순매수',spot,lastDate+' 기준')+'</div></header>';
+ const hdr='<header><div class="bar"><h1>코스피200 '+n+' 누적 수급</h1>'+controller('투자자',pressed('owner','foreign','외국인')+pressed('owner','institution','기관'))+'</div><p class="subtitle">'+monthName(a.active)+' · '+a.start+' ~ '+lastDate+' 마감</p><div class="metrics">'+metric('선물 누적 순매수',money(most),a.shot?a.shot.observedAt.slice(0,16).replace('T',' ')+' 장중':p.moneyStatus)+metric('선물 누적 계약 수',val(p.q,'q'),lastDate+' '+(p.confirmed?'KRX 확정':'마감자료 잠정'))+metric('코스피 현물 누적 순매수',spot,lastDate+' '+spotStatus)+'</div></header>';
  const mkSection=(title,controls,note,ch,id)=>'<section><div class="bar"><h2>'+title+'</h2>'+controls+'</div><p class="note">'+note+'</p><div class="legends">'+labelsLine+'</div>'+ch.html+'<output id="'+id+'-out">'+esc(chartDetails(ch.list.at(-1),u,s.overlay))+'</output></section>';
  const hist=mkSection('월물별 누적 순매수 · 최근 10년',controller('표시 지표',ucontrols),bandNote+refNote,chart1,'history');
  const previousWeek=a.weeks.filter(w=>weekKey(w.date)<weekKey(p.date)).at(-1);
  const weekChange=previousWeek&&Number.isFinite(p[u])&&Number.isFinite(previousWeek[u])?' · 직전 주 마감('+previousWeek.date+') 대비 '+val(p[u]-previousWeek[u],u):'';
  const detailSection=mkSection(monthName(a.active)+' · '+freq+' 누적',controller('시간 단위',pressed('freq','week','주별')+pressed('freq','day','일별')),(useDays?'매 거래일 마감 기준 · 직전 만기 다음 거래일부터 누적':'각 주의 마지막 거래일 기준 · 진행 중인 주는 최근 마감일까지 누적')+weekChange,chart2,'current');
  const link='<a href="kospi200-foreign-futures-20261124.xlsx" download>외국인 선물 10년 원자료 엑셀</a>';
- const notes='<section><details><summary>월물별 수치와 집계 기준</summary><p>선물은 직전 분기 만기 다음 거래일부터 코스피200 일반선물 전 결제월의 순매수를 누적합니다. 현물 수급은 코스피 전체이며, 오른쪽 축은 코스피200 현물지수 종가(pt)입니다. 지수는 같은 거래일 자료가 있을 때만 표시합니다.</p><p>'+ (s.owner==='institution'?'진행 월물 선물 금액은 KRX·키움 등 마감 자료 합산 잠정치입니다. 과거 계약 수 15개 월물은 KRX 기준표와 집계 차이, 5개는 투자자 합계 불일치로 참고 표시했습니다.':'금액·계약 수는 KRX 확정 자료를 우선합니다. KRX 확정일 사이의 일별 금액과 이후 마감 금액은 복수 자료 합산 잠정치입니다. 2017년 3월 27일 거래승수는 50만 원에서 25만 원으로 변경됐습니다.')+'</p>'+
- '<p>현물 밴드는 주체별로 최근 완료 월물 종료값의 5·95백분위를 선형 보간합니다. ±5조 원으로도 비교할 수 있습니다. 밴드 포함 횟수는 만기 종료값 기준입니다. 과거 외국인 현물은 네이버 코스피 외국인·기타외국인의 일별 합계, 이번 조사(2026년 12월물)는 지표담 코스피 종합 외인계(등록+미등록)입니다. 두 원천의 집계 범위·시각에 따라 값이 달라질 수 있습니다.</p><p>최근 지수는 키움 ka20006과 LS t8429 마감 종가를 대조했습니다. 과거 지수는 키움 코스피200 일봉을 사용했습니다.</p><div class="scroll"><table><thead><tr><th>월물</th><th>기준일</th><th>선물 (조 원)</th><th>선물 (계약)</th><th>현물 (조 원)</th><th>코스피200 (pt)</th></tr></thead><tbody>'+a.months.slice().reverse().map(z=>'<tr><td>'+monthName(z.month)+'</td><td>'+z.date+'</td><td>'+signed(z.v/1e6,3)+'</td><td>'+(!Number.isFinite(z.q)?signed(z.qr)+' (참고)':signed(z.q))+'</td><td>'+(Number.isFinite(z.c)?signed(z.c/1e6,3):'—')+'</td><td>'+(Number.isFinite(z.idx)?price(z.idx):'—')+'</td></tr>').join('')+'</tbody></table></div><p>'+link+' · <a href="https://data.krx.co.kr/contents/MDC/MDI/mdiLoader/index.cmd?menuId=MDC0201050302">KRX 투자자별 거래실적</a></p></details></section>';
+ const notes='<section><details><summary>월물별 수치와 집계 기준</summary><p>선물은 직전 분기 만기 다음 거래일부터 코스피200 일반선물 전 결제월의 순매수를 누적합니다. 현물 수급은 코스피 전체이며, 오른쪽 축은 코스피200 현물지수 종가(pt)입니다. 지수는 같은 거래일 자료가 있을 때만 표시합니다.</p><p>'+ (s.owner==='institution'?'진행 월물 선물 금액과 계약 수는 KRX 확정 기준일을 표시합니다. 이후 마감 자료가 있으면 잠정으로 구분합니다. 과거 계약 수 15개 월물은 KRX 기준표와 집계 차이, 5개는 투자자 합계 불일치로 참고 표시했습니다.':'금액·계약 수는 KRX 확정 자료를 우선합니다. KRX 확정일 이후 마감 자료가 있으면 잠정으로 구분합니다. 2017년 3월 27일 거래승수는 50만 원에서 25만 원으로 변경됐습니다.')+'</p>'+
+ '<p>현물 밴드는 주체별로 최근 완료 월물 종료값의 5·95백분위를 선형 보간합니다. ±5조 원으로도 비교할 수 있습니다. 밴드 포함 횟수는 만기 종료값 기준입니다. 과거 외국인 현물은 네이버 코스피 외국인·기타외국인의 일별 합계, 이번 조사(2026년 12월물)는 KIS·지표담 코스피 종합 외인계(등록+미등록)입니다. 두 원천의 집계 범위·시각에 따라 값이 달라질 수 있습니다.</p><p>최근 지수는 키움 ka20006과 LS t8429 마감 종가를 대조했습니다. 과거 지수는 키움 코스피200 일봉을 사용했습니다.</p><div class="scroll"><table><thead><tr><th>월물</th><th>기준일</th><th>선물 (조 원)</th><th>선물 (계약)</th><th>현물 (조 원)</th><th>코스피200 (pt)</th></tr></thead><tbody>'+a.months.slice().reverse().map(z=>'<tr><td>'+monthName(z.month)+'</td><td>'+z.date+'</td><td>'+signed(z.v/1e6,3)+'</td><td>'+(!Number.isFinite(z.q)?signed(z.qr)+' (참고)':signed(z.q))+'</td><td>'+(Number.isFinite(z.c)?signed(z.c/1e6,3):'—')+'</td><td>'+(Number.isFinite(z.idx)?price(z.idx):'—')+'</td></tr>').join('')+'</tbody></table></div><p>'+link+' · <a href="https://data.krx.co.kr/contents/MDC/MDI/mdiLoader/index.cmd?menuId=MDC0201050302">KRX 투자자별 거래실적</a></p></details></section>';
  const officialLine=s.owner==='foreign'&&a.official?'<small>최근 KRX 확정 · '+a.official.through+' · '+money(a.official.netMillion)+' · '+val(a.official.contracts,'q')+'</small>':'';
  return {html:hdr+'<div class="settings">'+overlay+cashBandControls+officialLine+'</div>'+hist+detailSection+notes,charts:[chart1,chart2]};
 }
