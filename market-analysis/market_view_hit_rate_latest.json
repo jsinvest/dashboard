@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-08T21:16:42+09:00",
-  "through_recommendation_date": "20261208",
-  "price_data_through": "20261208",
+  "generated_at": "2026-12-09T21:13:24+09:00",
+  "through_recommendation_date": "20261209",
+  "price_data_through": "20261209",
   "rule": {
     "population": "게시된 KOSPI·KOSDAQ market_views의 추천일별 마지막 게시본",
     "direction": "명확한 절대 방향만 UP/DOWN; 상대우위·충돌·박스는 NEUTRAL",
@@ -14,22 +14,22 @@
     "timing_guard": "장 시작 후 게시된 뷰는 진행 중인 장을 평가하지 않고 그다음 완전한 거래일을 사용"
   },
   "summary": {
-    "views": 136,
-    "directional_views": 72,
-    "evaluated": 71,
+    "views": 138,
+    "directional_views": 73,
+    "evaluated": 72,
     "pending": 1,
     "wins": 35,
-    "losses": 36,
-    "accuracy_pct": 49.3,
-    "neutral_observations": 64,
+    "losses": 37,
+    "accuracy_pct": 48.61,
+    "neutral_observations": 65,
     "unclassified": 0
   },
   "by_market": {
     "KOSPI": {
-      "views": 68,
-      "directional_views": 35,
+      "views": 69,
+      "directional_views": 36,
       "evaluated": 35,
-      "pending": 0,
+      "pending": 1,
       "wins": 18,
       "losses": 17,
       "accuracy_pct": 51.43,
@@ -37,14 +37,14 @@
       "unclassified": 0
     },
     "KOSDAQ": {
-      "views": 68,
+      "views": 69,
       "directional_views": 37,
-      "evaluated": 36,
-      "pending": 1,
+      "evaluated": 37,
+      "pending": 0,
       "wins": 17,
-      "losses": 19,
-      "accuracy_pct": 47.22,
-      "neutral_observations": 31,
+      "losses": 20,
+      "accuracy_pct": 45.95,
+      "neutral_observations": 32,
       "unclassified": 0
     }
   },
@@ -52,19 +52,19 @@
     "UP": {
       "views": 19,
       "directional_views": 19,
-      "evaluated": 18,
-      "pending": 1,
+      "evaluated": 19,
+      "pending": 0,
       "wins": 12,
-      "losses": 6,
-      "accuracy_pct": 66.67,
+      "losses": 7,
+      "accuracy_pct": 63.16,
       "neutral_observations": 0,
       "unclassified": 0
     },
     "DOWN": {
-      "views": 53,
-      "directional_views": 53,
+      "views": 54,
+      "directional_views": 54,
       "evaluated": 53,
-      "pending": 0,
+      "pending": 1,
       "wins": 23,
       "losses": 30,
       "accuracy_pct": 43.4,
@@ -74,7 +74,7 @@
   },
   "by_recommendation_date": [
     {
-      "recommendation_date": "20261208",
+      "recommendation_date": "20261209",
       "views": 2,
       "directional_views": 1,
       "evaluated": 0,
@@ -82,6 +82,18 @@
       "wins": 0,
       "losses": 0,
       "accuracy_pct": null,
+      "neutral_observations": 1,
+      "unclassified": 0
+    },
+    {
+      "recommendation_date": "20261208",
+      "views": 2,
+      "directional_views": 1,
+      "evaluated": 1,
+      "pending": 0,
+      "wins": 0,
+      "losses": 1,
+      "accuracy_pct": 0.0,
       "neutral_observations": 1,
       "unclassified": 0
     },
@@ -891,30 +903,47 @@
     }
   ],
   "data_quality": {
-    "index_bundle": "source-file://d1422b10994ace45/20261208",
+    "index_bundle": "source-file://71ed19d206a1d9d7/20261209",
     "index_validation_status": "OK",
     "index_can_use_for_decision": true,
     "index_files": {
-      "KOSPI": "source-file://da9f10d168281cea/kospi_daily_20261208.csv",
-      "KOSDAQ": "source-file://429e3bdd7c2f1f0e/kosdaq_daily_20261208.csv"
+      "KOSPI": "source-file://ef89bbfe2b021a13/kospi_daily_20261209.csv",
+      "KOSDAQ": "source-file://0ac2c2c949ed8fb5/kosdaq_daily_20261209.csv"
     },
     "index_file_sha256": {
-      "KOSPI": "7839604facce23fdd5948e2e0a09d2c4adc3b439bcccf6414482b97737ba41e8",
-      "KOSDAQ": "dc4d7c9ca053b1cfbe19691dc928bd580193f9eb2a978439170553d6fc27acb5"
+      "KOSPI": "36488a54c06eacdba330ab84c522fe62707f00d81f3f1e89b7f8b0d3d490655d",
+      "KOSDAQ": "53a646cf287e35132591c3aaf101202b7ccaf2c2e28bb910014c525628d747f1"
     },
-    "recommendation_dates": 68,
-    "records": 136,
+    "recommendation_dates": 69,
+    "records": 138,
     "duplicate_record_ids": 0
   },
   "records": [
     {
-      "id": "20261208:KOSPI",
-      "recommendation_date": "20261208",
-      "published_at": "2026-12-08T21:12:29+09:00",
+      "id": "20261209:KOSPI",
+      "recommendation_date": "20261209",
+      "published_at": "2026-12-09T21:12:37+09:00",
       "base_session": null,
-      "target_session": "20261209",
+      "target_session": "20261210",
       "market": "KOSPI",
-      "view": "중립·반등 유지 확인 | 중기 하락 속 시장폭 개선",
+      "view": "12/10 하방 우세 · 5,310~5,315 회복 전 방어",
+      "direction": "DOWN",
+      "classification_rationale": "게시 JSON의 구조화 direction",
+      "classification_source": "published_structured_direction",
+      "base_close": null,
+      "target_close": null,
+      "next_session_return_pct": null,
+      "outcome": "PENDING",
+      "recommendation_source": "WORKTREE"
+    },
+    {
+      "id": "20261209:KOSDAQ",
+      "recommendation_date": "20261209",
+      "published_at": "2026-12-09T21:12:37+09:00",
+      "base_session": null,
+      "target_session": "20261210",
+      "market": "KOSDAQ",
+      "view": "12/10 중립 · 725.79 회복과 715.51 지지 확인",
       "direction": "NEUTRAL",
       "classification_rationale": "게시 JSON의 구조화 direction",
       "classification_source": "published_structured_direction",
@@ -925,21 +954,38 @@
       "recommendation_source": "WORKTREE"
     },
     {
+      "id": "20261208:KOSPI",
+      "recommendation_date": "20261208",
+      "published_at": "2026-12-08T21:12:29+09:00",
+      "base_session": "20261208",
+      "target_session": "20261209",
+      "market": "KOSPI",
+      "view": "중립·반등 유지 확인 | 중기 하락 속 시장폭 개선",
+      "direction": "NEUTRAL",
+      "classification_rationale": "게시 JSON의 구조화 direction",
+      "classification_source": "published_structured_direction",
+      "base_close": 5328.41,
+      "target_close": 5260.88,
+      "next_session_return_pct": -1.2674,
+      "outcome": "NEUTRAL_OBSERVATION",
+      "recommendation_source": "d221a3a41d51"
+    },
+    {
       "id": "20261208:KOSDAQ",
       "recommendation_date": "20261208",
       "published_at": "2026-12-08T21:12:29+09:00",
-      "base_session": null,
+      "base_session": "20261208",
       "target_session": "20261209",
       "market": "KOSDAQ",
       "view": "단기 상방 우세·회복 시도 | 727.30 유지 조건",
       "direction": "UP",
       "classification_rationale": "게시 JSON의 구조화 direction",
       "classification_source": "published_structured_direction",
-      "base_close": null,
-      "target_close": null,
-      "next_session_return_pct": null,
-      "outcome": "PENDING",
-      "recommendation_source": "WORKTREE"
+      "base_close": 729.53,
+      "target_close": 724.63,
+      "next_session_return_pct": -0.6717,
+      "outcome": "LOSS",
+      "recommendation_source": "d221a3a41d51"
     },
     {
       "id": "20261207:KOSPI",
