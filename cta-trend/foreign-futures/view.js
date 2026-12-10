@@ -31,7 +31,7 @@ function series(base,comp,owner,unit){
    const cash=comp.foreignCash?.[p.month];
    return {month:p.month,date:p.through,v:p.netMillion,q:p.contracts,c:cash?.through===p.through?cash.c:null,idx:lookup(p.through),done:true,moneyStatus:'KRX 확정'};
  }):
- comp.institution.map(p=>({month:p.month,date:p.through,v:p.v,q:p.q,qr:p.qr,c:p.c,idx:lookup(p.through),done:true,moneyStatus:'만기 종료'}));
+ comp.institution.slice(-40).map(p=>({month:p.month,date:p.through,v:p.v,q:p.q,qr:p.qr,c:p.c,idx:lookup(p.through),done:true,moneyStatus:'만기 종료'}));
  const activePeriod=periodMap.get(active);
  const months=history.slice();
  if(now&&months.at(-1)?.month!==active)months.push({...now,done:false});
