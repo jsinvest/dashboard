@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
   "status": "OK",
-  "as_of": "2026-12-09",
-  "trade_date": "20261209",
+  "as_of": "2026-12-10",
+  "trade_date": "20261210",
   "source_generated_at": {
-    "monthly": "2026-12-09T22:00:28+09:00",
-    "staged_weekly": "2026-12-09T22:01:00.936333+09:00"
+    "monthly": "2026-12-10T22:00:24+09:00",
+    "staged_weekly": "2026-12-10T22:00:56.447016+09:00"
   },
   "combined_guidance": {
     "target_cash_pct": 100,
@@ -13,7 +13,7 @@
     "action": "HOLD",
     "action_label": "현금 100% · HOLD",
     "state": "당일 적용 현금 100% · 위험자산 한도 0%",
-    "reason": "WISE 확정. 2026-12-09 적용 현금 100%·위험자산 한도 0%. 2026-12-10 예정 현금 100%·위험자산 한도 0%. 월간 원모델 0%·MA10 적용 월간 0%, 주간 원신호 0%, 기존 현금 하한 0%. MA3 재진입 대기 없음. KOSPI 확정 종가 5,260.88, 5일선 5,314.61, 10일선 5,205.45. 수동 경보 X3 꺼짐·RV 꺼짐. 다음 거래일에 새 월간·주간 방어 신호가 확정되면 그 현금 하한이 우선합니다.",
+    "reason": "일간 참고 모델의 방어 신호 없음. 주간 방어 신호는 확정 시 현금 확보·확대에 반영합니다. 주간 원신호 현금 0%, 기존 월간·주간 현금 하한 0%. 월간 원모델 0%·MA10 적용 월간 0%. MA3 재진입 대기 없음. 역추세 방어 해제 예정. KOSPI 확정 종가 5,351.09, 5일선 5,281.17, 10일선 5,269.44. 2026-12-10 적용 현금 100%·위험자산 한도 0%. 2026-12-11 예정 현금 0%·위험자산 한도 100%. 수동 경보 X3 꺼짐·RV 꺼짐. 다음 거래일에 새 월간·주간 방어 신호가 확정되면 그 현금 하한이 우선합니다.",
     "automatic_order": false,
     "execution_authority": "ADVISORY_ONLY"
   },
@@ -73,7 +73,7 @@
       "watch": false,
       "status": "DISARMED_RAW_TRUE",
       "raw_entry_condition": true,
-      "rv20_annualized_pct": 56.91744882673989,
+      "rv20_annualized_pct": 57.210107818363966,
       "new_trigger": false,
       "automatic_allocation_change": false
     },
@@ -1148,6 +1148,21 @@
       "applied_risky_pct": 0,
       "action": "HOLD",
       "action_label": "현금 100% · HOLD"
+    },
+    {
+      "as_of": "2026-12-10",
+      "daily_model_cash_pct": 0,
+      "daily_model_mode": "CONTRARIAN_KOSPI",
+      "monthly_primary_cash_pct": 0,
+      "monthly_raw_model_cash_pct": 0,
+      "monthly_sizing_rule": "RAW_ZERO_ALREADY_RISK_ON",
+      "monthly_ma3_reentry_pending": false,
+      "monthly_ma3_reentry_event": false,
+      "staged_cash_pct": 100,
+      "applied_cash_pct": 100,
+      "applied_risky_pct": 0,
+      "action": "HOLD",
+      "action_label": "현금 100% · HOLD"
     }
   ],
   "rule_steps": [
@@ -1209,33 +1224,33 @@
   "validation": {
     "monthly_status": "OK",
     "staged_weekly_status": "OK",
-    "workbook_last_date": "2026-12-09",
-    "workbook_rows": 2682,
+    "workbook_last_date": "2026-12-10",
+    "workbook_rows": 2683,
     "workbook_columns": 28,
     "duplicate_date_rows": 0,
     "missing_numeric_cells": 0,
     "latest_row_complete": true,
     "automatic_order_disabled": true,
-    "workbook_sha256": "ca06a0bae3bea6375e545670aef8c62cbef33fd0f212a3f8fd6848689a12b20e",
+    "workbook_sha256": "ce55f123eedc502d6d7cfc09b7bb826762e10f3d45586116a8bed9e8897f2d57",
     "monthly_policy_version": "cash-weight-reference-v1.2.0-ma10-ma3-reentry",
     "monthly_ma10_policy_sha256": "c15b1679266533f74a4d234c65f185b500c28b6e15f196f9b008f303fbbe0f9d",
     "monthly_runner_sha256": "4a39064a6cec7ee66086f232166bf69bb93a01ded19076c04b84f52cea3526b2",
     "strategy_sha256": "f0e00f80b911007daa7114cbe8bf8f05465e45d78df4f4fadea4f00d82fb1015",
     "staged_runner_sha256": "20b3d9a2ada3276ef34e35fcec82c0bba286c73a5d27f977da53fc0b60d9b405",
     "staged_policy_sha256": "64da71b944f166f120b598ae2dab3c38bf25074020deeb1a5ddc87c1b1ea33a3",
-    "monthly_result_sha256": "695cce462f0a9efab2e429ba907dcf30bcff264d590ef244f8fb9e0ca558e16d",
-    "staged_result_sha256": "bb4dc674a8b03c9f7722514834929e62b81ed02478d7d4e52eb0a0cf9034d603",
-    "monthly_validation_sha256": "f37ac20c566b539ddfaee8d6091697f05e76b7e4a0a7a97331894a9935a54433",
-    "staged_validation_sha256": "c01abf695db508aece3a9effc86c06799fc20f9f677716a6b27cd100fc6c6c75",
-    "wise_result_sha256": "b207f3826bafc19aff9706f0493761a8ea735e222e5054253570ed4dc675d0c2",
+    "monthly_result_sha256": "7b9d8f0d4cab1cbf6194d85e1e50eee71b822f725f1110558eee43c6c4ae8ea2",
+    "staged_result_sha256": "19c9117b08a0baf913d0c0a89729d361583fd754c68aa064afae4444fa1a5210",
+    "monthly_validation_sha256": "b858c21141fff57ded115b3b1c80750afe9b93039c950abcab2b15df491961f0",
+    "staged_validation_sha256": "801771eb74d53733f4bc745550be30b4c9947264fd25f703f3e8a09edcfedd7c",
+    "wise_result_sha256": "d16fed29cc62b3674d43a2fd4ca1c3177d1820ae2f47ff41d6116539cd6c8c13",
     "publication_scope": "VALIDATED_CASH_ONLY_RECOVERY",
     "full_evening_analysis_completed": true,
     "ma3_reentry_gate_validated": true,
     "backfilled_dates": [
-      "20261209"
+      "20261210"
     ],
     "dated_kospi_crosscheck": "ka20006_and_ka20009_MATCH",
-    "contrarian_policy_check_sha256": "071e88aa14a27e61d2842baaa137bd9a627accc358071cc86727b37a452cd75b"
+    "contrarian_policy_check_sha256": "3a789ded818b0dfb47572e27b791e2fcb29f4e921744a1b99c1982991fd898a1"
   },
   "source_files": [
     "cash_weight_signal_runner.py",
@@ -1247,15 +1262,15 @@
   ],
   "contrarian_next_session": {
     "policy": "contrarian-ma5-25-ma10-75-step-v1.0.0",
-    "signal_date": "2026-12-09",
-    "target_session": "2026-12-10",
-    "cash_pct": 100,
-    "risky_pct": 0,
-    "close": 5260.88,
-    "ma5": 5314.61,
-    "ma10": 5205.455,
+    "signal_date": "2026-12-10",
+    "target_session": "2026-12-11",
+    "cash_pct": 0,
+    "risky_pct": 100,
+    "close": 5351.09,
+    "ma5": 5281.174,
+    "ma10": 5269.442999999999,
     "base_cash_pct": 0,
-    "rule": "MA5_BELOW_CASH100",
+    "rule": "MA5_MA10_ABOVE_RISK100",
     "status": "OK",
     "qualification": "다음 거래일에 새 월간·주간 방어 신호가 확정되면 그 현금 하한이 우선합니다."
   }
