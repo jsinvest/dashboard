@@ -88,7 +88,22 @@ def scan_map():
     return by_code, {"available": True, "rows": len(scan), "sameDate": same_date, "pass": pass_rows}
 
 
+def business_exclusion_reason(name):
+    """Keep named SPACs and explicit index-fund classes out of business maps."""
+    name = str(name)
+    if re.search(r"스팩|SPAC", name, re.I):
+        return "SPAC"
+    if re.search(r"인덱스.*클래스", name, re.I):
+        return "INDEX_FUND_CLASS"
+    return ""
+
+
+def business_rows(stock):
+    return stock[stock.c4.map(business_exclusion_reason).eq("")]
+
+
 def sector_stats(stock):
+    stock = business_rows(stock)
     result = {"KOSPI": [], "KOSDAQ": []}
     for market in result:
         rows = stock[stock.c6.astype(str).str.upper().eq(market) & ~stock.c4.astype(str).str.contains("스팩|SPAC", case=False, regex=True)]
@@ -130,6 +145,7 @@ def find_sector(stats, market, sector):
 
 
 def stock_rows(stock, market, sector_name, count, scan_by_code):
+    stock = business_rows(stock)
     g = stock[(stock.c6.astype(str).str.upper() == market) & (stock.c1 == sector_name)].copy()
     g = g.sort_values(["c7", "c10"], ascending=False).head(count)
     out = []

@@ -59,6 +59,8 @@ while cursor<=end:
 assert not set(dates)-set(expected_dates), 'Non-trading-day workbook needs review'
 missing_dates=sorted(set(expected_dates)-set(dates))
 coverage_note=(' · 누락 거래일: '+', '.join(datetime.strptime(d,'%Y%m%d').strftime('%Y-%m-%d') for d in missing_dates)+' · 최근 3/5/20일은 확보 자료 기준이며 연속 거래일 통계가 아닙니다') if missing_dates else ''
+business_exclusions=[{'code':str(r.c5),'name':str(r.c4),'market':str(r.c6),'sector':str(r.c1),'reason':data.business_exclusion_reason(r.c4)} for r in stock.itertuples(index=False) if data.business_exclusion_reason(r.c4)]
+business_note=f' · 사업섹터 제외 {len(business_exclusions)}행: '+', '.join(r['name']+' ('+r['code']+')' for r in business_exclusions) if business_exclusions else ''
 cum=data.cumulative(all_stats,dates)
 configs={m:[(prefix+'Center' if i==0 else prefix+str(i),v['sector'],'' if i==0 else '강도 비교') for i,v in enumerate(stats[m][:5])] for m,prefix in [('KOSPI','ks'),('KOSDAQ','kq')]}
 daily={};links={};cards=[];mobile=[];summary={}
@@ -104,7 +106,7 @@ sub(r'<span class="daily-leader-date">.*?</span>',f'<span class="daily-leader-da
 audit_text=f'원본 내용·해시 검증 통과 · {len(sector)}개 섹터 / {len(stock)}행 / 제외 {len(excluded)}행 · 누락·중복 0 · 운영 표본 {len(stock)+len(excluded)}종목 · V2 {ss["rows"]}행 중 당일 {ss["sameDate"]}행 · 수집 스냅샷: 종가 확정·생성기 종료코드 미검증 · 원본 업종분류 유지 · 수급 0은 미조회/중립 구분 불가 · 신고가 합의·충돌 및 저녁 2단계·14단계 연구자료 제외 · 보완분류 후보 미혼합 · 스팩 사업섹터 제외'
 if not ss['available']:
  audit_text=audit_text.replace('V2 None행 중 당일 None행','V2 당일 자료 없음 · 교차신호 판단 불가')
-sub(r'<div class="daily-v2-audit"><b>검증 상태</b>.*?</div>',f'<div class="daily-v2-audit"><b>검증 상태</b> · {audit_text}</div>')
+sub(r'<div class="daily-v2-audit"><b>검증 상태</b>.*?</div>',f'<div class="daily-v2-audit"><b>검증 상태</b> · {audit_text}{business_note} · 스팩·명시적 인덱스펀드 클래스는 당일·누적 사업집계에서 제외(원본 보존)</div>')
 sub(r'<div class="daily-leader-summary">.*?<div class="daily-relation-strip">.*?</div>',f'''<div class="daily-leader-summary"><div class="daily-leader-stat"><small>시장별 상대강도 후보</small><strong id="dailyLeaderConfirmed">{summary['all'][0]}</strong><span id="dailyLeaderConfirmedNote"></span></div><div class="daily-leader-stat"><small>당일 V2</small><strong id="dailyLeaderEmerging"></strong><span id="dailyLeaderEmergingNote"></span></div><div class="daily-leader-stat"><small>누적</small><strong id="dailyLeaderWatch"></strong><span id="dailyLeaderWatchNote"></span></div></div><div class="daily-ecosystem"><div class="daily-ecosystem-title"><b>시장별 주도 후보 · 업종을 눌러 종목·관련 뉴스 보기</b><span>점선: 시장 내 업종 강도 비교 · 산업 연관이나 자금 이동을 뜻하지 않음</span></div><div class="daily-ecosystem-board">{''.join(cards)}</div><div class="daily-ecosystem-mobile">{''.join(mobile)}</div><div class="daily-sector-detail" id="dailySectorDetail"></div></div><div class="daily-relation-strip"><span>판정 기준</span><b>시장별 RS·상승비율·거래대금·거래 확산으로 비교</b><b>작은 표본의 급등과 다종목 동반 강세 구분</b></div>''')
 sub(r'const DAILY_LEADER_SUMMARY = \{.*?\n\};',f'const DAILY_LEADER_SUMMARY = {json.dumps(summary,ensure_ascii=False,indent=2)};')
 sub(r'const LEADER_CUMULATIVE_\d{8}=.*?;\s*for\(const market',f'const LEADER_CUMULATIVE_{DATE}={j(cum)};\nfor(const market')
@@ -129,6 +131,9 @@ audit['calendar_coverage_year']=calendar['calendar_year']
 audit['recent_windows_basis']='available_observations'
 audit['scan_available']=ss['available']
 audit['scan_status']='AVAILABLE' if ss['available'] else 'UNAVAILABLE'
+audit['business_exclusions']=business_exclusions
+audit['business_rows']=len(data.business_rows(stock))
+audit['business_filter']='SPAC or explicit index-fund class name; daily and cumulative; original files unchanged'
 out=args.output.parent/'leader-mapping';out.mkdir(exist_ok=True)
 (out/'validation_latest.json').write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding='utf-8')
 print(json.dumps(audit,ensure_ascii=False))
