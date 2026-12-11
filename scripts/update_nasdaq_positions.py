@@ -17,6 +17,7 @@ from string import Template
 from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
 from urllib.error import URLError
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 
 ROOT = Path(__file__).resolve().parents[1] / "nasdaq-positioning"
@@ -324,7 +325,18 @@ def main():
                 "group": "Leveraged Funds", "as_of": rows[-1]["date"], "weeks": len(rows),
                 "sha256": digest, "source": DATASET, "history": rows}
     estimates = json.loads((ROOT / "cta_estimates.json").read_bytes())
-    bars = index_weeks(rows, datetime.now(timezone.utc).date(), args.ndx_daily,
+    try:
+        market_now = datetime.now(ZoneInfo("America/New_York"))
+        close_hour = 16
+    except ZoneInfoNotFoundError:
+        # 21:00 UTC is at or after the regular close in both US time offsets.
+        market_now = datetime.now(timezone.utc)
+        close_hour = 21
+    price_date = market_now.date()
+    # index_weeks accepts dates after the completed week and still verifies the final close.
+    if market_now.weekday() == 4 and market_now.hour >= close_hour:
+        price_date += timedelta(days=1)
+    bars = index_weeks(rows, price_date, args.ndx_daily,
                        args.ndx_reference, args.ndx_latest)
     panel = render(rows, estimates, digest, bars)
     output.mkdir(parents=True, exist_ok=True)
