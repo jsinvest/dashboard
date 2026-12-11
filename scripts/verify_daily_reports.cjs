@@ -14,6 +14,9 @@ const targets=signals.up.filter(r=>r['구분']==='목표주가 상향');
 const unique=new Set(targets.map(r=>r['종목코드'])).size;
 const latest=targets.map(r=>r['날짜']).sort().at(-1);
 const example=targets.find(r=>r['날짜']===latest);
+const weekStart=value=>{const d=new Date(value+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);return d.toISOString().slice(0,10)};
+const week=weekStart(daily.latest_date);
+const weeklyRows=Object.entries(daily.days).filter(([d])=>weekStart(d)===week).flatMap(([,d])=>d.reports).sort((a,b)=>b.date.localeCompare(a.date));
 fs.mkdirSync(output,{recursive:true});
 (async()=>{
  let server,browser;
@@ -51,14 +54,15 @@ fs.mkdirSync(output,{recursive:true});
    assert(await page.locator('#dailyReportDate').count()===0,'Date selector removed');
    const loaded=await page.evaluate(async()=>await(await fetch('daily-reports/latest.json?v='+Date.now())).json());
    assert(hash(loaded)===hash(daily),'Published daily data mismatch');
-   const d=daily.days[daily.latest_date];
+   assert(await page.locator('#dailyReportWeek').inputValue()===week,'Latest week default');
+   const d={up:weeklyRows.filter(r=>r.status==='목표주가 상향').length,down:weeklyRows.filter(r=>r.status==='목표주가 하향').length};
    assert(await page.locator('#dailyReportResults .up article').count()===d.up,'Latest up count');
    assert(await page.locator('#dailyReportResults .down article').count()===d.down,'Latest down count');
-   const first=daily.days[daily.latest_date].reports[0];
-   assert(first,'Need real report for interaction QA');
+   const first=weeklyRows[0];
+   if(first){
    await page.locator('#dailyReportSearch').fill(first.code);
    assert((await page.locator('#dailyReportResults').innerText()).includes(first.name),'Code search');
-   const historyExample=daily.days[daily.latest_date].reports.find(r=>report.summary.some(h=>h['종목코드']===r.code));
+   const historyExample=weeklyRows.find(r=>report.summary.some(h=>h['종목코드']===r.code));
    assert(historyExample,'Need historical comparison example');
    const high=report.summary.find(h=>h['종목코드']===historyExample.code);
    await page.locator('#dailyReportSearch').fill(historyExample.code);
@@ -66,7 +70,7 @@ fs.mkdirSync(output,{recursive:true});
    await page.waitForFunction(()=>document.querySelector('#dailyReportComparison [data-history-code]'));
    assert((await comparison.innerText()).includes(Number(high['최고목표주가']).toLocaleString('ko-KR')+'원'),'Historical maximum');
    assert((await comparison.innerText()).includes(high['최고가날짜']),'Historical date');
-   const label=historyExample.price>Number(high['최고목표주가'])?'DB 최고가 초과':historyExample.price===Number(high['최고목표주가'])?'DB 최고가 동일':'DB 최고가 미만';
+   const label=high['최고가날짜']>historyExample.date?'비교 불가':historyExample.price>Number(high['최고목표주가'])?'DB 최고가 초과':historyExample.price===Number(high['최고목표주가'])?'DB 최고가 동일':'DB 최고가 미만';
    assert((await comparison.innerText()).includes(label),'Maximum comparison');
    await page.locator('#dailyReportSearch').fill(historyExample.name.toUpperCase().split('').join(' '));
    assert((await page.locator('#dailyReportResults').innerText()).includes(historyExample.name),'Whitespace and case search');
@@ -78,11 +82,35 @@ fs.mkdirSync(output,{recursive:true});
    assert(await page.locator('#dailyReportResults article').count()===0,'Empty search');
    await page.locator('#dailyReportSearch').fill('');
    assert(await comparison.isHidden(),'No comparison without search');
+   }
+   const displayed=await page.locator('#dailyReportResults article').evaluateAll(es=>es.map(e=>e.dataset.reportDate));
+   assert(displayed.length===weeklyRows.length&&displayed.every(d=>weekStart(d)===week),'Weekly accumulation / boundary mismatch');
+   for(const cls of ['up','down']){
+    const dates=await page.locator('#dailyReportResults .'+cls+' article').evaluateAll(es=>es.map(e=>e.dataset.reportDate));
+    assert(JSON.stringify(dates)===JSON.stringify([...dates].sort().reverse()),'Newest dates first');
+   }
+   const weeks=await page.locator('#dailyReportWeek option').evaluateAll(es=>es.map(e=>e.value));
+   if(weeks.length>1){
+    await page.locator('#dailyReportWeek').selectOption(weeks[1]);
+    const older=Object.entries(daily.days).filter(([d])=>weekStart(d)===weeks[1]).flatMap(([,d])=>d.reports);
+    assert(await page.locator('#dailyReportResults article').count()===older.length,'Previous week preservation');
+    await page.locator('#dailyReportWeek').selectOption(week);
+   }
+   // Synthetic valid empty week exercises rendering only; never written to data or published.
+   await page.route('**/daily-reports/latest.json?*',route=>route.fulfill({json:{...daily,days:{[daily.latest_date]:{reports:[],held_reports:[],up:0,down:0,source_count:0}}}}));
+   await page.reload({waitUntil:'domcontentloaded'});
+   await page.locator('[data-tab="daily-report"]').click();
+   await page.waitForFunction(()=>document.querySelector('#dailyReportResults section'));
+   assert(await page.locator('#dailyReportResults article').count()===0,'Empty week must not reuse older reports');
+   assert((await page.locator('#dailyReportResults').innerText()).includes('선택한 주에 해당 조건의 리포트가 없어요.'),'Valid empty week message');
+   await page.unroute('**/daily-reports/latest.json?*');
+   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="daily-report"]').click();
+   await page.waitForFunction(()=>document.querySelector('#dailyReportResults section'));
    assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),'Overflow');
    assert(!errors.length,JSON.stringify(errors));
    assert(!httpErrors.some(x=>/daily-reports/.test(x.url)),JSON.stringify(httpErrors));
    await page.screenshot({path:path.join(output,name+'.png'),fullPage:false});
-   results.push({name,width,latest:daily.latest_date,up:daily.days[daily.latest_date].up,down:daily.days[daily.latest_date].down,search:true,latestOnly:true,dateSelectorRemoved:true,expand:true,collapse:true,errors});
+   results.push({name,width,latest:daily.latest_date,week,up:d.up,down:d.down,search:true,weeklyAccumulation:true,previousWeek:true,validEmptyWeek:true,dateSelectorRemoved:true,expand:true,collapse:true,errors});
    await context.close();
   }
   fs.writeFileSync(path.join(output,'validation.json'),JSON.stringify({status:'PASS',results},null,2));

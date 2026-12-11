@@ -943,7 +943,7 @@
       <button type="button" class="market-subtab-btn" data-daily-tab="news" role="tab" aria-selected="false">당일 뉴스</button>
     </div>
   <div data-daily-pane="report">
-    <div class="section-title">당일 리포트 · 목표주가 상향 / 하향</div>
+    <div class="section-title">주간 누적 리포트 · 목표주가 상향 / 하향</div>
     <div class="card" style="padding:18px;min-width:0">
       <p id="dailyReportMeta" role="status">자료 확인 중…</p>
       <p>한경 컨센서스 상향·하향 목록 표시값입니다. 전체 증권사 전수 자료가 아니며, SEIBro·증권사 원문 대조는 미완료입니다.</p>
@@ -3409,6 +3409,7 @@ function escapeHtml(value){
   return String(value ?? '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
 }
 function formatReportNumber(value){
+  if(value===null||value===undefined||value==='') return '미제시';
   const n = Number(String(value ?? '').replace(/,/g,''));
   if(!Number.isFinite(n)) return escapeHtml(value ?? '');
   return n.toLocaleString();

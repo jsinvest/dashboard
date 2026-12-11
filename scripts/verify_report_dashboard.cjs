@@ -55,6 +55,19 @@ fs.mkdirSync(output,{recursive:true});
    assert(hash(loaded.signals)===hash(signals),'Rendered signal source mismatch');
    const meta=await page.locator('#reportMeta').innerText();
    assert(meta.includes(report.details.length.toLocaleString('en-US')),'Report total not rendered');
+   const coverage=report.meta.general_report_coverage;
+   assert(coverage&&coverage.range&&coverage.latest_by_stock,'General company report coverage missing');
+   for(const [code,date] of Object.entries(coverage.latest_by_stock)){
+    assert(report.summary.some(r=>r['종목코드']===code&&r['최근날짜']>=date),'Stale summary: '+code);
+   }
+   const generalSamples=Object.entries(coverage.latest_by_stock).sort((a,b)=>b[1].localeCompare(a[1])).slice(0,8);
+   for(const [code,date] of generalSamples){
+    await page.locator('#reportSearchInput').fill(code);await page.locator('.report-search-row button').click();
+    const cells=await page.locator('#reportResults tbody tr').first().locator('td').allTextContents();
+    const expected=report.summary.filter(r=>r['종목코드']===code).sort((a,b)=>b['최근날짜'].localeCompare(a['최근날짜']))[0];
+    assert(cells[4]===expected['최근날짜']&&cells[4]>=date,'General latest date not rendered: '+code);
+    assert(cells[5]===(expected['최근목표주가']==null?'미제시':expected['최근목표주가'].toLocaleString('en-US')),'General latest target mismatch: '+code);
+   }
    await page.locator('#reportSearchInput').fill(example['종목코드']);
    await page.locator('.report-search-row button').click();
    assert((await page.locator('#reportResults').innerText()).includes(example['종목명']),'Summary search failed');

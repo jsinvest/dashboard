@@ -34,8 +34,8 @@ def rebuild_summary(details):
         latest=max(latest_rows,key=lambda r:num(r.get('목표주가')))
         out.append({
             '종목명':name,'종목코드':code,
-            '최고가날짜':s(high.get('날짜')),'최고목표주가':num(high.get('목표주가')),
-            '최근날짜':latest_date,'최근목표주가':num(latest.get('목표주가')),
+            '최고가날짜':s(high.get('날짜')),'최고목표주가':num(high.get('목표주가')) or None,
+            '최근날짜':latest_date,'최근목표주가':num(latest.get('목표주가')) or None,
             '언급횟수':len(rows),
             '제목(최고가기준)':s(high.get('제목')),
             '내용(최고가기준)':s(high.get('내용')),
