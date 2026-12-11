@@ -1,266 +1,241 @@
 {
   "schema_version": "futures-options-review-v1",
   "analysis_basis": "FUTURES_OPTIONS_WITH_INDEX_CONTEXT",
-  "as_of": "2026-12-10",
-  "generated_at": "2026-12-10T17:24:24.883403+09:00",
+  "as_of": "2026-12-11",
+  "generated_at": "2026-12-11T17:08:54.053838+09:00",
   "review_status": "KIWOOM_LS_HTS_REVIEWED_WITH_EXCLUSIONS",
   "execution_ready": false,
   "primary_market": "KOSPI200_FUTURES",
   "futures_contract": "F202703",
   "contract_code": "A0173000",
-  "current_price": 819.05,
-  "display_reference_basis": "2026-12-10 정규장 종가·현재 야간 시세 아님",
+  "current_price": 773.6,
+  "display_reference_basis": "2026-12-11 정규장 종가·현재 야간 시세 아님",
   "session_references": {
     "regular": {
-      "open": 828.9,
-      "high": 833.9,
-      "low": 806.85,
-      "close": 819.05,
-      "volume": 81158,
-      "open_interest": 137481,
-      "previous_oi": 117426,
-      "oi_change": 20055,
-      "trade_date": "20261210",
+      "open": 789.0,
+      "high": 789.1,
+      "low": 767.8,
+      "close": 773.6,
+      "volume": 112563.0,
+      "open_interest": 141030.0,
+      "previous_oi": 137481.0,
+      "oi_change": 3549.0,
+      "trade_date": "20261211",
       "is_final": true,
       "source": "Kiwoom OpenAPI hashed current-date regular session; LS comparison disclosed below",
-      "received_at": "2026-12-10T17:17:02.663332+09:00"
+      "received_at": "2026-12-11T16:03:00.592954+09:00"
     },
     "overnight": {
-      "snapshot_price": 820.35,
+      "snapshot_price": 795.1,
       "is_final": true,
       "source": "LS t8459 preceding completed night, same F202703",
-      "snapshot_time": "12/9 저녁~12/10 개장 전 완료 세션·API 거래일12/10"
+      "snapshot_time": "12/10 저녁~12/11 개장 전 완료 세션·API 거래일12/11"
     }
   },
   "overall_assessment": {
-    "dashboard_conclusion": "3월물 전환·816.90 방어와821.90 회복 확인",
-    "dashboard_conclusion_detail": "주력 기준을 2027년3월물로 전환한다. 정규장 종가819.05는 전일803.15보다15.90(+1.98%) 높지만 시가828.90과 직전 야간 종가820.35 아래다. 선호는816.90~817.85 방어 후821.60~821.90 회복 확인,대안은816.90 이탈·재저항 때815.00→810.70→806.85 조정 재시험이다. 12월물827.25는 종료된 별도 계약의 최종 정규장 값이다.",
-    "headline": "주력 기준을 2027년3월물로 전환한다. 정규장 종가819.05는 전일803.15보다15.90(+1.98%) 높지만 시가828.90과 직전 야간 종가820.35 아래다. 선호는816.90~817.85 방어 후821.60~821.90 회복 확인,대안은816.90 이탈·재저항 때815.00→810.70→806.85 조정 재시험이다. 12월물827.25는 종료된 별도 계약의 최종 정규장 값이다.",
-    "stance": "반등 유지·상방 회복 조건 확인,만기 이월과 신규 포지션 분리",
+    "dashboard_conclusion": "780.00 침범·약세 우세,780.15 회복 전 반등 저항 확인",
+    "dashboard_conclusion_detail": "주봉 하락 마감·일봉 지지 붕괴·10분봉 하락 우세. F202703 종가773.60, 전일819.05 대비−45.45(−5.55%). 직전 야간795.10보다−21.50. 775.05~777.90 반등 재저항이면771.10→767.80, 이탈 후760.90~760.00을 확인한다. 780.15 위 완료10분봉·재지지면 하방 우선도를 낮춘다.",
+    "headline": "주봉 하락 마감·일봉 지지 붕괴·10분봉 하락 우세. F202703 종가773.60, 전일819.05 대비−45.45(−5.55%). 직전 야간795.10보다−21.50. 775.05~777.90 반등 재저항이면771.10→767.80, 이탈 후760.90~760.00을 확인한다. 780.15 위 완료10분봉·재지지면 하방 우선도를 낮춘다.",
+    "stance": "하락 추세·반등 회복 조건 확인",
     "confidence": "조건부 해석·다음 거래일 확률 산정 불가",
     "levels": [
       {
-        "label": "마지막 연속매매 저가와 오후 지지",
-        "low": 816.9,
-        "high": 817.85,
-        "range": "816.90~817.85",
+        "label": "직전 오후 반등 저항",
+        "low": 775.05,
+        "high": 777.9,
+        "range": "775.05~777.90",
+        "side": "resistance",
+        "level_type": "price_structure",
+        "structure_strength": "medium",
+        "strength": "medium",
+        "reason": "12/11 13:55고가775.05·13:25고가777.90",
+        "invalidation": "777.90 위완료10분봉·재지지",
+        "map_reason": "12/11 13:55고가775.05·13:25고가777.90",
+        "map_rule": "777.90 위완료10분봉·재지지",
+        "color": "#b35c45",
+        "importance_label": "회복·이탈 확인선",
+        "must_hold_for": "780.00~780.15",
+        "evidence_points": [
+          "12/11 13:55고가775.05·13:25고가777.90",
+          "원천: 동일 F202703 일봉·10분봉; 날짜·표시시각과 실제 고저가 대조"
+        ],
+        "wave_context": "F202703 개별 계약·세부 파동 차수 미확정",
+        "failure_action": "780.00~780.15",
+        "evidence_limit": "실측 가격 구조; 실제 보유 원가·매물대 아님",
+        "timeframe": "명시된 10분봉/일봉 종가 및 다음 재지지·재저항"
+      },
+      {
+        "label": "파동 하드룰·이전 저점 회복",
+        "low": 780.0,
+        "high": 780.15,
+        "range": "780.00~780.15",
+        "side": "resistance",
+        "level_type": "price_structure",
+        "structure_strength": "strong",
+        "strength": "strong",
+        "reason": "11/24고가780.00·12/8저가780.15가 오늘 이탈",
+        "invalidation": "780.15 위완료10분봉·재지지",
+        "map_reason": "11/24고가780.00·12/8저가780.15가 오늘 이탈",
+        "map_rule": "780.15 위완료10분봉·재지지",
+        "color": "#b35c45",
+        "importance_label": "구조 경계",
+        "must_hold_for": "784.85→788.65~789.10",
+        "evidence_points": [
+          "11/24고가780.00·12/8저가780.15가 오늘 이탈",
+          "원천: 동일 F202703 일봉·10분봉; 날짜·표시시각과 실제 고저가 대조"
+        ],
+        "wave_context": "F202703 개별 계약·세부 파동 차수 미확정",
+        "failure_action": "784.85→788.65~789.10",
+        "evidence_limit": "실측 가격 구조; 실제 보유 원가·매물대 아님",
+        "timeframe": "명시된 10분봉/일봉 종가 및 다음 재지지·재저항"
+      },
+      {
+        "label": "오전 반등·당일 고점",
+        "low": 788.65,
+        "high": 789.1,
+        "range": "788.65~789.10",
+        "side": "resistance",
+        "level_type": "price_structure",
+        "structure_strength": "medium",
+        "strength": "medium",
+        "reason": "12/11 09:55고가788.65·당일고가789.10",
+        "invalidation": "789.10 위완료10분봉·재지지",
+        "map_reason": "12/11 09:55고가788.65·당일고가789.10",
+        "map_rule": "789.10 위완료10분봉·재지지",
+        "color": "#b35c45",
+        "importance_label": "회복·이탈 확인선",
+        "must_hold_for": "795.10→797.50",
+        "evidence_points": [
+          "12/11 09:55고가788.65·당일고가789.10",
+          "원천: 동일 F202703 일봉·10분봉; 날짜·표시시각과 실제 고저가 대조"
+        ],
+        "wave_context": "F202703 개별 계약·세부 파동 차수 미확정",
+        "failure_action": "795.10→797.50",
+        "evidence_limit": "실측 가격 구조; 실제 보유 원가·매물대 아님",
+        "timeframe": "명시된 10분봉/일봉 종가 및 다음 재지지·재저항"
+      },
+      {
+        "label": "직전 완료 야간·전일 저점",
+        "low": 795.1,
+        "high": 797.5,
+        "range": "795.10~797.50",
+        "side": "resistance",
+        "level_type": "price_structure",
+        "structure_strength": "medium",
+        "strength": "medium",
+        "reason": "12/11직전야간795.10·12/9저가797.50",
+        "invalidation": "797.50 위일봉 마감·후속지지",
+        "map_reason": "12/11직전야간795.10·12/9저가797.50",
+        "map_rule": "797.50 위일봉 마감·후속지지",
+        "color": "#b35c45",
+        "importance_label": "회복·이탈 확인선",
+        "must_hold_for": "806.85",
+        "evidence_points": [
+          "12/11직전야간795.10·12/9저가797.50",
+          "원천: 동일 F202703 일봉·10분봉; 날짜·표시시각과 실제 고저가 대조"
+        ],
+        "wave_context": "F202703 개별 계약·세부 파동 차수 미확정",
+        "failure_action": "806.85",
+        "evidence_limit": "실측 가격 구조; 실제 보유 원가·매물대 아님",
+        "timeframe": "명시된 10분봉/일봉 종가 및 다음 재지지·재저항"
+      },
+      {
+        "label": "오후 지지 후보",
+        "low": 771.1,
+        "high": 771.1,
+        "range": "771.10",
         "side": "support",
         "level_type": "price_structure",
         "structure_strength": "weak",
         "strength": "weak",
-        "reason": "12/10 15:35저가816.90·14:55저가817.85",
-        "invalidation": "816.90 아래완료10분봉·반등재저항",
-        "map_reason": "12/10 15:35저가816.90·14:55저가817.85",
-        "map_rule": "816.90 아래완료10분봉·반등재저항",
+        "reason": "12/11 14:55 실제저가771.10",
+        "invalidation": "771.10 아래완료10분봉·반등재저항",
+        "map_reason": "12/11 14:55 실제저가771.10",
+        "map_rule": "771.10 아래완료10분봉·반등재저항",
         "color": "#467da5",
         "importance_label": "약한 저점 후보",
-        "must_hold_for": "815.00→810.70",
+        "must_hold_for": "767.80",
         "evidence_points": [
-          "12/10 15:35저가816.90·14:55저가817.85",
+          "12/11 14:55 실제저가771.10",
           "원천: 동일 F202703 일봉·10분봉; 날짜·표시시각과 실제 고저가 대조"
         ],
         "wave_context": "F202703 개별 계약·세부 파동 차수 미확정",
-        "failure_action": "815.00→810.70",
+        "failure_action": "767.80",
         "evidence_limit": "실측 가격 구조; 실제 보유 원가·매물대 아님",
         "timeframe": "명시된 10분봉/일봉 종가 및 다음 재지지·재저항"
       },
       {
-        "label": "전일 반등 고가",
-        "low": 815.0,
-        "high": 815.0,
-        "range": "815.00",
+        "label": "당일 저점",
+        "low": 767.8,
+        "high": 767.8,
+        "range": "767.80",
         "side": "support",
         "level_type": "price_structure",
         "structure_strength": "medium",
         "strength": "medium",
-        "reason": "3월물12/8 실제 일고가815.00",
-        "invalidation": "815.00 아래완료10분봉·회복실패",
-        "map_reason": "3월물12/8 실제 일고가815.00",
-        "map_rule": "815.00 아래완료10분봉·회복실패",
+        "reason": "12/11 15:15저가767.80",
+        "invalidation": "767.80 아래완료10분봉·반등재저항",
+        "map_reason": "12/11 15:15저가767.80",
+        "map_rule": "767.80 아래완료10분봉·반등재저항",
         "color": "#467da5",
         "importance_label": "회복·이탈 확인선",
-        "must_hold_for": "810.70",
+        "must_hold_for": "760.90~760.00",
         "evidence_points": [
-          "3월물12/8 실제 일고가815.00",
+          "12/11 15:15저가767.80",
           "원천: 동일 F202703 일봉·10분봉; 날짜·표시시각과 실제 고저가 대조"
         ],
         "wave_context": "F202703 개별 계약·세부 파동 차수 미확정",
-        "failure_action": "810.70",
+        "failure_action": "760.90~760.00",
         "evidence_limit": "실측 가격 구조; 실제 보유 원가·매물대 아님",
         "timeframe": "명시된 10분봉/일봉 종가 및 다음 재지지·재저항"
       },
       {
-        "label": "전일 고가와 당일 저가",
-        "low": 806.85,
-        "high": 810.7,
-        "range": "806.85~810.70",
+        "label": "이전 월말·파동 시작 저가",
+        "low": 760.0,
+        "high": 760.9,
+        "range": "760.00~760.90",
         "side": "support",
         "level_type": "price_structure",
         "structure_strength": "medium",
         "strength": "medium",
-        "reason": "12/9 일고가810.70·12/10 10:55저가806.85",
-        "invalidation": "806.85 아래완료10분봉·재저항",
-        "map_reason": "12/9 일고가810.70·12/10 10:55저가806.85",
-        "map_rule": "806.85 아래완료10분봉·재저항",
+        "reason": "11/30저가760.90·11/24저가760.00",
+        "invalidation": "760.00 아래일봉·회복실패",
+        "map_reason": "11/30저가760.90·11/24저가760.00",
+        "map_rule": "760.00 아래일봉·회복실패",
         "color": "#467da5",
         "importance_label": "회복·이탈 확인선",
-        "must_hold_for": "797.50",
+        "must_hold_for": "739.00",
         "evidence_points": [
-          "12/9 일고가810.70·12/10 10:55저가806.85",
+          "11/30저가760.90·11/24저가760.00",
           "원천: 동일 F202703 일봉·10분봉; 날짜·표시시각과 실제 고저가 대조"
         ],
         "wave_context": "F202703 개별 계약·세부 파동 차수 미확정",
-        "failure_action": "797.50",
+        "failure_action": "739.00",
         "evidence_limit": "실측 가격 구조; 실제 보유 원가·매물대 아님",
         "timeframe": "명시된 10분봉/일봉 종가 및 다음 재지지·재저항"
       },
       {
-        "label": "전일 저점",
-        "low": 797.5,
-        "high": 797.5,
-        "range": "797.50",
+        "label": "11월 하단",
+        "low": 739.0,
+        "high": 739.0,
+        "range": "739.00",
         "side": "support",
         "level_type": "price_structure",
         "structure_strength": "medium",
         "strength": "medium",
-        "reason": "3월물12/9 실제 저가797.50",
-        "invalidation": "797.50 이탈·일봉회복실패",
-        "map_reason": "3월물12/9 실제 저가797.50",
-        "map_rule": "797.50 이탈·일봉회복실패",
+        "reason": "11/20 실제저가739.00",
+        "invalidation": "739.00 아래일봉·회복실패",
+        "map_reason": "11/20 실제저가739.00",
+        "map_rule": "739.00 아래일봉·회복실패",
         "color": "#467da5",
         "importance_label": "회복·이탈 확인선",
-        "must_hold_for": "786.85→780.15",
+        "must_hold_for": "711.00→700.00",
         "evidence_points": [
-          "3월물12/9 실제 저가797.50",
+          "11/20 실제저가739.00",
           "원천: 동일 F202703 일봉·10분봉; 날짜·표시시각과 실제 고저가 대조"
         ],
         "wave_context": "F202703 개별 계약·세부 파동 차수 미확정",
-        "failure_action": "786.85→780.15",
-        "evidence_limit": "실측 가격 구조; 실제 보유 원가·매물대 아님",
-        "timeframe": "명시된 10분봉/일봉 종가 및 다음 재지지·재저항"
-      },
-      {
-        "label": "현재 반등 시작점·충격파 후보 경계",
-        "low": 780.0,
-        "high": 780.15,
-        "range": "780.00~780.15",
-        "side": "support",
-        "level_type": "price_structure",
-        "structure_strength": "strong",
-        "strength": "strong",
-        "reason": "11/24고가780.00·12/8저가780.15",
-        "invalidation": "780.00 실제 침범은일반④후보폐기",
-        "map_reason": "11/24고가780.00·12/8저가780.15",
-        "map_rule": "780.00 실제 침범은일반④후보폐기",
-        "color": "#467da5",
-        "importance_label": "구조 경계",
-        "must_hold_for": "760.00·711.00·700.00 원시앵커별도",
-        "evidence_points": [
-          "11/24고가780.00·12/8저가780.15",
-          "원천: 동일 F202703 일봉·10분봉; 날짜·표시시각과 실제 고저가 대조"
-        ],
-        "wave_context": "F202703 개별 계약·세부 파동 차수 미확정",
-        "failure_action": "760.00·711.00·700.00 원시앵커별도",
-        "evidence_limit": "실측 가격 구조; 실제 보유 원가·매물대 아님",
-        "timeframe": "명시된 10분봉/일봉 종가 및 다음 재지지·재저항"
-      },
-      {
-        "label": "오후 반등 관문",
-        "low": 821.6,
-        "high": 821.9,
-        "range": "821.60~821.90",
-        "side": "resistance",
-        "level_type": "price_structure",
-        "structure_strength": "medium",
-        "strength": "medium",
-        "reason": "12/10 15:25고가821.60·15:05고가821.90",
-        "invalidation": "821.90 위완료10분봉·재지지",
-        "map_reason": "12/10 15:25고가821.60·15:05고가821.90",
-        "map_rule": "821.90 위완료10분봉·재지지",
-        "color": "#b35c45",
-        "importance_label": "회복·이탈 확인선",
-        "must_hold_for": "825.50",
-        "evidence_points": [
-          "12/10 15:25고가821.60·15:05고가821.90",
-          "원천: 동일 F202703 일봉·10분봉; 날짜·표시시각과 실제 고저가 대조"
-        ],
-        "wave_context": "F202703 개별 계약·세부 파동 차수 미확정",
-        "failure_action": "825.50",
-        "evidence_limit": "실측 가격 구조; 실제 보유 원가·매물대 아님",
-        "timeframe": "명시된 10분봉/일봉 종가 및 다음 재지지·재저항"
-      },
-      {
-        "label": "이전 반등 고가",
-        "low": 825.5,
-        "high": 825.5,
-        "range": "825.50",
-        "side": "resistance",
-        "level_type": "price_structure",
-        "structure_strength": "medium",
-        "strength": "medium",
-        "reason": "3월물12/7 실제 일고가825.50",
-        "invalidation": "825.50 위완료10분봉·재지지",
-        "map_reason": "3월물12/7 실제 일고가825.50",
-        "map_rule": "825.50 위완료10분봉·재지지",
-        "color": "#b35c45",
-        "importance_label": "회복·이탈 확인선",
-        "must_hold_for": "828.90~833.90",
-        "evidence_points": [
-          "3월물12/7 실제 일고가825.50",
-          "원천: 동일 F202703 일봉·10분봉; 날짜·표시시각과 실제 고저가 대조"
-        ],
-        "wave_context": "F202703 개별 계약·세부 파동 차수 미확정",
-        "failure_action": "828.90~833.90",
-        "evidence_limit": "실측 가격 구조; 실제 보유 원가·매물대 아님",
-        "timeframe": "명시된 10분봉/일봉 종가 및 다음 재지지·재저항"
-      },
-      {
-        "label": "갭 시가와 당일 고가",
-        "low": 828.9,
-        "high": 833.9,
-        "range": "828.90~833.90",
-        "side": "resistance",
-        "level_type": "price_structure",
-        "structure_strength": "strong",
-        "strength": "strong",
-        "reason": "12/10 시가828.90·09:15고가833.90",
-        "invalidation": "833.90 위일봉/완료10분봉·재지지",
-        "map_reason": "12/10 시가828.90·09:15고가833.90",
-        "map_rule": "833.90 위일봉/완료10분봉·재지지",
-        "color": "#b35c45",
-        "importance_label": "구조 경계",
-        "must_hold_for": "이후실제851.50·881.45별도",
-        "evidence_points": [
-          "12/10 시가828.90·09:15고가833.90",
-          "원천: 동일 F202703 일봉·10분봉; 날짜·표시시각과 실제 고저가 대조"
-        ],
-        "wave_context": "F202703 개별 계약·세부 파동 차수 미확정",
-        "failure_action": "이후실제851.50·881.45별도",
-        "evidence_limit": "실측 가격 구조; 실제 보유 원가·매물대 아님",
-        "timeframe": "명시된 10분봉/일봉 종가 및 다음 재지지·재저항"
-      },
-      {
-        "label": "상위 반등 고점",
-        "low": 881.45,
-        "high": 881.45,
-        "range": "881.45",
-        "side": "resistance",
-        "level_type": "price_structure",
-        "structure_strength": "strong",
-        "strength": "strong",
-        "reason": "3월물12/4 실제 고가881.45",
-        "invalidation": "881.45 갱신이면ABC종료가설재검토",
-        "map_reason": "3월물12/4 실제 고가881.45",
-        "map_rule": "881.45 갱신이면ABC종료가설재검토",
-        "color": "#b35c45",
-        "importance_label": "구조 경계",
-        "must_hold_for": "새 실제봉구조로차수재판정",
-        "evidence_points": [
-          "3월물12/4 실제 고가881.45",
-          "원천: 동일 F202703 일봉·10분봉; 날짜·표시시각과 실제 고저가 대조"
-        ],
-        "wave_context": "F202703 개별 계약·세부 파동 차수 미확정",
-        "failure_action": "새 실제봉구조로차수재판정",
+        "failure_action": "711.00→700.00",
         "evidence_limit": "실측 가격 구조; 실제 보유 원가·매물대 아님",
         "timeframe": "명시된 10분봉/일봉 종가 및 다음 재지지·재저항"
       }
@@ -269,31 +244,22 @@
     "acceleration_after_map": true,
     "acceleration_triggers": [
       {
-        "label": "회복 확인",
-        "kind": "recovery",
+        "label": "약세 지속",
+        "kind": "breakdown",
         "structure_strength": "medium",
         "classification": "conditional",
-        "condition": "821.90 위완료10분봉·재지지",
-        "target": "825.50→828.90~833.90",
-        "tone": "positive"
-      },
-      {
-        "label": "첫 하방 확인",
-        "kind": "breakdown",
-        "structure_strength": "weak",
-        "classification": "conditional",
-        "condition": "816.90 아래완료10분봉·반등재저항",
-        "target": "815.00→810.70→806.85",
+        "condition": "777.90 아래 반등재저항·771.10 이탈",
+        "target": "767.80→760.90~760.00",
         "tone": "negative"
       },
       {
-        "label": "파동 후보 무효화",
-        "kind": "invalidation",
+        "label": "회복 확인",
+        "kind": "recovery",
         "structure_strength": "strong",
         "classification": "conditional",
-        "condition": "3월물780.00 실제 침범",
-        "target": "일반④후보폐기·대안조정가설우선",
-        "tone": "warning"
+        "condition": "780.15 위완료10분봉·재지지",
+        "target": "784.85→788.65~789.10",
+        "tone": "positive"
       }
     ],
     "support_break_policy": {
@@ -304,31 +270,31 @@
     },
     "scenarios": [
       {
-        "condition": "선호:816.90~817.85 방어 후821.60~821.90 회복·재지지",
-        "target": "821.90 위완료10분봉·후속재지지면825.50→828.90~833.90.갭상승했어도 시가·직전 야선 아래마감해 회복 확인이 필요하다.816.90 아래완료10분봉·반등재저항이면 이선호를 낮추고 하방대안으로 전환한다.",
-        "tone": "positive"
+        "condition": "선호:775.05~777.90 반등 재저항",
+        "target": "완료10분봉이777.90 아래에서반등실패하면771.10→767.80.767.80 이탈·재저항이면760.90~760.00.780.15 위완료10분봉·재지지면이선호를낮춘다.",
+        "tone": "negative"
       },
       {
-        "condition": "대안:816.90 이탈·반등 재저항",
-        "target": "815.00→810.70→806.85.806.85가무너지면797.50→786.85→780.15를확인한다.821.90 회복·재지지면단기 하방우선도를낮춘다.780.00 침범은3월물 일반④후보폐기,12월물④폐기와별도다.",
-        "tone": "negative"
+        "condition": "대안:777.90 회복 후780.15 위완료10분봉·재지지",
+        "target": "784.85→788.65~789.10.789.10 회복·재지지시795.10→797.50.다시777.90 아래실패하면대안약화,767.80 이탈이면당일저점기반반등가설폐기.",
+        "tone": "positive"
       }
     ],
-    "caution": "12/10에12월물 선물·월간 옵션의15:20 거래가 끝났다. 현물15:30 결제 기준과3월물15:45 정규장 마감을 분리한다. 이후 야간·12/11 정규장 분석은F202703/A0173000의 실제 가격을 사용한다. 12월물의 마지막827.25와3월물819.05를 하나의 가격 하락으로 이어 붙이지 않는다. 과거12월물 원본·누적은 보존하고 새3월물 누적은 해당 계약으로 분리한다. 만기 주는 기존 비만기 표본과 분리하며 주간min3나 매매 신호 규칙은 변경하지 않는다."
+    "caution": "①12월물은12/10 최종거래 종료로 오늘 화면의 잔여 숫자를 실제잔존으로 세지 않는다.②전일 같은15:20의12월51,225·3월136,459 합계187,684와는 시각이 달라 오늘3월 최종OI만으로 전체 포지션 축소를 비교하지 않는다.③외국인12→3월 스프레드 약1.8만 순매수는 사용자 제공12/9 보고서 참고값이며 실제 보유잔고·이월량 확정이 아니다.④D+1인 오늘3월 가격하락·OI증가·외국인 순매수가 충돌하므로 신규 포지션 방향은 혼조다. 과거12월물 원본은 보존하고3월물 개별계약만 가격 비교한다. 다음 월간 옵션 표준 만기는2027/1/14,다음 월요일 위클리는12/14,3월 선물은2027/3/11이며 공식 계약명세·KRX 휴장일과 대조한다."
   },
   "hts_0791_position_inference": {
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "mode": "원본 일자/누적 추정손익 비교",
     "scope": "0790/0794 원본·0791 상세 잔고 미확보",
-    "reference_range": "0790 입력 지수813.90~833.90의 추정 손익곡선 범위",
+    "reference_range": "0790 원본 표시766.22~786.22·추정손익",
     "institution_label": "기관 세부 주체 분리",
-    "recent_flow_alignment": "전체 만기 지수선물 외국인-1,672·기관+1,621·금투-545·투신+2,019·연기금+145·개인-5계약이다. 기관 금투 제외는+2,166으로 어제 금투 중심 매수와 달리 오늘은 투신 매수가 받쳤다. 외국인3/5/20일-5,446/+2,611/+10,235계약,기관+5,358/-3,072/-9,442계약이다. 외국인 최근3일 매도와20일 누적 매수가 충돌한다. 주식선물 외국인은+105,522계약,3/5/20일+170,170/+245,564/-584,845로 지수선물과 분리한다. 이 전체 만기 순매매는3월물 보유량·평단·신규 숏 계약수나 동일 계좌 헤지를 뜻하지 않는다.",
-    "flow_proxy_comparison": "0790 일자/누적의 추정 손익 곡선과0794 순매매 화면을 대조했다. 0794 누적 표시 구간은12/10 하루로실제 잔고·누적 보험·실제 평균단가가 아니다. 매수금액·매수계약수의 순값으로 단가를 역산하지 않는다.",
-    "limitation": "0790의813.90~833.90는추정그래프입력범위이며3월물 실제보유원가가아니다.",
-    "display_note": "0790 일자/누적의 추정 손익 곡선과0794 순매매 화면을 대조했다. 0794 누적 표시 구간은12/10 하루로실제 잔고·누적 보험·실제 평균단가가 아니다. 매수금액·매수계약수의 순값으로 단가를 역산하지 않는다.",
+    "recent_flow_alignment": "외국인 선물+2,990계약(+5,738억원), 금융투자+3,455, 투신−4,662, 기관합계−1,581계약이다. 기관에서 금융투자를 제외하면−5,036으로 동반 매수 합의가 아니다. 외국인은 전날−1,672에서 순매수로 전환했지만3일+461·5일−850·20일+10,496계약으로 최근·누적 방향이 다르다. 금융투자는3일+5,474·5일+5,439, 투신은3일−4,202·5일−2,392로 분화됐다. 전체 만기 지수선물 집계이며 실제3월물 보유잔고가 아니다.",
+    "flow_proxy_comparison": "0790의766.22~786.22 표시구간에서 외국인·금융투자 추정손익선은 우상향,투신은 우하향이다. 이는 선택기간 모델의 가격 민감도일 뿐 실제 잔고·평단이 아니다.0794 누적도12/11 하루다. 원래 장부의 과거 누적 추정치와 고정옵션델타0.5 결과는 현재3월물 실보유로 쓰지 않는다.",
+    "limitation": "0790/0794는추정손익·기간순매매이고실제보유아님.장부누적평단·고정델타0.5합성은현재실잔고로사용하지않음.",
+    "display_note": "0790의766.22~786.22 표시구간에서 외국인·금융투자 추정손익선은 우상향,투신은 우하향이다. 이는 선택기간 모델의 가격 민감도일 뿐 실제 잔고·평단이 아니다.0794 누적도12/11 하루다. 원래 장부의 과거 누적 추정치와 고정옵션델타0.5 결과는 현재3월물 실보유로 쓰지 않는다.",
     "foreign": {
       "direction": "UNKNOWN",
-      "visible_range_direction": "원본 곡선 확인·실제 잔고 방향 확정 불가",
+      "visible_range_direction": "표시구간 우상향(실제잔고 미확인)",
       "curve_basis": "추정손익·실제 잔고 아님"
     },
     "institution": {
@@ -339,107 +305,77 @@
     "display_cards": [
       {
         "name": "외국인",
-        "direction": "지수선물 매도·주식선물 매수·현물 선별",
-        "detail": "코스피는전일5260.88→5351.09로 상승했지만 시가5424.23→종가5351.09는 하락했다. 수급 동행 통계에는 시가→종가를 쓴다. LS 코스피 현물은외국인·금투·연기금 매도,기관합계·투신 매수다. 기존 KOSPI200 200종목 검증 자료에서는외국인 삼성전자 매수·SK하이닉스 매도,두 종목 제외198종목 합계 매수·110종목 순매수다. 기관은두 대형주 매수지만 나머지198종목 합계 매도·90종목 순매수이며,투신도두 종목 매수·나머지 합계 매도여서 시장 전반의 매수 확산과 구분한다. 프로그램 전체·차익·비차익은당일 모두 순매수이나 개별 주체와 동일 계좌로 묶지 않는다. 3월물15:45가격819.05와현물15:30가격823.90 차이-4.85는 비동시각 종가 차이이며 이론 대비 할인이나 실시간 베이시스로 단정하지 않는다.",
+        "direction": "현물·주식선물 매도와 지수선물 매수 충돌",
+        "detail": "외국인 현물 순매도와 주식선물−54,697계약이 지수선물 순매수와 충돌한다. 현물 외국인3·5·20일 순매매도 모두 음수다(LS 금액 원단위의 원화 환산은 미검증). 프로그램 순매매는 전체−1,856,441·차익−46,055·비차익−1,810,386의 동일 LS 원단위로 모두 매도다. KOSPI200 구성200종목에서 외국인은 삼성전자·SK하이닉스를 모두 매도했고 나머지198종목 합계도 매도, 순매수73개에 그쳤다. 기관과 투신도 두 주도주 및 나머지 합계가 매도다. 이 합계는 전체 코스피와 분모가 달라 직접 빼지 않는다. 선물773.60(15:45)−현물K200776.22(15:30)=−2.62는 비동시각 차이이며 이론 베이시스는 미산출이다.",
         "tone": "neutral"
       },
       {
         "name": "기관 세부",
-        "direction": "투신 중심 지수선물 매수·대형주 외 확산 제한",
-        "detail": "전체 만기 지수선물 외국인-1,672·기관+1,621·금투-545·투신+2,019·연기금+145·개인-5계약이다. 기관 금투 제외는+2,166으로 어제 금투 중심 매수와 달리 오늘은 투신 매수가 받쳤다. 외국인3/5/20일-5,446/+2,611/+10,235계약,기관+5,358/-3,072/-9,442계약이다. 외국인 최근3일 매도와20일 누적 매수가 충돌한다. 주식선물 외국인은+105,522계약,3/5/20일+170,170/+245,564/-584,845로 지수선물과 분리한다. 이 전체 만기 순매매는3월물 보유량·평단·신규 숏 계약수나 동일 계좌 헤지를 뜻하지 않는다.",
+        "direction": "금투 매수·투신 매도 분화",
+        "detail": "외국인 선물+2,990계약(+5,738억원), 금융투자+3,455, 투신−4,662, 기관합계−1,581계약이다. 기관에서 금융투자를 제외하면−5,036으로 동반 매수 합의가 아니다. 외국인은 전날−1,672에서 순매수로 전환했지만3일+461·5일−850·20일+10,496계약으로 최근·누적 방향이 다르다. 금융투자는3일+5,474·5일+5,439, 투신은3일−4,202·5일−2,392로 분화됐다. 전체 만기 지수선물 집계이며 실제3월물 보유잔고가 아니다.",
         "tone": "warning"
       }
     ]
   },
   "derivatives_evidence": {
-    "trade_date": "20261210",
-    "original_eod_status": "ORIGINAL_EXIT_1_PRESERVED; SAVED_SOURCE_RECOVERY_VERIFIED; NO_DUPLICATE_CAPTURE; INVALID_CVD_EXCLUDED",
+    "trade_date": "20261211",
+    "original_eod_status": "ORIGINAL_EXIT_0_ONCE; INVALID_OPTIONAL_CVD_EXCLUDED",
     "all_expiry_flow": {
       "1": {
-        "start": "20261210",
-        "end": "20261210",
+        "start": "20261211",
+        "end": "20261211",
         "dates": [
-          "20261210"
+          "20261211"
         ],
         "observations": 1,
         "complete": true,
-        "foreign": -1672,
-        "institution": 1621,
-        "financial": -545,
-        "individual": -5,
-        "trust": 2019,
-        "pension": 145
+        "foreign": 2990,
+        "institution": -1581,
+        "financial": 3455,
+        "individual": -1269,
+        "trust": -4662,
+        "pension": -109
       },
       "3": {
-        "start": "20261208",
-        "end": "20261210",
+        "start": "20261209",
+        "end": "20261211",
         "dates": [
-          "20261208",
           "20261209",
-          "20261210"
+          "20261210",
+          "20261211"
         ],
         "observations": 3,
         "complete": true,
-        "foreign": -5446,
-        "institution": 5358,
-        "financial": 2208,
-        "individual": 67,
-        "trust": 2937,
-        "pension": 125
+        "foreign": 461,
+        "institution": 993,
+        "financial": 5474,
+        "individual": -1370,
+        "trust": -4202,
+        "pension": 44
       },
       "5": {
-        "start": "20261204",
-        "end": "20261210",
+        "start": "20261207",
+        "end": "20261211",
         "dates": [
-          "20261204",
           "20261207",
           "20261208",
           "20261209",
-          "20261210"
+          "20261210",
+          "20261211"
         ],
         "observations": 5,
         "complete": true,
-        "foreign": 2611,
-        "institution": -3072,
-        "financial": 1403,
-        "individual": 365,
-        "trust": -4386,
-        "pension": 179
-      },
-      "15": {
-        "start": "20261120",
-        "end": "20261210",
-        "dates": [
-          "20261120",
-          "20261123",
-          "20261124",
-          "20261125",
-          "20261126",
-          "20261127",
-          "20261130",
-          "20261201",
-          "20261202",
-          "20261203",
-          "20261204",
-          "20261207",
-          "20261208",
-          "20261209",
-          "20261210"
-        ],
-        "observations": 15,
-        "complete": true,
-        "foreign": 4188,
-        "institution": -3674,
-        "financial": -1730,
-        "individual": -771,
-        "trust": -1128,
-        "pension": 387
+        "foreign": -850,
+        "institution": 2907,
+        "financial": 5439,
+        "individual": -1938,
+        "trust": -2392,
+        "pension": 259
       },
       "20": {
-        "start": "20261113",
-        "end": "20261210",
+        "start": "20261116",
+        "end": "20261211",
         "dates": [
-          "20261113",
           "20261116",
           "20261117",
           "20261118",
@@ -458,59 +394,60 @@
           "20261207",
           "20261208",
           "20261209",
-          "20261210"
+          "20261210",
+          "20261211"
         ],
         "observations": 20,
         "complete": true,
-        "foreign": 10235,
-        "institution": -9442,
-        "financial": -5155,
-        "individual": -704,
-        "trust": -3892,
-        "pension": 1084
+        "foreign": 10496,
+        "institution": -8540,
+        "financial": -1289,
+        "individual": -1975,
+        "trust": -6348,
+        "pension": 845
       }
     },
     "daily_options": [
       {
         "investor": "외국인",
         "market": "콜옵션",
-        "quantity": 2327,
-        "amount_100m_krw": -22,
+        "quantity": 967,
+        "amount_100m_krw": -20,
         "amount_unit_status": "0787 단위 억원; 0786 대금 단위 교차 확인"
       },
       {
         "investor": "외국인",
         "market": "풋옵션",
-        "quantity": -1230,
-        "amount_100m_krw": -327,
+        "quantity": 1283,
+        "amount_100m_krw": 100,
         "amount_unit_status": "0787 단위 억원; 0786 대금 단위 교차 확인"
       },
       {
         "investor": "금융투자",
         "market": "콜옵션",
-        "quantity": -17825,
-        "amount_100m_krw": 77,
+        "quantity": 1804,
+        "amount_100m_krw": 38,
         "amount_unit_status": "0787 단위 억원; 0786 대금 단위 교차 확인"
       },
       {
         "investor": "금융투자",
         "market": "풋옵션",
-        "quantity": -12237,
-        "amount_100m_krw": 300,
+        "quantity": -387,
+        "amount_100m_krw": -70,
         "amount_unit_status": "0787 단위 억원; 0786 대금 단위 교차 확인"
       },
       {
         "investor": "투신",
         "market": "콜옵션",
-        "quantity": -1350,
-        "amount_100m_krw": -41,
+        "quantity": -466,
+        "amount_100m_krw": -20,
         "amount_unit_status": "0787 단위 억원; 0786 대금 단위 교차 확인"
       },
       {
         "investor": "투신",
         "market": "풋옵션",
-        "quantity": 37,
-        "amount_100m_krw": 0,
+        "quantity": -37,
+        "amount_100m_krw": -7,
         "amount_unit_status": "0787 단위 억원; 0786 대금 단위 교차 확인"
       },
       {
@@ -530,449 +467,112 @@
       {
         "investor": "개인",
         "market": "콜옵션",
-        "quantity": 16398,
-        "amount_100m_krw": -9,
+        "quantity": -2108,
+        "amount_100m_krw": 1,
         "amount_unit_status": "0787 단위 억원; 0786 대금 단위 교차 확인"
       },
       {
         "investor": "개인",
         "market": "풋옵션",
-        "quantity": 12560,
-        "amount_100m_krw": 25,
+        "quantity": -851,
+        "amount_100m_krw": -23,
         "amount_unit_status": "0787 단위 억원; 0786 대금 단위 교차 확인"
       }
     ],
-    "scope_note": "주 분석은3월물의검증된11/13~12/10 일봉20개와같은 구간 원본10분봉이다. t8466/t2214가현재 OHLC·거래량·OI 및사용 일봉에서 일치하고,당일42봉 합계 거래량81,158도 일봉과 일치했다. 전체185개 반환을 검증된185일 역사로 부르지 않는다. 4/3고가 충돌,8~9월17개 무거래일,10/19·11/12 OHLC 오류 때문에그 이전을 분석창에서 제외했다. 따라서11월 월봉은11/13이후 일부,12월·12/7시작 주봉은진행 봉이다. 당일·3·5·20일 수급은검증된전체 만기 별도 시계열이며3월물 실제 보유잔고가 아니다. 12월물의검증된최종일·이전 누적과기존 가설은별도 보존했다.",
+    "scope_note": "검증된 F202703 일봉은11/13~12/11 21개,주간 비교는11/16~12/11 20개다.11월 월봉은11/13 이후 부분,12월은 진행 월봉이다. 장중 원천은기록된10분 라벨42봉,15:35공백·일봉/분봉 거래량 차이가 있다. 관찰누적 LS 전체만기 수급은20260914~12/11 61일이며 현재3월물 실제잔고와 구분한다.만기 후 당일만 관측됐으며3·5·20일을 만기 후 누적으로 부르지 않는다. 기존 누적 추정평단과 옵션 고정델타0.5 합성은 실제잔고·평단으로 사용하지 않는다.",
     "post_expiry_window_all_expiry_flow": {
-      "start": "20260911",
-      "end": "20261210",
+      "start": "20260914",
+      "end": "20261211",
       "observations": 61,
       "calendar_complete": true,
-      "foreign": 34467,
-      "institution": -32555,
-      "financial": -20994,
-      "individual": -1619,
-      "trust": -7651,
-      "pension": 1824,
-      "scope": "ALL_EXPIRY_FLOWS_NOT_ACTUAL_DECEMBER_POSITIONS"
+      "scope": "ALL_EXPIRY_FLOWS_NOT_ACTUAL_MARCH_POSITIONS",
+      "foreign": 40000,
+      "institution": -38095,
+      "financial": -23629,
+      "individual": -1742,
+      "trust": -10704,
+      "pension": 1923
     },
     "options_recent_3_5_days": {
       "foreign_ls": {
         "cash": {
-          "1": -4601,
-          "3": -24306,
-          "5": -40356,
-          "15": 2569,
-          "20": -37069
+          "1": -27038,
+          "3": -41665,
+          "5": -58190,
+          "20": -59587
         },
         "futures": {
-          "1": -1672,
-          "3": -5446,
-          "5": 2611,
-          "15": 4188,
-          "20": 10235
+          "1": 2990,
+          "3": 461,
+          "5": -850,
+          "20": 10496
         },
         "stock_futures": {
-          "1": 105522,
-          "3": 170170,
-          "5": 245564,
-          "15": -102411,
-          "20": -584845
+          "1": -54697,
+          "3": 71738,
+          "5": 82657,
+          "20": -425094
         },
         "call": {
-          "1": 2327,
-          "3": -5167,
-          "5": -4852,
-          "15": -4816,
-          "20": -13140
+          "1": 967,
+          "3": -1759,
+          "5": 1357,
+          "20": -8547
         },
         "put": {
-          "1": -1230,
-          "3": 168,
-          "5": 14824,
-          "15": 11023,
-          "20": 19902
+          "1": 1283,
+          "3": 1273,
+          "5": 6676,
+          "20": 20549
         }
       },
-      "scope": "전체 만기 거래 활동, 개별 12월물 포지션 아님"
+      "scope": "전체 만기 거래 활동, 개별 3월물 포지션 아님"
     },
-    "manual_position_review": "0790 일자/누적의 추정 손익 곡선과0794 순매매 화면을 대조했다. 0794 누적 표시 구간은12/10 하루로실제 잔고·누적 보험·실제 평균단가가 아니다. 매수금액·매수계약수의 순값으로 단가를 역산하지 않는다.",
+    "manual_position_review": "0790의766.22~786.22 표시구간에서 외국인·금융투자 추정손익선은 우상향,투신은 우하향이다. 이는 선택기간 모델의 가격 민감도일 뿐 실제 잔고·평단이 아니다.0794 누적도12/11 하루다. 원래 장부의 과거 누적 추정치와 고정옵션델타0.5 결과는 현재3월물 실보유로 쓰지 않는다.",
     "ls_cvd": {
-      "status": "TRADE_VALIDATION_FAILED",
+      "status": "DATE_UNRESOLVED",
       "daily_cvd": null,
       "three_day_cvd": null,
       "full_session_path_verified": false,
-      "note": "3월물 검증 일봉은11/13~12/10의20개.과거무거래/오류를보존·제외했고11월 월봉도부분범위다.60/120일선·충분한ADX/일목은 미계산."
+      "note": "LS CVD는 날짜앵커0·정규장마감 미검증·46공백으로 제외.과거12월 CVD대체금지."
     },
     "cross_market_foreign": {
       "cash": {
-        "1": -4601,
-        "3": -24306,
-        "5": -40356,
-        "15": 2569,
-        "20": -37069
+        "1": -27038,
+        "3": -41665,
+        "5": -58190,
+        "20": -59587
       },
       "futures": {
-        "1": -1672,
-        "3": -5446,
-        "5": 2611,
-        "15": 4188,
-        "20": 10235
+        "1": 2990,
+        "3": 461,
+        "5": -850,
+        "20": 10496
       },
       "stock_futures": {
-        "1": 105522,
-        "3": 170170,
-        "5": 245564,
-        "15": -102411,
-        "20": -584845
+        "1": -54697,
+        "3": 71738,
+        "5": 82657,
+        "20": -425094
       },
       "call": {
-        "1": 2327,
-        "3": -5167,
-        "5": -4852,
-        "15": -4816,
-        "20": -13140
+        "1": 967,
+        "3": -1759,
+        "5": 1357,
+        "20": -8547
       },
       "put": {
-        "1": -1230,
-        "3": 168,
-        "5": 14824,
-        "15": 11023,
-        "20": 19902
+        "1": 1283,
+        "3": 1273,
+        "5": 6676,
+        "20": 20549
       }
     },
-    "selected_option_contracts": [
-      {
-        "code": "B016C845",
-        "strike": 845.0,
-        "side": "call",
-        "expiry": "202612",
-        "price": 0.01,
-        "previous_price": 0.99,
-        "oi": 0,
-        "previous_oi": 1100,
-        "oi_change": -1100,
-        "volume": 30216,
-        "previous_volume": 1949,
-        "iv": null,
-        "delta": null,
-        "flags": [],
-        "session": "Date-labelled regular daily history, not current/night quote",
-        "excluded_future_dates": []
-      },
-      {
-        "code": "B016C840",
-        "strike": 840.0,
-        "side": "call",
-        "expiry": "202612",
-        "price": 0.02,
-        "previous_price": 1.49,
-        "oi": 0,
-        "previous_oi": 3913,
-        "oi_change": -3913,
-        "volume": 85480,
-        "previous_volume": 28146,
-        "iv": null,
-        "delta": null,
-        "flags": [],
-        "session": "Date-labelled regular daily history, not current/night quote",
-        "excluded_future_dates": []
-      },
-      {
-        "code": "B016C835",
-        "strike": 835.0,
-        "side": "call",
-        "expiry": "202612",
-        "price": 0.18,
-        "previous_price": 2.26,
-        "oi": 0,
-        "previous_oi": 731,
-        "oi_change": -731,
-        "volume": 51869,
-        "previous_volume": 1576,
-        "iv": null,
-        "delta": null,
-        "flags": [],
-        "session": "Date-labelled regular daily history, not current/night quote",
-        "excluded_future_dates": []
-      },
-      {
-        "code": "B016C830",
-        "strike": 830.0,
-        "side": "call",
-        "expiry": "202612",
-        "price": 0.93,
-        "previous_price": 3.29,
-        "oi": 0,
-        "previous_oi": 1996,
-        "oi_change": -1996,
-        "volume": 100784,
-        "previous_volume": 12918,
-        "iv": null,
-        "delta": null,
-        "flags": [],
-        "session": "Date-labelled regular daily history, not current/night quote",
-        "excluded_future_dates": []
-      },
-      {
-        "code": "B016C825",
-        "strike": 825.0,
-        "side": "call",
-        "expiry": "202612",
-        "price": 3.29,
-        "previous_price": 4.57,
-        "oi": 0,
-        "previous_oi": 1462,
-        "oi_change": -1462,
-        "volume": 22457,
-        "previous_volume": 1709,
-        "iv": null,
-        "delta": null,
-        "flags": [],
-        "session": "Date-labelled regular daily history, not current/night quote",
-        "excluded_future_dates": []
-      },
-      {
-        "code": "B016C820",
-        "strike": 820.0,
-        "side": "call",
-        "expiry": "202612",
-        "price": 7.5,
-        "previous_price": 6.5,
-        "oi": 0,
-        "previous_oi": 3211,
-        "oi_change": -3211,
-        "volume": 10591,
-        "previous_volume": 9435,
-        "iv": null,
-        "delta": null,
-        "flags": [],
-        "session": "Date-labelled regular daily history, not current/night quote",
-        "excluded_future_dates": []
-      },
-      {
-        "code": "B016C815",
-        "strike": 815.0,
-        "side": "call",
-        "expiry": "202612",
-        "price": 11.95,
-        "previous_price": 8.6,
-        "oi": 0,
-        "previous_oi": 4335,
-        "oi_change": -4335,
-        "volume": 678,
-        "previous_volume": 1592,
-        "iv": null,
-        "delta": null,
-        "flags": [],
-        "session": "Date-labelled regular daily history, not current/night quote",
-        "excluded_future_dates": []
-      },
-      {
-        "code": "B016C810",
-        "strike": 810.0,
-        "side": "call",
-        "expiry": "202612",
-        "price": 17.9,
-        "previous_price": 11.2,
-        "oi": 0,
-        "previous_oi": 3006,
-        "oi_change": -3006,
-        "volume": 862,
-        "previous_volume": 7817,
-        "iv": null,
-        "delta": null,
-        "flags": [],
-        "session": "Date-labelled regular daily history, not current/night quote",
-        "excluded_future_dates": []
-      },
-      {
-        "code": "B016C805",
-        "strike": 805.0,
-        "side": "call",
-        "expiry": "202612",
-        "price": 24.9,
-        "previous_price": 14.1,
-        "oi": 0,
-        "previous_oi": 2017,
-        "oi_change": -2017,
-        "volume": 60,
-        "previous_volume": 1391,
-        "iv": null,
-        "delta": null,
-        "flags": [],
-        "session": "Date-labelled regular daily history, not current/night quote",
-        "excluded_future_dates": []
-      },
-      {
-        "code": "C016C845",
-        "strike": 845.0,
-        "side": "put",
-        "expiry": "202612",
-        "price": 19.0,
-        "previous_price": 33.4,
-        "oi": 0,
-        "previous_oi": 723,
-        "oi_change": -723,
-        "volume": 81,
-        "previous_volume": 20,
-        "iv": null,
-        "delta": null,
-        "flags": [],
-        "session": "Date-labelled regular daily history, not current/night quote",
-        "excluded_future_dates": []
-      },
-      {
-        "code": "C016C840",
-        "strike": 840.0,
-        "side": "put",
-        "expiry": "202612",
-        "price": 15.1,
-        "previous_price": 32.95,
-        "oi": 0,
-        "previous_oi": 1334,
-        "oi_change": -1334,
-        "volume": 1588,
-        "previous_volume": 25,
-        "iv": null,
-        "delta": null,
-        "flags": [],
-        "session": "Date-labelled regular daily history, not current/night quote",
-        "excluded_future_dates": []
-      },
-      {
-        "code": "C016C835",
-        "strike": 835.0,
-        "side": "put",
-        "expiry": "202612",
-        "price": 8.13,
-        "previous_price": 25.85,
-        "oi": 0,
-        "previous_oi": 787,
-        "oi_change": -787,
-        "volume": 661,
-        "previous_volume": 0,
-        "iv": null,
-        "delta": null,
-        "flags": [
-          "PREVIOUS_CLOSE_NO_TRADE_REFERENCE"
-        ],
-        "session": "Date-labelled regular daily history, not current/night quote",
-        "excluded_future_dates": []
-      },
-      {
-        "code": "C016C830",
-        "strike": 830.0,
-        "side": "put",
-        "expiry": "202612",
-        "price": 3.48,
-        "previous_price": 23.35,
-        "oi": 0,
-        "previous_oi": 1122,
-        "oi_change": -1122,
-        "volume": 31817,
-        "previous_volume": 55,
-        "iv": null,
-        "delta": null,
-        "flags": [],
-        "session": "Date-labelled regular daily history, not current/night quote",
-        "excluded_future_dates": []
-      },
-      {
-        "code": "C016C825",
-        "strike": 825.0,
-        "side": "put",
-        "expiry": "202612",
-        "price": 0.81,
-        "previous_price": 20.0,
-        "oi": 0,
-        "previous_oi": 1216,
-        "oi_change": -1216,
-        "volume": 42972,
-        "previous_volume": 119,
-        "iv": null,
-        "delta": null,
-        "flags": [],
-        "session": "Date-labelled regular daily history, not current/night quote",
-        "excluded_future_dates": []
-      },
-      {
-        "code": "C016C820",
-        "strike": 820.0,
-        "side": "put",
-        "expiry": "202612",
-        "price": 0.09,
-        "previous_price": 16.45,
-        "oi": 0,
-        "previous_oi": 3647,
-        "oi_change": -3647,
-        "volume": 98819,
-        "previous_volume": 1812,
-        "iv": null,
-        "delta": null,
-        "flags": [],
-        "session": "Date-labelled regular daily history, not current/night quote",
-        "excluded_future_dates": []
-      },
-      {
-        "code": "C016C815",
-        "strike": 815.0,
-        "side": "put",
-        "expiry": "202612",
-        "price": 0.02,
-        "previous_price": 13.8,
-        "oi": 0,
-        "previous_oi": 3471,
-        "oi_change": -3471,
-        "volume": 39378,
-        "previous_volume": 1543,
-        "iv": null,
-        "delta": null,
-        "flags": [],
-        "session": "Date-labelled regular daily history, not current/night quote",
-        "excluded_future_dates": []
-      },
-      {
-        "code": "C016C810",
-        "strike": 810.0,
-        "side": "put",
-        "expiry": "202612",
-        "price": 0.01,
-        "previous_price": 11.2,
-        "oi": 0,
-        "previous_oi": 1165,
-        "oi_change": -1165,
-        "volume": 69351,
-        "previous_volume": 5141,
-        "iv": null,
-        "delta": null,
-        "flags": [],
-        "session": "Date-labelled regular daily history, not current/night quote",
-        "excluded_future_dates": []
-      },
-      {
-        "code": "C016C805",
-        "strike": 805.0,
-        "side": "put",
-        "expiry": "202612",
-        "price": 0.01,
-        "previous_price": 9.09,
-        "oi": 0,
-        "previous_oi": 550,
-        "oi_change": -550,
-        "volume": 24448,
-        "previous_volume": 547,
-        "iv": null,
-        "delta": null,
-        "flags": [],
-        "session": "Date-labelled regular daily history, not current/night quote",
-        "excluded_future_dates": []
-      }
-    ]
+    "selected_option_contracts": []
   },
-  "flow_interpretation": "전체 만기 지수선물 외국인-1,672·기관+1,621·금투-545·투신+2,019·연기금+145·개인-5계약이다. 기관 금투 제외는+2,166으로 어제 금투 중심 매수와 달리 오늘은 투신 매수가 받쳤다. 외국인3/5/20일-5,446/+2,611/+10,235계약,기관+5,358/-3,072/-9,442계약이다. 외국인 최근3일 매도와20일 누적 매수가 충돌한다. 주식선물 외국인은+105,522계약,3/5/20일+170,170/+245,564/-584,845로 지수선물과 분리한다. 이 전체 만기 순매매는3월물 보유량·평단·신규 숏 계약수나 동일 계좌 헤지를 뜻하지 않는다. 코스피는전일5260.88→5351.09로 상승했지만 시가5424.23→종가5351.09는 하락했다. 수급 동행 통계에는 시가→종가를 쓴다. LS 코스피 현물은외국인·금투·연기금 매도,기관합계·투신 매수다. 기존 KOSPI200 200종목 검증 자료에서는외국인 삼성전자 매수·SK하이닉스 매도,두 종목 제외198종목 합계 매수·110종목 순매수다. 기관은두 대형주 매수지만 나머지198종목 합계 매도·90종목 순매수이며,투신도두 종목 매수·나머지 합계 매도여서 시장 전반의 매수 확산과 구분한다. 프로그램 전체·차익·비차익은당일 모두 순매수이나 개별 주체와 동일 계좌로 묶지 않는다. 3월물15:45가격819.05와현물15:30가격823.90 차이-4.85는 비동시각 종가 차이이며 이론 대비 할인이나 실시간 베이시스로 단정하지 않는다. 3월물로 재구성한11/16~12/10의19개 가격·현선물 동행 관측과 완료3주를 사용했다. 최근20일 이상의 검증된3월물 가격이 부족하므로 예측 배율은1.000이며 과거57주min3 성적과 섞지 않는다. 주간 야선·변곡 통계는만기 주 보호 규칙으로 보류하지만 오늘의 같은3월물 직전 야간 비교는 가능하다. 직전 야간 종가820.35 대비 정규장819.05로1.30포인트 아래다. 오늘 저녁 야간장을 기다려야 하는 비교가 아니다. 마지막 미국장/다음 주 개장 전 야간과원본min3 순서가 재현되기 전12/14주 확정 신호를 만들지 않는다.\n[주간 1207~1210 잠정] 코스피 시가→종가 동행(선물 전체 만기) 외국인 현물2/4(50.0%) 선물1/4(25.0%) 현물 우세 / 기관합계 현물2/4(50.0%) 선물3/4(75.0%) 선물 우세\n야선·변곡 판단 보류 (만기 교체 또는 비교 월물 불일치)",
-  "options_interpretation": "외국인은 콜+2,327계약이나 금액-22억원,풋-1,230계약·-327억원이다. 기관은콜-19,270·풋-12,200계약이다. 순수량/순금액으로 평균 프리미엄·행사가를 역산하거나 선물과 합성 순노출을 만들지 않는다. 날짜 지정18개12월 만기 옵션805~845의콜풋 일별 기록은 만기 종료 자료로만 보존한다. 대부분 가격이0.01로 수렴한 것을 현재 상승·하락 보험 잔고나 실제 감마로 읽지 않는다. 신규 옵션 만기의 IV·델타·잔고는 미확보이며 보험 유지·청산을 확정할 수 없다. 12/10에12월물 선물·월간 옵션의15:20 거래가 끝났다. 현물15:30 결제 기준과3월물15:45 정규장 마감을 분리한다. 이후 야간·12/11 정규장 분석은F202703/A0173000의 실제 가격을 사용한다. 12월물의 마지막827.25와3월물819.05를 하나의 가격 하락으로 이어 붙이지 않는다. 과거12월물 원본·누적은 보존하고 새3월물 누적은 해당 계약으로 분리한다. 만기 주는 기존 비만기 표본과 분리하며 주간min3나 매매 신호 규칙은 변경하지 않는다.",
-  "oi_interpretation": "①현재12월물은만기 종료다. 15:20 마지막 거래 시점 관측51,225는 이후 실제 잔존이 아니다. ②같은15:20의12월물51,225와3월물136,459 합계187,684,전일 정규장 두 월물 합계183,634 대비+4,050이다. 만기물-14,983·차근월+19,033으로 이월 정황이며 시장 전체가 비었다고 볼 근거는 아니다. 실제 이월 체결 건수와 같지 않고 다른 원월물도 빠져 있다. ③외국인 롱 이월 우위는 사용자가 제공한 삼성12/9 스프레드 약1.8만 순매수 인용에 따른 참고 가설이며 이번 원천 검증으로 실제 보유잔고·이월량을 확정하지 않았다. ④D+1은아직 도래 전이다. 3월물 일봉 가격·OI가 함께 올랐어도 외국인 전체 만기 순매도와 만기 이동이 겹쳐 신규 외국인 롱 판정은 혼조/보류다. 9→12월 비교는D-5~D-1의두 월물5일을원본 화면·해시된 과거 API로 대조했고,만기 당일9월물 화면 잔상과 D+1 미확인은 공란으로 남겼다. 3월물은09:15표시10분봉에서833.90 고점,10:55봉에서806.85 저점 후반등해819.05로 마쳤다. 08:55→09:55 가격827.25→822.05·OI118,287→120,934,11:55→14:35 가격822.55→819.00·OI129,289→135,955다. 오후 가격 약화 중에도 OI가 늘었고15:35→15:45 가격819.00→819.05·OI+861로 최종 단일가 가격 충격은 작았다. 마감 외국인 거래 변화의 독립 시각별 원천이 없어 그861계약을 외국인 신규 롱으로 배정하지 않는다. 오늘은 만기일이므로 이월 유입과 신규 진입이 섞인다.",
+  "flow_interpretation": "외국인 선물+2,990계약(+5,738억원), 금융투자+3,455, 투신−4,662, 기관합계−1,581계약이다. 기관에서 금융투자를 제외하면−5,036으로 동반 매수 합의가 아니다. 외국인은 전날−1,672에서 순매수로 전환했지만3일+461·5일−850·20일+10,496계약으로 최근·누적 방향이 다르다. 금융투자는3일+5,474·5일+5,439, 투신은3일−4,202·5일−2,392로 분화됐다. 전체 만기 지수선물 집계이며 실제3월물 보유잔고가 아니다. 외국인 현물 순매도와 주식선물−54,697계약이 지수선물 순매수와 충돌한다. 현물 외국인3·5·20일 순매매도 모두 음수다(LS 금액 원단위의 원화 환산은 미검증). 프로그램 순매매는 전체−1,856,441·차익−46,055·비차익−1,810,386의 동일 LS 원단위로 모두 매도다. KOSPI200 구성200종목에서 외국인은 삼성전자·SK하이닉스를 모두 매도했고 나머지198종목 합계도 매도, 순매수73개에 그쳤다. 기관과 투신도 두 주도주 및 나머지 합계가 매도다. 이 합계는 전체 코스피와 분모가 달라 직접 빼지 않는다. 선물773.60(15:45)−현물K200776.22(15:30)=−2.62는 비동시각 차이이며 이론 베이시스는 미산출이다. 11/16~12/11 20관측·완료4주를 사용한 주체별 동행 해석이다. 이번 주는 만기 주로 일반 예측 표본과 분리한다. 외국인 현물의 코스피 시가→종가 일치3/5(60%),전체 만기 선물1/5(20%),기관 현물3/5(60%)·선물4/5(80%)다. 설명력은 가격·현물 매도 쪽에 더 부합하지만 인과 영향이나 익일 확률이 아니다. 제한된 동행 배율만 표시하고 모든 다음 거래일 예측 배율은1.0을 유지한다.\n[주간 1207~1211 완료] 코스피 시가→종가 동행(선물 전체 만기) 외국인 현물3/5(60.0%) 선물1/5(20.0%) 현물 우세 / 기관합계 현물3/5(60.0%) 선물4/5(80.0%) 선물 우세\n야선·변곡 판단 보류 (만기 교체 또는 비교 월물 불일치)",
+  "options_interpretation": "외국인 콜+967계약·순매매금액−20억원, 풋+1,283계약·+100억원이다. 선물 순매수와 풋 순매수의 조합은 하방 방어와 양립하나 같은 계좌의 보험·기존 잔고 유지를 입증하지 않는다. 금융투자는 콜+1,804·풋−387, 투신은 콜−466·풋−37로 다르다. 순금액÷순계약으로 체결 프리미엄·행사가·델타 노출을 역산하지 않는다.0794 누적 표시기간은12/11~12/11 하루이고 실제 잔존 포지션이 아니다. 원래 수집한3월 옵션 체인은 OI 사용률2.05%·체결시각 미확정으로 제외했다. 선물3월물과 차기 월간 옵션1월물·위클리를 혼합하지 않으며, 만기별 완전한 종가/IV/델타/감마·보험 잔량은 확인하지 못했다. ①12월물은12/10 최종거래 종료로 오늘 화면의 잔여 숫자를 실제잔존으로 세지 않는다.②전일 같은15:20의12월51,225·3월136,459 합계187,684와는 시각이 달라 오늘3월 최종OI만으로 전체 포지션 축소를 비교하지 않는다.③외국인12→3월 스프레드 약1.8만 순매수는 사용자 제공12/9 보고서 참고값이며 실제 보유잔고·이월량 확정이 아니다.④D+1인 오늘3월 가격하락·OI증가·외국인 순매수가 충돌하므로 신규 포지션 방향은 혼조다. 과거12월물 원본은 보존하고3월물 개별계약만 가격 비교한다. 다음 월간 옵션 표준 만기는2027/1/14,다음 월요일 위클리는12/14,3월 선물은2027/3/11이며 공식 계약명세·KRX 휴장일과 대조한다.",
+  "oi_interpretation": "키움3월물 OI141,030(전일137,481 대비+3,549), LS140,486(+3,005)로544계약 차이다. 가격은−45.45인데OI는 증가하고 외국인은 순매수여서 신규 외국인 롱·신규 외국인 숏·숏커버 중 하나로 확정하지 않는다. 장중 가격상승·OI감소 반등 구간과 일간 가격하락·OI증가를 구분한다. 가격 상승이 전제인 일간 숏커버 설명은 오늘 전체 하락과 맞지 않는다. 키움 원본 표시시각 기준08:45→09:55 가격784.20→786.10·OI+360,09:55→11:55 가격786.10→774.15·OI+2,216,11:55→14:35 가격774.15→772.30·OI+672다. 오전 반등 뒤 하락하면서 미결제가 늘어 하락 참여 확대 후보지만 주체는 배정할 수 없다.14:35→15:25 가격772.30→771.80·OI−921로 오후 후반 축소가 함께 있었다.15:25→15:45 가격771.80→773.60·OI−4는 미결제 변화가 작아 강한 신규 롱 증거가 아니다.15:35 원천 라벨이 없어 이20분을 동시호가만의 정확한 변화로 부르지 않는다.0786 외국인 당일 매수 우세는 보이지만 시각별 확정 수량이 없어 막판 외국인 매수량을 만들지 않는다.",
   "contract_observations": [
     {
       "contract": "F202612",
@@ -991,614 +591,481 @@
     {
       "contract": "F202703",
       "code": "A0173000",
-      "close": 819.05,
-      "snapshot_price": 819.05,
-      "high": 833.9,
-      "low": 806.85,
-      "volume": 81158,
-      "oi": 137481,
-      "oi_change": 20055,
+      "close": 773.6,
+      "snapshot_price": 773.6,
+      "high": 789.1,
+      "low": 767.8,
+      "volume": 112563.0,
+      "oi": 141030.0,
+      "oi_change": 3549.0,
       "is_final": true,
-      "captured_at": "2026-12-10 LS 정규장15:45·현재 주력계약",
-      "status": "현재 주력3월물: 같은 날짜 LS 일봉·10분봉 OHLC/거래량/마감OI 일치. 다음 분기 신규 진입은D+1부터 별도 판정."
+      "captured_at": "2026-12-11 키움 정규장15:45·LS OI차이별도",
+      "status": "현재 주력3월물·전일 같은계약 비교;만기 후 첫 관측·주체별잔고 미확정"
     }
   ],
   "futures_structure": {
-    "monthly": "3월물11월은11/13이후 부분 범위 O/H/L/C=843.15/850.50/700.00/799.85.12월 진행 O811.00/H881.45/L780.15/C819.05. 11월 전체 완료 월봉으로 해석하지 않음. 더 큰 국면은 별도 보존12월물 자료와 구분해 참고. F202703의검증20일만 집계.11월 부분·12월 진행,월간 전환 확정 전.",
-    "weekly": "11/30~12/4 완료 주 O/H/L/C=762.40/881.45/760.90/805.90.이번 주 O822.55/H833.90/L780.15/C819.05,전주805.90 대비+13.15. 진행 주를확정하지 않음.12월물 만기와동시에 기존 주간 표본과구분. 12/11은금요일 집계 라벨,12/10까지만 관측.3월물은계속 거래.",
-    "daily": "O828.90/H833.90/L806.85/C819.05,전일대비+15.90(+1.98%)·시가대비-9.85. 816.90 방어 후821.90 회복·재지지 확인.이탈·재저항이면815.00→810.70→806.85. SMA5 808.22·SMA10 807.895·SMA20 782.91. 60/120일·ADX 부족,계약 교체 가격 연결 금지.",
-    "intraday": "09:15고가833.90→10:55저가806.85→15:45종가819.05. 마지막 연속매매 저가816.90와오후고가821.60~821.90를 기준으로 분기. LS 종료 시각 라벨42봉·당일 OHLC/거래량/OI 교차 확인.직전 야간820.35 아래.",
+    "monthly": "12월O811.00/H881.45/L767.80/C773.60.11월은11/13부터부분자료다. 월봉 전환 미확정·큰 출발700.00의 경계 보존. F202703 검증21일·60/120MA·충분한ADX 미확보.",
+    "weekly": "12/7~12/11 O822.55/H833.90/L767.80/C773.60.전주805.90 대비−32.30(−4.01%). 780.15 회복·재지지와788.65~789.10 회복부터확인. 같은3월물 완료주·12월 만기주로 일반 예측 통계와 분리.",
+    "daily": "O789.00/H789.10/L767.80/C773.60.전일대비−45.45·−5.55%,시가대비−15.40. 775.05~777.90 재저항이면767.80→760.90~760.00.780.15 회복·재지지면 약세 우선도 하향. MA5/10/20=801.76/810.29/780.81,RSI14=32.29(21봉 초기값 한계).",
+    "intraday": "08:45고가789.10→09:55반등788.65→15:15저가767.80→15:45종가773.60. 775.05~777.90→780.15 회복을 순서로확인. 키움 원본 라벨42봉·15:35미확보.막판20분 가격+1.80·OI−4를 강한숏커버/신규롱으로 확정하지않음.",
     "profile": "체결 매물대가 아닌 가격 구조",
-    "wave_limit": "직전12월물 하방 경로의811.40~812.95 재저항/806.35 이탈은 오늘 발동하지 않았다. 시가835.15가 기존 회복 관문821.85~822.45 위로 갭상승했고 종가827.25로 마쳤으므로 이전 하방 우선도를 낮춘다. 다만12/8에789.05를 침범해 폐기한12월물 일반 충격파④를 되살리지 않는다. 이후 거래할3월물은 실제 별도 앵커로 재판정한다:11/23저가700.00→11/24고가780.00→11/25저가711.00→12/4고가881.45→12/8저가780.15. 이 계약만 보면780.15가①끝780.00보다0.15 높아 비중첩 조건은 남지만,희박 거래·일부 과거 원천 오류와 하위5파 미확인 때문에⑤ 시작으로 확정하지 않는다. 700→780을A,711을B,881.45를C로 보는 반등 완료/복합조정 대안도 유지한다. 3월물780.00 실제 침범은 일반④ 후보 폐기,700.00 침범은 그 저점 시작 상승 가설 무효화다. 계약 교체 자체는 파동 가설 복원의 근거가 아니다."
+    "wave_limit": "직전 선호의816.90~817.85 방어·821.90 회복은 개장789.00부터 성립하지 않았다. 하방 대안의815.00→810.70→806.85는 갭으로 건너뛰었고797.50·786.85·780.15도 하향 통과했다. 갭으로 지난 구간을 모두 체결 가능한 진입·목표 적중으로 세지 않는다. 3월물700.00(11/23)→780.00(11/24)→711.00(11/25)→881.45(12/4) 뒤 오늘767.80으로①고점780.00을 침범했다. 일반 상승 충격파의④후보는 하드룰 위반으로 폐기한다. 선호는881.45에서ABC 반등 종료 뒤 재하락·복합 조정 후보이며, 큰 하락의①/A 차수는 미확정이다. 가격700.00은 더 큰 상승 출발 가설의 경계다."
   },
-  "index_confirmation": "현물·해외는보조 확인이다. KOSPI/KOSPI200 날짜 지정가격을대조했고 해외·NQ 동일 시간 반응의 당일 신선한 필수봉은 이 판에서 검증되지 않아 계산하지 않았다. 현재 가격에서 나온 이평·RSI를 독립 투표로 중복 가산하지 않는다. 3월물 5/10/20일선808.22/807.895/782.91 위지만 RSI14는짧은20봉 초기화 자료이며60·120일선과충분히 초기화된ADX14/일목구름은 부족하다.",
+  "index_confirmation": "코스피5139.76→5064.32로 시가 대비−75.44,전일5351.09 대비−286.77(−5.36%)다. KOSPI200현물776.22도 하락해 선물 하락을 확인한다. 현재 검증된 미국선물 동시각 원천은 없어NQ반응 배수를 산출하지 않는다.12/14 최종min3는 개장 전 마지막 미국장·야간장 완료와 원본 계산 재현 전 잠정/보류이며 야선 과반으로 대신하지 않는다. 이미 끝난 직전 야간795.10과 오늘정규장773.60 비교는 확정 관측이다. 같은3월물 이번주 야간 위마감1/5(20%)·아래4/5(80%),주간가격−32.30으로 약세 동행이나 미래80% 하락 확률은 아니다.",
   "index_context_file": null,
   "index_context_status": "EXCLUDED_STALE_OPTIONAL_CONTEXT",
   "charts": [
     {
-      "file": "futures_wave_monthly_20261210.png",
-      "title": "월봉:부분 자료·12월 진행",
-      "interpretation": "3월물11월은11/13이후 부분 범위 O/H/L/C=843.15/850.50/700.00/799.85.12월 진행 O811.00/H881.45/L780.15/C819.05.",
+      "file": "futures_wave_monthly_20261211.png",
+      "title": "월봉:11월 부분·12월 진행",
+      "interpretation": "12월O811.00/H881.45/L767.80/C773.60.11월은11/13부터부분자료다.",
       "kind": "price",
-      "source_note": "12/10 기준·원천 해시/상품 대조; 실제 보유원가 아님",
-      "sha256": "7eb6d7084bf4d3505474c02337eb6dca4a37d508b25dcb707c849d8bd420a919",
+      "source_note": "12/11 기준·원천 해시/상품 대조; 실제 보유원가 아님",
+      "sha256": "05f5e4be31c763e5e6dcefae21d4eb6e4dc4f39bdf76e5487b77d610d5b6fd44",
       "brief": {
-        "title": "월봉:부분 자료·12월 진행",
-        "result": "3월물11월은11/13이후 부분 범위 O/H/L/C=843.15/850.50/700.00/799.85.12월 진행 O811.00/H881.45/L780.15/C819.05.",
-        "check": "11월 전체 완료 월봉으로 해석하지 않음. 더 큰 국면은 별도 보존12월물 자료와 구분해 참고.",
-        "note": "F202703의검증20일만 집계.11월 부분·12월 진행,월간 전환 확정 전."
+        "title": "월봉:11월 부분·12월 진행",
+        "result": "12월O811.00/H881.45/L767.80/C773.60.11월은11/13부터부분자료다.",
+        "check": "월봉 전환 미확정·큰 출발700.00의 경계 보존.",
+        "note": "F202703 검증21일·60/120MA·충분한ADX 미확보."
       }
     },
     {
-      "file": "futures_wave_weekly_20261210.png",
-      "title": "주봉:전주 종가 위·주중 잠정",
-      "interpretation": "11/30~12/4 완료 주 O/H/L/C=762.40/881.45/760.90/805.90.이번 주 O822.55/H833.90/L780.15/C819.05,전주805.90 대비+13.15.",
+      "file": "futures_wave_weekly_20261211.png",
+      "title": "주봉:이번 주 하락 마감·만기주 분리",
+      "interpretation": "12/7~12/11 O822.55/H833.90/L767.80/C773.60.전주805.90 대비−32.30(−4.01%).",
       "kind": "price",
-      "source_note": "12/10 기준·원천 해시/상품 대조; 실제 보유원가 아님",
-      "sha256": "8a5877c261677071bbb659587f62cae096647e9f5d6434690c4a5b397c6c4dfc",
+      "source_note": "12/11 기준·원천 해시/상품 대조; 실제 보유원가 아님",
+      "sha256": "42c536d3dce71e525d9bd80914d9627b2f3a5470ca15895767722358689117ae",
       "brief": {
-        "title": "주봉:전주 종가 위·주중 잠정",
-        "result": "11/30~12/4 완료 주 O/H/L/C=762.40/881.45/760.90/805.90.이번 주 O822.55/H833.90/L780.15/C819.05,전주805.90 대비+13.15.",
-        "check": "진행 주를확정하지 않음.12월물 만기와동시에 기존 주간 표본과구분.",
-        "note": "12/11은금요일 집계 라벨,12/10까지만 관측.3월물은계속 거래."
+        "title": "주봉:이번 주 하락 마감·만기주 분리",
+        "result": "12/7~12/11 O822.55/H833.90/L767.80/C773.60.전주805.90 대비−32.30(−4.01%).",
+        "check": "780.15 회복·재지지와788.65~789.10 회복부터확인.",
+        "note": "같은3월물 완료주·12월 만기주로 일반 예측 통계와 분리."
       }
     },
     {
-      "file": "futures_wave_daily_20261210.png",
-      "title": "일봉:갭상승 후 양 종가·시가 대비 약화",
-      "interpretation": "직전12월물 하방 경로의811.40~812.95 재저항/806.35 이탈은 오늘 발동하지 않았다. 시가835.15가 기존 회복 관문821.85~822.45 위로 갭상승했고 종가827.25로 마쳤으므로 이전 하방 우선도를 낮춘다. 다만12/8에789.05를 침범해 폐기한12월물 일반 충격파④를 되살리지 않는다. 이후 거래할3월물은 실제 별도 앵커로 재판정한다:11/23저가700.00→11/24고가780.00→11/25저가711.00→12/4고가881.45→12/8저가780.15. 이 계약만 보면780.15가①끝780.00보다0.15 높아 비중첩 조건은 남지만,희박 거래·일부 과거 원천 오류와 하위5파 미확인 때문에⑤ 시작으로 확정하지 않는다. 700→780을A,711을B,881.45를C로 보는 반등 완료/복합조정 대안도 유지한다. 3월물780.00 실제 침범은 일반④ 후보 폐기,700.00 침범은 그 저점 시작 상승 가설 무효화다. 계약 교체 자체는 파동 가설 복원의 근거가 아니다.",
+      "file": "futures_wave_daily_20261211.png",
+      "title": "일봉:갭하락·지지 붕괴",
+      "interpretation": "직전 선호의816.90~817.85 방어·821.90 회복은 개장789.00부터 성립하지 않았다. 하방 대안의815.00→810.70→806.85는 갭으로 건너뛰었고797.50·786.85·780.15도 하향 통과했다. 갭으로 지난 구간을 모두 체결 가능한 진입·목표 적중으로 세지 않는다. 3월물700.00(11/23)→780.00(11/24)→711.00(11/25)→881.45(12/4) 뒤 오늘767.80으로①고점780.00을 침범했다. 일반 상승 충격파의④후보는 하드룰 위반으로 폐기한다. 선호는881.45에서ABC 반등 종료 뒤 재하락·복합 조정 후보이며, 큰 하락의①/A 차수는 미확정이다. 가격700.00은 더 큰 상승 출발 가설의 경계다.",
       "kind": "price",
-      "source_note": "12/10 기준·원천 해시/상품 대조; 실제 보유원가 아님",
-      "sha256": "7cc536288b48c10c17fc01ece5eb6efccba5f7ef1da9fef12a8089b9bada9b97",
+      "source_note": "12/11 기준·원천 해시/상품 대조; 실제 보유원가 아님",
+      "sha256": "a593ecd6c40953e7d358f8bc1ef036cd9c1b06d49444d89039890091fbd3cabd",
       "brief": {
-        "title": "일봉:갭상승 후 양 종가·시가 대비 약화",
-        "result": "O828.90/H833.90/L806.85/C819.05,전일대비+15.90(+1.98%)·시가대비-9.85.",
-        "check": "816.90 방어 후821.90 회복·재지지 확인.이탈·재저항이면815.00→810.70→806.85.",
-        "note": "SMA5 808.22·SMA10 807.895·SMA20 782.91. 60/120일·ADX 부족,계약 교체 가격 연결 금지."
+        "title": "일봉:갭하락·지지 붕괴",
+        "result": "O789.00/H789.10/L767.80/C773.60.전일대비−45.45·−5.55%,시가대비−15.40.",
+        "check": "775.05~777.90 재저항이면767.80→760.90~760.00.780.15 회복·재지지면 약세 우선도 하향.",
+        "note": "MA5/10/20=801.76/810.29/780.81,RSI14=32.29(21봉 초기값 한계)."
       }
     },
     {
-      "file": "futures_intraday_oi_20261210.png",
-      "title": "10분봉:오전 고점·저점 후 부분 반등",
-      "interpretation": "3월물은09:15표시10분봉에서833.90 고점,10:55봉에서806.85 저점 후반등해819.05로 마쳤다. 08:55→09:55 가격827.25→822.05·OI118,287→120,934,11:55→14:35 가격822.55→819.00·OI129,289→135,955다. 오후 가격 약화 중에도 OI가 늘었고15:35→15:45 가격819.00→819.05·OI+861로 최종 단일가 가격 충격은 작았다. 마감 외국인 거래 변화의 독립 시각별 원천이 없어 그861계약을 외국인 신규 롱으로 배정하지 않는다. 오늘은 만기일이므로 이월 유입과 신규 진입이 섞인다.",
+      "file": "futures_intraday_oi_20261211.png",
+      "title": "10분봉:반등 후 재하락·막판 소폭 반등",
+      "interpretation": "키움 원본 표시시각 기준08:45→09:55 가격784.20→786.10·OI+360,09:55→11:55 가격786.10→774.15·OI+2,216,11:55→14:35 가격774.15→772.30·OI+672다. 오전 반등 뒤 하락하면서 미결제가 늘어 하락 참여 확대 후보지만 주체는 배정할 수 없다.14:35→15:25 가격772.30→771.80·OI−921로 오후 후반 축소가 함께 있었다.15:25→15:45 가격771.80→773.60·OI−4는 미결제 변화가 작아 강한 신규 롱 증거가 아니다.15:35 원천 라벨이 없어 이20분을 동시호가만의 정확한 변화로 부르지 않는다.0786 외국인 당일 매수 우세는 보이지만 시각별 확정 수량이 없어 막판 외국인 매수량을 만들지 않는다.",
       "kind": "price",
-      "source_note": "12/10 기준·원천 해시/상품 대조; 실제 보유원가 아님",
-      "sha256": "827c933c7258f477394e8a67dd94470a9f142c6f4c70fcfeb7a00b837bdeeb87",
+      "source_note": "12/11 기준·원천 해시/상품 대조; 실제 보유원가 아님",
+      "sha256": "890c9fc714765284df0d975ede2038c0c3339a76e8ddfb67c179f6caa43087ab",
       "brief": {
-        "title": "10분봉:오전 고점·저점 후 부분 반등",
-        "result": "09:15고가833.90→10:55저가806.85→15:45종가819.05.",
-        "check": "마지막 연속매매 저가816.90와오후고가821.60~821.90를 기준으로 분기.",
-        "note": "LS 종료 시각 라벨42봉·당일 OHLC/거래량/OI 교차 확인.직전 야간820.35 아래."
+        "title": "10분봉:반등 후 재하락·막판 소폭 반등",
+        "result": "08:45고가789.10→09:55반등788.65→15:15저가767.80→15:45종가773.60.",
+        "check": "775.05~777.90→780.15 회복을 순서로확인.",
+        "note": "키움 원본 라벨42봉·15:35미확보.막판20분 가격+1.80·OI−4를 강한숏커버/신규롱으로 확정하지않음."
       }
     },
     {
-      "file": "futures_flow_windows_20261210.png",
-      "title": "전체 만기 수급 · 외국인 지수선물 매도와 투신 매수",
-      "interpretation": "전체 만기 지수선물 외국인-1,672·기관+1,621·금투-545·투신+2,019·연기금+145·개인-5계약이다. 기관 금투 제외는+2,166으로 어제 금투 중심 매수와 달리 오늘은 투신 매수가 받쳤다. 외국인3/5/20일-5,446/+2,611/+10,235계약,기관+5,358/-3,072/-9,442계약이다. 외국인 최근3일 매도와20일 누적 매수가 충돌한다. 주식선물 외국인은+105,522계약,3/5/20일+170,170/+245,564/-584,845로 지수선물과 분리한다. 이 전체 만기 순매매는3월물 보유량·평단·신규 숏 계약수나 동일 계좌 헤지를 뜻하지 않는다.",
+      "file": "futures_flow_windows_20261211.png",
+      "title": "전체만기 지수선물 순매매 | 1·3·5·20일·보유잔고 아님",
+      "interpretation": "외국인 선물+2,990계약(+5,738억원), 금융투자+3,455, 투신−4,662, 기관합계−1,581계약이다. 기관에서 금융투자를 제외하면−5,036으로 동반 매수 합의가 아니다. 외국인은 전날−1,672에서 순매수로 전환했지만3일+461·5일−850·20일+10,496계약으로 최근·누적 방향이 다르다. 금융투자는3일+5,474·5일+5,439, 투신은3일−4,202·5일−2,392로 분화됐다. 전체 만기 지수선물 집계이며 실제3월물 보유잔고가 아니다.",
       "kind": "flow",
-      "source_note": "12/10 기준·원천 해시/상품 대조; 실제 보유원가 아님",
-      "sha256": "e48a0e0078b9fafc12a8d72bf6746c6be7c8f06ea16cdee8d5c9f7a92c55d589"
+      "source_note": "12/11 기준·원천 해시/상품 대조; 실제 보유원가 아님",
+      "sha256": "2a3617bb7f220e2d4e09df7bc0dc68b290b41d713af9bac81c77bb85f2668b1b"
     },
     {
-      "file": "futures_weekly_weights_20261210.png",
-      "title": "완료 주 해석 배율 | 12/4까지 · 완료 주",
-      "interpretation": "3월물로 재구성한11/16~12/10의19개 가격·현선물 동행 관측과 완료3주를 사용했다. 최근20일 이상의 검증된3월물 가격이 부족하므로 예측 배율은1.000이며 과거57주min3 성적과 섞지 않는다. 주간 야선·변곡 통계는만기 주 보호 규칙으로 보류하지만 오늘의 같은3월물 직전 야간 비교는 가능하다. 직전 야간 종가820.35 대비 정규장819.05로1.30포인트 아래다. 오늘 저녁 야간장을 기다려야 하는 비교가 아니다. 마지막 미국장/다음 주 개장 전 야간과원본min3 순서가 재현되기 전12/14주 확정 신호를 만들지 않는다.",
+      "file": "futures_weekly_weights_20261211.png",
+      "title": "완료 주 해석 배율 | 12/11까지·만기주 포함",
+      "interpretation": "11/16~12/11 20관측·완료4주를 사용한 주체별 동행 해석이다. 이번 주는 만기 주로 일반 예측 표본과 분리한다. 외국인 현물의 코스피 시가→종가 일치3/5(60%),전체 만기 선물1/5(20%),기관 현물3/5(60%)·선물4/5(80%)다. 설명력은 가격·현물 매도 쪽에 더 부합하지만 인과 영향이나 익일 확률이 아니다. 제한된 동행 배율만 표시하고 모든 다음 거래일 예측 배율은1.0을 유지한다.",
       "kind": "flow",
-      "source_note": "12/10 기준·원천 해시/상품 대조; 실제 보유원가 아님",
-      "sha256": "1b1949ec4238b82d399acb6b5dcf6b06068d1acc6694ee4961cd56e4c3b03e28"
+      "source_note": "12/11 기준·원천 해시/상품 대조; 실제 보유원가 아님",
+      "sha256": "379fa855abd9f4591bd15e912d1be59ee8407a3174e52c1efe8301389e8a3d7a"
     },
     {
-      "file": "options_contract_review_20261210.png",
-      "title": "12월 만기 종료 옵션 기록 | 12/9 → 12/10",
-      "interpretation": "외국인은 콜+2,327계약이나 금액-22억원,풋-1,230계약·-327억원이다. 기관은콜-19,270·풋-12,200계약이다. 순수량/순금액으로 평균 프리미엄·행사가를 역산하거나 선물과 합성 순노출을 만들지 않는다. 날짜 지정18개12월 만기 옵션805~845의콜풋 일별 기록은 만기 종료 자료로만 보존한다. 대부분 가격이0.01로 수렴한 것을 현재 상승·하락 보험 잔고나 실제 감마로 읽지 않는다. 신규 옵션 만기의 IV·델타·잔고는 미확보이며 보험 유지·청산을 확정할 수 없다.",
+      "file": "options_contract_review_20261211.png",
+      "title": "현재 옵션 원천의 사용 범위 | 12/11",
+      "interpretation": "외국인 콜+967계약·순매매금액−20억원, 풋+1,283계약·+100억원이다. 선물 순매수와 풋 순매수의 조합은 하방 방어와 양립하나 같은 계좌의 보험·기존 잔고 유지를 입증하지 않는다. 금융투자는 콜+1,804·풋−387, 투신은 콜−466·풋−37로 다르다. 순금액÷순계약으로 체결 프리미엄·행사가·델타 노출을 역산하지 않는다.0794 누적 표시기간은12/11~12/11 하루이고 실제 잔존 포지션이 아니다. 원래 수집한3월 옵션 체인은 OI 사용률2.05%·체결시각 미확정으로 제외했다. 선물3월물과 차기 월간 옵션1월물·위클리를 혼합하지 않으며, 만기별 완전한 종가/IV/델타/감마·보험 잔량은 확인하지 못했다.",
       "kind": "options",
-      "source_note": "12/10 기준·원천 해시/상품 대조; 실제 보유원가 아님",
-      "sha256": "b0a7cfba4d62791e7af466b13c1cf29a903d4c94eda4a01af83b78707c14fa33"
+      "source_note": "12/11 기준·원천 해시/상품 대조; 실제 보유원가 아님",
+      "sha256": "a800c1b031fe93939857f59e4cf650b10e2dc54068d2512dd96f6a1dfa32857b"
     },
     {
-      "file": "hts_0790_daily_20261210.png",
+      "file": "hts_0790_daily_20261211.png",
       "title": "0790 당일 합성손익 원본",
-      "interpretation": "0790 일자/누적의 추정 손익 곡선과0794 순매매 화면을 대조했다. 0794 누적 표시 구간은12/10 하루로실제 잔고·누적 보험·실제 평균단가가 아니다. 매수금액·매수계약수의 순값으로 단가를 역산하지 않는다.",
+      "interpretation": "0790의766.22~786.22 표시구간에서 외국인·금융투자 추정손익선은 우상향,투신은 우하향이다. 이는 선택기간 모델의 가격 민감도일 뿐 실제 잔고·평단이 아니다.0794 누적도12/11 하루다. 원래 장부의 과거 누적 추정치와 고정옵션델타0.5 결과는 현재3월물 실보유로 쓰지 않는다.",
       "kind": "source",
-      "source_note": "12/10 기준·원천 해시/상품 대조; 실제 보유원가 아님",
-      "sha256": "da88a130acce9ae4e7077dd0e8854f4971e33f9ac4a2b126c0f2bb03b438635a"
+      "source_note": "12/11 기준·원천 해시/상품 대조; 실제 보유원가 아님",
+      "sha256": "703f6b707d1654129139db62ba3e985d728b38e1c4677a870487db3202a20f3b"
     },
     {
-      "file": "hts_0790_cumulative_20261210.png",
+      "file": "hts_0790_cumulative_20261211.png",
       "title": "0790 누적 합성손익 원본",
-      "interpretation": "0790 일자/누적의 추정 손익 곡선과0794 순매매 화면을 대조했다. 0794 누적 표시 구간은12/10 하루로실제 잔고·누적 보험·실제 평균단가가 아니다. 매수금액·매수계약수의 순값으로 단가를 역산하지 않는다.",
+      "interpretation": "0790의766.22~786.22 표시구간에서 외국인·금융투자 추정손익선은 우상향,투신은 우하향이다. 이는 선택기간 모델의 가격 민감도일 뿐 실제 잔고·평단이 아니다.0794 누적도12/11 하루다. 원래 장부의 과거 누적 추정치와 고정옵션델타0.5 결과는 현재3월물 실보유로 쓰지 않는다.",
       "kind": "source",
-      "source_note": "12/10 기준·원천 해시/상품 대조; 실제 보유원가 아님",
-      "sha256": "27a2f94007b8029383af0bff8edbceb2e2e12c2c49c300f75af0a7056fd2ffb8"
+      "source_note": "12/11 기준·원천 해시/상품 대조; 실제 보유원가 아님",
+      "sha256": "4dbd933c6636e4b5baf7bde9c44d75c3da92c1265a3712ece436ac49c753ff84"
     },
     {
-      "file": "hts_0794_daily_20261210.png",
+      "file": "hts_0794_daily_20261211.png",
       "title": "0794 당일 금액 추정 순매매 원본",
-      "interpretation": "0790 일자/누적의 추정 손익 곡선과0794 순매매 화면을 대조했다. 0794 누적 표시 구간은12/10 하루로실제 잔고·누적 보험·실제 평균단가가 아니다. 매수금액·매수계약수의 순값으로 단가를 역산하지 않는다.",
+      "interpretation": "0790의766.22~786.22 표시구간에서 외국인·금융투자 추정손익선은 우상향,투신은 우하향이다. 이는 선택기간 모델의 가격 민감도일 뿐 실제 잔고·평단이 아니다.0794 누적도12/11 하루다. 원래 장부의 과거 누적 추정치와 고정옵션델타0.5 결과는 현재3월물 실보유로 쓰지 않는다.",
       "kind": "source",
-      "source_note": "12/10 기준·원천 해시/상품 대조; 실제 보유원가 아님",
-      "sha256": "e25439c3d4eb75b4010d6f1c591a7f516731f86428cebc78dde0afd0496dcb00"
+      "source_note": "12/11 기준·원천 해시/상품 대조; 실제 보유원가 아님",
+      "sha256": "5bb5d40b6529710f20b9e75f811ede926464420727db826ff0a8a64e2ee4d22d"
     },
     {
-      "file": "hts_0794_cumulative_20261210.png",
-      "title": "0794 누적 금액 원본 · 표시기간12/10 하루",
-      "interpretation": "0790 일자/누적의 추정 손익 곡선과0794 순매매 화면을 대조했다. 0794 누적 표시 구간은12/10 하루로실제 잔고·누적 보험·실제 평균단가가 아니다. 매수금액·매수계약수의 순값으로 단가를 역산하지 않는다.",
+      "file": "hts_0794_cumulative_20261211.png",
+      "title": "0794 누적 금액 원본 · 표시기간12/11 하루",
+      "interpretation": "0790의766.22~786.22 표시구간에서 외국인·금융투자 추정손익선은 우상향,투신은 우하향이다. 이는 선택기간 모델의 가격 민감도일 뿐 실제 잔고·평단이 아니다.0794 누적도12/11 하루다. 원래 장부의 과거 누적 추정치와 고정옵션델타0.5 결과는 현재3월물 실보유로 쓰지 않는다.",
       "kind": "source",
-      "source_note": "12/10 기준·원천 해시/상품 대조; 실제 보유원가 아님",
-      "sha256": "bf43e4f2c390290f3f8981ef948cc06ee30d794ba8f186cc210722e0c44e7a65"
+      "source_note": "12/11 기준·원천 해시/상품 대조; 실제 보유원가 아님",
+      "sha256": "f2435aac3ef8597a7eb29a9327f9a942038d8ac4301fde4ff67b6103c9694d15"
     },
     {
-      "file": "hts_volatility_20261210.png",
+      "file": "hts_volatility_20261211.png",
       "title": "0471 대표 변동성 원본",
       "interpretation": "대표 IV와 행사가별 IV를 구분. 콜·풋 대표 IV는 API 날짜별 자료와 대조.",
       "kind": "source",
-      "source_note": "12/10 기준·원천 해시/상품 대조; 실제 보유원가 아님",
-      "sha256": "24bded20219b929b8f97c295255603891ea75823a6855d8cfeca58cb7ce618ad"
+      "source_note": "12/11 기준·원천 해시/상품 대조; 실제 보유원가 아님",
+      "sha256": "b1e74068dbe6071d9e61b9c05768014da0c7cc4b6e6040e3d42a1f64c37b8237"
     }
   ],
   "limitations": [
-    "3월물 검증 일봉은11/13~12/10의20개.과거무거래/오류를보존·제외했고11월 월봉도부분범위다.60/120일선·충분한ADX/일목은 미계산.",
-    "전체 만기 순매매·0790/0794 추정곡선은계좌별 보유잔고·평단·실제손익이 아니다.",
-    "12월물 마감OI 공란을유지했다.15:20원본관측51,225와만기후일별OI0을현재잔존/시장전체청산으로 해석하지 않는다.",
-    "0790의813.90~833.90는추정그래프입력범위이며3월물 실제보유원가가아니다.",
-    "LS CVD는카운터역행35건으로제외했다.12월물 gamma층도EXPIRED_CONTRACT로제외,March CVD/현재옵션Greeks 미확보.",
-    "LS t1617/t1664 현물 차이와이전스냅샷정정을혼합하지않고 원천별로보존했다.",
-    "같은3월물 직전 야간은완료됐으며820.35→819.05 비교가가능하다.만기주통계보류와구분한다.",
-    "현재D+1미도래,과거9월 만기당일/다음날 일부OI 미확인.확인안된값은0이아닌공란.외국인스프레드1.8만/−8천은사용자제공보고서인용이며독립재현전참고값.",
-    "확정 해외/NQ시간봉·다음주원본min3가이번판에부족하다.수치/확률을만들지않으며매매신호·비중은변경하지않는다."
+    "LS CVD는 날짜앵커0·정규장마감 미검증·46공백으로 제외.과거12월 CVD대체금지.",
+    "키움과LS OI544계약·일봉분봉거래량1,563계약 차이.원본15:35라벨공백,정밀VWAP·막판주체별수량미산출.",
+    "일봉검증21개·11월부분월봉·60/120MA·충분한ADX 부족.초기값에 민감한RSI·MACD 제한.",
+    "0790/0794는추정손익·기간순매매이고실제보유아님.장부누적평단·고정델타0.5합성은현재실잔고로사용하지않음.",
+    "만기별현재옵션 종가/IV/델타·잔존보험·딜러감마·최대고통 미검증.2.05%체인연구제외.",
+    "수급은전체만기와K200구성종목을분리.기관세부중복합산금지·서로다른만기포지션합산금지.",
+    "완료주동행·해석배율은인과/선행확률아님.만기주분리·12/14min3마지막미국장/야간장및원본재현전보류."
   ],
   "data_validation": {
-    "trade_date": "20261210",
+    "trade_date": "20261211",
     "status": "CORE_VERIFIED_WITH_DISCLOSED_LIMITS",
     "ready_for_editorial_review": true,
     "capture_count": 12,
     "all_54_display_nets_visually_checked": true,
     "source_hashes": [
       {
-        "file": "20261210/krx_calendar_20261210_170132832.json",
+        "file": "20261211_160307_426428/analysis.json",
+        "sha256": "03ba5a45b89a38bdada9ba63d957bc0fe95d86bc410e8c57a974faa8c02cd394"
+      },
+      {
+        "file": "160301_708301/analysis.json",
+        "sha256": "5c2fd2245fe3bf2fdd14e519c015d9174f2ae1368f42aa6d261ec753adc9a672"
+      },
+      {
+        "file": "20261211/collection_completion_observation.json",
+        "sha256": "3603bd97c0cc6c1d87361469df5e9fe5ad112f8a6a5ab16b525dc257eb9972dc"
+      },
+      {
+        "file": "20261211/completed_bootstrap.log",
+        "sha256": "799e83efed209f4112c6cdf10dd567bd714200495c3374eaa116a24a97fd8ee6"
+      },
+      {
+        "file": "20261211/completed_on_demand.log",
+        "sha256": "c9f0bbe939983be2aa07250212f9d52f2906e969b0142a006d10beb2e7ebdc8a"
+      },
+      {
+        "file": "20261211/krx_calendar_20261211_170015060.json",
         "sha256": "89ccce131de8d0c4baa6a30d62b7d2e8e3bdc872c71a21d7d81d4b667330d384"
       },
       {
-        "file": "20261210/0471_KOSPI200_일별_60일_20261210.png",
-        "sha256": "24bded20219b929b8f97c295255603891ea75823a6855d8cfeca58cb7ce618ad"
+        "file": "20261211/0471_KOSPI200_일별_60일_20261211.png",
+        "sha256": "b1e74068dbe6071d9e61b9c05768014da0c7cc4b6e6040e3d42a1f64c37b8237"
       },
       {
-        "file": "20261210/0786_close_snapshot_20261210.png",
-        "sha256": "b02e963527a859fb26ea2ecd6383943c25769f338dc49a5eb7293e3f04c94b68"
+        "file": "20261211/0786_close_snapshot_20261211.png",
+        "sha256": "593c3288223bcf08cc0e4864ff04eabd7886e2fbc63c7ef6174704d3f7f3cc8a"
       },
       {
-        "file": "20261210/0787_선물_금액_20261210.png",
-        "sha256": "b9c35bdac6c12065362328d29f466d192050cadb9f2d535ee7a79692c3cb6968"
+        "file": "20261211/0787_선물_금액_20261211.png",
+        "sha256": "7dac1b0606acb39bc8fe0e886e40bc52b203ed21f2c3887ee4db4284a14c2c26"
       },
       {
-        "file": "20261210/0787_선물_수량_20261210.png",
-        "sha256": "046a0583fcf391df8034cdd00a86f0f1ae65a5036f1af2bbd2b6cd1d776bf5fb"
+        "file": "20261211/0787_선물_수량_20261211.png",
+        "sha256": "808ac72dfce0d64e72f6588b54c4b3218ee187798f4d751cd3561dc0f0b2fef0"
       },
       {
-        "file": "20261210/0787_콜옵션_금액_20261210.png",
-        "sha256": "82086ef75b98d7e768f9cd134d66195641625629f8d69de67b0b3db8cb13f158"
+        "file": "20261211/0787_콜옵션_금액_20261211.png",
+        "sha256": "c28394085419e6ffa2baef1bfac25bcb4187e8e2bc71d6ee5c40476113b491d7"
       },
       {
-        "file": "20261210/0787_콜옵션_수량_20261210.png",
-        "sha256": "94295a1720748eabd8b6f68ce91073c32d609fbb3876c99083990f92adffaf12"
+        "file": "20261211/0787_콜옵션_수량_20261211.png",
+        "sha256": "195d90afc1c04b645cce517112d40b5c9147810c374bfc29e49d3474b939b4bd"
       },
       {
-        "file": "20261210/0787_풋옵션_금액_20261210.png",
-        "sha256": "08b9b283832956ec6dac1ad08d5cf22f016fa784a62e8a0cae94bdf6fcf664f4"
+        "file": "20261211/0787_풋옵션_금액_20261211.png",
+        "sha256": "5cc79fc57587f4ac13d3fd246d5e7f476d7243c4cc2bb17ac483bfbf76b17091"
       },
       {
-        "file": "20261210/0787_풋옵션_수량_20261210.png",
-        "sha256": "e7a3019f9579151d2d0b15c3dafbe6d33c51d30285fcd54bf33d3224ab420099"
+        "file": "20261211/0787_풋옵션_수량_20261211.png",
+        "sha256": "fe6e44871c8dc5a9403e6418dc149b6acea0360c7477bcc2d8a6a71ce44f3160"
       },
       {
-        "file": "20261210/0790_누적_20261210.png",
-        "sha256": "27a2f94007b8029383af0bff8edbceb2e2e12c2c49c300f75af0a7056fd2ffb8"
+        "file": "20261211/0790_누적_20261211.png",
+        "sha256": "4dbd933c6636e4b5baf7bde9c44d75c3da92c1265a3712ece436ac49c753ff84"
       },
       {
-        "file": "20261210/0790_일자_20261210.png",
-        "sha256": "da88a130acce9ae4e7077dd0e8854f4971e33f9ac4a2b126c0f2bb03b438635a"
+        "file": "20261211/0790_일자_20261211.png",
+        "sha256": "703f6b707d1654129139db62ba3e985d728b38e1c4677a870487db3202a20f3b"
       },
       {
-        "file": "20261210/0794_누적_20261210.png",
-        "sha256": "bf43e4f2c390290f3f8981ef948cc06ee30d794ba8f186cc210722e0c44e7a65"
+        "file": "20261211/0794_누적_20261211.png",
+        "sha256": "f2435aac3ef8597a7eb29a9327f9a942038d8ac4301fde4ff67b6103c9694d15"
       },
       {
-        "file": "20261210/0794_일자_20261210.png",
-        "sha256": "e25439c3d4eb75b4010d6f1c591a7f516731f86428cebc78dde0afd0496dcb00"
+        "file": "20261211/0794_일자_20261211.png",
+        "sha256": "5bb5d40b6529710f20b9e75f811ede926464420727db826ff0a8a64e2ee4d22d"
       },
       {
-        "file": "20261210/eod_0787_parsed_20261210.csv",
-        "sha256": "f7a2edd53b64a805cdbbf15b6a132160da149dd34cafeb7fe271081419a3f5ee"
+        "file": "20261211/eod_0787_parsed_20261211.csv",
+        "sha256": "5df1fb794fe86bb97e586e10cf6c77ab47593ef471529e97d14a02689a821e92"
       },
       {
-        "file": "20261210/eod_manifest_20261210.json",
-        "sha256": "c3368651a377017a21cdb16cd7bb88d7a315b371ea744f7fdf3e0f6085ec5df6"
+        "file": "20261211/eod_manifest_20261211.json",
+        "sha256": "dcb53ce9e65c61639079e0a0988cd5027816cf3c7eebc378a683d1ebbf1cbbc9"
       },
       {
-        "file": "20261210/eod_ocr_bridge_20261210.json",
-        "sha256": "7623ee730ebe4f6506f2c0cf33a4a2e1ff3b92f300c1715fb9f590e8bc016973"
+        "file": "20261211/eod_ocr_bridge_20261211.json",
+        "sha256": "e3746226929236d20cc42c592a978de5bbccd3b71d9f3c7606820455ab5db04a"
       },
       {
-        "file": "20261210/api_run_latest.json",
-        "sha256": "284864e6ba1503b9cf9bf993774dc0f356e68630ad95bc6e8c69cbc31277a345"
+        "file": "20261211/eod_validation_20261211.txt",
+        "sha256": "6787f56fde3cb326cca29f3b3df4268971e754f423f3ed0367889bbb4a7a645a"
       },
       {
-        "file": "160216_549962/daily.json",
-        "sha256": "e49f741515e94e45444e094a5eabb1422b297ee903c53ae4654813b8fd3a9e12"
+        "file": "20261211/api_run_latest.json",
+        "sha256": "7a0f62ec4e3b9bc60d49953720f13e5bf6644089feeba1ab725d5bb437c1e3af"
       },
       {
-        "file": "160216_549962/minute.json",
-        "sha256": "f00e4f6f064f05b9dc41de51080e84d2904356c3d9d5aa15dc8bdcf24301802f"
+        "file": "160238_611484/daily.json",
+        "sha256": "f895ce2c6427a7d38e2922192220bfa3f9b26f0aeed9ac58b556d640680662b9"
       },
       {
-        "file": "160216_549962/oi.json",
-        "sha256": "fad61332c3e82d89c311ab1455621889934fddc8aa0050e548c7da5017dc228e"
+        "file": "160238_611484/minute.json",
+        "sha256": "b7a45f6ba02d09767c54a26061f6b83d0ba843d77edd85c50702a29ec3c5f8c3"
       },
       {
-        "file": "160216_549962/volatility.json",
-        "sha256": "6d71aefa12c140f687c392b24149d432ea9c29ed08531f4dd39616942d56fc83"
+        "file": "160238_611484/oi.json",
+        "sha256": "d5b9645bc5c84eaa1986b9df8dbbc04d299a5c006ebc633a011822d967f1d58f"
       },
       {
-        "file": "futures_review_20261210/bootstrap_snapshot.log",
-        "sha256": "9cddc77e2ff24965e3257d32f23abbc892cbea810001843c2d13e24aba7f8d1c"
+        "file": "160238_611484/volatility.json",
+        "sha256": "622ee21092b8d5024f19e3c4e769025f1f2dde089cdbe195337a4a8be5b02267"
       },
       {
-        "file": "futures_review_20261210/execution_state_snapshot.json",
-        "sha256": "2f5daa33957d9127c7859d77301d3c921b5d387fab24563de94ed4241c480914"
+        "file": "20261211/ls_cvd_status_20261211.json",
+        "sha256": "027dbb1936bdaf0fee0aa17934fa971908d57bde9dd0d519c5eabaca9a07cc9d"
       },
       {
-        "file": "historical_raw/A016C000_daily.json",
-        "sha256": "a60da9cf64e22c4568d81ef6af1a38a5e763c27e20caa85bd643b2bd4b374085"
+        "file": "20261211/pipeline_bootstrap_20261211.log",
+        "sha256": "0e0002efcec0eaca18d8c6103b5cd7fb1c5b8a3d5886a6500b12c5bb72b80c89"
       },
       {
-        "file": "historical_raw/A0173000_daily.json",
-        "sha256": "0fbdb7a28f86efe8c5191e6d096a268f086de45761b950e2accfc2bc9a4a744f"
+        "file": "20261211/pipeline_gamma_research_20261211.log",
+        "sha256": "880db554856faffb34fe83c6571c74e1dbc2fa23c2b0eef6749ee533e02d63d4"
       },
       {
-        "file": "historical_raw/B016C805_daily.json",
-        "sha256": "6d34784f3d8fcccb993bedb9123228d4446cc6a96a21983ce03430db5877765f"
+        "file": "20261211/pipeline_ls_cvd_20261211.log",
+        "sha256": "8053b694c4c9d0fd660de069b5c7fc94688490e4d8f75e0056c4a7453302df36"
       },
       {
-        "file": "historical_raw/B016C810_daily.json",
-        "sha256": "dc0d2a1a6ebee8204a7d2b37e2d1e4724e5009ac0f48dd08391463f0a96a22f1"
+        "file": "20261211/pipeline_stage1_api_20261211.log",
+        "sha256": "a9c036a5494079bf8ab7e3251e19ea7e83b9472d7bb2e8ca04b75ab69d718ee4"
       },
       {
-        "file": "historical_raw/B016C815_daily.json",
-        "sha256": "63aedcbf5cb16c8fdaef81e53b3952ad80ec68bf84437b2bfa0ac6d92c2bf4fa"
+        "file": "20261211/pipeline_stage1_collection_20261211.log",
+        "sha256": "3103e2b6e948ec59a78e40e3805724ea7b2f361b9934c2ee7354a0efcb0590db"
       },
       {
-        "file": "historical_raw/B016C820_daily.json",
-        "sha256": "559b1ebc55a43d29176f890a3d7f9431c8cd51c8f37397d246d4a9ffd769658e"
+        "file": "20261211/pipeline_stage2_ocr_20261211.log",
+        "sha256": "89fcad2515bbc2105699813a2f55e125b6f2fe4edaf550666c919fbe4094379c"
       },
       {
-        "file": "historical_raw/B016C825_daily.json",
-        "sha256": "91174948c64be71b2b4f5d034626aeb6753256365a37b763da499af36fd19069"
+        "file": "20261211/pipeline_stage3_ledger_20261211.log",
+        "sha256": "8f3de95f321fae0f8f156e9fb3e8c9672a19d6c2b8b2240f85dbb163341a2f34"
       },
       {
-        "file": "historical_raw/B016C830_daily.json",
-        "sha256": "e739ae9f8f0d434b286a18ca9147f2f8bf33be702c4f2b9dc8ae3d394080e866"
+        "file": "20261211/pipeline_stage4_tracker_20261211.log",
+        "sha256": "5a88bc7bdb19c3f39db4b0da58bad818d98f2c7d92a7276dfdd95d9e90e0fb80"
       },
       {
-        "file": "historical_raw/B016C835_daily.json",
-        "sha256": "fecadddbe7165869ec98f1f8fc75426dd101fec6d8964d726ed059289cf98330"
+        "file": "20261211/pipeline_stage5_visuals_20261211.log",
+        "sha256": "14ae2bd59f2b5b1c6ca84ff58e157d278b961a17ac922ebd3da82fec806084ee"
       },
       {
-        "file": "historical_raw/B016C840_daily.json",
-        "sha256": "985429c01096d660bddf58289be20da7bbe0220aad0384faf70ba6f93f6abb72"
+        "file": "20261211/pipeline_stage7_ai_source_20261211.log",
+        "sha256": "21050fa8c2aa5292150cb75a1f6836ac9f3373e83c85ea22ee99c26b8d645ee5"
       },
       {
-        "file": "historical_raw/B016C845_daily.json",
-        "sha256": "252894f36990433b2a1a88b8cece2aa4e7329761ddb8a299b977ef3f2389e1af"
-      },
-      {
-        "file": "historical_raw/C016C805_daily.json",
-        "sha256": "70ac42482927fde57e1b6805390d11b145298b8b7b4ac196eed0df212aabf25c"
-      },
-      {
-        "file": "historical_raw/C016C810_daily.json",
-        "sha256": "f51e21bac97b4e17460a171da150b0489c577476e8568b76a7ba84cc8a0646bb"
-      },
-      {
-        "file": "historical_raw/C016C815_daily.json",
-        "sha256": "157583f140d81a372023860d63e66deeb18766bff78e36cef32d982c8bee4f7b"
-      },
-      {
-        "file": "historical_raw/C016C820_daily.json",
-        "sha256": "57aa58352e20c478251bd19f03b31868a012942e393bc5ffdca1c058a5b0f372"
-      },
-      {
-        "file": "historical_raw/C016C825_daily.json",
-        "sha256": "d37a45a929b676861557ae185e38260d8acfd79b0566827a6a58bfbbbf3939a8"
-      },
-      {
-        "file": "historical_raw/C016C830_daily.json",
-        "sha256": "3de85f94d58dd6ac674832f7a561ea9370c218cd2bea87ac21681577d8c79d9a"
-      },
-      {
-        "file": "historical_raw/C016C835_daily.json",
-        "sha256": "7a043f5f091e352e6513d44f0693e3017d0b4ed0533abbcdf442ac5b70382f42"
-      },
-      {
-        "file": "historical_raw/C016C840_daily.json",
-        "sha256": "661746b5722afe227f6c88a619730ffbaa03f3e65b2da718037ed2e19660826c"
-      },
-      {
-        "file": "historical_raw/C016C845_daily.json",
-        "sha256": "491f7b1612d87aa5d63c7779a9feeec8fec86ef0506cd418e032f6f2a98e3d29"
-      },
-      {
-        "file": "historical_raw/call_detail.json",
-        "sha256": "c25f8abe53b432b63540521c39e62e0afa0db2b3560bba77693eb5fe9eb941c0"
-      },
-      {
-        "file": "historical_raw/call_t1617_1.json",
-        "sha256": "f069c8a7fd3dc9dd174a458786822b5e7679bce08e92fb0e9796dd99945850dd"
-      },
-      {
-        "file": "historical_raw/call_t1617_2.json",
-        "sha256": "2493e70372790a9773f2dee0a67f707c1c7e3bf430bdc4bec62938221ae8c782"
-      },
-      {
-        "file": "historical_raw/call_t1617_3.json",
-        "sha256": "aded0f648429c449aeb813a5237e734c25d2e52987fb04c1ca61d15d0d6847a8"
-      },
-      {
-        "file": "historical_raw/cash_detail.json",
-        "sha256": "82bdf426ccfb48d633ced4073467f2727faaf965a8401b980359ac1a42775304"
-      },
-      {
-        "file": "historical_raw/cash_t1617_1.json",
-        "sha256": "a28e82608a2ceb9a0a6524d6903f073c30e03bb587bb0215cd19a5d01cf0730e"
-      },
-      {
-        "file": "historical_raw/cash_t1617_2.json",
-        "sha256": "ebca4201aee0c135bc1e8e58ce0e05e4bf6ab063c6ede15cb6420e892402ff73"
-      },
-      {
-        "file": "historical_raw/cash_t1617_3.json",
-        "sha256": "2e9882c1d0150d44104a850e7c6ec30f9fb31009c323b07c063332cfb55d09c3"
-      },
-      {
-        "file": "historical_raw/futures_detail.json",
-        "sha256": "1b43b64e749405ee93a98d0b9fa228a85a395691fd867589e6cb488125ed1ffd"
-      },
-      {
-        "file": "historical_raw/futures_t1617_1.json",
-        "sha256": "e1a896a154b6d8e151246039351194089b8fbe483392ad6370d3a6785bebfc88"
-      },
-      {
-        "file": "historical_raw/futures_t1617_2.json",
-        "sha256": "f12bca7bc0cae328b803ef09b434da9e9157541bbbbac6e2e2d8836a9327dbfe"
-      },
-      {
-        "file": "historical_raw/futures_t1617_3.json",
-        "sha256": "12e823554a5b63bd612737a7e5195eaecc4d53f41dec9152d9b2282ad7f8f363"
-      },
-      {
-        "file": "historical_raw/kospi200_daily.json",
-        "sha256": "2c58aa2883a60ccb9c56017d8b19822951ee4e3e27b632b38a5a5e047d1bf33d"
-      },
-      {
-        "file": "historical_raw/kospi200_kiwoom_daily.json",
-        "sha256": "e5b12f9e7d0c23b8e786642f3794ad67698bf4d64a729ea58bcdbb47f4efa6f6"
-      },
-      {
-        "file": "historical_raw/kospi_daily.json",
-        "sha256": "03920f0a84886a2a034aefc65c6cb2b5d5d5999e9aea683e7a5d2cbe1b3d015b"
-      },
-      {
-        "file": "historical_raw/kospi_kiwoom_daily.json",
-        "sha256": "97f94bab6b4f304c011fe0e41ab954ec146f964c87448fa12a4e8541b8e1305c"
-      },
-      {
-        "file": "historical_raw/manifest.json",
-        "sha256": "98b14a5d369702570de493b2965a08207e7b7d7d1dc89167b14238d745d2ff6f"
-      },
-      {
-        "file": "historical_raw/option_code_registry.json",
-        "sha256": "543a88a6bb88d5a5147cc0410d6fb3bff1c2b4bbfca134479f6e9122d3ef6c89"
-      },
-      {
-        "file": "historical_raw/program_daily.json",
-        "sha256": "09cab418b98a60a28c4c79d0dc03ff7b84b1d503bb2eb96597e1d4ab1c4679cb"
-      },
-      {
-        "file": "historical_raw/put_detail.json",
-        "sha256": "052b8e550110a2f5409882f4d956640ae0b704e54fde800d54cbd98b5b436c7e"
-      },
-      {
-        "file": "historical_raw/put_t1617_1.json",
-        "sha256": "7c30b7a604b6cdf588c4097d660a9566c93fdda9162343312ce7c46d92e9edf3"
-      },
-      {
-        "file": "historical_raw/put_t1617_2.json",
-        "sha256": "6a0a1072209ad76eb2fece5e77179b1d403b1d4f4550eb7308764b88d6b979a3"
-      },
-      {
-        "file": "historical_raw/put_t1617_3.json",
-        "sha256": "dfa311df6bcb43a1051ab7cc4d02e5814a8887af790ef104f8c6fa83d409a805"
-      },
-      {
-        "file": "historical_raw/stock_futures_t1617_1.json",
-        "sha256": "b213be0daf1eddaebf78d166665a4d66e929ca7dc017a9523f8e4ac2262078be"
-      },
-      {
-        "file": "historical_raw/stock_futures_t1617_2.json",
-        "sha256": "96553aa23149b60421ea61234024aad73b7627ca1775d9d70ac882c91a4a02a1"
-      },
-      {
-        "file": "historical_raw/stock_futures_t1617_3.json",
-        "sha256": "925e5721c5f932fb14bd12be639c90f685dc81fb3e466381e018e76e67debf3a"
-      },
-      {
-        "file": "futures_review_20261210/visual_review.json",
-        "sha256": "75ef3bc7ab9618c7360f8e778f0de9bd2e11132bf90c01e85b0a6da74179ced9"
-      },
-      {
-        "file": "march_raw/0001_t9943.json",
-        "sha256": "170d4ff2d5de47c2b9b00db739905e4f4547413c591c2e80616129f650b1a674"
-      },
-      {
-        "file": "march_raw/0002_t8466.json",
-        "sha256": "1c2b51f1b2ebba01e7e358c8771b5af46b76104a98d37cfd7fd5192bbc094659"
-      },
-      {
-        "file": "march_raw/0003_t2214.json",
-        "sha256": "5bde1faed050d3fe9d844c155aba23acd38cdf2ec1eab6f5e6e08bc7223a118b"
-      },
-      {
-        "file": "march_raw/0004_t8465.json",
-        "sha256": "979303cf577c13b56bf18dec2aeb1c05ab588d5a83091e3099030d344634a450"
-      },
-      {
-        "file": "march_raw/0005_t8465.json",
-        "sha256": "81a6be0742e67e6208f3a1de7e03746e8ff19ee7d4fe3c43eb0d2bda4771ed3c"
-      },
-      {
-        "file": "march_normalized/daily.json",
-        "sha256": "bd482ca12d09034a2eab99ffc888fd78d73e245896ad48d91034cb9757d87134"
-      },
-      {
-        "file": "march_normalized/minute.json",
-        "sha256": "470cc2be950c3325b8a9a52059a2b3f7254e819c6b8f24f8eefcf1f4c0ea299e"
-      },
-      {
-        "file": "march_normalized/oi.json",
-        "sha256": "21be2f57364d079dc65a1feeead34bae0be10c3f961241a2eddf5fcaa73d187d"
-      },
-      {
-        "file": "march_normalized/bundle.json",
-        "sha256": "012fd2e0acb7d26add246e4dd450b874496d346f3881cd5c1bcb22785969772a"
-      },
-      {
-        "file": "futures_review_20261210/comparison_dec.json",
-        "sha256": "4ca08daf5c757671a1d2c698fe5dd0973abeb103185360f52a62feb3b6fbe049"
-      },
-      {
-        "file": "futures_review_20261210/comparison.json",
-        "sha256": "7e214b9b515e7c64ba413e76e36abea6e2cab8c7fe76e0d485219b4275aae402"
-      },
-      {
-        "file": "futures_review_20261210/selective_cash_review.json",
-        "sha256": "504d3d7214a5adc5579b3a0c9b7c1c4fd4e8c79096e3bde3912b647d2065bd91"
-      },
-      {
-        "file": "futures_review_20261210/k200_tracker_snapshot.sqlite",
-        "sha256": "623eaa27867d73c7253d7256352d347ba5e3286b3414d31003fdb4527cfd44be"
-      },
-      {
-        "file": "futures_review_20261210/k200_current_day_selective_flows.csv",
-        "sha256": "86875b2b22ab2c06562555fe9b3e1a022d44da7401172eb7feffee992929b318"
-      },
-      {
-        "file": "futures_review_20261210/history_supplement_audit.json",
-        "sha256": "898e8dda5d241a973564afe37130bf5e7e1ebc5aecab42a4e994b41f56b63998"
-      },
-      {
-        "file": "20261210/ls_cvd_status_20261210.json",
-        "sha256": "d24f80659ccb89aff404e254687735cd5807c8a5f6bef15da7e5beb7728c5dd6"
-      },
-      {
-        "file": "20261210_160905_367768/analysis.json",
-        "sha256": "28d77e7f238c17da8dd7414a0e4e92b2ded26d12c076b90233f8cdc212fb3de6"
-      },
-      {
-        "file": "march_raw/collection.json",
-        "sha256": "4098e83c41179a221cb530cb0a88a70bea0b435f659b34944abb99721f8abe07"
-      },
-      {
-        "file": "futures_review_20261210/activate_march.py",
-        "sha256": "600fcdc202855ddf26dcb517f5b507e5bf373b20ef8835591e7c6199513e4001"
-      },
-      {
-        "file": "march_timed_raw/0001_t8465.json",
-        "sha256": "56bca428e0ba59845f3f4545e50192d2eec9776bce42381e5fc247484b831721"
-      },
-      {
-        "file": "march_timed_raw/definitions.json",
-        "sha256": "935fde22fbc26aeeb0d6ee1bdc6223b17c432ddf4250404cfe8dc3a9857834df"
-      },
-      {
-        "file": "march_timed_raw/manifest.json",
-        "sha256": "46490bdcbb64b1a8214768f70008d6b94ccefe1157bd6c0a10ff9ce2f69cc587"
-      },
-      {
-        "file": "rollover_raw/0001_t2214.json",
-        "sha256": "78c21e961e84457d1468f6a51e5362c0a48fb608d5ccb3086cad333e156d0fee"
-      },
-      {
-        "file": "rollover_raw/0002_t2214.json",
-        "sha256": "5504de1c380db0eb449810b126a91a3cb93ba1ec167d66f365ceaf4403f41336"
-      },
-      {
-        "file": "rollover_raw/definitions.json",
-        "sha256": "43ff14818f0b953934f5670f5b3c717179fb6f4264a1c4722ccdb10bd57ed639"
-      },
-      {
-        "file": "rollover_raw/manifest.json",
-        "sha256": "b467b393874743048d9fbe8d255122102724496663e6a5f49af6ffe46c2b16e4"
-      },
-      {
-        "file": "20260903/0441_close_snapshot_20260903.png",
-        "sha256": "056df19b9e69dba0080ae1908a5c0c689eefc34b4fda04eedd1859df77ef339a"
-      },
-      {
-        "file": "20260904/0441_close_snapshot_20260904.png",
-        "sha256": "a65c2a0b9e9c3d7c90509b63ed1e732deea831f240aef023d5ccb629fd693d48"
-      },
-      {
-        "file": "165908_778624/oi.json",
-        "sha256": "f5ff7934c55e9dbdae70b81695844e1a370d52c81a49e92aedf41665915a7aaf"
-      },
-      {
-        "file": "input/futures_f202609_daily.csv",
-        "sha256": "684595ce2a254cf67ed1a3cf646cd3e4a8068ae853ac84a4112d7f5c0d5ad0ac"
-      },
-      {
-        "file": "20261210_152124_289924/0001_t8465.json",
-        "sha256": "1ed931121aba80a0928cba6a01f79dcbd05ca2215f428540828730a9dc0677f9"
-      },
-      {
-        "file": "20260909/0441_F202609_user_verified_daily.png",
-        "sha256": "215554f25f8a322810b04468599eae5c7a81182c333880668993278cb1be31aa"
-      },
-      {
-        "file": "20260907/0441_F202609_user_verified.png",
-        "sha256": "c9114faa169b493ce94044dc87e528837e126bd621ec698b006faeb4e9db928c"
-      },
-      {
-        "file": "20260908/0441_close_snapshot_20260908.png",
-        "sha256": "7a66cbe6fb93bb2bebe2247bf0c0c02d04a10fbc4d50bfe211078c9ca555ce9c"
-      },
-      {
-        "file": "20260915/api_run_latest.json",
-        "sha256": "92fff87132bdf707b68966e8d7148b297f2e46f7cd1f9f559604a8374520b75d"
-      },
-      {
-        "file": "futures_review_20261210/rollover_audit.json",
-        "sha256": "4b31a5133d432fb9f59d664add07e506ab8fb1a4e4ca14301f7e64205133b9b1"
-      },
-      {
-        "file": "evidence.json",
+        "file": "futures_review_20261210/evidence.json",
         "sha256": "eb15a3fe9f8cb518ae5de6d742c63bc59a82333ee1b78e5f9dc3efce2f3419ce"
       },
       {
+        "file": "futures_review_20261211/execution_state_snapshot.json",
+        "sha256": "06b0d60f4b2cd3fc98508f7af53c00ecbb1b61580f74fa88b664e3a193fc31b4"
+      },
+      {
+        "file": "historical_raw/A016C000_daily.json",
+        "sha256": "47c3bccb3ad3a4b289f4fdefe6f9650337ec12c6640ae33fbf69cea5f6439489"
+      },
+      {
+        "file": "historical_raw/A0173000_daily.json",
+        "sha256": "e530f36b87c4a498773fdc9ccd43a35904b23951d1f0fd9f081f79af3458dbf9"
+      },
+      {
+        "file": "historical_raw/call_detail.json",
+        "sha256": "6e791231c50688838130d15f6e4b19cf9c8ece2f5c6953563962e6ffd613e3d9"
+      },
+      {
+        "file": "historical_raw/call_t1617_1.json",
+        "sha256": "c3eb201d33f81074a39db06b9aa6fd4c1cdfc10c587175458dc58fae9e649a23"
+      },
+      {
+        "file": "historical_raw/call_t1617_2.json",
+        "sha256": "bf07570b8a4328d6cb3aeaaa8e4564526a5f30b606349e6ccc8eb507c613f64b"
+      },
+      {
+        "file": "historical_raw/call_t1617_3.json",
+        "sha256": "36f32b76a8ca9c896af7b79ab7afba4ac49775d96b5f15890ac7065f5c03d6b6"
+      },
+      {
+        "file": "historical_raw/cash_detail.json",
+        "sha256": "54127b8f24ed20be2b4e868e1f7652954d57a727b47f7397d98e0f78399b2034"
+      },
+      {
+        "file": "historical_raw/cash_t1617_1.json",
+        "sha256": "9727a408dcd52bb536a270d793ce0dc244b686579b504d819b3ee99dd79ac94a"
+      },
+      {
+        "file": "historical_raw/cash_t1617_2.json",
+        "sha256": "31c1913f92dd47cec095e572a6b0559d953e34404cb46c5057ab208475f2aabf"
+      },
+      {
+        "file": "historical_raw/cash_t1617_3.json",
+        "sha256": "02dd812fd487bbf250eaa4f9fef57f025a14792f27554ae8eb0f4943d1c9fe1b"
+      },
+      {
+        "file": "historical_raw/futures_detail.json",
+        "sha256": "ff4fbd377b703078e521e905cbdf0cdf40123836b48f9210ec02ecf10c7f166d"
+      },
+      {
+        "file": "historical_raw/futures_t1617_1.json",
+        "sha256": "b428cab2b91c057a3b52b3639a56ef66af5f55c6790be6dc06bde9f2e181c8a6"
+      },
+      {
+        "file": "historical_raw/futures_t1617_2.json",
+        "sha256": "b94a7b136985700edb2cab8ad94d0f57322ed5f14b89b7a223e9cf1e1ce9e8e0"
+      },
+      {
+        "file": "historical_raw/futures_t1617_3.json",
+        "sha256": "cb1fbec899d7e48130cf1c2ca2c6dc7266a322ca12a0fdbcab81a1e2c7b510ab"
+      },
+      {
+        "file": "historical_raw/kospi200_daily.json",
+        "sha256": "245d5b4347a34ac533cae45b6bd77d8fcd885b23649bb56b881ff969df28c561"
+      },
+      {
+        "file": "historical_raw/kospi200_kiwoom_daily.json",
+        "sha256": "396d8acf4f542bd051a1402bb212b3950ca937ec30822a996c69046a8bd24478"
+      },
+      {
+        "file": "historical_raw/kospi_daily.json",
+        "sha256": "97f4b840912f3ec45112f9c617f74d411b4d4ec84212ddc66a96ebdc1858d36a"
+      },
+      {
+        "file": "historical_raw/kospi_kiwoom_daily.json",
+        "sha256": "2160c78f6e9845133fcb6d8704a9e91f1c09a30854ce68b0aa03dd4d57c924ef"
+      },
+      {
+        "file": "historical_raw/manifest.json",
+        "sha256": "bdd252cf54c80e00806591e2178ea673774df1ecd53e932359a746742b636da0"
+      },
+      {
+        "file": "historical_raw/program_daily.json",
+        "sha256": "ef9fdf421558c9e34eb899be7528115f125bf4d5d89506233ff4a68db6c2b809"
+      },
+      {
+        "file": "historical_raw/put_detail.json",
+        "sha256": "1c159d82f54b3dbfe916394468626a6463e15647ec75943c837dc81764b4b515"
+      },
+      {
+        "file": "historical_raw/put_t1617_1.json",
+        "sha256": "49d37469d88102b08f4e348cab0f8e446d0cc16c5627cefabc98a2a7d966a34a"
+      },
+      {
+        "file": "historical_raw/put_t1617_2.json",
+        "sha256": "0fbf5b59b6bf77593112444a4a0d321caf2dc10848d9c6df99fd9248dcd96aec"
+      },
+      {
+        "file": "historical_raw/put_t1617_3.json",
+        "sha256": "3714d7741a33208f8fe4184e9dff235b44e37c24bafbd7020f003d82ad4d21b7"
+      },
+      {
+        "file": "historical_raw/stock_futures_t1617_1.json",
+        "sha256": "437ebf7ca034ede165ab64480c43267bca674c6a813a6e803b0be8c6691f5b2d"
+      },
+      {
+        "file": "historical_raw/stock_futures_t1617_2.json",
+        "sha256": "f8e54cde77c3a2086d002f39a5a0b92e33283a67bd9e0a3cb3f69a830655ad56"
+      },
+      {
+        "file": "historical_raw/stock_futures_t1617_3.json",
+        "sha256": "142ac7a9636f1434dc0df1519a00f3fc0e8aa588ea0f2868f057e9297e0cdfe7"
+      },
+      {
+        "file": "futures_review_20261211/k200_current_day_selective_flows.csv",
+        "sha256": "5e87985aa669bb25f39b0c8c569aee6afa6ee4650d3ff2a7bb771861e4eef83d"
+      },
+      {
+        "file": "futures_review_20261211/k200_tracker_snapshot.sqlite",
+        "sha256": "db7ed4f1b1a0b543973b14d161d4d62b04e8beb4366ea16fe46da1e9d76a3e4d"
+      },
+      {
+        "file": "futures_review_20261211/selective_cash_review.json",
+        "sha256": "c0cb9d338ee7a20cfad9ae042886ccaaedcbac1846aae33f9997cfb3b5193330"
+      },
+      {
+        "file": "futures_review_20261211/visual_review.json",
+        "sha256": "8807be1ae8385ab9f60562a3bb28aafda72ba9846e6aca233498862d649d70c7"
+      },
+      {
+        "file": "futures_review_20261211/same_contract_night_descriptive.json",
+        "sha256": "53a7d83bade34fa5641ead3f1dac50139c87357960a48924ed7ba3b726c98351"
+      },
+      {
+        "file": "night_raw/0001_t8459.json",
+        "sha256": "cfd11791a24591dc9893bbfd5a3012a8c50ee6231e4769f90fcea2419597441e"
+      },
+      {
+        "file": "futures_review_20261211/weekly_brief.json",
+        "sha256": "2fa1ebf38d2b3410e81be7bc80f386eb7fb2e54e38d9edb849370ad0e9b45749"
+      },
+      {
+        "file": "weekly_verified/weekly_flow_context.json",
+        "sha256": "6da6ccd7af6416ee30b12cbfc482384998a96cd23865ee2a835d9cad03201a66"
+      },
+      {
+        "file": "evidence.json",
+        "sha256": "d893be9a362a63c46b5a3f017b048a49f0b848e40f6d19987a6a3b12329f1c19"
+      },
+      {
         "file": "editorial.json",
-        "sha256": "e3f40af042923e12a2012fccd431285726f476c0827929a269480bf4afabd075"
+        "sha256": "baa3a843a79c336fa74685e0fa8d326e1545cc281973224ffefe2a9c0dcb9698"
       },
       {
         "file": "weekly_flow_context.json",
-        "sha256": "99f82c346153f5769e86ec44d31d2618a6c2f8919df50ed1f4fab60054ce3dd0"
+        "sha256": "6da6ccd7af6416ee30b12cbfc482384998a96cd23865ee2a835d9cad03201a66"
       }
     ],
     "flow_rows": [
-      {
-        "date": "2026-09-11",
-        "foreign": -2543,
-        "institution": 3959,
-        "financial": 6090,
-        "trust": -1609
-      },
       {
         "date": "2026-09-14",
         "foreign": -2891,
@@ -2018,52 +1485,57 @@
         "institution": 1621,
         "financial": -545,
         "trust": 2019
+      },
+      {
+        "date": "2026-12-11",
+        "foreign": 2990,
+        "institution": -1581,
+        "financial": 3455,
+        "trust": -4662
       }
     ],
     "oi_revision": {
-      "current": 137481,
-      "previous_requeried": 117426,
-      "change_same_current_series": 20055,
-      "previous_original_snapshot": 117426,
-      "change_against_original_snapshot": 20055,
-      "ls_current": 137481,
-      "ls_previous": 117426,
-      "ls_change": 20055,
-      "current_provider_difference": 0,
-      "previous_same_source_consistent": true,
-      "revision_cause": "Same-provider daily/chart checks agree today; April3 high conflict outside analysis window excluded; no individual participant position inference."
+      "current": 141030,
+      "previous_requeried": 137481,
+      "change_same_current_series": 3549,
+      "previous_original_snapshot": 137481,
+      "ls_current": 140486,
+      "ls_previous": 137481,
+      "ls_change": 3005,
+      "current_provider_difference": 544,
+      "revision_cause": "Same date different provider final OI; no averaging or exact rollover/actor inference"
     },
     "futures": {
-      "daily_raw_rows": 185,
-      "active_rows": 20,
+      "daily_raw_rows": 186,
+      "active_rows": 21,
       "active_start": "2026-11-13",
       "last_daily": {
-        "timestamp": "2026-12-10 00:00:00",
-        "open": 828.9,
-        "high": 833.9,
-        "low": 806.85,
-        "close": 819.05,
-        "volume": 81158.0,
-        "sma5": 808.22,
-        "sma10": 807.895,
-        "sma20": 782.9100000000001,
+        "timestamp": "2026-12-11 00:00:00",
+        "open": 789.0,
+        "high": 789.1,
+        "low": 767.8,
+        "close": 773.6,
+        "volume": 112563.0,
+        "sma5": 801.76,
+        "sma10": 810.2900000000001,
+        "sma20": 780.8075,
         "sma60": null,
         "sma120": null,
-        "tenkan9": 821.175,
+        "tenkan9": 824.625,
         "kijun26": null,
         "span_a_forward26": null,
         "span_b_forward26": null,
         "cloud_a_today": null,
         "cloud_b_today": null,
-        "atr14": 38.26453796918284,
-        "di_plus14": 25.6195049306557,
-        "di_minus14": 14.633706182635716,
+        "atr14": 39.19207097138406,
+        "di_plus14": 23.226528867689904,
+        "di_minus14": 20.38381707413203,
         "adx14": null,
-        "rsi14": 36.59878701293002,
-        "macd": 4.57705016899763,
-        "macd_signal": -1.4467599810451062,
-        "bb_upper": 858.2438476383625,
-        "bb_lower": 707.5761523616377
+        "rsi14": 32.292742530133296,
+        "macd": 2.0328254691080474,
+        "macd_signal": -0.7508428910144755,
+        "bb_upper": 854.7024272616193,
+        "bb_lower": 706.9125727383807
       },
       "recent_daily": [
         {
@@ -2072,7 +1544,7 @@
           "high": 850.5,
           "low": 810.55,
           "close": 815.65,
-          "volume": 46
+          "volume": 646
         },
         {
           "timestamp": "2026-11-16 00:00:00",
@@ -2088,7 +1560,7 @@
           "high": 779.0,
           "low": 760.0,
           "close": 760.0,
-          "volume": 79
+          "volume": 579
         },
         {
           "timestamp": "2026-11-18 00:00:00",
@@ -2104,7 +1576,7 @@
           "high": 783.3,
           "low": 762.0,
           "close": 780.35,
-          "volume": 39
+          "volume": 189
         },
         {
           "timestamp": "2026-11-20 00:00:00",
@@ -2120,7 +1592,7 @@
           "high": 727.9,
           "low": 700.0,
           "close": 718.45,
-          "volume": 103
+          "volume": 116
         },
         {
           "timestamp": "2026-11-24 00:00:00",
@@ -2128,7 +1600,7 @@
           "high": 780.0,
           "low": 760.0,
           "close": 770.8,
-          "volume": 144
+          "volume": 344
         },
         {
           "timestamp": "2026-11-25 00:00:00",
@@ -2136,7 +1608,7 @@
           "high": 736.85,
           "low": 711.0,
           "close": 714.75,
-          "volume": 84
+          "volume": 584
         },
         {
           "timestamp": "2026-11-26 00:00:00",
@@ -2144,7 +1616,7 @@
           "high": 733.85,
           "low": 715.9,
           "close": 718.05,
-          "volume": 118
+          "volume": 1106
         },
         {
           "timestamp": "2026-11-27 00:00:00",
@@ -2152,7 +1624,7 @@
           "high": 751.9,
           "low": 712.7,
           "close": 749.65,
-          "volume": 149
+          "volume": 589
         },
         {
           "timestamp": "2026-11-30 00:00:00",
@@ -2160,7 +1632,7 @@
           "high": 800.2,
           "low": 760.9,
           "close": 799.85,
-          "volume": 167
+          "volume": 1661
         },
         {
           "timestamp": "2026-12-01 00:00:00",
@@ -2168,7 +1640,7 @@
           "high": 832.0,
           "low": 801.9,
           "close": 813.25,
-          "volume": 493
+          "volume": 1058
         },
         {
           "timestamp": "2026-12-02 00:00:00",
@@ -2176,7 +1648,7 @@
           "high": 841.85,
           "low": 818.25,
           "close": 823.6,
-          "volume": 222
+          "volume": 422
         },
         {
           "timestamp": "2026-12-03 00:00:00",
@@ -2184,7 +1656,7 @@
           "high": 856.2,
           "low": 819.2,
           "close": 851.5,
-          "volume": 392
+          "volume": 492
         },
         {
           "timestamp": "2026-12-04 00:00:00",
@@ -2192,7 +1664,7 @@
           "high": 881.45,
           "low": 804.6,
           "close": 805.9,
-          "volume": 1430
+          "volume": 2738
         },
         {
           "timestamp": "2026-12-07 00:00:00",
@@ -2200,7 +1672,7 @@
           "high": 825.5,
           "low": 786.85,
           "close": 800.0,
-          "volume": 5344
+          "volume": 9956
         },
         {
           "timestamp": "2026-12-08 00:00:00",
@@ -2208,7 +1680,7 @@
           "high": 815.0,
           "low": 780.15,
           "close": 813.0,
-          "volume": 14798
+          "volume": 19568
         },
         {
           "timestamp": "2026-12-09 00:00:00",
@@ -2216,7 +1688,7 @@
           "high": 810.7,
           "low": 797.5,
           "close": 803.15,
-          "volume": 29198
+          "volume": 30079
         },
         {
           "timestamp": "2026-12-10 00:00:00",
@@ -2224,604 +1696,618 @@
           "high": 833.9,
           "low": 806.85,
           "close": 819.05,
-          "volume": 81158
+          "volume": 85472
+        },
+        {
+          "timestamp": "2026-12-11 00:00:00",
+          "open": 789.0,
+          "high": 789.1,
+          "low": 767.8,
+          "close": 773.6,
+          "volume": 112563
         }
       ],
       "week_completed": {
-        "timestamp": "2026-12-04 00:00:00",
-        "open": 762.4,
-        "high": 881.45,
-        "low": 760.9,
-        "close": 805.9,
-        "volume": 2704.0
+        "timestamp": "2026-12-11 00:00:00",
+        "open": 822.55,
+        "high": 833.9,
+        "low": 767.8,
+        "close": 773.6,
+        "volume": 257638.0
       },
       "week_partial": {
         "timestamp": "2026-12-11 00:00:00",
         "open": 822.55,
         "high": 833.9,
-        "low": 780.15,
-        "close": 819.05,
-        "volume": 130498.0
+        "low": 767.8,
+        "close": 773.6,
+        "volume": 257638.0
       },
-      "month_completed": {
-        "timestamp": "2026-11-30 00:00:00",
-        "open": 843.15,
-        "high": 850.5,
-        "low": 700.0,
-        "close": 799.85,
-        "volume": 1132.0
-      },
+      "month_completed": null,
       "month_partial": {
         "timestamp": "2026-12-31 00:00:00",
         "open": 811.0,
         "high": 881.45,
-        "low": 780.15,
-        "close": 819.05,
-        "volume": 133035.0
+        "low": 767.8,
+        "close": 773.6,
+        "volume": 262348.0
       },
       "oi": {
-        "current": 137481,
-        "previous_requeried": 117426,
-        "change_same_current_series": 20055,
-        "previous_original_snapshot": 117426,
-        "change_against_original_snapshot": 20055,
-        "ls_current": 137481,
-        "ls_previous": 117426,
-        "ls_change": 20055,
-        "current_provider_difference": 0,
-        "previous_same_source_consistent": true,
-        "revision_cause": "Same-provider daily/chart checks agree today; April3 high conflict outside analysis window excluded; no individual participant position inference."
+        "current": 141030,
+        "previous_requeried": 137481,
+        "change_same_current_series": 3549,
+        "previous_original_snapshot": 137481,
+        "ls_current": 140486,
+        "ls_previous": 137481,
+        "ls_change": 3005,
+        "current_provider_difference": 544,
+        "revision_cause": "Same date different provider final OI; no averaging or exact rollover/actor inference"
       },
       "oi_windows": [
         {
-          "start": "2026-12-10 08:55",
-          "end": "2026-12-10 09:55",
-          "start_price": 827.25,
-          "end_price": 822.05,
-          "price_change": -5.2000000000000455,
-          "start_oi": 118287,
-          "end_oi": 120934,
-          "oi_change": 2647
+          "start": "2026-12-11 08:45",
+          "end": "2026-12-11 09:55",
+          "start_price": 784.2,
+          "end_price": 786.1,
+          "price_change": 1.8999999999999773,
+          "start_oi": 138707,
+          "end_oi": 139067,
+          "oi_change": 360
         },
         {
-          "start": "2026-12-10 09:55",
-          "end": "2026-12-10 11:55",
-          "start_price": 822.05,
-          "end_price": 822.55,
-          "price_change": 0.5,
-          "start_oi": 120934,
-          "end_oi": 129289,
-          "oi_change": 8355
+          "start": "2026-12-11 09:55",
+          "end": "2026-12-11 11:55",
+          "start_price": 786.1,
+          "end_price": 774.15,
+          "price_change": -11.950000000000045,
+          "start_oi": 139067,
+          "end_oi": 141283,
+          "oi_change": 2216
         },
         {
-          "start": "2026-12-10 11:55",
-          "end": "2026-12-10 14:35",
-          "start_price": 822.55,
-          "end_price": 819.0,
-          "price_change": -3.5499999999999545,
-          "start_oi": 129289,
-          "end_oi": 135955,
-          "oi_change": 6666
+          "start": "2026-12-11 11:55",
+          "end": "2026-12-11 14:35",
+          "start_price": 774.15,
+          "end_price": 772.3,
+          "price_change": -1.8500000000000227,
+          "start_oi": 141283,
+          "end_oi": 141955,
+          "oi_change": 672
         },
         {
-          "start": "2026-12-10 14:35",
-          "end": "2026-12-10 15:35",
-          "start_price": 819.0,
-          "end_price": 819.0,
-          "price_change": 0.0,
-          "start_oi": 135955,
-          "end_oi": 136620,
-          "oi_change": 665
+          "start": "2026-12-11 14:35",
+          "end": "2026-12-11 15:25",
+          "start_price": 772.3,
+          "end_price": 771.8,
+          "price_change": -0.5,
+          "start_oi": 141955,
+          "end_oi": 141034,
+          "oi_change": -921
         },
         {
-          "start": "2026-12-10 15:35",
-          "end": "2026-12-10 15:45",
-          "start_price": 819.0,
-          "end_price": 819.05,
-          "price_change": 0.049999999999954525,
-          "start_oi": 136620,
-          "end_oi": 137481,
-          "oi_change": 861
+          "start": "2026-12-11 15:25",
+          "end": "2026-12-11 15:45",
+          "start_price": 771.8,
+          "end_price": 773.6,
+          "price_change": 1.8000000000000682,
+          "start_oi": 141034,
+          "end_oi": 141030,
+          "oi_change": -4
         }
       ],
       "intraday_points": [
         {
-          "timestamp": "2026-12-10 08:55:00",
-          "open": 828.9,
-          "high": 831.55,
-          "low": 826.95,
-          "close": 827.25,
-          "volume": 2099,
-          "open_interest": 118287
+          "timestamp": "2026-12-11 08:45:00",
+          "open": 789.0,
+          "high": 789.1,
+          "low": 782.95,
+          "close": 784.2,
+          "volume": 2712,
+          "open_interest": 138707.0
         },
         {
-          "timestamp": "2026-12-10 09:05:00",
-          "open": 827.15,
-          "high": 829.95,
-          "low": 825.05,
-          "close": 829.25,
-          "volume": 3415,
-          "open_interest": 118926
+          "timestamp": "2026-12-11 08:55:00",
+          "open": 784.25,
+          "high": 784.55,
+          "low": 778.25,
+          "close": 779.3,
+          "volume": 5278,
+          "open_interest": 138998.0
         },
         {
-          "timestamp": "2026-12-10 09:15:00",
-          "open": 829.25,
-          "high": 833.9,
-          "low": 826.75,
-          "close": 826.95,
-          "volume": 3318,
-          "open_interest": 119290
+          "timestamp": "2026-12-11 09:05:00",
+          "open": 779.15,
+          "high": 779.85,
+          "low": 776.0,
+          "close": 778.25,
+          "volume": 7220,
+          "open_interest": 139269.0
         },
         {
-          "timestamp": "2026-12-10 09:25:00",
-          "open": 826.95,
-          "high": 829.25,
-          "low": 819.6,
-          "close": 819.95,
-          "volume": 2643,
-          "open_interest": 119912
+          "timestamp": "2026-12-11 09:15:00",
+          "open": 778.35,
+          "high": 782.5,
+          "low": 778.05,
+          "close": 779.05,
+          "volume": 4152,
+          "open_interest": 139453.0
         },
         {
-          "timestamp": "2026-12-10 09:35:00",
-          "open": 819.95,
-          "high": 825.45,
-          "low": 819.65,
-          "close": 822.1,
-          "volume": 2482,
-          "open_interest": 120309
+          "timestamp": "2026-12-11 09:25:00",
+          "open": 779.15,
+          "high": 782.7,
+          "low": 778.05,
+          "close": 779.3,
+          "volume": 3795,
+          "open_interest": 139416.0
         },
         {
-          "timestamp": "2026-12-10 09:45:00",
-          "open": 822.1,
-          "high": 825.5,
-          "low": 820.8,
-          "close": 822.4,
-          "volume": 1978,
-          "open_interest": 120581
+          "timestamp": "2026-12-11 09:35:00",
+          "open": 779.4,
+          "high": 785.85,
+          "low": 779.05,
+          "close": 784.25,
+          "volume": 3450,
+          "open_interest": 139265.0
         },
         {
-          "timestamp": "2026-12-10 09:55:00",
-          "open": 822.4,
-          "high": 823.5,
-          "low": 820.35,
-          "close": 822.05,
-          "volume": 1523,
-          "open_interest": 120934
+          "timestamp": "2026-12-11 09:45:00",
+          "open": 784.15,
+          "high": 788.1,
+          "low": 782.55,
+          "close": 788.05,
+          "volume": 3718,
+          "open_interest": 139165.0
         },
         {
-          "timestamp": "2026-12-10 10:05:00",
-          "open": 822.1,
-          "high": 822.5,
-          "low": 815.7,
-          "close": 817.75,
-          "volume": 2601,
-          "open_interest": 121535
+          "timestamp": "2026-12-11 09:55:00",
+          "open": 788.05,
+          "high": 788.65,
+          "low": 784.7,
+          "close": 786.1,
+          "volume": 3257,
+          "open_interest": 139067.0
         },
         {
-          "timestamp": "2026-12-10 10:15:00",
-          "open": 817.75,
-          "high": 819.25,
-          "low": 813.3,
-          "close": 813.7,
-          "volume": 3221,
-          "open_interest": 121992
+          "timestamp": "2026-12-11 10:05:00",
+          "open": 786.05,
+          "high": 786.4,
+          "low": 781.55,
+          "close": 783.15,
+          "volume": 2961,
+          "open_interest": 138969.0
         },
         {
-          "timestamp": "2026-12-10 10:25:00",
-          "open": 813.7,
-          "high": 818.4,
-          "low": 812.85,
-          "close": 817.3,
-          "volume": 2926,
-          "open_interest": 122517
+          "timestamp": "2026-12-11 10:15:00",
+          "open": 783.1,
+          "high": 784.85,
+          "low": 781.8,
+          "close": 782.3,
+          "volume": 2479,
+          "open_interest": 139003.0
         },
         {
-          "timestamp": "2026-12-10 10:35:00",
-          "open": 817.05,
-          "high": 819.1,
-          "low": 814.9,
-          "close": 817.05,
-          "volume": 1863,
-          "open_interest": 123059
+          "timestamp": "2026-12-11 10:25:00",
+          "open": 782.4,
+          "high": 782.8,
+          "low": 778.1,
+          "close": 779.25,
+          "volume": 4214,
+          "open_interest": 139395.0
         },
         {
-          "timestamp": "2026-12-10 10:45:00",
-          "open": 817.1,
-          "high": 817.6,
-          "low": 811.0,
-          "close": 811.6,
-          "volume": 2246,
-          "open_interest": 123449
+          "timestamp": "2026-12-11 10:35:00",
+          "open": 779.25,
+          "high": 780.25,
+          "low": 775.85,
+          "close": 776.0,
+          "volume": 2929,
+          "open_interest": 139684.0
         },
         {
-          "timestamp": "2026-12-10 10:55:00",
-          "open": 811.6,
-          "high": 811.8,
-          "low": 806.85,
-          "close": 809.75,
-          "volume": 2831,
-          "open_interest": 124199
+          "timestamp": "2026-12-11 10:45:00",
+          "open": 776.05,
+          "high": 776.5,
+          "low": 773.4,
+          "close": 774.05,
+          "volume": 3383,
+          "open_interest": 140279.0
         },
         {
-          "timestamp": "2026-12-10 11:05:00",
-          "open": 809.75,
-          "high": 816.3,
-          "low": 809.75,
-          "close": 815.35,
-          "volume": 2736,
-          "open_interest": 124672
+          "timestamp": "2026-12-11 10:55:00",
+          "open": 774.0,
+          "high": 777.15,
+          "low": 773.95,
+          "close": 775.35,
+          "volume": 2806,
+          "open_interest": 140607.0
         },
         {
-          "timestamp": "2026-12-10 11:15:00",
-          "open": 815.35,
-          "high": 817.4,
-          "low": 812.65,
-          "close": 817.2,
-          "volume": 1595,
-          "open_interest": 125132
+          "timestamp": "2026-12-11 11:05:00",
+          "open": 775.45,
+          "high": 776.35,
+          "low": 773.55,
+          "close": 775.5,
+          "volume": 1957,
+          "open_interest": 140864.0
         },
         {
-          "timestamp": "2026-12-10 11:25:00",
-          "open": 816.95,
-          "high": 819.5,
-          "low": 814.8,
-          "close": 817.45,
-          "volume": 1754,
-          "open_interest": 127034
+          "timestamp": "2026-12-11 11:15:00",
+          "open": 775.55,
+          "high": 776.95,
+          "low": 774.55,
+          "close": 775.0,
+          "volume": 1850,
+          "open_interest": 141009.0
         },
         {
-          "timestamp": "2026-12-10 11:35:00",
-          "open": 817.4,
-          "high": 820.55,
-          "low": 816.75,
-          "close": 819.5,
-          "volume": 1668,
-          "open_interest": 127495
+          "timestamp": "2026-12-11 11:25:00",
+          "open": 774.95,
+          "high": 777.7,
+          "low": 773.6,
+          "close": 773.8,
+          "volume": 2074,
+          "open_interest": 141046.0
         },
         {
-          "timestamp": "2026-12-10 11:45:00",
-          "open": 819.65,
-          "high": 820.25,
-          "low": 817.15,
-          "close": 819.4,
-          "volume": 1186,
-          "open_interest": 127992
+          "timestamp": "2026-12-11 11:35:00",
+          "open": 773.8,
+          "high": 776.6,
+          "low": 773.6,
+          "close": 776.15,
+          "volume": 1518,
+          "open_interest": 141176.0
         },
         {
-          "timestamp": "2026-12-10 11:55:00",
-          "open": 819.35,
-          "high": 822.6,
-          "low": 817.7,
-          "close": 822.55,
-          "volume": 1433,
-          "open_interest": 129289
+          "timestamp": "2026-12-11 11:45:00",
+          "open": 776.05,
+          "high": 776.45,
+          "low": 773.65,
+          "close": 775.4,
+          "volume": 1415,
+          "open_interest": 141227.0
         },
         {
-          "timestamp": "2026-12-10 12:05:00",
-          "open": 822.65,
-          "high": 822.95,
-          "low": 819.5,
-          "close": 820.7,
-          "volume": 1344,
-          "open_interest": 129545
+          "timestamp": "2026-12-11 11:55:00",
+          "open": 775.35,
+          "high": 776.4,
+          "low": 773.6,
+          "close": 774.15,
+          "volume": 1708,
+          "open_interest": 141283.0
         },
         {
-          "timestamp": "2026-12-10 12:15:00",
-          "open": 820.65,
-          "high": 821.1,
-          "low": 817.95,
-          "close": 819.6,
-          "volume": 1127,
-          "open_interest": 129768
+          "timestamp": "2026-12-11 12:05:00",
+          "open": 774.15,
+          "high": 775.15,
+          "low": 772.7,
+          "close": 772.7,
+          "volume": 1505,
+          "open_interest": 141296.0
         },
         {
-          "timestamp": "2026-12-10 12:25:00",
-          "open": 819.65,
-          "high": 821.8,
-          "low": 818.65,
-          "close": 821.15,
-          "volume": 1114,
-          "open_interest": 129874
+          "timestamp": "2026-12-11 12:15:00",
+          "open": 772.8,
+          "high": 776.15,
+          "low": 772.6,
+          "close": 775.45,
+          "volume": 1694,
+          "open_interest": 141454.0
         },
         {
-          "timestamp": "2026-12-10 12:35:00",
-          "open": 821.25,
-          "high": 822.2,
-          "low": 820.25,
-          "close": 821.35,
-          "volume": 1033,
-          "open_interest": 130215
+          "timestamp": "2026-12-11 12:25:00",
+          "open": 775.5,
+          "high": 778.75,
+          "low": 775.3,
+          "close": 777.65,
+          "volume": 2318,
+          "open_interest": 141361.0
         },
         {
-          "timestamp": "2026-12-10 12:45:00",
-          "open": 821.4,
-          "high": 823.3,
-          "low": 820.8,
-          "close": 822.45,
-          "volume": 1002,
-          "open_interest": 130791
+          "timestamp": "2026-12-11 12:35:00",
+          "open": 777.6,
+          "high": 780.0,
+          "low": 776.45,
+          "close": 776.45,
+          "volume": 1956,
+          "open_interest": 141490.0
         },
         {
-          "timestamp": "2026-12-10 12:55:00",
-          "open": 822.3,
-          "high": 822.95,
-          "low": 821.5,
-          "close": 822.3,
-          "volume": 944,
-          "open_interest": 131273
+          "timestamp": "2026-12-11 12:45:00",
+          "open": 776.45,
+          "high": 776.7,
+          "low": 774.9,
+          "close": 776.05,
+          "volume": 1553,
+          "open_interest": 141474.0
         },
         {
-          "timestamp": "2026-12-10 13:05:00",
-          "open": 822.2,
-          "high": 822.95,
-          "low": 821.25,
-          "close": 822.8,
-          "volume": 820,
-          "open_interest": 131782
+          "timestamp": "2026-12-11 12:55:00",
+          "open": 776.0,
+          "high": 777.8,
+          "low": 774.3,
+          "close": 774.3,
+          "volume": 1693,
+          "open_interest": 141546.0
         },
         {
-          "timestamp": "2026-12-10 13:15:00",
-          "open": 822.9,
-          "high": 823.1,
-          "low": 818.45,
-          "close": 820.5,
-          "volume": 1593,
-          "open_interest": 132411
+          "timestamp": "2026-12-11 13:05:00",
+          "open": 774.3,
+          "high": 776.75,
+          "low": 773.75,
+          "close": 776.3,
+          "volume": 1656,
+          "open_interest": 141572.0
         },
         {
-          "timestamp": "2026-12-10 13:25:00",
-          "open": 820.4,
-          "high": 821.4,
-          "low": 819.35,
-          "close": 821.1,
-          "volume": 1088,
-          "open_interest": 133233
+          "timestamp": "2026-12-11 13:15:00",
+          "open": 776.25,
+          "high": 777.4,
+          "low": 774.9,
+          "close": 774.95,
+          "volume": 1218,
+          "open_interest": 141634.0
         },
         {
-          "timestamp": "2026-12-10 13:35:00",
-          "open": 821.1,
-          "high": 822.1,
-          "low": 820.45,
-          "close": 822.0,
-          "volume": 935,
-          "open_interest": 133725
+          "timestamp": "2026-12-11 13:25:00",
+          "open": 775.05,
+          "high": 777.9,
+          "low": 775.05,
+          "close": 777.05,
+          "volume": 1304,
+          "open_interest": 141657.0
         },
         {
-          "timestamp": "2026-12-10 13:45:00",
-          "open": 822.05,
-          "high": 824.15,
-          "low": 820.5,
-          "close": 823.4,
-          "volume": 1901,
-          "open_interest": 134214
+          "timestamp": "2026-12-11 13:35:00",
+          "open": 777.05,
+          "high": 777.25,
+          "low": 774.2,
+          "close": 774.3,
+          "volume": 1264,
+          "open_interest": 141673.0
         },
         {
-          "timestamp": "2026-12-10 13:55:00",
-          "open": 823.35,
-          "high": 824.4,
-          "low": 822.45,
-          "close": 823.1,
-          "volume": 1156,
-          "open_interest": 134531
+          "timestamp": "2026-12-11 13:45:00",
+          "open": 774.35,
+          "high": 774.8,
+          "low": 772.55,
+          "close": 773.15,
+          "volume": 1535,
+          "open_interest": 141889.0
         },
         {
-          "timestamp": "2026-12-10 14:05:00",
-          "open": 823.05,
-          "high": 823.4,
-          "low": 819.35,
-          "close": 820.1,
-          "volume": 1391,
-          "open_interest": 134783
+          "timestamp": "2026-12-11 13:55:00",
+          "open": 773.2,
+          "high": 775.05,
+          "low": 772.6,
+          "close": 773.1,
+          "volume": 1700,
+          "open_interest": 141929.0
         },
         {
-          "timestamp": "2026-12-10 14:15:00",
-          "open": 820.2,
-          "high": 820.8,
-          "low": 816.85,
-          "close": 818.45,
-          "volume": 1917,
-          "open_interest": 135172
+          "timestamp": "2026-12-11 14:05:00",
+          "open": 773.1,
+          "high": 773.8,
+          "low": 771.95,
+          "close": 772.65,
+          "volume": 1630,
+          "open_interest": 142002.0
         },
         {
-          "timestamp": "2026-12-10 14:25:00",
-          "open": 818.4,
-          "high": 822.25,
-          "low": 817.95,
-          "close": 821.85,
-          "volume": 1607,
-          "open_interest": 135499
+          "timestamp": "2026-12-11 14:15:00",
+          "open": 772.55,
+          "high": 774.45,
+          "low": 772.0,
+          "close": 773.3,
+          "volume": 1578,
+          "open_interest": 142074.0
         },
         {
-          "timestamp": "2026-12-10 14:35:00",
-          "open": 821.75,
-          "high": 822.4,
-          "low": 818.9,
-          "close": 819.0,
-          "volume": 1663,
-          "open_interest": 135955
+          "timestamp": "2026-12-11 14:25:00",
+          "open": 773.35,
+          "high": 774.25,
+          "low": 772.15,
+          "close": 772.45,
+          "volume": 1779,
+          "open_interest": 142003.0
         },
         {
-          "timestamp": "2026-12-10 14:45:00",
-          "open": 818.85,
-          "high": 820.05,
-          "low": 817.8,
-          "close": 818.4,
-          "volume": 1363,
-          "open_interest": 136060
+          "timestamp": "2026-12-11 14:35:00",
+          "open": 772.55,
+          "high": 773.2,
+          "low": 771.9,
+          "close": 772.3,
+          "volume": 1511,
+          "open_interest": 141955.0
         },
         {
-          "timestamp": "2026-12-10 14:55:00",
-          "open": 818.45,
-          "high": 820.95,
-          "low": 817.85,
-          "close": 820.25,
-          "volume": 1559,
-          "open_interest": 136232
+          "timestamp": "2026-12-11 14:45:00",
+          "open": 772.3,
+          "high": 773.25,
+          "low": 772.0,
+          "close": 772.95,
+          "volume": 1797,
+          "open_interest": 141789.0
         },
         {
-          "timestamp": "2026-12-10 15:05:00",
-          "open": 820.15,
-          "high": 821.9,
-          "low": 819.5,
-          "close": 819.95,
-          "volume": 1424,
-          "open_interest": 136625
+          "timestamp": "2026-12-11 14:55:00",
+          "open": 772.9,
+          "high": 773.2,
+          "low": 771.1,
+          "close": 771.4,
+          "volume": 2308,
+          "open_interest": 141719.0
         },
         {
-          "timestamp": "2026-12-10 15:15:00",
-          "open": 819.95,
-          "high": 820.25,
-          "low": 818.4,
-          "close": 818.95,
-          "volume": 1946,
-          "open_interest": 136506
+          "timestamp": "2026-12-11 15:05:00",
+          "open": 771.45,
+          "high": 772.1,
+          "low": 769.75,
+          "close": 769.9,
+          "volume": 2922,
+          "open_interest": 141669.0
         },
         {
-          "timestamp": "2026-12-10 15:25:00",
-          "open": 818.75,
-          "high": 821.6,
-          "low": 818.75,
-          "close": 820.7,
-          "volume": 2859,
-          "open_interest": 136432
+          "timestamp": "2026-12-11 15:15:00",
+          "open": 769.9,
+          "high": 770.65,
+          "low": 767.8,
+          "close": 769.2,
+          "volume": 4247,
+          "open_interest": 141154.0
         },
         {
-          "timestamp": "2026-12-10 15:35:00",
-          "open": 820.7,
-          "high": 821.15,
-          "low": 816.9,
-          "close": 819.0,
-          "volume": 4749,
-          "open_interest": 136620
+          "timestamp": "2026-12-11 15:25:00",
+          "open": 769.2,
+          "high": 772.1,
+          "low": 768.75,
+          "close": 771.8,
+          "volume": 5600,
+          "open_interest": 141034.0
         },
         {
-          "timestamp": "2026-12-10 15:45:00",
-          "open": 819.05,
-          "high": 819.05,
-          "low": 819.05,
-          "close": 819.05,
-          "volume": 3105,
-          "open_interest": 137481
+          "timestamp": "2026-12-11 15:45:00",
+          "open": 773.6,
+          "high": 773.6,
+          "low": 773.6,
+          "close": 773.6,
+          "volume": 5356,
+          "open_interest": 141030.0
         }
       ],
       "missing_oi_rows_excluded": [],
-      "non_regular_or_out_of_window_rows_excluded": [],
-      "minute_volume": 81158,
-      "daily_volume": 81158,
-      "ls_volume": 81158,
+      "minute_volume": 111000,
+      "daily_volume": 112563,
+      "ls_volume": 111000,
       "vwap_eligible": false,
       "volume_scope_review": {
-        "daily": 81158,
-        "minute_sum": 81158,
-        "difference": 0,
-        "scope": "March only; do not blend with December",
+        "daily": 112563,
+        "minute_sum": 111000,
+        "ls_daily": 111000,
+        "difference": 1563,
+        "missing_today_bar_label": [
+          "15:35"
+        ],
         "exact_vwap_eligible": false,
-        "last_bar": "15:45 original LS end-labelled closing bar"
+        "note": "Original Kiwoom labels preserved. 15:25→15:45 gap; closing comparison is 20min, not exact auction-only flow."
       }
     },
     "limitations": [
-      "3월물 검증 일봉은11/13~12/10의20개.과거무거래/오류를보존·제외했고11월 월봉도부분범위다.60/120일선·충분한ADX/일목은 미계산.",
-      "전체 만기 순매매·0790/0794 추정곡선은계좌별 보유잔고·평단·실제손익이 아니다.",
-      "12월물 마감OI 공란을유지했다.15:20원본관측51,225와만기후일별OI0을현재잔존/시장전체청산으로 해석하지 않는다.",
-      "0790의813.90~833.90는추정그래프입력범위이며3월물 실제보유원가가아니다.",
-      "LS CVD는카운터역행35건으로제외했다.12월물 gamma층도EXPIRED_CONTRACT로제외,March CVD/현재옵션Greeks 미확보.",
-      "LS t1617/t1664 현물 차이와이전스냅샷정정을혼합하지않고 원천별로보존했다.",
-      "같은3월물 직전 야간은완료됐으며820.35→819.05 비교가가능하다.만기주통계보류와구분한다.",
-      "현재D+1미도래,과거9월 만기당일/다음날 일부OI 미확인.확인안된값은0이아닌공란.외국인스프레드1.8만/−8천은사용자제공보고서인용이며독립재현전참고값.",
-      "확정 해외/NQ시간봉·다음주원본min3가이번판에부족하다.수치/확률을만들지않으며매매신호·비중은변경하지않는다."
+      "LS CVD는 날짜앵커0·정규장마감 미검증·46공백으로 제외.과거12월 CVD대체금지.",
+      "키움과LS OI544계약·일봉분봉거래량1,563계약 차이.원본15:35라벨공백,정밀VWAP·막판주체별수량미산출.",
+      "일봉검증21개·11월부분월봉·60/120MA·충분한ADX 부족.초기값에 민감한RSI·MACD 제한.",
+      "0790/0794는추정손익·기간순매매이고실제보유아님.장부누적평단·고정델타0.5합성은현재실잔고로사용하지않음.",
+      "만기별현재옵션 종가/IV/델타·잔존보험·딜러감마·최대고통 미검증.2.05%체인연구제외.",
+      "수급은전체만기와K200구성종목을분리.기관세부중복합산금지·서로다른만기포지션합산금지.",
+      "완료주동행·해석배율은인과/선행확률아님.만기주분리·12/14min3마지막미국장/야간장및원본재현전보류."
     ],
     "intraday_oi": {
       "windows": [
         {
-          "start": "2026-12-10 08:55",
-          "end": "2026-12-10 09:55",
-          "start_price": 827.25,
-          "end_price": 822.05,
-          "price_change": -5.2000000000000455,
-          "start_oi": 118287,
-          "end_oi": 120934,
-          "oi_change": 2647
+          "start": "2026-12-11 08:45",
+          "end": "2026-12-11 09:55",
+          "start_price": 784.2,
+          "end_price": 786.1,
+          "price_change": 1.8999999999999773,
+          "start_oi": 138707,
+          "end_oi": 139067,
+          "oi_change": 360
         },
         {
-          "start": "2026-12-10 09:55",
-          "end": "2026-12-10 11:55",
-          "start_price": 822.05,
-          "end_price": 822.55,
-          "price_change": 0.5,
-          "start_oi": 120934,
-          "end_oi": 129289,
-          "oi_change": 8355
+          "start": "2026-12-11 09:55",
+          "end": "2026-12-11 11:55",
+          "start_price": 786.1,
+          "end_price": 774.15,
+          "price_change": -11.950000000000045,
+          "start_oi": 139067,
+          "end_oi": 141283,
+          "oi_change": 2216
         },
         {
-          "start": "2026-12-10 11:55",
-          "end": "2026-12-10 14:35",
-          "start_price": 822.55,
-          "end_price": 819.0,
-          "price_change": -3.5499999999999545,
-          "start_oi": 129289,
-          "end_oi": 135955,
-          "oi_change": 6666
+          "start": "2026-12-11 11:55",
+          "end": "2026-12-11 14:35",
+          "start_price": 774.15,
+          "end_price": 772.3,
+          "price_change": -1.8500000000000227,
+          "start_oi": 141283,
+          "end_oi": 141955,
+          "oi_change": 672
         },
         {
-          "start": "2026-12-10 14:35",
-          "end": "2026-12-10 15:35",
-          "start_price": 819.0,
-          "end_price": 819.0,
-          "price_change": 0.0,
-          "start_oi": 135955,
-          "end_oi": 136620,
-          "oi_change": 665
+          "start": "2026-12-11 14:35",
+          "end": "2026-12-11 15:25",
+          "start_price": 772.3,
+          "end_price": 771.8,
+          "price_change": -0.5,
+          "start_oi": 141955,
+          "end_oi": 141034,
+          "oi_change": -921
         },
         {
-          "start": "2026-12-10 15:35",
-          "end": "2026-12-10 15:45",
-          "start_price": 819.0,
-          "end_price": 819.05,
-          "price_change": 0.049999999999954525,
-          "start_oi": 136620,
-          "end_oi": 137481,
-          "oi_change": 861
+          "start": "2026-12-11 15:25",
+          "end": "2026-12-11 15:45",
+          "start_price": 771.8,
+          "end_price": 773.6,
+          "price_change": 1.8000000000000682,
+          "start_oi": 141034,
+          "end_oi": 141030,
+          "oi_change": -4
         }
       ],
       "note": "원천 표시시각·마지막 단일가 별도",
-      "interpretation": "3월물은09:15표시10분봉에서833.90 고점,10:55봉에서806.85 저점 후반등해819.05로 마쳤다. 08:55→09:55 가격827.25→822.05·OI118,287→120,934,11:55→14:35 가격822.55→819.00·OI129,289→135,955다. 오후 가격 약화 중에도 OI가 늘었고15:35→15:45 가격819.00→819.05·OI+861로 최종 단일가 가격 충격은 작았다. 마감 외국인 거래 변화의 독립 시각별 원천이 없어 그861계약을 외국인 신규 롱으로 배정하지 않는다. 오늘은 만기일이므로 이월 유입과 신규 진입이 섞인다."
+      "interpretation": "키움 원본 표시시각 기준08:45→09:55 가격784.20→786.10·OI+360,09:55→11:55 가격786.10→774.15·OI+2,216,11:55→14:35 가격774.15→772.30·OI+672다. 오전 반등 뒤 하락하면서 미결제가 늘어 하락 참여 확대 후보지만 주체는 배정할 수 없다.14:35→15:25 가격772.30→771.80·OI−921로 오후 후반 축소가 함께 있었다.15:25→15:45 가격771.80→773.60·OI−4는 미결제 변화가 작아 강한 신규 롱 증거가 아니다.15:35 원천 라벨이 없어 이20분을 동시호가만의 정확한 변화로 부르지 않는다.0786 외국인 당일 매수 우세는 보이지만 시각별 확정 수량이 없어 막판 외국인 매수량을 만들지 않는다."
     },
-    "original_summary_sha256": "6a54426916b3dc4fa5afd3e3c76ead848d35844c4b282995c24378f69983de67",
+    "original_summary_sha256": "566000b9a908415f350e2b1b738a966d291d9b5fdb53ed0cd69b24b67f56ef8b",
     "public_dom_verified": false,
-    "price_crosscheck_cells": 120,
-    "weekly_calibration_cutoff": "20261204",
+    "price_crosscheck_cells": 84,
+    "weekly_calibration_cutoff": "20261211",
     "expiry_reference": {
       "url": "https://file.koreainvestment.com/Storage/customer/guide/regards/service_06_1.html",
-      "retrieved_at": "2026-12-10T17:24:26.830257+09:00",
+      "retrieved_at": "2026-12-11T17:08:56.390762+09:00",
       "sha256": "a7a65d42dd5b494e68441334c353cb3959b7dbf99c26e3651862b3cfec1124ef",
       "rule": "monthly second Thursday; quarterly futures; Monday weekly and Thursday weekly except second Thursday",
       "previous_weekly_expiry": "2026-12-07",
       "current_weekly_expiry": null,
+      "next_monthly_option_standard_expiry": "2027-01-14",
+      "active_futures_standard_expiry": "2027-03-11",
       "next_weekly_expiry": "2026-12-14",
       "remaining_regular_sessions_after_today_to_dec_expiry": 0,
       "krx_product_page_status": "Not accessible through web tool; official broker specification used",
       "krx_product_url": "https://www.krx.co.kr/contents/OPN/01/01040202/OPN01040202.jsp",
       "november_monthly": "2026-11-12",
-      "december_futures_options": "2026-12-10",
+      "december_futures_options": "2026-12-11",
       "calendar": "KRX 2026 official holiday list checked; weekly contracts separate",
       "regular_session": {
-        "date": "20261210",
+        "date": "20261211",
         "regular_open": "08:45",
         "regular_close": "15:45",
         "stock_regular_close": "15:30",
-        "expiring_weekly_option_close": "15:20",
-        "night_open": "18:00",
-        "expired_december_close": "15:20",
-        "primary_contract": "A0173000"
+        "primary_contract": "A0173000",
+        "expired_december_close": "2026-12-10 15:20",
+        "night_open": "18:00"
       }
     },
     "cash_provider_differences": [
       {
         "market": "cash",
+        "date": "20261211",
+        "actor": "individual",
+        "t1617": 23653,
+        "t1664": 23654
+      },
+      {
+        "market": "cash",
         "date": "20261210",
         "actor": "institution",
-        "t1617": 1817,
-        "t1664": 1818
+        "t1617": 1007,
+        "t1664": 1008
+      },
+      {
+        "market": "cash",
+        "date": "20261210",
+        "actor": "individual",
+        "t1617": -5042,
+        "t1664": -5043
       },
       {
         "market": "cash",
@@ -3361,104 +2847,54 @@
         "actor": "individual",
         "t1617": 8595,
         "t1664": 8596
-      },
-      {
-        "market": "cash",
-        "date": "20260914",
-        "actor": "institution",
-        "t1617": -11868,
-        "t1664": -11869
       }
     ],
     "previous_snapshot_revisions": {
-      "items": [
-        {
-          "date": "20261209",
-          "field": "cash_foreign",
-          "previous_snapshot": -9168,
-          "current_query": -9126
-        },
-        {
-          "date": "20261209",
-          "field": "cash_institution",
-          "previous_snapshot": -3709,
-          "current_query": -3771
-        },
-        {
-          "date": "20261209",
-          "field": "cash_financial",
-          "previous_snapshot": -3798,
-          "current_query": -3680
-        },
-        {
-          "date": "20261209",
-          "field": "cash_individual",
-          "previous_snapshot": 3388,
-          "current_query": 3395
-        },
-        {
-          "date": "20261209",
-          "field": "cash_trust",
-          "previous_snapshot": 777,
-          "current_query": 776
-        },
-        {
-          "date": "20261209",
-          "field": "cash_pension",
-          "previous_snapshot": -503,
-          "current_query": -695
-        },
-        {
-          "date": "20261209",
-          "field": "cash_institution_ex_financial",
-          "previous_snapshot": 89,
-          "current_query": -91
-        }
-      ],
-      "cause": "UNRESOLVED; use complete current t1617 series separately, never blend with t1664 cash",
-      "previous_sha256": "57e83a5257c885d0c280f700e1b426c0a80ee64e2a5b375e9f3c88f6c53e97cb"
+      "items": [],
+      "status": "Not re-audited beyond current t1617/detail comparison; do not merge older snapshots"
     },
     "gamma_snapshot_review": {
-      "status": "EXPIRED_DECEMBER_CHAIN_EXCLUDED",
+      "status": "PARTIAL_CHAIN_RESEARCH_ONLY",
       "can_use_for_trading": false,
+      "oi_coverage_pct": 2.048753766091482,
+      "option_trade_timestamps_verified": false,
       "dealer_gamma": null,
       "zero_gamma": null,
-      "note": "December option history is archived expiry evidence; current unexpired option IV/delta/positions unavailable."
+      "note": "March chain low coverage; March futures expiry differs from nearest monthly January options. Exclude dealer inference."
     },
     "program_windows_native_units": {
       "1": {
         "dates": [
-          "20261210"
+          "20261211"
         ],
-        "tot3": 1935634.0,
-        "cha3": 958480.0,
-        "bcha3": 977154.0
+        "tot3": -1856441.0,
+        "cha3": -46055.0,
+        "bcha3": -1810386.0
       },
       "3": {
         "dates": [
-          "20261208",
           "20261209",
-          "20261210"
+          "20261210",
+          "20261211"
         ],
-        "tot3": 1070663.0,
-        "cha3": 860418.0,
-        "bcha3": 210245.0
+        "tot3": -662271.0,
+        "cha3": 868739.0,
+        "bcha3": -1531010.0
       },
       "5": {
         "dates": [
-          "20261204",
           "20261207",
           "20261208",
           "20261209",
-          "20261210"
+          "20261210",
+          "20261211"
         ],
-        "tot3": -443844.0,
-        "cha3": 917776.0,
-        "bcha3": -1361620.0
+        "tot3": -1191650.0,
+        "cha3": 747788.0,
+        "bcha3": -1939438.0
       },
       "20": {
         "dates": [
-          "20261113",
           "20261116",
           "20261117",
           "20261118",
@@ -3477,40 +2913,40 @@
           "20261207",
           "20261208",
           "20261209",
-          "20261210"
+          "20261210",
+          "20261211"
         ],
-        "tot3": -33570.0,
-        "cha3": 552788.0,
-        "bcha3": -586358.0
+        "tot3": -1789128.0,
+        "cha3": 552320.0,
+        "bcha3": -2341448.0
       }
     },
     "closing_flow_snapshots": {
-      "status": "NO_INDEPENDENT_TIMESTAMPED_ACTOR_SNAPSHOTS",
-      "trade_date": "20261210",
-      "scope": "Do not infer actor auction quantities from the closing chart alone."
+      "status": "NO_VERIFIED_TIMESTAMPED_ACTOR_AUCTION_SNAPSHOTS",
+      "scope": "0786 qualitative path visible; no numeric intraday actor attribution"
     },
     "basis_crosscheck": {
-      "market_basis": -4.85,
+      "market_basis": -2.62,
       "theory_basis": null,
       "ls_snapshot": {
-        "future_close": 819.05,
-        "cash_index": 823.9,
-        "market_basis": -4.85,
+        "future_close": 773.6,
+        "cash_index": 776.22,
+        "market_basis": -2.62,
         "theory_basis": null,
         "market_minus_theory": null,
-        "scope": "March future15:45 vs cash15:30; nonsynchronous, no theoretical-basis inference"
+        "scope": "March15:45 vs cash15:30 nonsynchronous"
       },
       "scope": "Non-synchronous closing comparison"
     },
     "selective_cash_review": {
-      "trade_date": "20261210",
-      "checked_at": "2026-12-10T17:10:19.377080+09:00",
+      "trade_date": "20261211",
+      "checked_at": "2026-12-11T17:01:38.341935+09:00",
       "status": "SAME_EOD_200_STOCK_ROWS_VERIFIED",
       "source_database": "source-file://3e9f262007146b6e/k200_position_tracker.db",
-      "snapshot_path": "source-file://16b4e32838bfcd1e/k200_tracker_snapshot.sqlite",
-      "snapshot_sha256": "623eaa27867d73c7253d7256352d347ba5e3286b3414d31003fdb4527cfd44be",
-      "rows_csv": "source-file://9b06dbb957d14034/k200_current_day_selective_flows.csv",
-      "rows_sha256": "86875b2b22ab2c06562555fe9b3e1a022d44da7401172eb7feffee992929b318",
+      "snapshot_path": "source-file://d0d07b3d4da974be/k200_tracker_snapshot.sqlite",
+      "snapshot_sha256": "db7ed4f1b1a0b543973b14d161d4d62b04e8beb4366ea16fe46da1e9d76a3e4d",
+      "rows_csv": "source-file://f038c7cf0aca2390/k200_current_day_selective_flows.csv",
+      "rows_sha256": "5e87985aa669bb25f39b0c8c569aee6afa6ee4650d3ff2a7bb771861e4eef83d",
       "rows": 2600,
       "source_api": "Existing EOD Kiwoom REST ka10060 buy/sell amount and quantity collector",
       "amount_unit": "Native stored amount fields, KRW conversion not independently verified; no cross-universe amount aggregation",
@@ -3522,26 +2958,26 @@
         {
           "investor": "개인",
           "stocks": 200,
-          "net_amount_native": -718443.0,
-          "positive_stocks": 94,
-          "negative_stocks": 106,
+          "net_amount_native": 2099858.0,
+          "positive_stocks": 121,
+          "negative_stocks": 79,
           "leaders": [
             {
               "code": "000660",
               "name": "SK하이닉스",
-              "close": 1263000.0,
-              "net_amount_native": -540713.0
+              "close": 1170000.0,
+              "net_amount_native": 392273.0
             },
             {
               "code": "005930",
               "name": "삼성전자",
-              "close": 187200.0,
-              "net_amount_native": -71165.0
+              "close": 176800.0,
+              "net_amount_native": 1090028.0
             }
           ],
-          "other_198_net_amount_native": -106565.0,
-          "other_198_positive_stocks": 94,
-          "other_198_negative_stocks": 104
+          "other_198_net_amount_native": 617557.0,
+          "other_198_positive_stocks": 119,
+          "other_198_negative_stocks": 79
         },
         {
           "investor": "국가",
@@ -3553,13 +2989,13 @@
             {
               "code": "000660",
               "name": "SK하이닉스",
-              "close": 1263000.0,
+              "close": 1170000.0,
               "net_amount_native": 0.0
             },
             {
               "code": "005930",
               "name": "삼성전자",
-              "close": 187200.0,
+              "close": 176800.0,
               "net_amount_native": 0.0
             }
           ],
@@ -3570,686 +3006,435 @@
         {
           "investor": "금융투자",
           "stocks": 200,
-          "net_amount_native": -393133.0,
-          "positive_stocks": 91,
-          "negative_stocks": 108,
+          "net_amount_native": -476068.0,
+          "positive_stocks": 61,
+          "negative_stocks": 138,
           "leaders": [
             {
               "code": "000660",
               "name": "SK하이닉스",
-              "close": 1263000.0,
-              "net_amount_native": 60139.0
+              "close": 1170000.0,
+              "net_amount_native": -88097.0
             },
             {
               "code": "005930",
               "name": "삼성전자",
-              "close": 187200.0,
-              "net_amount_native": -143697.0
+              "close": 176800.0,
+              "net_amount_native": -155199.0
             }
           ],
-          "other_198_net_amount_native": -309575.0,
-          "other_198_positive_stocks": 90,
-          "other_198_negative_stocks": 107
+          "other_198_net_amount_native": -232772.0,
+          "other_198_positive_stocks": 61,
+          "other_198_negative_stocks": 136
         },
         {
           "investor": "기관계",
           "stocks": 200,
-          "net_amount_native": -136436.0,
-          "positive_stocks": 92,
-          "negative_stocks": 108,
+          "net_amount_native": -583218.0,
+          "positive_stocks": 94,
+          "negative_stocks": 105,
           "leaders": [
             {
               "code": "000660",
               "name": "SK하이닉스",
-              "close": 1263000.0,
-              "net_amount_native": 109384.0
+              "close": 1170000.0,
+              "net_amount_native": -242287.0
             },
             {
               "code": "005930",
               "name": "삼성전자",
-              "close": 187200.0,
-              "net_amount_native": 17721.0
+              "close": 176800.0,
+              "net_amount_native": -208470.0
             }
           ],
-          "other_198_net_amount_native": -263541.0,
-          "other_198_positive_stocks": 90,
-          "other_198_negative_stocks": 108
+          "other_198_net_amount_native": -132461.0,
+          "other_198_positive_stocks": 94,
+          "other_198_negative_stocks": 103
         },
         {
           "investor": "기타금융",
           "stocks": 200,
-          "net_amount_native": 9798.0,
-          "positive_stocks": 109,
-          "negative_stocks": 13,
+          "net_amount_native": 12811.0,
+          "positive_stocks": 91,
+          "negative_stocks": 27,
           "leaders": [
             {
               "code": "000660",
               "name": "SK하이닉스",
-              "close": 1263000.0,
-              "net_amount_native": 190.0
+              "close": 1170000.0,
+              "net_amount_native": -815.0
             },
             {
               "code": "005930",
               "name": "삼성전자",
-              "close": 187200.0,
-              "net_amount_native": 1341.0
+              "close": 176800.0,
+              "net_amount_native": -811.0
             }
           ],
-          "other_198_net_amount_native": 8267.0,
-          "other_198_positive_stocks": 107,
-          "other_198_negative_stocks": 13
+          "other_198_net_amount_native": 14437.0,
+          "other_198_positive_stocks": 91,
+          "other_198_negative_stocks": 25
         },
         {
           "investor": "기타법인",
           "stocks": 200,
-          "net_amount_native": 914457.0,
-          "positive_stocks": 100,
-          "negative_stocks": 77,
+          "net_amount_native": 880016.0,
+          "positive_stocks": 111,
+          "negative_stocks": 68,
           "leaders": [
             {
               "code": "000660",
               "name": "SK하이닉스",
-              "close": 1263000.0,
-              "net_amount_native": 860195.0
+              "close": 1170000.0,
+              "net_amount_native": 795482.0
             },
             {
               "code": "005930",
               "name": "삼성전자",
-              "close": 187200.0,
-              "net_amount_native": -7691.0
+              "close": 176800.0,
+              "net_amount_native": 40187.0
             }
           ],
-          "other_198_net_amount_native": 61953.0,
-          "other_198_positive_stocks": 99,
-          "other_198_negative_stocks": 76
+          "other_198_net_amount_native": 44347.0,
+          "other_198_positive_stocks": 109,
+          "other_198_negative_stocks": 68
         },
         {
           "investor": "내외국인",
           "stocks": 200,
-          "net_amount_native": -3347.0,
-          "positive_stocks": 82,
-          "negative_stocks": 69,
+          "net_amount_native": -1820.0,
+          "positive_stocks": 109,
+          "negative_stocks": 47,
           "leaders": [
             {
               "code": "000660",
               "name": "SK하이닉스",
-              "close": 1263000.0,
-              "net_amount_native": -1325.0
+              "close": 1170000.0,
+              "net_amount_native": -8361.0
             },
             {
               "code": "005930",
               "name": "삼성전자",
-              "close": 187200.0,
-              "net_amount_native": -1855.0
+              "close": 176800.0,
+              "net_amount_native": 4405.0
             }
           ],
-          "other_198_net_amount_native": -167.0,
-          "other_198_positive_stocks": 82,
-          "other_198_negative_stocks": 67
+          "other_198_net_amount_native": 2136.0,
+          "other_198_positive_stocks": 108,
+          "other_198_negative_stocks": 46
         },
         {
           "investor": "보험",
           "stocks": 200,
-          "net_amount_native": 53922.0,
-          "positive_stocks": 133,
-          "negative_stocks": 65,
+          "net_amount_native": 23961.0,
+          "positive_stocks": 123,
+          "negative_stocks": 75,
           "leaders": [
             {
               "code": "000660",
               "name": "SK하이닉스",
-              "close": 1263000.0,
-              "net_amount_native": 10195.0
+              "close": 1170000.0,
+              "net_amount_native": 1579.0
             },
             {
               "code": "005930",
               "name": "삼성전자",
-              "close": 187200.0,
-              "net_amount_native": 28112.0
+              "close": 176800.0,
+              "net_amount_native": 16604.0
             }
           ],
-          "other_198_net_amount_native": 15615.0,
-          "other_198_positive_stocks": 131,
-          "other_198_negative_stocks": 65
+          "other_198_net_amount_native": 5778.0,
+          "other_198_positive_stocks": 121,
+          "other_198_negative_stocks": 75
         },
         {
           "investor": "사모펀드",
           "stocks": 200,
-          "net_amount_native": 136350.0,
-          "positive_stocks": 122,
-          "negative_stocks": 74,
+          "net_amount_native": -199562.0,
+          "positive_stocks": 105,
+          "negative_stocks": 93,
           "leaders": [
             {
               "code": "000660",
               "name": "SK하이닉스",
-              "close": 1263000.0,
-              "net_amount_native": 27705.0
+              "close": 1170000.0,
+              "net_amount_native": -77456.0
             },
             {
               "code": "005930",
               "name": "삼성전자",
-              "close": 187200.0,
-              "net_amount_native": 33535.0
+              "close": 176800.0,
+              "net_amount_native": -32972.0
             }
           ],
-          "other_198_net_amount_native": 75110.0,
-          "other_198_positive_stocks": 120,
-          "other_198_negative_stocks": 74
+          "other_198_net_amount_native": -89134.0,
+          "other_198_positive_stocks": 105,
+          "other_198_negative_stocks": 91
         },
         {
           "investor": "연기금등",
           "stocks": 200,
-          "net_amount_native": -61826.0,
-          "positive_stocks": 78,
-          "negative_stocks": 121,
+          "net_amount_native": 252799.0,
+          "positive_stocks": 151,
+          "negative_stocks": 44,
           "leaders": [
             {
               "code": "000660",
               "name": "SK하이닉스",
-              "close": 1263000.0,
-              "net_amount_native": -20919.0
+              "close": 1170000.0,
+              "net_amount_native": 39639.0
             },
             {
               "code": "005930",
               "name": "삼성전자",
-              "close": 187200.0,
-              "net_amount_native": -10310.0
+              "close": 176800.0,
+              "net_amount_native": 27585.0
             }
           ],
-          "other_198_net_amount_native": -30597.0,
-          "other_198_positive_stocks": 78,
-          "other_198_negative_stocks": 119
+          "other_198_net_amount_native": 185575.0,
+          "other_198_positive_stocks": 149,
+          "other_198_negative_stocks": 44
         },
         {
           "investor": "외국인",
           "stocks": 200,
-          "net_amount_native": -56246.0,
-          "positive_stocks": 111,
-          "negative_stocks": 89,
+          "net_amount_native": -2394833.0,
+          "positive_stocks": 73,
+          "negative_stocks": 127,
           "leaders": [
             {
               "code": "000660",
               "name": "SK하이닉스",
-              "close": 1263000.0,
-              "net_amount_native": -427541.0
+              "close": 1170000.0,
+              "net_amount_native": -937106.0
             },
             {
               "code": "005930",
               "name": "삼성전자",
-              "close": 187200.0,
-              "net_amount_native": 62990.0
+              "close": 176800.0,
+              "net_amount_native": -926152.0
             }
           ],
-          "other_198_net_amount_native": 308305.0,
-          "other_198_positive_stocks": 110,
-          "other_198_negative_stocks": 88
+          "other_198_net_amount_native": -531575.0,
+          "other_198_positive_stocks": 73,
+          "other_198_negative_stocks": 125
         },
         {
           "investor": "은행",
           "stocks": 200,
-          "net_amount_native": 45.0,
+          "net_amount_native": -156.0,
           "positive_stocks": 20,
-          "negative_stocks": 8,
+          "negative_stocks": 21,
           "leaders": [
             {
               "code": "000660",
               "name": "SK하이닉스",
-              "close": 1263000.0,
-              "net_amount_native": -425.0
+              "close": 1170000.0,
+              "net_amount_native": -583.0
             },
             {
               "code": "005930",
               "name": "삼성전자",
-              "close": 187200.0,
-              "net_amount_native": -722.0
+              "close": 176800.0,
+              "net_amount_native": -465.0
             }
           ],
-          "other_198_net_amount_native": 1192.0,
+          "other_198_net_amount_native": 892.0,
           "other_198_positive_stocks": 20,
-          "other_198_negative_stocks": 6
+          "other_198_negative_stocks": 19
         },
         {
           "investor": "투신",
           "stocks": 200,
-          "net_amount_native": 118402.0,
-          "positive_stocks": 98,
-          "negative_stocks": 102,
+          "net_amount_native": -197009.0,
+          "positive_stocks": 87,
+          "negative_stocks": 112,
           "leaders": [
             {
               "code": "000660",
               "name": "SK하이닉스",
-              "close": 1263000.0,
-              "net_amount_native": 32501.0
+              "close": 1170000.0,
+              "net_amount_native": -116555.0
             },
             {
               "code": "005930",
               "name": "삼성전자",
-              "close": 187200.0,
-              "net_amount_native": 109462.0
+              "close": 176800.0,
+              "net_amount_native": -63211.0
             }
           ],
-          "other_198_net_amount_native": -23561.0,
-          "other_198_positive_stocks": 96,
-          "other_198_negative_stocks": 102
+          "other_198_net_amount_native": -17243.0,
+          "other_198_positive_stocks": 87,
+          "other_198_negative_stocks": 110
         }
       ]
     },
     "quality_review": {
       "core_hashes": "PASS",
-      "price_ohlc_crosscheck_cells": 120,
       "visual_nets": 54,
-      "all_expiry_flow_not_positions": true,
-      "cash_t1617_t1664_differences": 79,
-      "prior_cash_snapshot_revisions": 7,
-      "weekly_complete_through": "20261204",
-      "weekly_partial_through": "20261210",
-      "monthly_complete_through": null,
-      "monthly_partial_through": "20261210",
-      "oi_revision": "March current daily+10m agree; expired December15:15 observed OI is not after-expiry remaining OI",
-      "public_dom_verified": false,
+      "monthly_scope": "Nov13-Dec11 only; November partial; 60/120MA/seeded ADX unavailable",
+      "weekly_complete_through": "20261211",
+      "expiry_week": true,
+      "daily_source": "Kiwoom primary; LS same OHLC; OI and volume conflicts disclosed",
       "preview_only": false,
-      "historical_march_conflict_excluded": [
-        {
-          "date": "20260403",
-          "field": "high",
-          "t8466": "807.00",
-          "t2214": "813.75"
-        }
-      ],
-      "monthly_scope": "March November and December bars are partial; validated range Nov13-Dec10 only"
+      "monthly_complete_through": null
     },
     "option_quality_exclusions": [
       {
-        "reason": "EXPIRED_DECEMBER_OPTION_ARCHIVE_ONLY",
-        "code": "B016C845"
-      },
-      {
-        "reason": "EXPIRED_DECEMBER_OPTION_ARCHIVE_ONLY",
-        "code": "B016C840"
-      },
-      {
-        "reason": "EXPIRED_DECEMBER_OPTION_ARCHIVE_ONLY",
-        "code": "B016C835"
-      },
-      {
-        "reason": "EXPIRED_DECEMBER_OPTION_ARCHIVE_ONLY",
-        "code": "B016C830"
-      },
-      {
-        "reason": "EXPIRED_DECEMBER_OPTION_ARCHIVE_ONLY",
-        "code": "B016C825"
-      },
-      {
-        "reason": "EXPIRED_DECEMBER_OPTION_ARCHIVE_ONLY",
-        "code": "B016C820"
-      },
-      {
-        "reason": "EXPIRED_DECEMBER_OPTION_ARCHIVE_ONLY",
-        "code": "B016C815"
-      },
-      {
-        "reason": "EXPIRED_DECEMBER_OPTION_ARCHIVE_ONLY",
-        "code": "B016C810"
-      },
-      {
-        "reason": "EXPIRED_DECEMBER_OPTION_ARCHIVE_ONLY",
-        "code": "B016C805"
-      },
-      {
-        "reason": "EXPIRED_DECEMBER_OPTION_ARCHIVE_ONLY",
-        "code": "C016C845"
-      },
-      {
-        "reason": "EXPIRED_DECEMBER_OPTION_ARCHIVE_ONLY",
-        "code": "C016C840"
-      },
-      {
-        "reason": "EXPIRED_DECEMBER_OPTION_ARCHIVE_ONLY",
-        "code": "C016C835"
-      },
-      {
-        "reason": "EXPIRED_DECEMBER_OPTION_ARCHIVE_ONLY",
-        "code": "C016C830"
-      },
-      {
-        "reason": "EXPIRED_DECEMBER_OPTION_ARCHIVE_ONLY",
-        "code": "C016C825"
-      },
-      {
-        "reason": "EXPIRED_DECEMBER_OPTION_ARCHIVE_ONLY",
-        "code": "C016C820"
-      },
-      {
-        "reason": "EXPIRED_DECEMBER_OPTION_ARCHIVE_ONLY",
-        "code": "C016C815"
-      },
-      {
-        "reason": "EXPIRED_DECEMBER_OPTION_ARCHIVE_ONLY",
-        "code": "C016C810"
-      },
-      {
-        "reason": "EXPIRED_DECEMBER_OPTION_ARCHIVE_ONLY",
-        "code": "C016C805"
+        "reason": "March gamma-chain 2% coverage, unresolved per-option timestamps; no full January/weekly close chain"
       }
     ],
     "volume_scope_review": {
-      "daily": 81158,
-      "minute_sum": 81158,
-      "difference": 0,
-      "scope": "March only; do not blend with December",
+      "daily": 112563,
+      "minute_sum": 111000,
+      "ls_daily": 111000,
+      "difference": 1563,
+      "missing_today_bar_label": [
+        "15:35"
+      ],
       "exact_vwap_eligible": false,
-      "last_bar": "15:45 original LS end-labelled closing bar"
+      "note": "Original Kiwoom labels preserved. 15:25→15:45 gap; closing comparison is 20min, not exact auction-only flow."
     },
     "previous_basis_snapshot": {
-      "trade_date": "20261209",
-      "snapshot": {
-        "future_close": 810.1,
-        "cash_index": 808.73,
-        "market_basis": 1.37,
-        "theory_basis": null,
-        "market_minus_theory": null,
-        "scope": "Futures15:45 minus cash15:30 closing prices; not simultaneous basis. Original closing quote/theoretical basis unavailable; later night quote not substituted."
-      },
-      "scope": "December prior close only; do not compare as March basis change"
+      "future_close": 819.05,
+      "cash_index": 823.9,
+      "market_basis": -4.85,
+      "theory_basis": null,
+      "market_minus_theory": null,
+      "scope": "March future15:45 vs cash15:30; nonsynchronous, no theoretical-basis inference"
     },
     "ocr_correction_review": {
-      "trade_date": "20261210",
+      "trade_date": "20261211",
+      "reviewed_screens": 12,
+      "ocr_net_cells_checked": 54,
       "status": "NO_MANUAL_NUMERIC_CORRECTION",
-      "checked_cells": 54,
-      "originals_preserved": true
+      "0787_rows": [
+        {
+          "market": "선물",
+          "unit": "금액",
+          "net_values": [
+            -2433,
+            5738,
+            -3033,
+            6695,
+            -512,
+            -9011,
+            6,
+            -211,
+            -272
+          ]
+        },
+        {
+          "market": "선물",
+          "unit": "수량",
+          "net_values": [
+            -1269,
+            2990,
+            -1581,
+            3455,
+            -268,
+            -4662,
+            3,
+            -109,
+            -140
+          ]
+        },
+        {
+          "market": "콜옵션",
+          "unit": "금액",
+          "net_values": [
+            1,
+            -20,
+            18,
+            38,
+            0,
+            -20,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "market": "콜옵션",
+          "unit": "수량",
+          "net_values": [
+            -2108,
+            967,
+            1338,
+            1804,
+            0,
+            -466,
+            0,
+            0,
+            -197
+          ]
+        },
+        {
+          "market": "풋옵션",
+          "unit": "금액",
+          "net_values": [
+            -23,
+            100,
+            -77,
+            -70,
+            0,
+            -7,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "market": "풋옵션",
+          "unit": "수량",
+          "net_values": [
+            -851,
+            1283,
+            -424,
+            -387,
+            0,
+            -37,
+            0,
+            0,
+            -8
+          ]
+        }
+      ],
+      "other_screens": [
+        "0786 amount unit 억원; final 2990 contracts corroborated",
+        "0790 current and cumulative foreign slope upward, financial upward, trust downward; estimated curves only",
+        "0794 date and cumulative both Dec11-Dec11; no true holdings/strike allocation",
+        "0471 60day Sep15-Dec11; aggregate IV not strike-specific IV"
+      ],
+      "position_curve_range": [
+        766.22,
+        786.22
+      ],
+      "no_manual_numeric_correction": true,
+      "checked_cells": 54
     },
     "ls_archive_review": {
-      "code": "A016C000",
-      "as_of": "20261210",
+      "code": "A0173000",
+      "as_of": "20261211",
       "coverage": {
-        "source": "dated Dec10 raw run",
         "daily_cvd_valid": false
       },
-      "windows": {},
       "limitations": [
-        "CVD excluded; no old latest substitution",
-        "March history separate; no cross-expiry cumulative CVD"
+        "Date-unresolved CVD excluded"
       ]
     },
     "rollover_audit": {
-      "as_of": "20261210",
-      "prior_pair": [
-        {
-          "relative_day": -5,
-          "date": "20260903",
-          "expiring_contract": "F202609",
-          "next_contract": "F202612",
-          "session": "regular",
-          "observation_time": "15:45 regular close",
-          "expiring_oi": 148696,
-          "next_oi": 10479,
-          "pair_oi": 159175,
-          "expiring_share_pct": 93.41667975498665,
-          "expiring_change": null,
-          "next_change": null,
-          "pair_change": null,
-          "note": ""
-        },
-        {
-          "relative_day": -4,
-          "date": "20260904",
-          "expiring_contract": "F202609",
-          "next_contract": "F202612",
-          "session": "regular",
-          "observation_time": "15:45 regular close",
-          "expiring_oi": 147443,
-          "next_oi": 12637,
-          "pair_oi": 160080,
-          "expiring_share_pct": 92.10582208895552,
-          "expiring_change": -1253,
-          "next_change": 2158,
-          "pair_change": 905,
-          "note": ""
-        },
-        {
-          "relative_day": -3,
-          "date": "20260907",
-          "expiring_contract": "F202609",
-          "next_contract": "F202612",
-          "session": "regular",
-          "observation_time": "15:45 regular close",
-          "expiring_oi": 134903,
-          "next_oi": 37352,
-          "pair_oi": 172255,
-          "expiring_share_pct": 78.31586891527097,
-          "expiring_change": -12540,
-          "next_change": 24715,
-          "pair_change": 12175,
-          "note": ""
-        },
-        {
-          "relative_day": -2,
-          "date": "20260908",
-          "expiring_contract": "F202609",
-          "next_contract": "F202612",
-          "session": "regular",
-          "observation_time": "15:45 regular close",
-          "expiring_oi": 100612,
-          "next_oi": 74318,
-          "pair_oi": 174930,
-          "expiring_share_pct": 57.515577659635284,
-          "expiring_change": -34291,
-          "next_change": 36966,
-          "pair_change": 2675,
-          "note": ""
-        },
-        {
-          "relative_day": -1,
-          "date": "20260909",
-          "expiring_contract": "F202609",
-          "next_contract": "F202612",
-          "session": "regular",
-          "observation_time": "15:45 regular close",
-          "expiring_oi": 64877,
-          "next_oi": 109926,
-          "pair_oi": 174803,
-          "expiring_share_pct": 37.11435158435496,
-          "expiring_change": -35735,
-          "next_change": 35608,
-          "pair_change": -127,
-          "note": ""
-        },
-        {
-          "relative_day": 0,
-          "date": "20260910",
-          "expiring_contract": "F202609",
-          "next_contract": "F202612",
-          "session": "regular",
-          "observation_time": "15:45 regular close",
-          "expiring_oi": null,
-          "next_oi": 127733,
-          "pair_oi": null,
-          "expiring_share_pct": null,
-          "expiring_change": null,
-          "next_change": 17807,
-          "pair_change": null,
-          "note": "Sep10 screenshot retains prior-day OI; do not use as actual final or live remaining OI"
-        },
-        {
-          "relative_day": 1,
-          "date": "20260911",
-          "expiring_contract": "F202609",
-          "next_contract": "F202612",
-          "session": "regular",
-          "observation_time": "15:45 regular close",
-          "expiring_oi": null,
-          "next_oi": 128592,
-          "pair_oi": null,
-          "expiring_share_pct": null,
-          "expiring_change": null,
-          "next_change": 859,
-          "pair_change": null,
-          "note": "Expired September OI not independently confirmed; leave blank"
-        }
-      ],
-      "current_pair": [
-        {
-          "relative_day": -5,
-          "date": "20261203",
-          "expiring_contract": "F202612",
-          "next_contract": "F202703",
-          "session": "regular",
-          "observation_time": "15:45 regular close",
-          "expiring_oi": 161679,
-          "next_oi": 11201,
-          "pair_oi": 172880,
-          "expiring_share_pct": 93.52093937991671,
-          "expiring_change": null,
-          "next_change": null,
-          "pair_change": null,
-          "note": ""
-        },
-        {
-          "relative_day": -4,
-          "date": "20261204",
-          "expiring_contract": "F202612",
-          "next_contract": "F202703",
-          "session": "regular",
-          "observation_time": "15:45 regular close",
-          "expiring_oi": 159718,
-          "next_oi": 12137,
-          "pair_oi": 171855,
-          "expiring_share_pct": 92.93765092665328,
-          "expiring_change": -1961,
-          "next_change": 936,
-          "pair_change": -1025,
-          "note": ""
-        },
-        {
-          "relative_day": -3,
-          "date": "20261207",
-          "expiring_contract": "F202612",
-          "next_contract": "F202703",
-          "session": "regular",
-          "observation_time": "15:45 regular close",
-          "expiring_oi": 140191,
-          "next_oi": 41222,
-          "pair_oi": 181413,
-          "expiring_share_pct": 77.27726237921208,
-          "expiring_change": -19527,
-          "next_change": 29085,
-          "pair_change": 9558,
-          "note": ""
-        },
-        {
-          "relative_day": -2,
-          "date": "20261208",
-          "expiring_contract": "F202612",
-          "next_contract": "F202703",
-          "session": "regular",
-          "observation_time": "15:45 regular close",
-          "expiring_oi": 98858,
-          "next_oi": 83416,
-          "pair_oi": 182274,
-          "expiring_share_pct": 54.235930522180894,
-          "expiring_change": -41333,
-          "next_change": 42194,
-          "pair_change": 861,
-          "note": ""
-        },
-        {
-          "relative_day": -1,
-          "date": "20261209",
-          "expiring_contract": "F202612",
-          "next_contract": "F202703",
-          "session": "regular",
-          "observation_time": "15:45 regular close",
-          "expiring_oi": 66208,
-          "next_oi": 117426,
-          "pair_oi": 183634,
-          "expiring_share_pct": 36.05432545171374,
-          "expiring_change": -32650,
-          "next_change": 34010,
-          "pair_change": 1360,
-          "note": ""
-        },
-        {
-          "relative_day": 0,
-          "date": "20261210",
-          "expiring_contract": "F202612",
-          "next_contract": "F202703",
-          "session": "regular",
-          "observation_time": "15:20 same-time last-trading observation",
-          "expiring_oi": 51225,
-          "next_oi": 136459,
-          "pair_oi": 187684,
-          "expiring_share_pct": 27.29321625711302,
-          "expiring_change": -14983,
-          "next_change": 19033,
-          "pair_change": 4050,
-          "note": "Not after-expiry remaining positions; later December daily OI=0 is settlement state, not evidence that the market emptied."
-        },
-        {
-          "relative_day": 1,
-          "date": "20261211",
-          "expiring_contract": "F202612",
-          "next_contract": "F202703",
-          "session": "regular",
-          "observation_time": "15:45 regular close",
-          "expiring_oi": null,
-          "next_oi": null,
-          "pair_oi": null,
-          "expiring_share_pct": null,
-          "expiring_change": null,
-          "next_change": null,
-          "pair_change": null,
-          "note": "Future D+1 not yet observable"
-        }
-      ],
-      "current_conclusion": {
-        "remaining": "December is expired now; 51225 is the last-trading 15:20 observation, not current remaining positions.",
-        "pair_position_change": "Same-time 15:20 pair 187684 vs prior regular-close183634, +4050; migration evidence, not exact rollover fills or full-market OI.",
-        "foreign_roll_direction": "User-provided Samsung Dec9 ~18000 net spread purchases supports long-roll hypothesis; source not independently retrieved here, no verified participant holdings/fill count.",
-        "new_position": "D+1 has not occurred. March price/OI rise but all-expiry foreign selling and expiry migration overlap; mixed, no confirmed new foreign long."
-      },
-      "scope": "Two-contract OI observation, never aggregated acquisition cost/PnL/participant holdings. Cross-quarter sources and point times disclosed. Missing values remain null.",
-      "missing": "Prior Sep D0 expired OI/D+1 missing; current Dec D+1 future. Other quarters not fully reconstructed in this edition.",
-      "source_files": [
-        {
-          "path": "source-file://c732accad1562871/0001_t8465.json",
-          "sha256": "56bca428e0ba59845f3f4545e50192d2eec9776bce42381e5fc247484b831721"
-        },
-        {
-          "path": "source-file://8d6b2386fb642273/0441_close_snapshot_20260903.png",
-          "sha256": "056df19b9e69dba0080ae1908a5c0c689eefc34b4fda04eedd1859df77ef339a"
-        },
-        {
-          "path": "source-file://fb11ee294c7f4e9d/0441_close_snapshot_20260904.png",
-          "sha256": "a65c2a0b9e9c3d7c90509b63ed1e732deea831f240aef023d5ccb629fd693d48"
-        },
-        {
-          "path": "source-file://5554b8a23df295bd/oi.json",
-          "sha256": "f5ff7934c55e9dbdae70b81695844e1a370d52c81a49e92aedf41665915a7aaf"
-        },
-        {
-          "path": "source-file://bd44cd4f7f5bcf7e/futures_f202609_daily.csv",
-          "sha256": "684595ce2a254cf67ed1a3cf646cd3e4a8068ae853ac84a4112d7f5c0d5ad0ac"
-        },
-        {
-          "path": "source-file://c36af75a3503687a/0001_t8465.json",
-          "sha256": "1ed931121aba80a0928cba6a01f79dcbd05ca2215f428540828730a9dc0677f9"
-        },
-        {
-          "path": "source-file://a68b8faffdfd45ea/0441_F202609_user_verified_daily.png",
-          "sha256": "215554f25f8a322810b04468599eae5c7a81182c333880668993278cb1be31aa"
-        },
-        {
-          "path": "source-file://57d89a15175ad4f0/0441_F202609_user_verified.png",
-          "sha256": "c9114faa169b493ce94044dc87e528837e126bd621ec698b006faeb4e9db928c"
-        },
-        {
-          "path": "source-file://159883fa7ae8f382/0441_close_snapshot_20260908.png",
-          "sha256": "7a66cbe6fb93bb2bebe2247bf0c0c02d04a10fbc4d50bfe211078c9ca555ce9c"
-        },
-        {
-          "path": "source-file://29a4314a62f72cfb/api_run_latest.json",
-          "sha256": "92fff87132bdf707b68966e8d7148b297f2e46f7cd1f9f559604a8374520b75d"
-        }
-      ]
+      "status": "D_PLUS_1_SEPARATE_MARCH_OBSERVATION",
+      "prior_audit_path": "source-file://c4478753fe51086e/rollover_audit.json",
+      "expired_december_current_oi": null,
+      "near_residual_scope": "December ended Dec10; stale quote not actual residual",
+      "march_today_kiwoom": 141030,
+      "march_today_ls": 140486,
+      "march_prior": 137481,
+      "march_change_kiwoom": 3549,
+      "march_change_ls": 3005,
+      "foreign_spread": "User-provided prior report only; no new independent holdings/roll volume",
+      "new_position_hypothesis": "Price down, OI up, foreign buys; conflict, no foreign-new-short or net-long-holdings conclusion"
     },
     "expired_december_api": {
       "trade_date": "20261210",
@@ -4563,190 +3748,190 @@
       "bundle_sha256": "284864e6ba1503b9cf9bf993774dc0f356e68630ad95bc6e8c69cbc31277a345"
     }
   },
-  "recovery_note": "직전12월물 하방 경로의811.40~812.95 재저항/806.35 이탈은 오늘 발동하지 않았다. 시가835.15가 기존 회복 관문821.85~822.45 위로 갭상승했고 종가827.25로 마쳤으므로 이전 하방 우선도를 낮춘다. 다만12/8에789.05를 침범해 폐기한12월물 일반 충격파④를 되살리지 않는다. 이후 거래할3월물은 실제 별도 앵커로 재판정한다:11/23저가700.00→11/24고가780.00→11/25저가711.00→12/4고가881.45→12/8저가780.15. 이 계약만 보면780.15가①끝780.00보다0.15 높아 비중첩 조건은 남지만,희박 거래·일부 과거 원천 오류와 하위5파 미확인 때문에⑤ 시작으로 확정하지 않는다. 700→780을A,711을B,881.45를C로 보는 반등 완료/복합조정 대안도 유지한다. 3월물780.00 실제 침범은 일반④ 후보 폐기,700.00 침범은 그 저점 시작 상승 가설 무효화다. 계약 교체 자체는 파동 가설 복원의 근거가 아니다.",
+  "recovery_note": "직전 선호의816.90~817.85 방어·821.90 회복은 개장789.00부터 성립하지 않았다. 하방 대안의815.00→810.70→806.85는 갭으로 건너뛰었고797.50·786.85·780.15도 하향 통과했다. 갭으로 지난 구간을 모두 체결 가능한 진입·목표 적중으로 세지 않는다. 3월물700.00(11/23)→780.00(11/24)→711.00(11/25)→881.45(12/4) 뒤 오늘767.80으로①고점780.00을 침범했다. 일반 상승 충격파의④후보는 하드룰 위반으로 폐기한다. 선호는881.45에서ABC 반등 종료 뒤 재하락·복합 조정 후보이며, 큰 하락의①/A 차수는 미확정이다. 가격700.00은 더 큰 상승 출발 가설의 경계다.",
   "downloads": [
     {
-      "file": "futures_review_20261210.html",
+      "file": "futures_review_20261211.html",
       "label": "전체 설명형 분석"
     },
     {
-      "file": "futures_source_summary_20261210.json",
+      "file": "futures_source_summary_20261211.json",
       "label": "원천·검증·제외 내역"
     },
     {
-      "file": "futures_weekly_context_20261210.html",
+      "file": "futures_weekly_context_20261211.html",
       "label": "주간 동행과 다음 날 지속 통계"
     },
     {
-      "file": "futures_weekly_context_20261210.json",
+      "file": "futures_weekly_context_20261211.json",
       "label": "주간 계산 원자료"
     },
     {
-      "file": "futures_mar_daily_20261210.csv",
+      "file": "futures_mar_daily_20261211.csv",
       "label": "3월물 일봉"
     },
     {
-      "file": "futures_mar_10m_20261210.csv",
+      "file": "futures_mar_10m_20261211.csv",
       "label": "3월물 분봉·OI"
     },
     {
-      "file": "futures_0787_20261210.csv",
+      "file": "futures_0787_20261211.csv",
       "label": "54개 원본 순매매 대조"
     },
     {
-      "file": "ls_expiry_window_complete_20261210.csv",
+      "file": "ls_expiry_window_complete_20261211.csv",
       "label": "LS 단일 원천 관찰 누적"
     },
     {
-      "file": "futures_public_review_20261210.zip",
+      "file": "futures_public_review_20261211.zip",
       "label": "같은 기준일 공개 검토 ZIP"
     }
   ],
   "data_status": "EOD_REVIEWED_WITH_EXCLUSIONS",
-  "capture_window": "원본 화면16:19~16:21·12월물최종15:20·3월물15:45·현물15:30을분리",
+  "capture_window": "API16:02~16:03·원래HTS12장16:12~16:15·EOD전체16:25:18 종료0",
   "gamma_research": null,
   "structure_briefs": {
     "monthly": {
-      "title": "월봉:부분 자료·12월 진행",
-      "result": "3월물11월은11/13이후 부분 범위 O/H/L/C=843.15/850.50/700.00/799.85.12월 진행 O811.00/H881.45/L780.15/C819.05.",
-      "check": "11월 전체 완료 월봉으로 해석하지 않음. 더 큰 국면은 별도 보존12월물 자료와 구분해 참고.",
-      "note": "F202703의검증20일만 집계.11월 부분·12월 진행,월간 전환 확정 전."
+      "title": "월봉:11월 부분·12월 진행",
+      "result": "12월O811.00/H881.45/L767.80/C773.60.11월은11/13부터부분자료다.",
+      "check": "월봉 전환 미확정·큰 출발700.00의 경계 보존.",
+      "note": "F202703 검증21일·60/120MA·충분한ADX 미확보."
     },
     "weekly": {
-      "title": "주봉:전주 종가 위·주중 잠정",
-      "result": "11/30~12/4 완료 주 O/H/L/C=762.40/881.45/760.90/805.90.이번 주 O822.55/H833.90/L780.15/C819.05,전주805.90 대비+13.15.",
-      "check": "진행 주를확정하지 않음.12월물 만기와동시에 기존 주간 표본과구분.",
-      "note": "12/11은금요일 집계 라벨,12/10까지만 관측.3월물은계속 거래."
+      "title": "주봉:이번 주 하락 마감·만기주 분리",
+      "result": "12/7~12/11 O822.55/H833.90/L767.80/C773.60.전주805.90 대비−32.30(−4.01%).",
+      "check": "780.15 회복·재지지와788.65~789.10 회복부터확인.",
+      "note": "같은3월물 완료주·12월 만기주로 일반 예측 통계와 분리."
     },
     "daily": {
-      "title": "일봉:갭상승 후 양 종가·시가 대비 약화",
-      "result": "O828.90/H833.90/L806.85/C819.05,전일대비+15.90(+1.98%)·시가대비-9.85.",
-      "check": "816.90 방어 후821.90 회복·재지지 확인.이탈·재저항이면815.00→810.70→806.85.",
-      "note": "SMA5 808.22·SMA10 807.895·SMA20 782.91. 60/120일·ADX 부족,계약 교체 가격 연결 금지."
+      "title": "일봉:갭하락·지지 붕괴",
+      "result": "O789.00/H789.10/L767.80/C773.60.전일대비−45.45·−5.55%,시가대비−15.40.",
+      "check": "775.05~777.90 재저항이면767.80→760.90~760.00.780.15 회복·재지지면 약세 우선도 하향.",
+      "note": "MA5/10/20=801.76/810.29/780.81,RSI14=32.29(21봉 초기값 한계)."
     },
     "minute": {
-      "title": "10분봉:오전 고점·저점 후 부분 반등",
-      "result": "09:15고가833.90→10:55저가806.85→15:45종가819.05.",
-      "check": "마지막 연속매매 저가816.90와오후고가821.60~821.90를 기준으로 분기.",
-      "note": "LS 종료 시각 라벨42봉·당일 OHLC/거래량/OI 교차 확인.직전 야간820.35 아래."
+      "title": "10분봉:반등 후 재하락·막판 소폭 반등",
+      "result": "08:45고가789.10→09:55반등788.65→15:15저가767.80→15:45종가773.60.",
+      "check": "775.05~777.90→780.15 회복을 순서로확인.",
+      "note": "키움 원본 라벨42봉·15:35미확보.막판20분 가격+1.80·OI−4를 강한숏커버/신규롱으로 확정하지않음."
     }
   },
   "wave_annotations": {
     "monthly": {
-      "preferred": "3월물11월은11/13이후 부분 범위 O/H/L/C=843.15/850.50/700.00/799.85.12월 진행 O811.00/H881.45/L780.15/C819.05.",
-      "alternative": "선호:780.15 이후 되돌림/반등이 이어지되821.90 회복을 먼저 확인한다. 대안:881.45에서 ABC 반등 종료 후 복합 하락/횡보. 큰③ 연장과⑤ 재개 모두 차수 미확정이며881.45 갱신과 하위봉 구조 확인 전 어느 하나를 강요하지 않는다.",
-      "invalid": "11월 전체 완료 월봉으로 해석하지 않음. 더 큰 국면은 별도 보존12월물 자료와 구분해 참고.",
-      "rule_check": "직전12월물 하방 경로의811.40~812.95 재저항/806.35 이탈은 오늘 발동하지 않았다. 시가835.15가 기존 회복 관문821.85~822.45 위로 갭상승했고 종가827.25로 마쳤으므로 이전 하방 우선도를 낮춘다. 다만12/8에789.05를 침범해 폐기한12월물 일반 충격파④를 되살리지 않는다. 이후 거래할3월물은 실제 별도 앵커로 재판정한다:11/23저가700.00→11/24고가780.00→11/25저가711.00→12/4고가881.45→12/8저가780.15. 이 계약만 보면780.15가①끝780.00보다0.15 높아 비중첩 조건은 남지만,희박 거래·일부 과거 원천 오류와 하위5파 미확인 때문에⑤ 시작으로 확정하지 않는다. 700→780을A,711을B,881.45를C로 보는 반등 완료/복합조정 대안도 유지한다. 3월물780.00 실제 침범은 일반④ 후보 폐기,700.00 침범은 그 저점 시작 상승 가설 무효화다. 계약 교체 자체는 파동 가설 복원의 근거가 아니다.",
+      "preferred": "12월O811.00/H881.45/L767.80/C773.60.11월은11/13부터부분자료다.",
+      "alternative": "대안은700.00 이후 복합 조정의 일부로 보고780.15 회복·재지지→788.65~789.10→795.10 회복을 확인한다. 780.00 침범한 일반④카운트를 대각선으로 사후 변경해 살리지 않는다. 내부5개 하위파가 검증되지 않아 새 하락 충격파도 확정하지 않는다.",
+      "invalid": "월봉 전환 미확정·큰 출발700.00의 경계 보존.",
+      "rule_check": "직전 선호의816.90~817.85 방어·821.90 회복은 개장789.00부터 성립하지 않았다. 하방 대안의815.00→810.70→806.85는 갭으로 건너뛰었고797.50·786.85·780.15도 하향 통과했다. 갭으로 지난 구간을 모두 체결 가능한 진입·목표 적중으로 세지 않는다. 3월물700.00(11/23)→780.00(11/24)→711.00(11/25)→881.45(12/4) 뒤 오늘767.80으로①고점780.00을 침범했다. 일반 상승 충격파의④후보는 하드룰 위반으로 폐기한다. 선호는881.45에서ABC 반등 종료 뒤 재하락·복합 조정 후보이며, 큰 하락의①/A 차수는 미확정이다. 가격700.00은 더 큰 상승 출발 가설의 경계다.",
       "points": []
     },
     "weekly": {
-      "preferred": "11/30~12/4 완료 주 O/H/L/C=762.40/881.45/760.90/805.90.이번 주 O822.55/H833.90/L780.15/C819.05,전주805.90 대비+13.15.",
-      "alternative": "선호:780.15 이후 되돌림/반등이 이어지되821.90 회복을 먼저 확인한다. 대안:881.45에서 ABC 반등 종료 후 복합 하락/횡보. 큰③ 연장과⑤ 재개 모두 차수 미확정이며881.45 갱신과 하위봉 구조 확인 전 어느 하나를 강요하지 않는다.",
-      "invalid": "진행 주를확정하지 않음.12월물 만기와동시에 기존 주간 표본과구분.",
-      "rule_check": "직전12월물 하방 경로의811.40~812.95 재저항/806.35 이탈은 오늘 발동하지 않았다. 시가835.15가 기존 회복 관문821.85~822.45 위로 갭상승했고 종가827.25로 마쳤으므로 이전 하방 우선도를 낮춘다. 다만12/8에789.05를 침범해 폐기한12월물 일반 충격파④를 되살리지 않는다. 이후 거래할3월물은 실제 별도 앵커로 재판정한다:11/23저가700.00→11/24고가780.00→11/25저가711.00→12/4고가881.45→12/8저가780.15. 이 계약만 보면780.15가①끝780.00보다0.15 높아 비중첩 조건은 남지만,희박 거래·일부 과거 원천 오류와 하위5파 미확인 때문에⑤ 시작으로 확정하지 않는다. 700→780을A,711을B,881.45를C로 보는 반등 완료/복합조정 대안도 유지한다. 3월물780.00 실제 침범은 일반④ 후보 폐기,700.00 침범은 그 저점 시작 상승 가설 무효화다. 계약 교체 자체는 파동 가설 복원의 근거가 아니다.",
+      "preferred": "12/7~12/11 O822.55/H833.90/L767.80/C773.60.전주805.90 대비−32.30(−4.01%).",
+      "alternative": "대안은700.00 이후 복합 조정의 일부로 보고780.15 회복·재지지→788.65~789.10→795.10 회복을 확인한다. 780.00 침범한 일반④카운트를 대각선으로 사후 변경해 살리지 않는다. 내부5개 하위파가 검증되지 않아 새 하락 충격파도 확정하지 않는다.",
+      "invalid": "780.15 회복·재지지와788.65~789.10 회복부터확인.",
+      "rule_check": "직전 선호의816.90~817.85 방어·821.90 회복은 개장789.00부터 성립하지 않았다. 하방 대안의815.00→810.70→806.85는 갭으로 건너뛰었고797.50·786.85·780.15도 하향 통과했다. 갭으로 지난 구간을 모두 체결 가능한 진입·목표 적중으로 세지 않는다. 3월물700.00(11/23)→780.00(11/24)→711.00(11/25)→881.45(12/4) 뒤 오늘767.80으로①고점780.00을 침범했다. 일반 상승 충격파의④후보는 하드룰 위반으로 폐기한다. 선호는881.45에서ABC 반등 종료 뒤 재하락·복합 조정 후보이며, 큰 하락의①/A 차수는 미확정이다. 가격700.00은 더 큰 상승 출발 가설의 경계다.",
       "points": []
     },
     "daily": {
-      "preferred": "O828.90/H833.90/L806.85/C819.05,전일대비+15.90(+1.98%)·시가대비-9.85.",
-      "alternative": "선호:780.15 이후 되돌림/반등이 이어지되821.90 회복을 먼저 확인한다. 대안:881.45에서 ABC 반등 종료 후 복합 하락/횡보. 큰③ 연장과⑤ 재개 모두 차수 미확정이며881.45 갱신과 하위봉 구조 확인 전 어느 하나를 강요하지 않는다.",
-      "invalid": "816.90 방어 후821.90 회복·재지지 확인.이탈·재저항이면815.00→810.70→806.85.",
-      "rule_check": "직전12월물 하방 경로의811.40~812.95 재저항/806.35 이탈은 오늘 발동하지 않았다. 시가835.15가 기존 회복 관문821.85~822.45 위로 갭상승했고 종가827.25로 마쳤으므로 이전 하방 우선도를 낮춘다. 다만12/8에789.05를 침범해 폐기한12월물 일반 충격파④를 되살리지 않는다. 이후 거래할3월물은 실제 별도 앵커로 재판정한다:11/23저가700.00→11/24고가780.00→11/25저가711.00→12/4고가881.45→12/8저가780.15. 이 계약만 보면780.15가①끝780.00보다0.15 높아 비중첩 조건은 남지만,희박 거래·일부 과거 원천 오류와 하위5파 미확인 때문에⑤ 시작으로 확정하지 않는다. 700→780을A,711을B,881.45를C로 보는 반등 완료/복합조정 대안도 유지한다. 3월물780.00 실제 침범은 일반④ 후보 폐기,700.00 침범은 그 저점 시작 상승 가설 무효화다. 계약 교체 자체는 파동 가설 복원의 근거가 아니다.",
+      "preferred": "O789.00/H789.10/L767.80/C773.60.전일대비−45.45·−5.55%,시가대비−15.40.",
+      "alternative": "대안은700.00 이후 복합 조정의 일부로 보고780.15 회복·재지지→788.65~789.10→795.10 회복을 확인한다. 780.00 침범한 일반④카운트를 대각선으로 사후 변경해 살리지 않는다. 내부5개 하위파가 검증되지 않아 새 하락 충격파도 확정하지 않는다.",
+      "invalid": "775.05~777.90 재저항이면767.80→760.90~760.00.780.15 회복·재지지면 약세 우선도 하향.",
+      "rule_check": "직전 선호의816.90~817.85 방어·821.90 회복은 개장789.00부터 성립하지 않았다. 하방 대안의815.00→810.70→806.85는 갭으로 건너뛰었고797.50·786.85·780.15도 하향 통과했다. 갭으로 지난 구간을 모두 체결 가능한 진입·목표 적중으로 세지 않는다. 3월물700.00(11/23)→780.00(11/24)→711.00(11/25)→881.45(12/4) 뒤 오늘767.80으로①고점780.00을 침범했다. 일반 상승 충격파의④후보는 하드룰 위반으로 폐기한다. 선호는881.45에서ABC 반등 종료 뒤 재하락·복합 조정 후보이며, 큰 하락의①/A 차수는 미확정이다. 가격700.00은 더 큰 상승 출발 가설의 경계다.",
       "points": []
     },
     "minute": {
-      "preferred": "09:15고가833.90→10:55저가806.85→15:45종가819.05.",
-      "alternative": "선호:780.15 이후 되돌림/반등이 이어지되821.90 회복을 먼저 확인한다. 대안:881.45에서 ABC 반등 종료 후 복합 하락/횡보. 큰③ 연장과⑤ 재개 모두 차수 미확정이며881.45 갱신과 하위봉 구조 확인 전 어느 하나를 강요하지 않는다.",
-      "invalid": "마지막 연속매매 저가816.90와오후고가821.60~821.90를 기준으로 분기.",
-      "rule_check": "직전12월물 하방 경로의811.40~812.95 재저항/806.35 이탈은 오늘 발동하지 않았다. 시가835.15가 기존 회복 관문821.85~822.45 위로 갭상승했고 종가827.25로 마쳤으므로 이전 하방 우선도를 낮춘다. 다만12/8에789.05를 침범해 폐기한12월물 일반 충격파④를 되살리지 않는다. 이후 거래할3월물은 실제 별도 앵커로 재판정한다:11/23저가700.00→11/24고가780.00→11/25저가711.00→12/4고가881.45→12/8저가780.15. 이 계약만 보면780.15가①끝780.00보다0.15 높아 비중첩 조건은 남지만,희박 거래·일부 과거 원천 오류와 하위5파 미확인 때문에⑤ 시작으로 확정하지 않는다. 700→780을A,711을B,881.45를C로 보는 반등 완료/복합조정 대안도 유지한다. 3월물780.00 실제 침범은 일반④ 후보 폐기,700.00 침범은 그 저점 시작 상승 가설 무효화다. 계약 교체 자체는 파동 가설 복원의 근거가 아니다.",
+      "preferred": "08:45고가789.10→09:55반등788.65→15:15저가767.80→15:45종가773.60.",
+      "alternative": "대안은700.00 이후 복합 조정의 일부로 보고780.15 회복·재지지→788.65~789.10→795.10 회복을 확인한다. 780.00 침범한 일반④카운트를 대각선으로 사후 변경해 살리지 않는다. 내부5개 하위파가 검증되지 않아 새 하락 충격파도 확정하지 않는다.",
+      "invalid": "775.05~777.90→780.15 회복을 순서로확인.",
+      "rule_check": "직전 선호의816.90~817.85 방어·821.90 회복은 개장789.00부터 성립하지 않았다. 하방 대안의815.00→810.70→806.85는 갭으로 건너뛰었고797.50·786.85·780.15도 하향 통과했다. 갭으로 지난 구간을 모두 체결 가능한 진입·목표 적중으로 세지 않는다. 3월물700.00(11/23)→780.00(11/24)→711.00(11/25)→881.45(12/4) 뒤 오늘767.80으로①고점780.00을 침범했다. 일반 상승 충격파의④후보는 하드룰 위반으로 폐기한다. 선호는881.45에서ABC 반등 종료 뒤 재하락·복합 조정 후보이며, 큰 하락의①/A 차수는 미확정이다. 가격700.00은 더 큰 상승 출발 가설의 경계다.",
       "points": []
     }
   },
   "intraday_oi_review": {
     "windows": [
       {
-        "start": "2026-12-10 08:55",
-        "end": "2026-12-10 09:55",
-        "start_price": 827.25,
-        "end_price": 822.05,
-        "price_change": -5.2000000000000455,
-        "start_oi": 118287,
-        "end_oi": 120934,
-        "oi_change": 2647
+        "start": "2026-12-11 08:45",
+        "end": "2026-12-11 09:55",
+        "start_price": 784.2,
+        "end_price": 786.1,
+        "price_change": 1.8999999999999773,
+        "start_oi": 138707,
+        "end_oi": 139067,
+        "oi_change": 360
       },
       {
-        "start": "2026-12-10 09:55",
-        "end": "2026-12-10 11:55",
-        "start_price": 822.05,
-        "end_price": 822.55,
-        "price_change": 0.5,
-        "start_oi": 120934,
-        "end_oi": 129289,
-        "oi_change": 8355
+        "start": "2026-12-11 09:55",
+        "end": "2026-12-11 11:55",
+        "start_price": 786.1,
+        "end_price": 774.15,
+        "price_change": -11.950000000000045,
+        "start_oi": 139067,
+        "end_oi": 141283,
+        "oi_change": 2216
       },
       {
-        "start": "2026-12-10 11:55",
-        "end": "2026-12-10 14:35",
-        "start_price": 822.55,
-        "end_price": 819.0,
-        "price_change": -3.5499999999999545,
-        "start_oi": 129289,
-        "end_oi": 135955,
-        "oi_change": 6666
+        "start": "2026-12-11 11:55",
+        "end": "2026-12-11 14:35",
+        "start_price": 774.15,
+        "end_price": 772.3,
+        "price_change": -1.8500000000000227,
+        "start_oi": 141283,
+        "end_oi": 141955,
+        "oi_change": 672
       },
       {
-        "start": "2026-12-10 14:35",
-        "end": "2026-12-10 15:35",
-        "start_price": 819.0,
-        "end_price": 819.0,
-        "price_change": 0.0,
-        "start_oi": 135955,
-        "end_oi": 136620,
-        "oi_change": 665
+        "start": "2026-12-11 14:35",
+        "end": "2026-12-11 15:25",
+        "start_price": 772.3,
+        "end_price": 771.8,
+        "price_change": -0.5,
+        "start_oi": 141955,
+        "end_oi": 141034,
+        "oi_change": -921
       },
       {
-        "start": "2026-12-10 15:35",
-        "end": "2026-12-10 15:45",
-        "start_price": 819.0,
-        "end_price": 819.05,
-        "price_change": 0.049999999999954525,
-        "start_oi": 136620,
-        "end_oi": 137481,
-        "oi_change": 861
+        "start": "2026-12-11 15:25",
+        "end": "2026-12-11 15:45",
+        "start_price": 771.8,
+        "end_price": 773.6,
+        "price_change": 1.8000000000000682,
+        "start_oi": 141034,
+        "end_oi": 141030,
+        "oi_change": -4
       }
     ],
     "note": "원천 표시시각·마지막 단일가 별도",
-    "interpretation": "3월물은09:15표시10분봉에서833.90 고점,10:55봉에서806.85 저점 후반등해819.05로 마쳤다. 08:55→09:55 가격827.25→822.05·OI118,287→120,934,11:55→14:35 가격822.55→819.00·OI129,289→135,955다. 오후 가격 약화 중에도 OI가 늘었고15:35→15:45 가격819.00→819.05·OI+861로 최종 단일가 가격 충격은 작았다. 마감 외국인 거래 변화의 독립 시각별 원천이 없어 그861계약을 외국인 신규 롱으로 배정하지 않는다. 오늘은 만기일이므로 이월 유입과 신규 진입이 섞인다."
+    "interpretation": "키움 원본 표시시각 기준08:45→09:55 가격784.20→786.10·OI+360,09:55→11:55 가격786.10→774.15·OI+2,216,11:55→14:35 가격774.15→772.30·OI+672다. 오전 반등 뒤 하락하면서 미결제가 늘어 하락 참여 확대 후보지만 주체는 배정할 수 없다.14:35→15:25 가격772.30→771.80·OI−921로 오후 후반 축소가 함께 있었다.15:25→15:45 가격771.80→773.60·OI−4는 미결제 변화가 작아 강한 신규 롱 증거가 아니다.15:35 원천 라벨이 없어 이20분을 동시호가만의 정확한 변화로 부르지 않는다.0786 외국인 당일 매수 우세는 보이지만 시각별 확정 수량이 없어 막판 외국인 매수량을 만들지 않는다."
   },
   "selective_flow_review": [
     {
       "category": "기존 가설 실패",
       "status": "확인·충돌·누락 분리",
-      "detail": "직전12월물 하방 경로의811.40~812.95 재저항/806.35 이탈은 오늘 발동하지 않았다. 시가835.15가 기존 회복 관문821.85~822.45 위로 갭상승했고 종가827.25로 마쳤으므로 이전 하방 우선도를 낮춘다. 다만12/8에789.05를 침범해 폐기한12월물 일반 충격파④를 되살리지 않는다. 이후 거래할3월물은 실제 별도 앵커로 재판정한다:11/23저가700.00→11/24고가780.00→11/25저가711.00→12/4고가881.45→12/8저가780.15. 이 계약만 보면780.15가①끝780.00보다0.15 높아 비중첩 조건은 남지만,희박 거래·일부 과거 원천 오류와 하위5파 미확인 때문에⑤ 시작으로 확정하지 않는다. 700→780을A,711을B,881.45를C로 보는 반등 완료/복합조정 대안도 유지한다. 3월물780.00 실제 침범은 일반④ 후보 폐기,700.00 침범은 그 저점 시작 상승 가설 무효화다. 계약 교체 자체는 파동 가설 복원의 근거가 아니다."
+      "detail": "직전 선호의816.90~817.85 방어·821.90 회복은 개장789.00부터 성립하지 않았다. 하방 대안의815.00→810.70→806.85는 갭으로 건너뛰었고797.50·786.85·780.15도 하향 통과했다. 갭으로 지난 구간을 모두 체결 가능한 진입·목표 적중으로 세지 않는다. 3월물700.00(11/23)→780.00(11/24)→711.00(11/25)→881.45(12/4) 뒤 오늘767.80으로①고점780.00을 침범했다. 일반 상승 충격파의④후보는 하드룰 위반으로 폐기한다. 선호는881.45에서ABC 반등 종료 뒤 재하락·복합 조정 후보이며, 큰 하락의①/A 차수는 미확정이다. 가격700.00은 더 큰 상승 출발 가설의 경계다."
     },
     {
       "category": "오전과 오후 OI 전환",
       "status": "확인·충돌·누락 분리",
-      "detail": "3월물은09:15표시10분봉에서833.90 고점,10:55봉에서806.85 저점 후반등해819.05로 마쳤다. 08:55→09:55 가격827.25→822.05·OI118,287→120,934,11:55→14:35 가격822.55→819.00·OI129,289→135,955다. 오후 가격 약화 중에도 OI가 늘었고15:35→15:45 가격819.00→819.05·OI+861로 최종 단일가 가격 충격은 작았다. 마감 외국인 거래 변화의 독립 시각별 원천이 없어 그861계약을 외국인 신규 롱으로 배정하지 않는다. 오늘은 만기일이므로 이월 유입과 신규 진입이 섞인다."
+      "detail": "키움 원본 표시시각 기준08:45→09:55 가격784.20→786.10·OI+360,09:55→11:55 가격786.10→774.15·OI+2,216,11:55→14:35 가격774.15→772.30·OI+672다. 오전 반등 뒤 하락하면서 미결제가 늘어 하락 참여 확대 후보지만 주체는 배정할 수 없다.14:35→15:25 가격772.30→771.80·OI−921로 오후 후반 축소가 함께 있었다.15:25→15:45 가격771.80→773.60·OI−4는 미결제 변화가 작아 강한 신규 롱 증거가 아니다.15:35 원천 라벨이 없어 이20분을 동시호가만의 정확한 변화로 부르지 않는다.0786 외국인 당일 매수 우세는 보이지만 시각별 확정 수량이 없어 막판 외국인 매수량을 만들지 않는다."
     },
     {
       "category": "주체·상품 구분",
       "status": "확인·충돌·누락 분리",
-      "detail": "코스피는전일5260.88→5351.09로 상승했지만 시가5424.23→종가5351.09는 하락했다. 수급 동행 통계에는 시가→종가를 쓴다. LS 코스피 현물은외국인·금투·연기금 매도,기관합계·투신 매수다. 기존 KOSPI200 200종목 검증 자료에서는외국인 삼성전자 매수·SK하이닉스 매도,두 종목 제외198종목 합계 매수·110종목 순매수다. 기관은두 대형주 매수지만 나머지198종목 합계 매도·90종목 순매수이며,투신도두 종목 매수·나머지 합계 매도여서 시장 전반의 매수 확산과 구분한다. 프로그램 전체·차익·비차익은당일 모두 순매수이나 개별 주체와 동일 계좌로 묶지 않는다. 3월물15:45가격819.05와현물15:30가격823.90 차이-4.85는 비동시각 종가 차이이며 이론 대비 할인이나 실시간 베이시스로 단정하지 않는다."
+      "detail": "외국인 현물 순매도와 주식선물−54,697계약이 지수선물 순매수와 충돌한다. 현물 외국인3·5·20일 순매매도 모두 음수다(LS 금액 원단위의 원화 환산은 미검증). 프로그램 순매매는 전체−1,856,441·차익−46,055·비차익−1,810,386의 동일 LS 원단위로 모두 매도다. KOSPI200 구성200종목에서 외국인은 삼성전자·SK하이닉스를 모두 매도했고 나머지198종목 합계도 매도, 순매수73개에 그쳤다. 기관과 투신도 두 주도주 및 나머지 합계가 매도다. 이 합계는 전체 코스피와 분모가 달라 직접 빼지 않는다. 선물773.60(15:45)−현물K200776.22(15:30)=−2.62는 비동시각 차이이며 이론 베이시스는 미산출이다."
     },
     {
       "category": "완료 주 해석 배율",
       "status": "확인·충돌·누락 분리",
-      "detail": "3월물로 재구성한11/16~12/10의19개 가격·현선물 동행 관측과 완료3주를 사용했다. 최근20일 이상의 검증된3월물 가격이 부족하므로 예측 배율은1.000이며 과거57주min3 성적과 섞지 않는다. 주간 야선·변곡 통계는만기 주 보호 규칙으로 보류하지만 오늘의 같은3월물 직전 야간 비교는 가능하다. 직전 야간 종가820.35 대비 정규장819.05로1.30포인트 아래다. 오늘 저녁 야간장을 기다려야 하는 비교가 아니다. 마지막 미국장/다음 주 개장 전 야간과원본min3 순서가 재현되기 전12/14주 확정 신호를 만들지 않는다."
+      "detail": "11/16~12/11 20관측·완료4주를 사용한 주체별 동행 해석이다. 이번 주는 만기 주로 일반 예측 표본과 분리한다. 외국인 현물의 코스피 시가→종가 일치3/5(60%),전체 만기 선물1/5(20%),기관 현물3/5(60%)·선물4/5(80%)다. 설명력은 가격·현물 매도 쪽에 더 부합하지만 인과 영향이나 익일 확률이 아니다. 제한된 동행 배율만 표시하고 모든 다음 거래일 예측 배율은1.0을 유지한다."
     },
     {
       "category": "월물 만기 이후",
       "status": "확인·충돌·누락 분리",
-      "detail": "12/10에12월물 선물·월간 옵션의15:20 거래가 끝났다. 현물15:30 결제 기준과3월물15:45 정규장 마감을 분리한다. 이후 야간·12/11 정규장 분석은F202703/A0173000의 실제 가격을 사용한다. 12월물의 마지막827.25와3월물819.05를 하나의 가격 하락으로 이어 붙이지 않는다. 과거12월물 원본·누적은 보존하고 새3월물 누적은 해당 계약으로 분리한다. 만기 주는 기존 비만기 표본과 분리하며 주간min3나 매매 신호 규칙은 변경하지 않는다."
+      "detail": "①12월물은12/10 최종거래 종료로 오늘 화면의 잔여 숫자를 실제잔존으로 세지 않는다.②전일 같은15:20의12월51,225·3월136,459 합계187,684와는 시각이 달라 오늘3월 최종OI만으로 전체 포지션 축소를 비교하지 않는다.③외국인12→3월 스프레드 약1.8만 순매수는 사용자 제공12/9 보고서 참고값이며 실제 보유잔고·이월량 확정이 아니다.④D+1인 오늘3월 가격하락·OI증가·외국인 순매수가 충돌하므로 신규 포지션 방향은 혼조다. 과거12월물 원본은 보존하고3월물 개별계약만 가격 비교한다. 다음 월간 옵션 표준 만기는2027/1/14,다음 월요일 위클리는12/14,3월 선물은2027/3/11이며 공식 계약명세·KRX 휴장일과 대조한다."
     },
     {
       "category": "관찰 누적 범위",
       "status": "확인·충돌·누락 분리",
-      "detail": "주 분석은3월물의검증된11/13~12/10 일봉20개와같은 구간 원본10분봉이다. t8466/t2214가현재 OHLC·거래량·OI 및사용 일봉에서 일치하고,당일42봉 합계 거래량81,158도 일봉과 일치했다. 전체185개 반환을 검증된185일 역사로 부르지 않는다. 4/3고가 충돌,8~9월17개 무거래일,10/19·11/12 OHLC 오류 때문에그 이전을 분석창에서 제외했다. 따라서11월 월봉은11/13이후 일부,12월·12/7시작 주봉은진행 봉이다. 당일·3·5·20일 수급은검증된전체 만기 별도 시계열이며3월물 실제 보유잔고가 아니다. 12월물의검증된최종일·이전 누적과기존 가설은별도 보존했다."
+      "detail": "검증된 F202703 일봉은11/13~12/11 21개,주간 비교는11/16~12/11 20개다.11월 월봉은11/13 이후 부분,12월은 진행 월봉이다. 장중 원천은기록된10분 라벨42봉,15:35공백·일봉/분봉 거래량 차이가 있다. 관찰누적 LS 전체만기 수급은20260914~12/11 61일이며 현재3월물 실제잔고와 구분한다.만기 후 당일만 관측됐으며3·5·20일을 만기 후 누적으로 부르지 않는다. 기존 누적 추정평단과 옵션 고정델타0.5 합성은 실제잔고·평단으로 사용하지 않는다."
     }
   ]
 }
