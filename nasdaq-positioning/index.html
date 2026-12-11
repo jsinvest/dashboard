@@ -2,7 +2,7 @@
 <html lang="ko">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="position-series-sha256" content="b58f105c258ccd22665505225741d2b078cb90dc1aa3032d8f4bd104a5e2a04a">
+<meta name="position-series-sha256" content="38071f5a332911419f49177930f7b6018873e2a29089db9586e6a87a3034bd8e">
 <title>나스닥100 CTA 추세 모델 | J's Trading Dashboard</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,"Malgun Gothic",sans-serif;color:#e7edf1;background:#10151b}
@@ -22,14 +22,14 @@ ul{margin:6px 0;padding-left:20px}footer{margin-top:8px;font-size:12px;color:#af
 <main>
 <header><h1>나스닥100 CTA 추세 모델</h1><a target="_blank" rel="noopener" href="./">전체 화면</a></header>
 <div id="model-summary">
-<p class="sub">나스닥100 가격으로 추정한 추세추종 방향과 강도 · 미국 주봉 마감 <time>2026-12-04</time></p>
-<dl class="metrics"><div><dt>모델 점수 (−100 ~ +100)</dt><dd class="model-score">-47.0</dd></div>
-<div><dt>전주 대비</dt><dd>+17.3점</dd></div><div><dt>2020년 이후 낮은 순위</dt><dd>35 / 361주</dd></div></dl></div>
-<div id="cftc-summary" hidden><p class="sub">CME E-mini NQ · CFTC 레버리지 펀드 · 미국 기준 <time>2026-12-01</time></p>
+<p class="sub">나스닥100 가격으로 추정한 추세추종 방향과 강도 · 미국 주봉 마감 <time>2026-12-11</time></p>
+<dl class="metrics"><div><dt>모델 점수 (−100 ~ +100)</dt><dd class="model-score">-57.1</dd></div>
+<div><dt>전주 대비</dt><dd>-10.1점</dd></div><div><dt>2020년 이후 낮은 순위</dt><dd>29 / 362주</dd></div></dl></div>
+<div id="cftc-summary" hidden><p class="sub">CME E-mini NQ · CFTC 레버리지 펀드 · 미국 기준 <time>2026-12-08</time></p>
 <dl class="metrics">
-  <div><dt>순포지션</dt><dd>순숏 18,061계약</dd></div>
-  <div><dt>전주 대비</dt><dd>-9,124계약</dd></div>
-  <div><dt>미결제약정 대비 순포지션</dt><dd>-5.80%</dd></div>
+  <div><dt>순포지션</dt><dd>순숏 830계약</dd></div>
+  <div><dt>전주 대비</dt><dd>+17,231계약</dd></div>
+  <div><dt>미결제약정 대비 순포지션</dt><dd>-0.28%</dd></div>
 </dl></div>
 <section aria-label="포지션 차트">
 <div class="toolbar"><strong><span class="chart-key" id="cta-key" aria-hidden="true"></span><span id="chart-title">CTA 추세추종 점수 · 자체 모델</span></strong>
@@ -37,7 +37,7 @@ ul{margin:6px 0;padding-left:20px}footer{margin-top:8px;font-size:12px;color:#af
 <select id="field" aria-label="차트 지표"><option value="cta" selected>CTA 추세 모델 (빨간 선)</option><option value="net">CFTC 순포지션 (계약)</option><option value="share">CFTC 미결제약정 대비 (%)</option><option value="gross">CFTC 롱·숏 보유 (계약)</option></select>
 <select id="period" aria-label="조회 기간"><option value="0">2020년부터</option><option value="156">최근 3년</option><option value="52">최근 1년</option><option value="13">최근 13주</option></select></div></div>
 <canvas id="plot" tabindex="0" role="img" aria-label="주간 포지션 차트. 좌우 방향키로 날짜 이동. 상세 수치는 아래 주간 내역 표에 있습니다."></canvas>
-<p class="chart-info"><output id="point">2026-12-04 마감 · CTA 추세 -47.0점</output></p></section>
+<p class="chart-info"><output id="point">2026-12-11 마감 · CTA 추세 -57.1점</output></p></section>
 <section aria-labelledby="ndx-title">
 <div class="price-head"><strong id="ndx-title">나스닥100 현물 주봉 (NDX)</strong><span>시가 대비 <b class="up">상승</b> · <b class="down">하락</b></span></div>
 <canvas id="ndx-plot" tabindex="0" role="img" aria-label="나스닥100 주봉 차트. 위 포지션 차트와 같은 주를 표시합니다. 좌우 방향키로 이동할 수 있습니다."></canvas>
@@ -47,9 +47,10 @@ ul{margin:6px 0;padding-left:20px}footer{margin-top:8px;font-size:12px;color:#af
 <p>21·63·126거래일 로그수익률을 각 기간의 예상 변동폭(최근 63일 일간 로그수익률 표본표준편차 × 기간의 제곱근)으로 나눕니다. 각 값에 tanh를 적용해 −1~+1 범위로 바꾼 후, 세 값을 동일 가중 평균하고 100을 곱합니다.</p>
 <p>0은 세 추세의 합이 중립인 지점입니다. −100에 가까울수록 숏 방향, +100에 가까울수록 롱 방향의 추세가 강합니다. 모델 점수와 순위는 실제 보유 계약 수·반등 확률과 단위가 다릅니다. 2019년 종가는 초기 계산에만 사용합니다.</p>
 <p>MacroCharts 그림을 참고해 설계한 자체 지표입니다. 원본의 상세 산식과 수치 시계열은 확인되지 않았습니다. <a href="https://t.me/The_MariTimes/64931" target="_blank" rel="noopener">텔레그램 참고 자료</a></p></details>
-<details><summary>주간 내역 · CTA 모델 361주 · CFTC 361주</summary>
+<details><summary>주간 내역 · CTA 모델 362주 · CFTC 362주</summary>
 <div class="scroll"><table><thead><tr><th>CFTC 집계일</th><th>롱</th><th>숏</th><th>순포지션</th><th>전주 변화</th><th>미결제약정</th><th>순포지션/OI</th><th>주봉 마감일</th><th>NDX 시가</th><th>고가</th><th>저가</th><th>종가</th><th>CTA 점수</th></tr></thead>
-<tbody><tr><td>2026-12-01</td><td>52,709</td><td>70,770</td><td>-18,061</td><td>-9,124</td><td>311,327</td><td>-5.80%</td><td>2026-12-04</td><td>26,890.69</td><td>27,747.08</td><td>26,791.54</td><td>26,895.39</td><td>-47.0</td></tr>
+<tbody><tr><td>2026-12-08</td><td>49,340</td><td>50,170</td><td>-830</td><td>+17,231</td><td>293,296</td><td>-0.28%</td><td>2026-12-11</td><td>26,565.42</td><td>26,995.00</td><td>25,946.64</td><td>26,312.85</td><td>-57.1</td></tr>
+<tr><td>2026-12-01</td><td>52,709</td><td>70,770</td><td>-18,061</td><td>-9,124</td><td>311,327</td><td>-5.80%</td><td>2026-12-04</td><td>26,890.69</td><td>27,747.08</td><td>26,791.54</td><td>26,895.39</td><td>-47.0</td></tr>
 <tr><td>2026-11-24</td><td>58,036</td><td>66,973</td><td>-8,937</td><td>+1,991</td><td>316,859</td><td>-2.82%</td><td>2026-11-27</td><td>26,889.29</td><td>27,018.88</td><td>24,970.66</td><td>26,726.39</td><td>-64.3</td></tr>
 <tr><td>2026-11-17</td><td>53,394</td><td>64,322</td><td>-10,928</td><td>-24,895</td><td>296,423</td><td>-3.69%</td><td>2026-11-20</td><td>27,543.64</td><td>27,749.35</td><td>24,910.48</td><td>25,028.98</td><td>-81.8</td></tr>
 <tr><td>2026-11-10</td><td>58,721</td><td>44,754</td><td>+13,967</td><td>+3,894</td><td>288,717</td><td>+4.84%</td><td>2026-11-13</td><td>27,263.43</td><td>28,593.52</td><td>27,227.53</td><td>27,943.74</td><td>-51.5</td></tr>
