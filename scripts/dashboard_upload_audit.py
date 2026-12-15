@@ -40,6 +40,7 @@ SPECS = [
     ("candidate-hit", "후보 성적 계산", "market-analysis/candidate_hit_rate_latest.json", "trade", 21),
     ("market-hit", "시장뷰 성적 계산", "market-analysis/market_view_hit_rate_latest.json", "trade", 21),
     ("cta", "코스피·나스닥100 CTA", "cta-trend/status.json", "cta-weekly", 10),
+    ("position-bands", "외국인·기관 현선물 누적 밴드", "cta-trend/foreign-futures/comparison.json", "previous-trade", 0),
 ]
 
 
@@ -184,6 +185,11 @@ def trading_day_before(value, holidays):
 
 
 def expected_day(cadence, hour, now, holidays):
+    if cadence == "previous-trade":
+        target = now.date() - timedelta(days=1)
+        if target.year != now.year:
+            raise ValueError("직전 연도의 공식 거래일 달력이 추가로 필요합니다")
+        return trading_day_before(target, holidays)
     if cadence == "cta-weekly":
         return cta_due_week(now)
     if cadence == "source":
@@ -200,6 +206,8 @@ def expected_day(cadence, hour, now, holidays):
 
 
 def observed_day(key, d):
+    if key == "position-bands":
+        return day(d["asOf"])
     if key == "cta":
         return day(d["week_ending"])
     if key == "news":
@@ -215,6 +223,28 @@ def observed_day(key, d):
 
 def json_issues(key, d, now):
     issues = []
+    if key == "position-bands":
+        rows = d.get("daily")
+        if not isinstance(rows, list) or not rows:
+            return ["SCHEMA:position-bands.daily"]
+        try:
+            dates = [day(row["d"]) for row in rows]
+            if dates != sorted(set(dates)) or dates[-1] != day(d["asOf"]):
+                issues.append("POSITION_BAND_DATES_INCONSISTENT")
+            if day(d["confirmedThrough"]) != dates[-1]:
+                issues.append("POSITION_BAND_CONFIRMATION_MISMATCH")
+            for row in rows:
+                if any(type(row.get(k)) is not int for k in ("iv", "iq", "ic", "fv", "fq", "fc")):
+                    issues.append("SCHEMA:position-bands.integer-flows")
+                    break
+            index = d["index"]
+            if not isinstance(index, dict) or any(type(index.get(row["d"])) not in (int, float)
+                                                  or not 0 < index[row["d"]] < float("inf") for row in rows):
+                issues.append("SCHEMA:position-bands.same-day-index")
+            if not re.fullmatch(r"\d{4}-\d{2}", d["month"]) or not isinstance(d["institution"], list) or not isinstance(d["foreignCash"], dict):
+                issues.append("SCHEMA:position-bands.contract-history")
+        except (KeyError, TypeError, ValueError):
+            issues.append("SCHEMA:position-bands.required-fields")
     if key == "cta" and (d.get("status") != "OK" or set(d.get("markets", {})) != {"kospi", "nasdaq"}):
         issues.append("CTA_INCOMPLETE")
     if key == "market-ai":
