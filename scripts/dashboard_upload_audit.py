@@ -75,6 +75,32 @@ def evidence_json(body, member=None):
     return json.loads(body)
 
 
+def scoped_index_publication(original, published):
+    """Accept only an explicit Nikkei exclusion over otherwise identical evidence."""
+    try:
+        scope = published["publication_scope"]
+        if set(scope) != {"status", "native_nikkei_missing_date", "native_nikkei_daily_dependent_statistics_excluded",
+                          "official_independent_chart", "domestic_sources_retained", "original_native_status_preserved_as_evidence"}:
+            return None
+        trade_date = day(original["trade_date"])
+        if (scope["status"] != "DOMESTIC_VALID_NIKKEI_NATIVE_DAILY_EXCLUDED"
+                or not day(scope["native_nikkei_missing_date"]) < trade_date
+                or scope["official_independent_chart"] != "nikkei_official_context_" + trade_date.strftime("%Y%m%d") + ".png"
+                or any(scope[k] is not True for k in ("native_nikkei_daily_dependent_statistics_excluded",
+                                                     "domestic_sources_retained", "original_native_status_preserved_as_evidence"))
+                or original["status"] not in {"OK", "WARN"} or original.get("can_use_for_decision") is not True
+                or any(original["instruments"][m].get("can_use_for_decision") is not True for m in ("KOSPI", "KOSDAQ"))
+                or original["instruments"]["NIKKEI225"].get("can_use_for_decision") is not True
+                or published["instruments"]["NIKKEI225"].get("can_use_for_decision") is not False):
+            return None
+        expected = json.loads(json.dumps(original))
+        expected["instruments"]["NIKKEI225"]["can_use_for_decision"] = False
+        expected["publication_scope"] = scope
+        return scope if expected == published else None
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
 def publication_evidence(read, key, legacy_path):
     """Follow the published manifest's hashed bundle, retaining legacy fallback.
 
@@ -132,8 +158,21 @@ def publication_evidence(read, key, legacy_path):
                     raise ValueError("시장 지수 검증 참조 경로 오류")
                 if dated not in archive.namelist():
                     raise ValueError("시장 ZIP의 연결된 당일 지수 검증자료 누락")
-                if canonical(archive.read(dated)) != canonical(read("market-analysis/" + linked)):
-                    raise ValueError("시장 ZIP과 연결된 지수 검증파일 불일치")
+                original_body, linked_body = archive.read(dated), read("market-analysis/" + linked)
+                if canonical(original_body) != canonical(linked_body):
+                    original, published = json.loads(original_body), json.loads(linked_body)
+                    scope = scoped_index_publication(original, published)
+                    if scope is None or day(published["trade_date"]) != day(manifest["as_of"]):
+                        raise ValueError("시장 ZIP과 연결된 지수 검증파일 불일치")
+                    chart = "market-analysis/" + scope["official_independent_chart"]
+                    chart_body = read(chart)
+                    if not chart_body.startswith(b"\x89PNG\r\n\x1a\n"):
+                        raise ValueError("독립 니케이 참고차트 누락/형식 오류")
+                    return "market-analysis/" + linked, None, linked_body, {
+                        "evidence_manifest": manifest_path, "manifest_sha256": sha(manifest_body),
+                        "declared_bundle_sha256": declared_hash, "legacy_path": legacy_path,
+                        "source_bundle": path, "source_zip_member": dated, "source_validation_sha256": sha(original_body),
+                        "publication_scope": scope, "independent_chart_path": chart, "independent_chart_sha256": sha(chart_body)}
                 members[key] = dated
             else:
                 return legacy_path, None, read(legacy_path), {}
@@ -509,7 +548,7 @@ def completion_state(items):
         required, optional = [], []
         for issue in item.get("issues", []):
             target = optional if (item["id"] in {"research", "us-index"}
-                                  or issue.startswith("LEADER_AUXILIARY:")
+                                  or issue.startswith(("LEADER_AUXILIARY:", "INDEX_AUXILIARY:"))
                                   or issue == "FINAL_PENDING") else required
             target.append(issue)
         for issues, destination in ((required, blocking), (optional, exclusions)):
@@ -540,6 +579,8 @@ def audit(root, workspace, source, ref, base, now, calendar_path):
         try:
             path, member, body, metadata = publication_evidence(lambda p: read_object(root, commit, p), key, path)
             row.update(path=path, zip_member=member, **metadata)
+            if key == "index-mtf" and metadata.get("publication_scope"):
+                row["issues"].append("INDEX_AUXILIARY:NIKKEI_NATIVE_DAILY_EXCLUDED")
             d = evidence_json(body, member)
             actual = observed_day(key, d)
             row.update(remote_date=actual.isoformat(), git_sha256=sha(body), validation_status=d.get("status") or d.get("research_status"))
@@ -574,6 +615,10 @@ def audit(root, workspace, source, ref, base, now, calendar_path):
             row.update(public_sha256=sha(published), public_date=observed_day(key, public_d).isoformat(), pages_matches_commit=matches)
             if not row["pages_matches_commit"]:
                 row["issues"].append("PAGES_DIFFERS_FROM_PINNED_COMMIT")
+            if metadata.get("independent_chart_path"):
+                chart_body = fetch(base, metadata["independent_chart_path"], stamp)
+                if sha(chart_body) != metadata["independent_chart_sha256"]:
+                    row["issues"].append("INDEPENDENT_NIKKEI_CHART_HASH_MISMATCH")
             if key == "cta":
                 public_html = fetch(base, "cta-trend/index.html", stamp)
                 row["public_cta_html_sha256"] = sha(public_html)
