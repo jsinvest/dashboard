@@ -105,6 +105,22 @@ class ConnectionSyncTests(unittest.TestCase):
                 synchronize(self.root,self.source,apply=True,fetcher=broken)
             self.assertEqual(self.manifest.read_bytes(),before)
 
+    def test_observation_history_can_exceed_login_page_cap_but_is_still_bounded(self):
+        raw=json.dumps({'points':[0]*100000}).encode()
+        class Response:
+            status=200
+            def __enter__(self):return self
+            def __exit__(self,*args):pass
+            def read(self,size):return raw[:size]
+        class Opener:
+            def open(self,*args,**kwargs):return Response()
+        with patch.object(sync_module,'build_opener',return_value=Opener()):
+            status,body=sync_module.fetch(URL+'/program/api/state')
+            self.assertEqual(status,200)
+            self.assertEqual(body,raw)
+            with self.assertRaisesRegex(SyncError,'RESPONSE_TOO_LARGE'):
+                sync_module.fetch(URL+'/program/')
+
     def test_403_or_missing_password_marker_preserves_manifest(self):
         for response in [(403, b"Forbidden"), (200, b"no login page")]:
             def broken(url):

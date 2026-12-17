@@ -36,8 +36,11 @@ def fetch(url):
     request = Request(url, headers={"Cache-Control": "no-cache"})
     try:
         with build_opener(NoRedirect()).open(request, timeout=10) as response:
-            data = response.read(262145)
-            if len(data) > 262144:
+            # Public observations grow through the session. Login failures were
+            # tiny; a real chart history can legitimately exceed that old cap.
+            limit = 32 * 1024 * 1024 if url.endswith('/api/state') else 262144
+            data = response.read(limit + 1)
+            if len(data) > limit:
                 raise SyncError("RESPONSE_TOO_LARGE")
             return response.status, data
     except HTTPError as exc:
