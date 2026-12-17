@@ -44,6 +44,17 @@ test('three tabs share one in-flight manifest and use their own readonly paths',
   assert.equal(h.calls[0][1].cache,'no-store');
 });
 
+test('explicit public viewers show no password instruction for all three tabs',async()=>{
+  const h=harness();
+  h.respond(()=>ok({...config('https://public-live.trycloudflare.com'),authentication:'public_readonly'}));
+  await Promise.all(Object.keys(tabs).map(tab=>h.load(tab)));
+  for(const prefix of Object.values(tabs)){
+    const message=h.elements.get(prefix+'Status').textContent;
+    assert(message.includes('비밀번호 없이'));
+    assert(!message.includes('비밀번호로 보호'));
+  }
+});
+
 test('tab revisits reuse short-lived config without reloading an unchanged iframe',async()=>{
   const h=harness();
   await h.load('program-live');

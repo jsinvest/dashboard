@@ -82,6 +82,29 @@ class ConnectionSyncTests(unittest.TestCase):
                 public_url(url)
         self.assertEqual(self.requests, [])
 
+    def test_explicit_public_readonly_validates_open_views_and_protected_controls(self):
+        self.connection['authentication']='public_readonly'
+        self.manifest.write_text(json.dumps(self.connection))
+        def public_fetch(url):
+            if '/control/' in url:return 401,b''
+            if url.endswith('/health'):return self.good_fetch(url)
+            if url.endswith('/api/state'):return 200,b'{"viewer_readonly":true}'
+            return 200,b'<div id="viewerContent"><script src="/viewer-public.js"></script>'
+        result=synchronize(self.root,self.source,apply=True,fetcher=public_fetch)
+        self.assertTrue(result['applied'])
+        self.assertEqual(len(result['checks']),9)
+        self.assertEqual(json.loads(self.manifest.read_text())['authentication'],'public_readonly')
+        for failure in ('state','control','page'):
+            before=self.manifest.read_bytes()
+            def broken(url):
+                if failure=='control' and '/control/' in url:return 200,b'{}'
+                if failure=='state' and '/control/' not in url and url.endswith('/api/state'):return 401,b''
+                if failure=='page' and url.endswith('/investor/'):return 200,b'<input id="viewerPassword">'
+                return public_fetch(url)
+            with self.subTest(failure=failure),self.assertRaises(SyncError):
+                synchronize(self.root,self.source,apply=True,fetcher=broken)
+            self.assertEqual(self.manifest.read_bytes(),before)
+
     def test_403_or_missing_password_marker_preserves_manifest(self):
         for response in [(403, b"Forbidden"), (200, b"no login page")]:
             def broken(url):

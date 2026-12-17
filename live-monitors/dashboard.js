@@ -8,7 +8,9 @@
     if(!config||typeof config!=='object'||Array.isArray(config)||config.mode!=='readonly'||typeof config.url!=='string')throw new Error('Invalid connection manifest');
     const url=new URL(config.url);
     if(url.protocol!=='https:'||!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.trycloudflare\.com$/.test(url.hostname)||url.username||url.password||url.port||url.search||url.hash||url.pathname!=='/')throw new Error('Invalid connection URL');
-    return {url:url.origin,mode:'readonly'};
+    const authentication=config.authentication||'server_password';
+    if(!['server_password','public_readonly'].includes(authentication))throw new Error('Invalid connection authentication');
+    return {url:url.origin,mode:'readonly',authentication};
   };
   const getManifest=force=>{
     if(manifestPromise)return manifestPromise;
@@ -32,14 +34,15 @@
     if(!retry){retry=document.createElement('button');retry.id=prefix+'Retry';retry.type='button';retry.textContent='연결 정보 다시 확인';retry.hidden=true;retry.onclick=()=>window.loadLiveMonitor(tab,{force:true});status.parentNode.insertBefore(retry,status.nextSibling);}
     const request=(requests.get(tab)||0)+1;requests.set(tab,request);
     retry.hidden=true;
-    status.textContent='보호된 실시간 화면 연결 중…';
+    status.textContent='실시간 화면 연결 중…';
     try{
       const config=await getManifest(options.force===true);
       if(requests.get(tab)!==request)return;
       const target=new URL('/'+kind+'/',config.url).href;
       if(frame.dataset.target!==target){frame.src=target;frame.dataset.target=target;}
       frame.hidden=false;frame.dataset.loaded='1';link.href=target;link.hidden=false;
-      status.textContent='연결 정보를 확인했어요. 비밀번호로 보호된 화면이며 PC 수집 프로그램과 공유 연결이 켜져 있어야 갱신돼요. 화면이 열리지 않으면 연결 정보를 다시 확인하고, 이전 숫자를 최신값으로 읽지 마세요.';
+      const access=config.authentication==='public_readonly'?'비밀번호 없이 보는 화면이에요.':'비밀번호로 보호된 화면이에요.';
+      status.textContent='연결 정보를 확인했어요. '+access+' PC 수집 프로그램과 공유 연결이 켜져 있어야 갱신돼요. 화면이 열리지 않으면 연결 정보를 다시 확인하고, 이전 숫자를 최신값으로 읽지 마세요.';
       retry.hidden=false;
     }catch{
       if(requests.get(tab)!==request)return;

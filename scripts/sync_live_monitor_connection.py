@@ -46,7 +46,10 @@ def fetch(url):
         raise SyncError("CONNECTION_CHECK_FAILED") from None
 
 
-def validate_bridge(url, fetcher=fetch):
+def validate_bridge(url, fetcher=fetch, *, authentication="server_password"):
+    if authentication not in {"server_password", "public_readonly"}:
+        raise SyncError("UNSAFE_MANIFEST_MODE")
+    public = authentication == "public_readonly"
     checks = []
     status, body = fetcher(url + "/health")
     if status != 200:
@@ -61,14 +64,29 @@ def validate_bridge(url, fetcher=fetch):
     for name in ("program", "investor", "cvd"):
         path = f"/{name}/"
         status, body = fetcher(url + path)
-        if status != 200 or b"viewerPassword" not in body:
+        if public and (status != 200 or b"/viewer-public.js" not in body or b"viewerPassword" in body):
+            raise SyncError("PUBLIC_PAGE_NOT_VERIFIED")
+        if not public and (status != 200 or b"viewerPassword" not in body):
             raise SyncError("PASSWORD_PAGE_NOT_VERIFIED")
         checks.append({"path": path, "status": status})
         path = f"/{name}/api/state"
-        status, _ = fetcher(url + path)
-        if status != 401:
+        status, body = fetcher(url + path)
+        if public:
+            try:
+                if status != 200 or not isinstance(json.loads(body), dict):
+                    raise SyncError("PUBLIC_STATE_NOT_VERIFIED")
+            except (ValueError, TypeError, UnicodeError):
+                raise SyncError("PUBLIC_STATE_NOT_VERIFIED") from None
+        elif status != 401:
             raise SyncError("UNAUTHENTICATED_STATE_NOT_BLOCKED")
         checks.append({"path": path, "status": status})
+    if public:
+        for name in ("program", "cvd"):
+            path = f"/control/{name}/api/state"
+            status, _ = fetcher(url + path)
+            if status != 401:
+                raise SyncError("UNAUTHENTICATED_CONTROL_NOT_BLOCKED")
+            checks.append({"path": path, "status": status})
     return checks
 
 
@@ -108,12 +126,12 @@ def synchronize(root, bridge_public, *, apply=False, report=None, fetcher=fetch)
     except (ValueError, UnicodeError):
         raise SyncError("INVALID_INPUT_JSON") from None
     if (not isinstance(connection, dict) or connection.get("mode") != "readonly"
-            or connection.get("authentication") != "server_password"):
+            or connection.get("authentication") not in {"server_password", "public_readonly"}):
         raise SyncError("UNSAFE_MANIFEST_MODE")
     if not isinstance(source, dict):
         raise SyncError("INVALID_BRIDGE_PUBLIC")
     url = public_url(source.get("url"))
-    checks = validate_bridge(url, fetcher)
+    checks = validate_bridge(url, fetcher, authentication=connection["authentication"])
     changed = connection.get("url") not in (url, url + "/")
     result = {"status": "VALIDATED", "url": url, "change_required": changed,
               "applied": False, "checks": checks}
