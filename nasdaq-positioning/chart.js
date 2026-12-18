@@ -11,7 +11,7 @@
       Array.from(tr.cells, cell => cell.textContent.replaceAll(",", ""));
     const bar = close === undefined ? null : {end, open: +open, high: +high, low: +low, close: +close};
     return {date: stamp === "미발표" ? null : stamp, long: +long, short: +short, net: +net,
-      share: 100 * Number(net) / Number(oi), bar, cta: score === undefined ? null : Number(score)};
+      share: 100 * Number(net) / Number(oi), bar, barMessage: bar ? null : end, cta: score === undefined ? null : Number(score)};
   }).reverse();
   let shown = rows;
   let cursor = rows.length - 1;
@@ -117,12 +117,23 @@
     const b = row.bar;
     document.querySelector("#ndx-point").value = b ?
       b.end + " 마감 · 시 " + priceFmt.format(b.open) + "　고 " + priceFmt.format(b.high) +
-      "　저 " + priceFmt.format(b.low) + "　종 " + priceFmt.format(b.close) : "주봉 마감 대기";
+      "　저 " + priceFmt.format(b.low) + "　종 " + priceFmt.format(b.close) : row.barMessage;
   }
 
   function reset(keep) {
     const eligible = rows.filter(row => field.value === "cta" ? row.bar && row.cta !== null : row.date);
-    shown = Number(period.value) ? eligible.slice(-Number(period.value)) : eligible;
+    const weeks = Number(period.value);
+    if (!weeks || !eligible.length) {
+      shown = eligible;
+    } else if (field.value === "cta") {
+      shown = eligible.slice(-weeks);
+    } else {
+      const latest = new Date(eligible.at(-1).date + "T00:00:00Z");
+      const daysSinceMonday = (latest.getUTCDay() + 6) % 7;
+      latest.setUTCDate(latest.getUTCDate() - daysSinceMonday - 7 * (weeks - 1));
+      const cutoff = latest.toISOString().slice(0, 10);
+      shown = eligible.filter(row => row.date >= cutoff);
+    }
     const index = shown.indexOf(keep);
     cursor = index < 0 ? shown.length - 1 : index;
     draw();

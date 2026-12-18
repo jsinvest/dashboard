@@ -10,6 +10,7 @@ import os
 import re
 import statistics
 import tempfile
+from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from html import escape, unescape
 from pathlib import Path
@@ -44,7 +45,7 @@ def read_source(path, url, timeout=45):
         return response.read()
 
 
-def weekly(records, today):
+def position_observations(records, today):
     observations = {}
     for row in records:
         if row[CONTRACT] != CODE:
@@ -60,13 +61,14 @@ def weekly(records, today):
 
     if min(observations, default=None) != FIRST:
         raise ValueError("Missing first reporting week")
-    weeks = {}
-    for day in sorted(observations):
-        monday = day - timedelta(days=day.weekday())
-        weeks[monday] = observations[day]  # Last reported observation in each calendar week.
+    weeks = {week_start(day) for day in observations}
     if (max(weeks) - min(weeks)).days // 7 + 1 != len(weeks):
         raise ValueError("Missing reporting week in the CFTC archive")
-    return list(weeks.values())
+    return [observations[day] for day in sorted(observations)]
+
+
+def week_start(day):
+    return day - timedelta(days=day.weekday())
 
 
 def check_current(raw, row):
@@ -242,24 +244,30 @@ def render(rows, estimates, digest, bars):
     latest = rows[-1]
     table = []
     prev = None
-    by_week = {}
+    by_week = defaultdict(list)
     for row in rows:
-        day = date.fromisoformat(row["date"])
-        by_week[day - timedelta(days=day.weekday())] = row
+        by_week[week_start(date.fromisoformat(row["date"]))].append(row)
     for monday in sorted(by_week.keys() | bars.keys()):
-        row, bar = by_week.get(monday), bars.get(monday)
-        if row:
-            net = row["long"] - row["short"]
-            delta = "—" if prev is None else f"{net - prev:+,}"
-            position_cells = (f'<td>{row["date"]}</td><td>{row["long"]:,}</td>'
-                              f'<td>{row["short"]:,}</td><td>{net:+,}</td><td>{delta}</td>'
-                              f'<td>{row["oi"]:,}</td><td>{100 * net / row["oi"]:+.2f}%</td>')
-            prev = net
-        else:
-            position_cells = "<td>미발표</td>" + "<td>—</td>" * 6
-        price_cells = (f"<td>{bar[0]}</td>" + "".join(f"<td>{v:,.2f}</td>" for v in bar[1:5])
-                       + f"<td>{bar[5]:+.1f}</td>" if bar else '<td colspan="6">주봉 마감 대기</td>')
-        table.append(f"<tr>{position_cells}{price_cells}</tr>")
+        reports = by_week.get(monday) or [None]
+        bar = bars.get(monday)
+        for index, row in enumerate(reports):
+            if row:
+                net = row["long"] - row["short"]
+                delta = "—" if prev is None else f"{net - prev:+,}"
+                position_cells = (f'<td>{row["date"]}</td><td>{row["long"]:,}</td>'
+                                  f'<td>{row["short"]:,}</td><td>{net:+,}</td><td>{delta}</td>'
+                                  f'<td>{row["oi"]:,}</td><td>{100 * net / row["oi"]:+.2f}%</td>')
+                prev = net
+            else:
+                position_cells = "<td>미발표</td>" + "<td>—</td>" * 6
+            if bar and index == len(reports) - 1:
+                price_cells = (f"<td>{bar[0]}</td>" + "".join(f"<td>{v:,.2f}</td>" for v in bar[1:5])
+                               + f"<td>{bar[5]:+.1f}</td>")
+            elif bar:
+                price_cells = '<td colspan="6">같은 주의 마지막 공시 행에 주봉 표시</td>'
+            else:
+                price_cells = '<td colspan="6">주봉 마감 대기</td>'
+            table.append(f"<tr>{position_cells}{price_cells}</tr>")
     estimates_html = []
     observed = set()
     for obs in sorted(estimates, key=lambda item: item["published"], reverse=True):
@@ -314,7 +322,7 @@ def main():
     params = {"$select": ",".join((DATE, CONTRACT, *FIELDS)), CONTRACT: CODE,
               "$where": f"{DATE} >= '2020-01-01T00:00:00'", "$order": DATE, "$limit": 50000}
     blob = read_source(args.source_json, DATASET + "?" + urlencode(params))
-    rows = weekly(json.loads(blob), datetime.now(timezone.utc).date())
+    rows = position_observations(json.loads(blob), datetime.now(timezone.utc).date())
     check_current(read_source(args.current_report, CURRENT), rows[-1])
     output = args.output_dir
     history = output / "history.json"
@@ -322,7 +330,8 @@ def main():
         raise ValueError("Refusing to replace newer published data")
     digest = hashlib.sha256(json.dumps(rows, separators=(",", ":")).encode()).hexdigest()
     snapshot = {"schema": 1, "contract_code": CODE, "report": "TFF futures only",
-                "group": "Leveraged Funds", "as_of": rows[-1]["date"], "weeks": len(rows),
+                "group": "Leveraged Funds", "as_of": rows[-1]["date"], "weeks": len({week_start(date.fromisoformat(r["date"])) for r in rows}),
+                "observations": len(rows),
                 "sha256": digest, "source": DATASET, "history": rows}
     estimates = json.loads((ROOT / "cta_estimates.json").read_bytes())
     try:
@@ -342,7 +351,7 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     publish_if_changed(history, (json.dumps(snapshot, separators=(",", ":")) + "\n").encode())
     publish_if_changed(output / "index.html", panel.encode())
-    print(f'{rows[0]["date"]} .. {rows[-1]["date"]}: {len(rows)} weeks, sha256={digest}')
+    print(f'{rows[0]["date"]} .. {rows[-1]["date"]}: {len(rows)} observations, sha256={digest}')
 
 
 if __name__ == "__main__":
