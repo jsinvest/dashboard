@@ -16,6 +16,11 @@
     return node;
   };
   let data,cat,ids,days,latest,top;
+  const fullPath=id=>{
+    const path=[];
+    while(id){path.unshift(id);id=cat[id][1];}
+    return path;
+  };
   try {
     data=JSON.parse(document.getElementById('tossLeaderData').textContent);
     cat=data.categories;
@@ -33,6 +38,8 @@
       for(const [id,results] of Object.entries(data.days[day].ranks)){
         for(const [m,[rank,leader,n]] of Object.entries(results)){
           const token=[m,cat[id][2],rank].join('/');
+          const leaves=data.days[day].leaderPaths[id][m];
+          if(!Array.isArray(leaves) || !leaves.length || leaves.some(k=>!fullPath(k).includes(id))) throw Error('leader path');
           if (!markets[m] || !Number.isInteger(rank) || rank<1 || !leader || !(n>0) || seen.has(token)) throw Error('rank');
           seen.add(token);
         }
@@ -42,11 +49,6 @@
     root.textContent='토스 분류 자료를 확인할 수 없습니다. 기존 55개 업종은 아래에서 확인하세요.';
     return;
   }
-  const fullPath=id=>{
-    const path=[];
-    while(id){path.unshift(id);id=cat[id][1];}
-    return path;
-  };
   const aliases={'원전':'원자력발전','방산':'방위산업물자','2차전지':'배터리','이차전지':'배터리'};
   const terms={'소비':['음식료','유통','의류','생활용품','가전제품','여행','화장품'],
     '제조':['기계','조선','자동차','반도체','전자부품','금속','디스플레이','배터리']};
@@ -137,7 +139,8 @@
       const table=add(box,'table','');
       table.setAttribute('aria-label',m?markets[m]+' 당일 주도 업종':'날짜별 업종 순위');
       const head=table.createTHead().insertRow();
-      const headers=m?['순위','업종','주도 종목','표본']:['날짜','시장','순위',...(selected?[]:['분류']),'대표주','표본'];
+      if(!m) table.className='tr-history';
+      const headers=m?['순위','업종','주도 종목','표본']:['날짜','시장','순위','대표주 분류','대표주','표본'];
       for(const header of headers) add(head,'th',header).scope='col';
       const tbody=table.createTBody();
       let shown=0;
@@ -149,12 +152,26 @@
             add(tr,'td',markets[r.m]);
           }
           add(tr,'td',r.rank+'위',r.rank===1?'tr-gold':r.rank<=3?'tr-cyan':'');
-          if(m || !selected){
+          if(!m){
+            const cell=add(tr,'td','','tr-path');
+            for(const leaf of data.days[r.day].leaderPaths[r.id][r.m]){
+              const route=add(cell,'div','');
+              const chain=fullPath(leaf);
+              for(const [i,k] of chain.entries()){
+                if(i) add(route,'span',' › ','tr-sep');
+                if(k===r.id && !selected){
+                  const jump=add(route,'button',name(k),'tr-jump');
+                  jump.type='button';
+                  jump.onclick=()=>choose(k,true);
+                } else add(route,k===r.id?'strong':'span',name(k));
+              }
+            }
+            if(!selected) add(cell,'small',label[cat[r.id][2]]+' 순위');
+          } else {
             const cell=add(tr,'td','');
             const button=add(cell,'button',name(r.id),'tr-jump');
             button.type='button';
             button.onclick=()=>choose(r.id,true);
-            if(!m) add(cell,'small',label[cat[r.id][2]]);
           }
           add(tr,'td',m&&r.picks?r.picks.join(', '):r.leader,'tr-stock');
           add(tr,'td',r.count+'개',r.count<3?'tr-small':'');

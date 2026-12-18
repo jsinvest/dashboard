@@ -84,6 +84,20 @@ def validated_tree(folder, day, book, stock, excluded):
     return catalog, paths, dict(tree=tree_hash, workbook=book_hash, mapping=digest(raw))
 
 
+def branch_leaves(catalog, memberships, sid):
+    """Keep only terminal memberships beneath the ranked sector for this stock."""
+    parents = {catalog[k]['parentSectorId'] for k in memberships}
+    leaves = []
+    for leaf in memberships - parents:
+        node = leaf
+        while node and node != sid:
+            node = catalog[node]['parentSectorId']
+        if node == sid:
+            leaves.append(leaf)
+    check(leaves, 'missing leader classification '+sid)
+    return sorted(leaves, key=int)
+
+
 def daily(root, folder, day):
     book = root/'한국/55개섹터_주도주'/f'sector_stock_leaders_{day}.xlsx'
     stamp = datetime.fromtimestamp(book.stat().st_mtime,KST)
@@ -108,20 +122,24 @@ def daily(root, folder, day):
     check(not expanded.duplicated(['sid','c5']).any(), 'duplicate sector inclusion')
     # A rank compares sectors of the same depth and market. Keep the published scoring formula.
     expanded['c1'] = expanded.sid
-    out = {}
+    out, leader_paths = {}, {}
+    codes = {(r.c6,r.c4):r.c5 for r in matched.itertuples(index=False)}
+    check(len(codes)==len(matched), 'ambiguous leader name')
     for depth in range(3):
         level = expanded[expanded.sid.map(lambda sid:catalog[sid]['depth']==depth)]
         result = base.sector_stats(level)
         for m in MARKETS:
             for stat in result[m]:
                 sid = stat['sector']
+                code = codes[m,stat['leader']]
+                leader_paths.setdefault(sid,{})[m] = branch_leaves(catalog,paths[code],sid)
                 out.setdefault(sid,{})[m] = [stat['rank'],stat['leader'],stat['sample']]
                 if depth == 0 and stat['rank'] <= 5:
                     top = level[(level.sid==sid)&(level.c6==m)].sort_values(['c7','c10'],ascending=False)
                     check(top.iloc[0].c4==stat['leader'],'leader mismatch')
                     out[sid][m].append(top.c4.head(3).tolist())
     return catalog,dict(clock=stamp.strftime('%H:%M'), total=len(business), matched=len(matched),
-                        multi=multi, ranks=out, hashes=proof)
+                        multi=multi, ranks=out, leaderPaths=leader_paths, hashes=proof)
 
 
 def build(root, day, calendar):
