@@ -458,6 +458,8 @@
 <script src="scripts/futures-index-context.js?v=20261119-optional-index"></script>
 <link rel="stylesheet" href="news/dashboard.css">
 <link rel="stylesheet" href="leader-mapping/news.css?v=1">
+<link rel="stylesheet" href="leader-mapping/rank-search.css?v=1">
+<script src="leader-mapping/rank-search.js?v=1" defer></script>
 <script src="leader-mapping/news.js?v=1" defer></script>
 </head>
 <body>
@@ -1011,6 +1013,28 @@
           <button type="button" class="leader-mode-btn" data-leader-mode="cumulative">누적</button>
         </div>
       </div>
+      <section id="leaderRanks" aria-label="업종별 순위 검색">
+        <div class="lr-bar">
+          <label for="lrQuery">업종별 순위 검색</label>
+          <div class="lr-field">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input id="lrQuery" type="search" autocomplete="off" placeholder="전력, 소비, 제조 등 업종 입력" aria-controls="lrResults">
+          </div>
+          <div id="lrQuick"></div>
+          <button type="button" id="lrBrowse" aria-expanded="false" aria-controls="lrList">업종 전체 보기</button>
+        </div>
+        <div id="lrList" hidden></div>
+        <div id="lrResults" hidden>
+          <div class="lr-bar">
+            <select id="lrMarket" aria-label="시장 선택"><option value="">전체 시장</option><option value="KOSPI">코스피</option><option value="KOSDAQ">코스닥</option></select>
+            <select id="lrLimit" aria-label="순위 범위"><option value="15">15위 이내</option><option value="5">5위 이내</option><option value="3">3위 이내</option><option value="1">1위만</option></select>
+            <span id="lrCount" role="status"></span>
+            <button type="button" id="lrReset">초기화</button>
+          </div>
+          <div id="lrBody"></div>
+          <p id="lrSource"></p>
+        </div>
+      </section>
       <details class="sector-weight-panel" data-sector-weight-date="2026-08-28" data-sector-weight-view="all" data-reference="fixed" open>
         <summary>
           <span class="sector-weight-heading"><b>시장 섹터 시총 지도</b><span>2026-08-28 · 보통주 시가총액 기준 · ETF/ETN/우선주 제외</span></span>
@@ -1272,6 +1296,7 @@ document.addEventListener('DOMContentLoaded',openCtaRoute);
 
 function showDashboardTab(tab){
   if(tab === 'cta-trend') history.replaceState(null, '', '#cta-trend/' + ctaMarket);
+  else if(tab !== 'leaders' && location.hash === '#leader-ranks') history.replaceState(null, '', location.pathname + location.search);
   else if(location.hash.startsWith('#cta-trend/')) history.replaceState(null, '', location.pathname + location.search);
   if(tab==='news'){showDailyCheck('news');tab='daily-report';}
   document.querySelectorAll('[data-tab-panel]').forEach(panel=>{
@@ -1444,6 +1469,8 @@ for(const market of ['KOSPI','KOSDAQ']){
   LEADER_CUMULATIVE_DATA[market].tree=update.tree;
   Object.assign(LEADER_CUMULATIVE_HISTORY_ACTIVE[market],update.history);
 }
+// Bind search to the same dated snapshot that the map publisher advances.
+const leaderRankSource = LEADER_CUMULATIVE_20261217;
 let leaderMode='daily';
 let leaderCumulativeMarket='KOSPI';
 let leaderCumulativePeriod='daily';
