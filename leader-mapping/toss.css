@@ -1,0 +1,60 @@
+#tossRanks,#legacyLeaders{min-width:0;max-width:100%;scroll-margin-top:72px}
+#tossRanks{background:var(--bg2);border:1px solid #29384b;border-radius:12px;padding:18px;color:var(--text);font-size:14px}
+#trHeader,.tr-search,#trToolbar,.tr-line,.tr-chips,.tr-count{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#trHeader{justify-content:space-between;margin-bottom:14px}
+#trHeader h2{font-size:18px;letter-spacing:-.5px}
+#trDate{color:#89dce8;font-size:13px}
+#tossRanks button,#tossRanks input,#tossRanks select{font:inherit;border-radius:7px;border:1px solid #314154;background:#18212d;color:#d0dceb;cursor:pointer;min-height:34px;padding:6px 11px;color-scheme:dark}
+#tossRanks input{background:#0a1018;font-size:16px;flex:1;min-width:0;cursor:text;min-height:40px;padding:6px 14px}
+#tossRanks input::placeholder{color:#8294ac}
+#tossRanks :is(button,select,input):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#tossRanks button:hover,#tossRanks button[aria-pressed=true]{color:var(--accent);background:#093340;border-color:#078c9e}
+.tr-search label,.tr-line b{width:82px;color:#abbdd3;font-size:13px}
+.tr-line{align-items:baseline;scroll-margin-top:98px;padding:14px 0 0}
+.tr-line+.tr-line{border-top:1px solid #273547;margin-top:13px}
+.tr-line+.tr-line b{color:#78dfec}
+.tr-chips{flex:1;gap:6px}
+#trToolbar{margin-top:16px;border-top:1px solid #2e3e53;padding:14px 0 10px}
+#trOutput{scroll-margin-top:95px}
+#trTitle{font-size:16px;flex:1;word-break:keep-all}
+#tossRanks select{font-size:13px}
+.tr-count{color:#aec2db;font-size:13px;gap:16px;margin:0 0 10px}
+.tr-boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tr-box{min-width:0}
+.tr-box h4{color:#a9c3df;margin:4px 0 8px}
+.tr-box table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tr-box th,.tr-box td{padding:9px;text-align:left;border-bottom:1px solid #263241;font-size:13px;line-height:1.5;white-space:nowrap}
+.tr-box th{background:#192433;color:#a9bdd4;font-weight:600}
+.tr-box tr:hover td{background:#142432}
+.tr-box .tr-gold{color:#ffd076;font-weight:700}
+.tr-box .tr-cyan{color:var(--accent);font-weight:700}
+.tr-box .tr-stock{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+#tossRanks .tr-jump{padding:1px 0;min-height:28px;background:none;border:none;text-align:left;font-weight:600;color:#9fdbff}
+#tossRanks .tr-jump:hover{text-decoration:underline}
+#tossRanks .tr-small,#trBody p{color:#f5bf85}
+.tr-box small{display:block;font-size:11px;color:#a5b4c6}
+#tossRanks .tr-more{width:100%;margin-top:8px}
+#trNote{color:#9aacbe;font-size:12px;line-height:1.7;margin:14px 0 0}
+#legacyLeaders>summary{cursor:pointer;padding:13px 14px;color:#c0d0e4;background:#141c26;border:1px solid #2e3d52;font-size:14px;border-radius:9px}
+#legacyLeaders>div,#legacyLeaders>section,#legacyLeaders>details{margin-top:14px}
+@media(max-width:1000px){.tr-boards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px){
+ #tossRanks{padding:12px 10px;font-size:13px}
+ #trHeader h2{font-size:16px}
+ #trDate,#trNote,.tr-count{font-size:12px}
+ #trHeader{gap:4px;margin-bottom:10px}
+ .tr-search label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #tossRanks input{padding:5px 8px}
+ #tossRanks button,#tossRanks select{padding:6px 9px}
+ .tr-line b,#trTitle{width:100%;flex-basis:100%}
+ .tr-line{padding-top:10px;gap:6px}
+ .tr-chips{gap:5px}
+ #trToolbar{margin-top:12px;padding:10px 0}
+ #trTitle{font-size:15px}
+ .tr-count{gap:10px}
+ .tr-box td,.tr-box th{font-size:12px;padding:8px 3px}
+ .tr-box .tr-date{letter-spacing:-.6px;font-size:11px}
+ .tr-box .tr-jump{max-width:78px;white-space:normal;overflow-wrap:anywhere}
+ .tr-box .tr-stock{word-break:normal}
+ #legacyLeaders>summary{font-size:13px}
+}

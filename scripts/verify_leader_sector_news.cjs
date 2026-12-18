@@ -40,6 +40,7 @@ const assert=require('node:assert/strict');
         await page.locator('#dashboardLock').waitFor({state:'hidden'});
       }
       await page.locator('.tab-btn[data-tab="leaders"]').click();
+      await page.locator('#legacyLeaders > summary').click();
       await page.waitForFunction(()=>!!window.LeaderSectorNews);
       const seen=[];
       for(const [key,sector] of Object.entries(sectors)){

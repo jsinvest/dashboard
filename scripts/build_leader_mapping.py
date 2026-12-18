@@ -5,6 +5,7 @@ from datetime import datetime, timedelta
 import argparse, sys
 from zoneinfo import ZoneInfo
 import leader_mapping_data as data
+import leader_toss
 parser=argparse.ArgumentParser(description='Publish validated intraday leader maps; evening stages are optional context.')
 parser.add_argument('--trade-date',required=True)
 parser.add_argument('--source-root',type=Path,required=True)
@@ -124,6 +125,16 @@ assert html.count('id="dailySectorDetail"')==1
 assert all(digest(p)==h for p,h in integrated['input_hashes'].items()), 'Sources changed during build'
 assert all(digest(Path(data.BASE)/f'sector_stock_leaders_{date}.xlsx')==h for date,h in history_hashes.items())
 audit={'status':'INTRADAY_CONTENT_VALIDATED','trade_date':DATE,'source_time_kst':source_time.isoformat(),'source_sha256':digest(path),'rows':len(stock),'excluded':len(excluded),'history_start':dates[0],'history_end':DATE,'history_days':len(dates),'history_hashes':history_hashes,'calendar_sha256':calendar['raw_sha256'],'integration_data_status':validation['data_status'],'integration_sha256':validation['latest_sha256'],'new_high_used':False,'evening_stages_required':False,'producer_validation':integrated['leader_validation']['producer_validation'],'scan_rows':ss['rows'],'scan_same_day':ss['sameDate'],'scan_sha256':digest(scans[-1]) if scans else None,'centers':{m:{'sector':stats[m][0]['sector'],'name':stats[m][0]['leader']} for m in configs}}
+# The original daily map, news and historical 55-sector series stay independent.
+try:
+ toss=leader_toss.build(args.source_root,DATE,calendar)
+ html=leader_toss.embed(html,toss)
+ audit['toss_classification']={'status':'VERIFIED','date':DATE,'days':len(toss['days']),
+                              'matched':toss['days'][DATE]['matched'],'missing':toss['missing']}
+except Exception as error:
+ # Keep the last dated series visible, never relabel stale membership.
+ audit['toss_classification']={'status':'NOT_VERIFIED','requested_date':DATE}
+ print('Toss classification not updated:',error,file=sys.stderr)
 args.output.write_text(html,encoding='utf-8')
 audit['missing_trading_dates']=missing_dates
 audit['expected_trading_days']=len(expected_dates)

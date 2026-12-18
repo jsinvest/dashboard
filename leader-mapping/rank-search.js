@@ -142,7 +142,7 @@
   function openRankSearch() {
     if (location.hash !== '#leader-ranks') return;
     showDashboardTab('leaders');
-    requestAnimationFrame(()=>root.scrollIntoView({block:'start'}));
+    requestAnimationFrame(()=>document.getElementById('tossRanks').scrollIntoView({block:'start'}));
   }
   window.addEventListener('hashchange',openRankSearch);
   document.addEventListener('DOMContentLoaded',openRankSearch);

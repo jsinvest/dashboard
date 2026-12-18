@@ -9,7 +9,10 @@
     cash: ['cash-management/latest.json', d => d.as_of],
     'etf-weights': ['etf-weights/latest.json', d => d.end_date],
     'daily-report': ['daily-reports/latest.json', d => d.latest_date],
-    leaders: ['leader-mapping/validation_latest.json', d => d.trade_date],
+    leaders: ['leader-mapping/validation_latest.json', d => {
+      const primary = document.getElementById('trDate')?.dataset.day;
+      return primary ? '토스 분류 ' + dateText(primary) + ' · 기존 55개 업종 ' + dateText(d.trade_date) : d.trade_date;
+    }],
     market: ['market-analysis/analysis_latest.json', d => d.as_of],
     supply: ['supply-zone/latest.json', d => d.as_of],
     report: ['report_data.json', d => d.meta.last_source_checked_through || d.meta.last_merge_through],

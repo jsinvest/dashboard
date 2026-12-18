@@ -74,7 +74,9 @@ for(const market of ['KOSPI','KOSDAQ']){
   for(const width of [1600,390]){
    const context=await browser.newContext({viewport:{width,height:1000}}),page=await context.newPage(),errors=[];page.on('pageerror',error=>errors.push(error.message));
    await page.goto(url+'?leader_weekly_qa='+Date.now(),{waitUntil:'domcontentloaded',timeout:45000});
-   await page.locator('[data-tab="leaders"]').click();await page.locator('[data-leader-mode="cumulative"]').click();
+   await page.locator('[data-tab="leaders"]').click();
+   await page.locator('#legacyLeaders > summary').click();
+   await page.locator('[data-leader-mode="cumulative"]').click();
    await page.locator('[data-cumulative-period="weekly"]').click();
    for(const market of ['KOSPI','KOSDAQ']){
     await page.locator(`[data-cumulative-market="${market}"]`).click();
