@@ -1,300 +1,50 @@
 {
-  "trade_date": "20261222",
-  "source_session_date": "2026-12-21",
-  "status": "OK",
-  "can_use_for_context": true,
+  "trade_date": "20261223",
+  "source_session_date": "2026-12-22",
+  "status": "PARTIAL",
+  "can_use_for_context": false,
   "checks": {
     "NASDAQ": {
-      "status": "OK",
-      "daily_audit": {
-        "source": "Yahoo chart API delayed secondary",
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1418360400&period2=1797915600&interval=1d&events=history&includePrePost=false",
-        "timezone": "America/New_York",
-        "raw_sha256": "b697c8b894a85a554d1844783891bb2bf7f72c6fb160a9d15eb919bfe262751f",
-        "identical_duplicates_removed": 0,
-        "empty_placeholder_rows_removed": 0,
-        "missing_volume_rows": 0,
-        "ohlc_missing": 0,
-        "invalid_ohlc": 0,
-        "rows": 3023,
-        "latest": "2026-12-21T09:30:00-05:00",
-        "independent_official_price_crosscheck": false
-      },
-      "calendar_missing": 0,
-      "calendar_unexpected": 0,
-      "intraday_status": "OK",
-      "intraday_audit": {
-        "source": "Yahoo chart API delayed secondary",
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1795237200&period2=1797915600&interval=5m&events=history&includePrePost=false",
-        "timezone": "America/New_York",
-        "raw_sha256": "f76dfd9045b4b75f31b8ff9b1a17a0c0a17662b5d384ed0aa99db6031ae22e1d",
-        "identical_duplicates_removed": 0,
-        "empty_placeholder_rows_removed": 0,
-        "missing_volume_rows": 0,
-        "ohlc_missing": 0,
-        "invalid_ohlc": 0,
-        "rows": 1526,
-        "latest": "2026-12-21T16:00:00-05:00",
-        "independent_official_price_crosscheck": false
-      },
-      "intraday_source_gaps": [],
-      "close_crosscheck_gap_pct": 0.0,
-      "intraday_can_use": true
+      "status": "FAILED",
+      "error": "Partial missing OHLC"
     },
     "SOX": {
-      "status": "OK",
-      "daily_audit": {
-        "source": "Yahoo chart API delayed secondary",
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?period1=1418360400&period2=1797915600&interval=1d&events=history&includePrePost=false",
-        "timezone": "America/New_York",
-        "raw_sha256": "6d4ab254d4d7fc04bc785ec71bce54091f0357cd738f80957943fa4debd39940",
-        "identical_duplicates_removed": 0,
-        "empty_placeholder_rows_removed": 0,
-        "missing_volume_rows": 0,
-        "ohlc_missing": 0,
-        "invalid_ohlc": 0,
-        "rows": 3023,
-        "latest": "2026-12-21T09:30:00-05:00",
-        "independent_official_price_crosscheck": false
-      },
-      "calendar_missing": 0,
-      "calendar_unexpected": 0,
-      "intraday_status": "OK",
-      "intraday_audit": {
-        "source": "Yahoo chart API delayed secondary",
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?period1=1795237200&period2=1797915600&interval=5m&events=history&includePrePost=false",
-        "timezone": "America/New_York",
-        "raw_sha256": "39895025463b1c6685ba3b0d759ff8286b76abb92afb4a32bd8c7da44d91c078",
-        "identical_duplicates_removed": 0,
-        "empty_placeholder_rows_removed": 0,
-        "missing_volume_rows": 0,
-        "ohlc_missing": 0,
-        "invalid_ohlc": 0,
-        "rows": 1526,
-        "latest": "2026-12-21T16:00:00-05:00",
-        "independent_official_price_crosscheck": false
-      },
-      "intraday_source_gaps": [],
-      "close_crosscheck_gap_pct": 0.0,
-      "intraday_can_use": true
+      "status": "FAILED",
+      "error": "Partial missing OHLC"
     },
     "DOW": {
-      "status": "OK",
-      "daily_audit": {
-        "source": "Yahoo chart API delayed secondary",
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?period1=1418360400&period2=1797915600&interval=1d&events=history&includePrePost=false",
-        "timezone": "America/New_York",
-        "raw_sha256": "981a36dce7a85f09f65a3e546621e6cec0f19b64ed187d34c86899cc44a86e53",
-        "identical_duplicates_removed": 0,
-        "empty_placeholder_rows_removed": 0,
-        "missing_volume_rows": 0,
-        "ohlc_missing": 0,
-        "invalid_ohlc": 0,
-        "rows": 3023,
-        "latest": "2026-12-21T09:30:00-05:00",
-        "independent_official_price_crosscheck": false
-      },
-      "calendar_missing": 0,
-      "calendar_unexpected": 0,
-      "intraday_status": "OK",
-      "intraday_audit": {
-        "source": "Yahoo chart API delayed secondary",
-        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?period1=1795237200&period2=1797915600&interval=5m&events=history&includePrePost=false",
-        "timezone": "America/New_York",
-        "raw_sha256": "641ab3c9938d361bf1a8e0c1236c9e43389412fc76460e794a61a1a9f0f5be78",
-        "identical_duplicates_removed": 0,
-        "empty_placeholder_rows_removed": 0,
-        "missing_volume_rows": 0,
-        "ohlc_missing": 0,
-        "invalid_ohlc": 0,
-        "rows": 1526,
-        "latest": "2026-12-21T16:00:00-05:00",
-        "independent_official_price_crosscheck": false
-      },
-      "intraday_source_gaps": [],
-      "close_crosscheck_gap_pct": 0.0,
-      "intraday_can_use": true
+      "status": "FAILED",
+      "error": "Partial missing OHLC"
     },
     "NIKKEI225": {
-      "status": "OK",
-      "source": "Validated same-date Nikkei Yahoo cache",
-      "input_hashes": {
-        "source-file://64eb1d33531278d9/nikkei225_daily_20261222.csv": "677f1a95710a3b1e7b7184076fca971231f6550eb8c227a238d0400bf968c64d",
-        "source-file://4f015810d946e295/nikkei225_5m_20261222.csv": "5921b1dc07256d11ccf3766e0349bec475539684df8363b27d46db57c29fe4e8"
-      },
-      "upstream_validation_sha256": "55e75cec944ccd4940cb3484683723a34b194d2b1a281c49c22f89c91ebc0078",
-      "intraday_status": "OK",
-      "intraday_source_gaps": [],
-      "intraday_active_window_gaps": [],
-      "intraday_can_use": true,
-      "intraday_analysis_window": {
-        "start": "2026-11-24T09:00:00+09:00",
-        "end": "2026-12-22T15:20:00+09:00",
-        "complete_sessions": 21,
-        "bars_10m": 693,
-        "minimum_bars": 140,
-        "gap_excluded_through": null,
-        "source_gap_recovered": null,
-        "filled_bars": 0,
-        "policy": "Only complete sessions after the last source-gap day; indicators restart in this window",
-        "daily_session_crosscheck": "MATCH"
-      },
-      "close_crosscheck_gap_pct": 0.0,
-      "latest_session_10m_bars": 33
+      "status": "FAILED",
+      "error": "Nikkei complete daily sessions missing from active intraday window"
     }
   },
-  "analysis_path": "source-file://a8c869191f6cd422/analysis.json",
-  "analysis_sha256": "1b3d61e9dd8b2af24e4ce2168569c5d558d50505b7787d1b381fd66d52e97f2f",
+  "analysis_path": "source-file://d5da750af5fd1abf/analysis.json",
+  "analysis_sha256": "666e3b754b1aa528d0fe3252f45f986bcd366304e12293161d48724e16384bae",
   "script_sha256": "eda4db1f5097ba11e92010f1b3b44c470f3b52aaf64e8f9955726ce9c94f236d",
   "shared_module_sha256": "0a7b26ae5de61fbdf284d313742b8521dc4d605713531c0719285e3d32d7a8b8",
   "artifacts": [
     {
-      "path": "source-file://a8c869191f6cd422/analysis.json",
-      "sha256": "1b3d61e9dd8b2af24e4ce2168569c5d558d50505b7787d1b381fd66d52e97f2f"
+      "path": "source-file://d5da750af5fd1abf/analysis.json",
+      "sha256": "666e3b754b1aa528d0fe3252f45f986bcd366304e12293161d48724e16384bae"
     },
     {
-      "path": "source-file://e5245c135c548b51/analysis.md",
-      "sha256": "07cccea23eff6440d6415aae0db9b065e0d639debd10e088903b05539e6e348c"
+      "path": "source-file://5d747229f9655faa/analysis.md",
+      "sha256": "da737c76f0671aad74f3720744e4ac910005f0f7043e74ee03e0eb0aff6379e2"
     },
     {
-      "path": "source-file://47e936eee6e01d1d/DOW_5m.csv",
-      "sha256": "51b629dd0404e930aa43a4f1d2734daa5a3a7500193f537d3ed25ba69e2d4a16"
+      "path": "source-file://8abf358ca465b5ff/DOW_daily.json",
+      "sha256": "28fe941141d74caffbf93b46a6f101cb90b88759fddf555d99f4032a03c45bd1"
     },
     {
-      "path": "source-file://458bb56da7383ed9/DOW_daily.csv",
-      "sha256": "d379d4ec35a4a7be33e8238b21608ce213db9dd34a09823c38dd478d98994dc1"
+      "path": "source-file://d8e954f48545a989/NASDAQ_daily.json",
+      "sha256": "75bac1f5da38f1fe1e7fedc021fcea9f1a423a0cef439be273cf4e58f75af0f4"
     },
     {
-      "path": "source-file://6aa4bc63adc54612/DOW_intraday_10m.csv",
-      "sha256": "7e5ef267c2f1f14acbb5b9a49a0b2239752766f953c664448e29ea8d504dd312"
-    },
-    {
-      "path": "source-file://bbbaacf19ae23442/DOW_monthly.csv",
-      "sha256": "7c88f1370d2b1587ff4dff055296ce9ec24c4e2943181ef45d5dc38f2537d6fe"
-    },
-    {
-      "path": "source-file://3a2d5dd4794d7dc7/DOW_mtf.png",
-      "sha256": "508be74d8d7bc10c9e6f91b45df70a1fc489ba970d72fab73cab5fffc0ada09e"
-    },
-    {
-      "path": "source-file://1e059870a64e9769/DOW_to_kosdaq_point_in_time.csv",
-      "sha256": "514bc6eeb7f557e6fc4c1095a111f9df7680c5021675e4ee4783e372ceacea98"
-    },
-    {
-      "path": "source-file://c538bff9fce3d0a0/DOW_to_kospi_point_in_time.csv",
-      "sha256": "9803f5850efabbbcf1e74ccb32692d37e0bc417e3b33da4cf95245318c607248"
-    },
-    {
-      "path": "source-file://5105f32dce11814f/DOW_weekly.csv",
-      "sha256": "2b26bf74813bf7c8e445c5d2c8f20c745ecaab120cef75f608fa3456c44d4cab"
-    },
-    {
-      "path": "source-file://6f420dfbb9883bef/NASDAQ_5m.csv",
-      "sha256": "a0845c2dcbeffe4252e61ce055f558baa1973dad15857b0d92fb5433685ba6c9"
-    },
-    {
-      "path": "source-file://7e0935aa6c0367f9/NASDAQ_daily.csv",
-      "sha256": "fc7c11160aa609d07c91f40a742cdb8d381d1f5831c86d33575442bec9303638"
-    },
-    {
-      "path": "source-file://0af6e24473560efc/NASDAQ_intraday_10m.csv",
-      "sha256": "fbc6d2506ebb907fe8156da553380f7ac8287db50f86fad51f05f88660a62b7f"
-    },
-    {
-      "path": "source-file://2375e1656fbbe92e/NASDAQ_monthly.csv",
-      "sha256": "c60c86a63b2ebe4552ae0711bb199ab4fd9f5d49bc7d051085d28a5171a19184"
-    },
-    {
-      "path": "source-file://05a66d8b950b9989/NASDAQ_mtf.png",
-      "sha256": "08b935ea99315a467c659323c9667150fbcb20c42c2277970f6c00d893c891e3"
-    },
-    {
-      "path": "source-file://55b6d04e69f616f3/NASDAQ_to_kosdaq_point_in_time.csv",
-      "sha256": "97b386f0e4d55985ec2537dbb8d3e1122df7060ba681ebefee2a407e2869a766"
-    },
-    {
-      "path": "source-file://440a7bf13eebab10/NASDAQ_to_kospi_point_in_time.csv",
-      "sha256": "3b3e128abb5676de8049a3cea48f65f099037eebed3817ee3f4939c9375b16a6"
-    },
-    {
-      "path": "source-file://073e025b66f95752/NASDAQ_weekly.csv",
-      "sha256": "7b3bd49c34369f739d085014b7076515ab11d40afa73a5c9b8d27ce802d34f11"
-    },
-    {
-      "path": "source-file://6c4feac740b253bd/NIKKEI225_daily.csv",
-      "sha256": "f0c786afad026f5060b0c46d4db3d0bcd4ed4c17c5ed6fa8eb21578ff77c22b4"
-    },
-    {
-      "path": "source-file://3dc60caccfdccb4f/NIKKEI225_intraday_10m.csv",
-      "sha256": "fb595bfb7fbe03615230809aec3ba5aaa75a5f7a07b7508524c05a6e97be0a8d"
-    },
-    {
-      "path": "source-file://43633df0d5e9165f/NIKKEI225_monthly.csv",
-      "sha256": "cc70a428c36a992dc10bbd636687df7cb729380400d519a3d043f86b69aa5b85"
-    },
-    {
-      "path": "source-file://f46175e346991086/NIKKEI225_mtf.png",
-      "sha256": "5b9f4489f34bcd1eb01fef452b33657b4e8dcdb29637190c6d138547383024f0"
-    },
-    {
-      "path": "source-file://7c43c91e9c10fc08/NIKKEI225_weekly.csv",
-      "sha256": "0ce6c21ae492ccb3f2d18db7eb48cfee046ac275027427aea45f27eac404d5bd"
-    },
-    {
-      "path": "source-file://971fc564d2ee43dd/DOW_5m.json",
-      "sha256": "641ab3c9938d361bf1a8e0c1236c9e43389412fc76460e794a61a1a9f0f5be78"
-    },
-    {
-      "path": "source-file://7c86bce83796390d/DOW_daily.json",
-      "sha256": "981a36dce7a85f09f65a3e546621e6cec0f19b64ed187d34c86899cc44a86e53"
-    },
-    {
-      "path": "source-file://c43fb9aeedcb9d08/NASDAQ_5m.json",
-      "sha256": "f76dfd9045b4b75f31b8ff9b1a17a0c0a17662b5d384ed0aa99db6031ae22e1d"
-    },
-    {
-      "path": "source-file://572e304482dd2ee6/NASDAQ_daily.json",
-      "sha256": "b697c8b894a85a554d1844783891bb2bf7f72c6fb160a9d15eb919bfe262751f"
-    },
-    {
-      "path": "source-file://9024003a76e1e3c6/SOX_5m.json",
-      "sha256": "39895025463b1c6685ba3b0d759ff8286b76abb92afb4a32bd8c7da44d91c078"
-    },
-    {
-      "path": "source-file://110850b6275e867d/SOX_daily.json",
-      "sha256": "6d4ab254d4d7fc04bc785ec71bce54091f0357cd738f80957943fa4debd39940"
-    },
-    {
-      "path": "source-file://d6b8e3d39cdd4e1a/SOX_5m.csv",
-      "sha256": "1c2f434e3439aac868abce315b697e1d1c7dd5f36b7b24c1a33ecaccf5970c7e"
-    },
-    {
-      "path": "source-file://e98e1ae86e933b26/SOX_daily.csv",
-      "sha256": "d95428b88a5638cd232b49e298f81cd974e7047df443b3e5f04ba5934484980b"
-    },
-    {
-      "path": "source-file://f12d3d71d3017878/SOX_intraday_10m.csv",
-      "sha256": "726b814fd1ee4d16b9ece931ae995b7e0a9124678e800ecdbde86da9fb50e671"
-    },
-    {
-      "path": "source-file://7836ddbc2985982b/SOX_monthly.csv",
-      "sha256": "9d4d3b09ce1ad8724aa38be100ac816d989dfdc41e0e2b64c486e9b51078c907"
-    },
-    {
-      "path": "source-file://121824cf20d9088f/SOX_mtf.png",
-      "sha256": "0419f4ff6836d0ee5ef1fbfaaaea634f326f66f4ffd4beeaf7c4c6ac5e522892"
-    },
-    {
-      "path": "source-file://38d9e1ccfbb3357d/SOX_to_kosdaq_point_in_time.csv",
-      "sha256": "dfe93141e88d6195edb767d11f5e8bb4805ae4612d1a734f1c0feec7cfde2c24"
-    },
-    {
-      "path": "source-file://3635e2dcb53e7fac/SOX_to_kospi_point_in_time.csv",
-      "sha256": "0269650912e70414bddfce62cb3697c7fdd7ccbbe49bd409398fec1c1fc0d6c3"
-    },
-    {
-      "path": "source-file://4bcc377d2269d1ba/SOX_weekly.csv",
-      "sha256": "7b42e95e52c61645cc6af95dd48604b004cb8f367621c43bb58fe796d8869cd1"
+      "path": "source-file://6737d265a9949ba8/SOX_daily.json",
+      "sha256": "559a2e0036be2b58b22ff0cdaa92f81d23ee7472908c21c55ca814caffd33902"
     }
   ]
 }
