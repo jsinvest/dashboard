@@ -2,7 +2,7 @@
 <html lang="ko">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="position-series-sha256" content="88036441b6b0025e79de42c4a5ba8a5bf9794f05ae14bdbf05e52aa92c29a1c7">
+<meta name="position-series-sha256" content="481355ceec80ffb1d7dd924962815d3c32d2ff1d4bf476fab6b5835160844bd6">
 <title>나스닥100 CTA 추세 모델 | J's Trading Dashboard</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,"Malgun Gothic",sans-serif;color:#e7edf1;background:#10151b}
@@ -25,11 +25,11 @@ ul{margin:6px 0;padding-left:20px}footer{margin-top:8px;font-size:12px;color:#af
 <p class="sub">나스닥100 가격으로 추정한 추세추종 방향과 강도 · 미국 주봉 마감 <time>2026-12-18</time></p>
 <dl class="metrics"><div><dt>모델 점수 (−100 ~ +100)</dt><dd class="model-score">-19.7</dd></div>
 <div><dt>전주 대비</dt><dd>+37.4점</dd></div><div><dt>2020년 이후 낮은 순위</dt><dd>64 / 363주</dd></div></dl></div>
-<div id="cftc-summary" hidden><p class="sub">CME E-mini NQ · CFTC 레버리지 펀드 · 미국 기준 <time>2026-12-16</time></p>
+<div id="cftc-summary" hidden><p class="sub">CME E-mini NQ · CFTC 레버리지 펀드 · 미국 기준 <time>2026-12-21</time></p>
 <dl class="metrics">
-  <div><dt>순포지션</dt><dd>순롱 6,566계약</dd></div>
-  <div><dt>직전 공시 대비</dt><dd>+9,739계약</dd></div>
-  <div><dt>미결제약정 대비 순포지션</dt><dd>+2.00%</dd></div>
+  <div><dt>순포지션</dt><dd>순숏 9,957계약</dd></div>
+  <div><dt>직전 공시 대비</dt><dd>-16,523계약</dd></div>
+  <div><dt>미결제약정 대비 순포지션</dt><dd>-3.84%</dd></div>
 </dl></div>
 <section aria-label="포지션 차트">
 <div class="toolbar"><strong><span class="chart-key" id="cta-key" aria-hidden="true"></span><span id="chart-title">CTA 추세추종 점수 · 자체 모델</span></strong>
@@ -47,9 +47,10 @@ ul{margin:6px 0;padding-left:20px}footer{margin-top:8px;font-size:12px;color:#af
 <p>21·63·126거래일 로그수익률을 각 기간의 예상 변동폭(최근 63일 일간 로그수익률 표본표준편차 × 기간의 제곱근)으로 나눕니다. 각 값에 tanh를 적용해 −1~+1 범위로 바꾼 후, 세 값을 동일 가중 평균하고 100을 곱합니다.</p>
 <p>0은 세 추세의 합이 중립인 지점입니다. −100에 가까울수록 숏 방향, +100에 가까울수록 롱 방향의 추세가 강합니다. 모델 점수와 순위는 실제 보유 계약 수·반등 확률과 단위가 다릅니다. 2019년 종가는 초기 계산에만 사용합니다.</p>
 <p>MacroCharts 그림을 참고해 설계한 자체 지표입니다. 원본의 상세 산식과 수치 시계열은 확인되지 않았습니다. <a href="https://t.me/The_MariTimes/64931" target="_blank" rel="noopener">텔레그램 참고 자료</a></p></details>
-<details><summary>내역 · CTA 모델 363주 · CFTC 364건</summary>
+<details><summary>내역 · CTA 모델 363주 · CFTC 365건</summary>
 <div class="scroll"><table><thead><tr><th>CFTC 집계일</th><th>롱</th><th>숏</th><th>순포지션</th><th>직전 공시 대비</th><th>미결제약정</th><th>순포지션/OI</th><th>주봉 마감일</th><th>NDX 시가</th><th>고가</th><th>저가</th><th>종가</th><th>CTA 점수</th></tr></thead>
-<tbody><tr><td>2026-12-16</td><td>57,598</td><td>51,032</td><td>+6,566</td><td>+9,739</td><td>327,560</td><td>+2.00%</td><td>2026-12-18</td><td>26,348.99</td><td>27,838.79</td><td>25,725.86</td><td>27,826.76</td><td>-19.7</td></tr>
+<tbody><tr><td>2026-12-21</td><td>48,354</td><td>58,311</td><td>-9,957</td><td>-16,523</td><td>259,330</td><td>-3.84%</td><td colspan="6">주봉 마감 대기</td></tr>
+<tr><td>2026-12-16</td><td>57,598</td><td>51,032</td><td>+6,566</td><td>+9,739</td><td>327,560</td><td>+2.00%</td><td>2026-12-18</td><td>26,348.99</td><td>27,838.79</td><td>25,725.86</td><td>27,826.76</td><td>-19.7</td></tr>
 <tr><td>2026-12-14</td><td>51,381</td><td>54,554</td><td>-3,173</td><td>-2,343</td><td>305,816</td><td>-1.04%</td><td colspan="6">같은 주의 마지막 공시 행에 주봉 표시</td></tr>
 <tr><td>2026-12-08</td><td>49,340</td><td>50,170</td><td>-830</td><td>+17,231</td><td>293,296</td><td>-0.28%</td><td>2026-12-11</td><td>26,565.42</td><td>26,995.00</td><td>25,946.64</td><td>26,312.85</td><td>-57.1</td></tr>
 <tr><td>2026-12-01</td><td>52,709</td><td>70,770</td><td>-18,061</td><td>-9,124</td><td>311,327</td><td>-5.80%</td><td>2026-12-04</td><td>26,890.69</td><td>27,747.08</td><td>26,791.54</td><td>26,895.39</td><td>-47.0</td></tr>
