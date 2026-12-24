@@ -1,0 +1,3966 @@
+{
+  "as_of": "2026-12-24",
+  "generated_at": "2026-12-24T17:09:58.887779+09:00",
+  "contract": "F202703",
+  "code": "A0173000",
+  "sources": [
+    {
+      "file": "20261224_160300_278707/analysis.json",
+      "sha256": "cfd1270e0da7a990739ea53d18ae8c668b579c6b31ceec74226e3ae2a9097bb2"
+    },
+    {
+      "file": "input/derivatives_daily_history.csv",
+      "sha256": "4e520fe51ffa831c37f9cb99f3ac0ad62b595d4a2087d55c303781b0c3d7615c"
+    },
+    {
+      "file": "input/derivatives_position_latest.csv",
+      "sha256": "924282af8a80816d5e7e4a2c621ded253955e26fa650dca76fe072880b66d64f"
+    },
+    {
+      "file": "input/k200_futures_investor_net_daily.csv",
+      "sha256": "aba9adfc0bdcd3fffe2bd284d93191951d37b8506fb74f34b3f1e3b822b2e707"
+    },
+    {
+      "file": "160253_903286/analysis.json",
+      "sha256": "1e22822a380548b0b62b9e8d911e30971ec27d5073f60343ed6404c41ff22b18"
+    },
+    {
+      "file": "output/supply_zone_latest.json",
+      "sha256": "473a0ef713f14ff14ba21a4a2a33763002838e1646cbb4274c9d8145f7570d7a"
+    },
+    {
+      "file": "20261224/krx_calendar_20261224_170054020.json",
+      "sha256": "89ccce131de8d0c4baa6a30d62b7d2e8e3bdc872c71a21d7d81d4b667330d384"
+    },
+    {
+      "file": "20261224/0471_KOSPI200_일별_60일_20261224.png",
+      "sha256": "535c8c706469de7fd96457c80dfaccc2915ee7e765caa4548809290c1735094e"
+    },
+    {
+      "file": "20261224/0786_close_snapshot_20261224.png",
+      "sha256": "4e2888efbb9f2e7861f4e2c1f503f2f452203bc1384dc401c7c2e31c10197597"
+    },
+    {
+      "file": "20261224/0787_선물_금액_20261224.png",
+      "sha256": "a904ceb29399a11a91d4049f6775ea480a24727d991a14d255241942aca6e72d"
+    },
+    {
+      "file": "20261224/0787_선물_수량_20261224.png",
+      "sha256": "3a364cf3eea37ba3cb94b6fd93ed6ef8113d7a0551e0c0ae618d3c6fa0d42829"
+    },
+    {
+      "file": "20261224/0787_콜옵션_금액_20261224.png",
+      "sha256": "5ad675ae90b4437779538a26e69d5e0a6b5a41cc05b5f87de826145246a010aa"
+    },
+    {
+      "file": "20261224/0787_콜옵션_수량_20261224.png",
+      "sha256": "ff567af271a92ff8455aa5303e2d685141acd78ece242783ccf657f1e365cf26"
+    },
+    {
+      "file": "20261224/0787_풋옵션_금액_20261224.png",
+      "sha256": "352d6285da6b4130772f818ea7cbaf6884bddcbd2a4640a66f2845f654907d61"
+    },
+    {
+      "file": "20261224/0787_풋옵션_수량_20261224.png",
+      "sha256": "64f3d5805c1b7beccb2a32bc68906a75089849fcba1ac515650813b985453c64"
+    },
+    {
+      "file": "20261224/0790_error_traceback.txt",
+      "sha256": "55db8c0a4e9671130c7cf86051773085914918daebad73e886352eaa9589b26b"
+    },
+    {
+      "file": "20261224/0790_누적_20261224.png",
+      "sha256": "9841f33a0f799f090f25fa50e177fd716750d69050d5058f3a05d6724a1191ab"
+    },
+    {
+      "file": "20261224/0790_일자_20261224.png",
+      "sha256": "3749ec8dec8ebd068d79b1a9a3a0c29965304b17092290d5154ea517866b6004"
+    },
+    {
+      "file": "20261224/0794_누적_20261224.png",
+      "sha256": "07334e6946f511fe3f89852fc6370762722bf2b563c7ac808912746f5f8647ab"
+    },
+    {
+      "file": "20261224/0794_일자_20261224.png",
+      "sha256": "a968d684834a139887a12094035bcf285c8fdc6477a49a70323ea84089c280ef"
+    },
+    {
+      "file": "20261224/chart_structure_analysis_20261224.json",
+      "sha256": "5bb4bfc74c5b8cf46ff743e2eac067c0031a041abc609f9a7deb6c4a3e93d3d8"
+    },
+    {
+      "file": "20261224/chart_structure_analysis_20261224.txt",
+      "sha256": "244b60db0971864fa8329eabc2bdb97378d95ee58affe20e73e9ca8b2fabc1e7"
+    },
+    {
+      "file": "20261224/eod_0787_parsed_20261224.csv",
+      "sha256": "67421d2967442a58e50b54dd772353b4d20894f0ad193fb47eef1140c64f500c"
+    },
+    {
+      "file": "20261224/eod_collection_log_20261224.txt",
+      "sha256": "14e72febf0d68bf207ffd5d747bbe81d2ae9c498f63f757f06fcd001d3cdcc0d"
+    },
+    {
+      "file": "20261224/eod_manifest_20261224.json",
+      "sha256": "85df87dccbb1a6a8cd98d3b564c12f257dd0d7430c171265500482b595b077ed"
+    },
+    {
+      "file": "20261224/eod_ocr_bridge_20261224.json",
+      "sha256": "62823b0d6c12eb327c50c633fd5e08a62be160569bc73b1bd2474013053fe792"
+    },
+    {
+      "file": "20261224/eod_validation_20261224.txt",
+      "sha256": "d16b547978791d1b9878cefaa5867e731c27343de0bd926e3af05ada478b2f03"
+    },
+    {
+      "file": "20261224/futures_options_analysis_input_20261224.txt",
+      "sha256": "b3373cdb95436872be4f5c0213b2e663d086bb9268de0e562ce0baf78ac78b5b"
+    },
+    {
+      "file": "20261224/input_desktop_20261224_161327_903510.json",
+      "sha256": "1ad795d607ac420b4afeb580fb3070c8c7fd25ea148d124d4618ed576fee25b9"
+    },
+    {
+      "file": "20261223/api_run_latest.json",
+      "sha256": "3085a735bb109eebab583354ab415df5529f0da149b1913479747b435ee5f644"
+    },
+    {
+      "file": "20261224/api_run_latest.json",
+      "sha256": "c8f654c6fbd47e0c439d38c3891070308c234a606ce6bea2207d50c2d8a228f0"
+    },
+    {
+      "file": "160236_436302/daily.json",
+      "sha256": "b3a7885d6fc580828aecf04555173619953334dca239c5e4b5d99404b0de3693"
+    },
+    {
+      "file": "160236_436302/minute.json",
+      "sha256": "b326d36b44bc1879bd6ff869ae069e8f2f71aa502a56362b501c166b8233a4a9"
+    },
+    {
+      "file": "160236_436302/oi.json",
+      "sha256": "6066bc22128a13fee5b2fcb4192f3a977ea90f55d21dd55e3943d4c3d10ed51f"
+    },
+    {
+      "file": "160236_436302/volatility.json",
+      "sha256": "1bcc0318b1b9e9d9047edcb54ab777b3777caaadc9ac733abf5bfb5847d3c434"
+    },
+    {
+      "file": "20261224/ls_cvd_status_20261224.json",
+      "sha256": "2caa2fa54469867aa8faa081c201cb8e3aecc61679276cc16f41021b6dc6bac6"
+    },
+    {
+      "file": "futures_review_20261223/evidence.json",
+      "sha256": "111e83750e8ee0857fdff60765b9ef6991263cce29a65c11a54d5f64620caa16"
+    },
+    {
+      "file": "futures_review_20261224/eod_0787_review_corrected_20261224.csv",
+      "sha256": "c89e9438da761a79b4274f5673022bd2a9b5aeb011d00ca454b32f60f0f44bc5"
+    },
+    {
+      "file": "futures_review_20261224/execution_state_snapshot.json",
+      "sha256": "29451f3a7c419d468219dc387e934226e86a4aa5546acd220b25115864ef6713"
+    },
+    {
+      "file": "historical_raw/A016C000_daily.json",
+      "sha256": "9984234d33c0e4297ab474fffb17430aa7551afe85639feb13b791d80a32533a"
+    },
+    {
+      "file": "historical_raw/A0173000_daily.json",
+      "sha256": "acdce869249234b8f6ddff881fca88ab8c31726400f017490c223856e780b7f3"
+    },
+    {
+      "file": "historical_raw/call_detail.json",
+      "sha256": "dbac6183f96bc83c8f0fe2dfffc2cc1df076b2afedc8a2ea70d5ad894821fa1c"
+    },
+    {
+      "file": "historical_raw/call_t1617_1.json",
+      "sha256": "103e0376af812364d1e67c04f97d34de433e9fe4097c684a7db4c30d6be9f15e"
+    },
+    {
+      "file": "historical_raw/call_t1617_2.json",
+      "sha256": "4d0512f4a49b64fc3e28ff0122450bef5e6fba3aebf519a618459eaf2e331619"
+    },
+    {
+      "file": "historical_raw/call_t1617_3.json",
+      "sha256": "fa111fa667ef7ad9962693d00b7f9a0414b271533e9478ce815d673602d2e8f4"
+    },
+    {
+      "file": "historical_raw/cash_detail.json",
+      "sha256": "0676a7e7a37dc7a7c28b6d59f2610636ff3174ed5db0e3125acbccf95d364843"
+    },
+    {
+      "file": "historical_raw/cash_t1617_1.json",
+      "sha256": "2cced88bc523c5b33a7035bc9622f8e8dca6298578674beabb321acb935ad04a"
+    },
+    {
+      "file": "historical_raw/cash_t1617_2.json",
+      "sha256": "9de271ca8995c5d55deb295fdef3bcd37debba8383d20aeba149702d3ec3ccaa"
+    },
+    {
+      "file": "historical_raw/cash_t1617_3.json",
+      "sha256": "81fbf95ed2693b996a33df01c15e9b6e67342b70866804af46d451aec6e91095"
+    },
+    {
+      "file": "historical_raw/futures_detail.json",
+      "sha256": "3a572232e0550ff49a79c3531a128842f21a326202489fcf3eaa08434a1a833e"
+    },
+    {
+      "file": "historical_raw/futures_t1617_1.json",
+      "sha256": "ca5984e322018cd3c6f692aeaecaf5580a68ddfb11ed83674c5e84fb26ecc1dd"
+    },
+    {
+      "file": "historical_raw/futures_t1617_2.json",
+      "sha256": "da8207f67190d198bd510f2a489ead21ab5fb27009817d7cfde0178b70f4bad7"
+    },
+    {
+      "file": "historical_raw/futures_t1617_3.json",
+      "sha256": "75b327794b128e079f0d2643da0ca477fae91f2d25e94fb2f9ba46a374f98329"
+    },
+    {
+      "file": "historical_raw/kospi200_daily.json",
+      "sha256": "c0e82b608f2b681e4e870a9afea3f895c08551b52c8ae5f9fc2e6a8ff712a67f"
+    },
+    {
+      "file": "historical_raw/kospi200_kiwoom_daily.json",
+      "sha256": "558a9300b158a38e870ca5c01586a3170834e665de485179e3c0614390fddc40"
+    },
+    {
+      "file": "historical_raw/kospi_daily.json",
+      "sha256": "8294a03f7c6a757dff0aa6ec3502b0fe4f65ae9bd533064baa2cbc6bc9f6f704"
+    },
+    {
+      "file": "historical_raw/kospi_kiwoom_daily.json",
+      "sha256": "64e1bdd777e72c635060dd1f691244d17f319bfba4ac461f50ce6f18bbc0e557"
+    },
+    {
+      "file": "historical_raw/manifest.json",
+      "sha256": "b2aed393642e4b8c1a4726c1a2f73a1a9c23959fa13f34487b5dab0d7b9bac7b"
+    },
+    {
+      "file": "historical_raw/program_daily.json",
+      "sha256": "7db0ff8a82891269d5203f042ccd385c7e17367223ebca472fec14529af5d217"
+    },
+    {
+      "file": "historical_raw/put_detail.json",
+      "sha256": "db79aec165e5daafdc94f3bb804752bf083b0031c06d1ffc954050f5dca0915b"
+    },
+    {
+      "file": "historical_raw/put_t1617_1.json",
+      "sha256": "f32f89367d7dc89a24de4738cbb09b34c04a4fe592c725689c57bad68ce4e4e9"
+    },
+    {
+      "file": "historical_raw/put_t1617_2.json",
+      "sha256": "7aa809e5f87733407930780f29c81d1420868cf159008dd6545f421e60927610"
+    },
+    {
+      "file": "historical_raw/put_t1617_3.json",
+      "sha256": "491160a030d7c9b26222093497169a0b46a20d696bab54a1a4e2127a8bc431a9"
+    },
+    {
+      "file": "historical_raw/stock_futures_t1617_1.json",
+      "sha256": "450e1730a1f57ff21d39af2109ea089397a59f873e004cef0566bac3ee3485bf"
+    },
+    {
+      "file": "historical_raw/stock_futures_t1617_2.json",
+      "sha256": "ecd1916390c20d183d4594d244bc10fdcd8020f6d472588055b1d8826b3c54ea"
+    },
+    {
+      "file": "historical_raw/stock_futures_t1617_3.json",
+      "sha256": "e53002d76fdcfd3aebd9abb49514cc83273843d4e325423579275f01ff1f2704"
+    },
+    {
+      "file": "futures_review_20261224/k200_current_day_selective_flows.csv",
+      "sha256": "fb2ef1075eb233db8fb3ef1ecdb7d177ba031ddd4686c83fe3a1c78cdd5419ee"
+    },
+    {
+      "file": "futures_review_20261224/k200_tracker_snapshot.sqlite",
+      "sha256": "930f217c6d5d5fb31bfcbc6f8a9e1c7f8ea7196d66b6446d109f0590865a0b9f"
+    },
+    {
+      "file": "futures_review_20261224/manual_expected_correction.json",
+      "sha256": "dc0bcaa8480256701a423d41e4077f6a31b25bafcf6eaf0735f11653c532333d"
+    },
+    {
+      "file": "futures_review_20261224/selective_cash_review.json",
+      "sha256": "f0de297ab106b9cdebece1b58376af76a7913c6df2397703762fec25ac5c41e3"
+    },
+    {
+      "file": "futures_review_20261224/visual_review.json",
+      "sha256": "0c91fa548072c3c7d4fbaf4551e3d353e0858249be5d34a6af51b2e565f35ad4"
+    },
+    {
+      "file": "9-22-16-eod/source_recovery_receipt.json",
+      "sha256": "5e3aea9611fa106615eda125da9ff34c6aedfea3ce2862868147a7a97bffbec9"
+    },
+    {
+      "file": "raw/chart_KOSPI.json",
+      "sha256": "be59b96c38adc6bb59e75df052c6827584ec698528509423454d6d1f8baebc78"
+    },
+    {
+      "file": "evidence.json",
+      "sha256": "b4a38858ab0310ddc6d2ffa9c694eeb6c3221d8ea5bd3a5903e724e97b9a153e"
+    },
+    {
+      "file": "editorial.json",
+      "sha256": "a0b4bbb7d5d591779efdee093258af71e9888bb03f60b6db754c5fe66e59b072"
+    },
+    {
+      "file": "weekly_flow_context.json",
+      "sha256": "250d0321e3e8b38fc6647fef7c9cc05e167c20c484171c123e5376fe436f55c7"
+    }
+  ],
+  "checks": {
+    "trade_date": "20261224",
+    "status": "CORE_VERIFIED_WITH_DISCLOSED_LIMITS",
+    "ready_for_editorial_review": true,
+    "capture_count": 12,
+    "all_54_display_nets_visually_checked": true,
+    "source_hashes": [
+      {
+        "file": "20261224_160300_278707/analysis.json",
+        "sha256": "cfd1270e0da7a990739ea53d18ae8c668b579c6b31ceec74226e3ae2a9097bb2"
+      },
+      {
+        "file": "input/derivatives_daily_history.csv",
+        "sha256": "4e520fe51ffa831c37f9cb99f3ac0ad62b595d4a2087d55c303781b0c3d7615c"
+      },
+      {
+        "file": "input/derivatives_position_latest.csv",
+        "sha256": "924282af8a80816d5e7e4a2c621ded253955e26fa650dca76fe072880b66d64f"
+      },
+      {
+        "file": "input/k200_futures_investor_net_daily.csv",
+        "sha256": "aba9adfc0bdcd3fffe2bd284d93191951d37b8506fb74f34b3f1e3b822b2e707"
+      },
+      {
+        "file": "160253_903286/analysis.json",
+        "sha256": "1e22822a380548b0b62b9e8d911e30971ec27d5073f60343ed6404c41ff22b18"
+      },
+      {
+        "file": "output/supply_zone_latest.json",
+        "sha256": "473a0ef713f14ff14ba21a4a2a33763002838e1646cbb4274c9d8145f7570d7a"
+      },
+      {
+        "file": "20261224/krx_calendar_20261224_170054020.json",
+        "sha256": "89ccce131de8d0c4baa6a30d62b7d2e8e3bdc872c71a21d7d81d4b667330d384"
+      },
+      {
+        "file": "20261224/0471_KOSPI200_일별_60일_20261224.png",
+        "sha256": "535c8c706469de7fd96457c80dfaccc2915ee7e765caa4548809290c1735094e"
+      },
+      {
+        "file": "20261224/0786_close_snapshot_20261224.png",
+        "sha256": "4e2888efbb9f2e7861f4e2c1f503f2f452203bc1384dc401c7c2e31c10197597"
+      },
+      {
+        "file": "20261224/0787_선물_금액_20261224.png",
+        "sha256": "a904ceb29399a11a91d4049f6775ea480a24727d991a14d255241942aca6e72d"
+      },
+      {
+        "file": "20261224/0787_선물_수량_20261224.png",
+        "sha256": "3a364cf3eea37ba3cb94b6fd93ed6ef8113d7a0551e0c0ae618d3c6fa0d42829"
+      },
+      {
+        "file": "20261224/0787_콜옵션_금액_20261224.png",
+        "sha256": "5ad675ae90b4437779538a26e69d5e0a6b5a41cc05b5f87de826145246a010aa"
+      },
+      {
+        "file": "20261224/0787_콜옵션_수량_20261224.png",
+        "sha256": "ff567af271a92ff8455aa5303e2d685141acd78ece242783ccf657f1e365cf26"
+      },
+      {
+        "file": "20261224/0787_풋옵션_금액_20261224.png",
+        "sha256": "352d6285da6b4130772f818ea7cbaf6884bddcbd2a4640a66f2845f654907d61"
+      },
+      {
+        "file": "20261224/0787_풋옵션_수량_20261224.png",
+        "sha256": "64f3d5805c1b7beccb2a32bc68906a75089849fcba1ac515650813b985453c64"
+      },
+      {
+        "file": "20261224/0790_error_traceback.txt",
+        "sha256": "55db8c0a4e9671130c7cf86051773085914918daebad73e886352eaa9589b26b"
+      },
+      {
+        "file": "20261224/0790_누적_20261224.png",
+        "sha256": "9841f33a0f799f090f25fa50e177fd716750d69050d5058f3a05d6724a1191ab"
+      },
+      {
+        "file": "20261224/0790_일자_20261224.png",
+        "sha256": "3749ec8dec8ebd068d79b1a9a3a0c29965304b17092290d5154ea517866b6004"
+      },
+      {
+        "file": "20261224/0794_누적_20261224.png",
+        "sha256": "07334e6946f511fe3f89852fc6370762722bf2b563c7ac808912746f5f8647ab"
+      },
+      {
+        "file": "20261224/0794_일자_20261224.png",
+        "sha256": "a968d684834a139887a12094035bcf285c8fdc6477a49a70323ea84089c280ef"
+      },
+      {
+        "file": "20261224/chart_structure_analysis_20261224.json",
+        "sha256": "5bb4bfc74c5b8cf46ff743e2eac067c0031a041abc609f9a7deb6c4a3e93d3d8"
+      },
+      {
+        "file": "20261224/chart_structure_analysis_20261224.txt",
+        "sha256": "244b60db0971864fa8329eabc2bdb97378d95ee58affe20e73e9ca8b2fabc1e7"
+      },
+      {
+        "file": "20261224/eod_0787_parsed_20261224.csv",
+        "sha256": "67421d2967442a58e50b54dd772353b4d20894f0ad193fb47eef1140c64f500c"
+      },
+      {
+        "file": "20261224/eod_collection_log_20261224.txt",
+        "sha256": "14e72febf0d68bf207ffd5d747bbe81d2ae9c498f63f757f06fcd001d3cdcc0d"
+      },
+      {
+        "file": "20261224/eod_manifest_20261224.json",
+        "sha256": "85df87dccbb1a6a8cd98d3b564c12f257dd0d7430c171265500482b595b077ed"
+      },
+      {
+        "file": "20261224/eod_ocr_bridge_20261224.json",
+        "sha256": "62823b0d6c12eb327c50c633fd5e08a62be160569bc73b1bd2474013053fe792"
+      },
+      {
+        "file": "20261224/eod_validation_20261224.txt",
+        "sha256": "d16b547978791d1b9878cefaa5867e731c27343de0bd926e3af05ada478b2f03"
+      },
+      {
+        "file": "20261224/futures_options_analysis_input_20261224.txt",
+        "sha256": "b3373cdb95436872be4f5c0213b2e663d086bb9268de0e562ce0baf78ac78b5b"
+      },
+      {
+        "file": "20261224/input_desktop_20261224_161327_903510.json",
+        "sha256": "1ad795d607ac420b4afeb580fb3070c8c7fd25ea148d124d4618ed576fee25b9"
+      },
+      {
+        "file": "20261223/api_run_latest.json",
+        "sha256": "3085a735bb109eebab583354ab415df5529f0da149b1913479747b435ee5f644"
+      },
+      {
+        "file": "20261224/api_run_latest.json",
+        "sha256": "c8f654c6fbd47e0c439d38c3891070308c234a606ce6bea2207d50c2d8a228f0"
+      },
+      {
+        "file": "160236_436302/daily.json",
+        "sha256": "b3a7885d6fc580828aecf04555173619953334dca239c5e4b5d99404b0de3693"
+      },
+      {
+        "file": "160236_436302/minute.json",
+        "sha256": "b326d36b44bc1879bd6ff869ae069e8f2f71aa502a56362b501c166b8233a4a9"
+      },
+      {
+        "file": "160236_436302/oi.json",
+        "sha256": "6066bc22128a13fee5b2fcb4192f3a977ea90f55d21dd55e3943d4c3d10ed51f"
+      },
+      {
+        "file": "160236_436302/volatility.json",
+        "sha256": "1bcc0318b1b9e9d9047edcb54ab777b3777caaadc9ac733abf5bfb5847d3c434"
+      },
+      {
+        "file": "20261224/ls_cvd_status_20261224.json",
+        "sha256": "2caa2fa54469867aa8faa081c201cb8e3aecc61679276cc16f41021b6dc6bac6"
+      },
+      {
+        "file": "futures_review_20261223/evidence.json",
+        "sha256": "111e83750e8ee0857fdff60765b9ef6991263cce29a65c11a54d5f64620caa16"
+      },
+      {
+        "file": "futures_review_20261224/eod_0787_review_corrected_20261224.csv",
+        "sha256": "c89e9438da761a79b4274f5673022bd2a9b5aeb011d00ca454b32f60f0f44bc5"
+      },
+      {
+        "file": "futures_review_20261224/execution_state_snapshot.json",
+        "sha256": "29451f3a7c419d468219dc387e934226e86a4aa5546acd220b25115864ef6713"
+      },
+      {
+        "file": "historical_raw/A016C000_daily.json",
+        "sha256": "9984234d33c0e4297ab474fffb17430aa7551afe85639feb13b791d80a32533a"
+      },
+      {
+        "file": "historical_raw/A0173000_daily.json",
+        "sha256": "acdce869249234b8f6ddff881fca88ab8c31726400f017490c223856e780b7f3"
+      },
+      {
+        "file": "historical_raw/call_detail.json",
+        "sha256": "dbac6183f96bc83c8f0fe2dfffc2cc1df076b2afedc8a2ea70d5ad894821fa1c"
+      },
+      {
+        "file": "historical_raw/call_t1617_1.json",
+        "sha256": "103e0376af812364d1e67c04f97d34de433e9fe4097c684a7db4c30d6be9f15e"
+      },
+      {
+        "file": "historical_raw/call_t1617_2.json",
+        "sha256": "4d0512f4a49b64fc3e28ff0122450bef5e6fba3aebf519a618459eaf2e331619"
+      },
+      {
+        "file": "historical_raw/call_t1617_3.json",
+        "sha256": "fa111fa667ef7ad9962693d00b7f9a0414b271533e9478ce815d673602d2e8f4"
+      },
+      {
+        "file": "historical_raw/cash_detail.json",
+        "sha256": "0676a7e7a37dc7a7c28b6d59f2610636ff3174ed5db0e3125acbccf95d364843"
+      },
+      {
+        "file": "historical_raw/cash_t1617_1.json",
+        "sha256": "2cced88bc523c5b33a7035bc9622f8e8dca6298578674beabb321acb935ad04a"
+      },
+      {
+        "file": "historical_raw/cash_t1617_2.json",
+        "sha256": "9de271ca8995c5d55deb295fdef3bcd37debba8383d20aeba149702d3ec3ccaa"
+      },
+      {
+        "file": "historical_raw/cash_t1617_3.json",
+        "sha256": "81fbf95ed2693b996a33df01c15e9b6e67342b70866804af46d451aec6e91095"
+      },
+      {
+        "file": "historical_raw/futures_detail.json",
+        "sha256": "3a572232e0550ff49a79c3531a128842f21a326202489fcf3eaa08434a1a833e"
+      },
+      {
+        "file": "historical_raw/futures_t1617_1.json",
+        "sha256": "ca5984e322018cd3c6f692aeaecaf5580a68ddfb11ed83674c5e84fb26ecc1dd"
+      },
+      {
+        "file": "historical_raw/futures_t1617_2.json",
+        "sha256": "da8207f67190d198bd510f2a489ead21ab5fb27009817d7cfde0178b70f4bad7"
+      },
+      {
+        "file": "historical_raw/futures_t1617_3.json",
+        "sha256": "75b327794b128e079f0d2643da0ca477fae91f2d25e94fb2f9ba46a374f98329"
+      },
+      {
+        "file": "historical_raw/kospi200_daily.json",
+        "sha256": "c0e82b608f2b681e4e870a9afea3f895c08551b52c8ae5f9fc2e6a8ff712a67f"
+      },
+      {
+        "file": "historical_raw/kospi200_kiwoom_daily.json",
+        "sha256": "558a9300b158a38e870ca5c01586a3170834e665de485179e3c0614390fddc40"
+      },
+      {
+        "file": "historical_raw/kospi_daily.json",
+        "sha256": "8294a03f7c6a757dff0aa6ec3502b0fe4f65ae9bd533064baa2cbc6bc9f6f704"
+      },
+      {
+        "file": "historical_raw/kospi_kiwoom_daily.json",
+        "sha256": "64e1bdd777e72c635060dd1f691244d17f319bfba4ac461f50ce6f18bbc0e557"
+      },
+      {
+        "file": "historical_raw/manifest.json",
+        "sha256": "b2aed393642e4b8c1a4726c1a2f73a1a9c23959fa13f34487b5dab0d7b9bac7b"
+      },
+      {
+        "file": "historical_raw/program_daily.json",
+        "sha256": "7db0ff8a82891269d5203f042ccd385c7e17367223ebca472fec14529af5d217"
+      },
+      {
+        "file": "historical_raw/put_detail.json",
+        "sha256": "db79aec165e5daafdc94f3bb804752bf083b0031c06d1ffc954050f5dca0915b"
+      },
+      {
+        "file": "historical_raw/put_t1617_1.json",
+        "sha256": "f32f89367d7dc89a24de4738cbb09b34c04a4fe592c725689c57bad68ce4e4e9"
+      },
+      {
+        "file": "historical_raw/put_t1617_2.json",
+        "sha256": "7aa809e5f87733407930780f29c81d1420868cf159008dd6545f421e60927610"
+      },
+      {
+        "file": "historical_raw/put_t1617_3.json",
+        "sha256": "491160a030d7c9b26222093497169a0b46a20d696bab54a1a4e2127a8bc431a9"
+      },
+      {
+        "file": "historical_raw/stock_futures_t1617_1.json",
+        "sha256": "450e1730a1f57ff21d39af2109ea089397a59f873e004cef0566bac3ee3485bf"
+      },
+      {
+        "file": "historical_raw/stock_futures_t1617_2.json",
+        "sha256": "ecd1916390c20d183d4594d244bc10fdcd8020f6d472588055b1d8826b3c54ea"
+      },
+      {
+        "file": "historical_raw/stock_futures_t1617_3.json",
+        "sha256": "e53002d76fdcfd3aebd9abb49514cc83273843d4e325423579275f01ff1f2704"
+      },
+      {
+        "file": "futures_review_20261224/k200_current_day_selective_flows.csv",
+        "sha256": "fb2ef1075eb233db8fb3ef1ecdb7d177ba031ddd4686c83fe3a1c78cdd5419ee"
+      },
+      {
+        "file": "futures_review_20261224/k200_tracker_snapshot.sqlite",
+        "sha256": "930f217c6d5d5fb31bfcbc6f8a9e1c7f8ea7196d66b6446d109f0590865a0b9f"
+      },
+      {
+        "file": "futures_review_20261224/manual_expected_correction.json",
+        "sha256": "dc0bcaa8480256701a423d41e4077f6a31b25bafcf6eaf0735f11653c532333d"
+      },
+      {
+        "file": "futures_review_20261224/selective_cash_review.json",
+        "sha256": "f0de297ab106b9cdebece1b58376af76a7913c6df2397703762fec25ac5c41e3"
+      },
+      {
+        "file": "futures_review_20261224/visual_review.json",
+        "sha256": "0c91fa548072c3c7d4fbaf4551e3d353e0858249be5d34a6af51b2e565f35ad4"
+      },
+      {
+        "file": "9-22-16-eod/source_recovery_receipt.json",
+        "sha256": "5e3aea9611fa106615eda125da9ff34c6aedfea3ce2862868147a7a97bffbec9"
+      },
+      {
+        "file": "raw/chart_KOSPI.json",
+        "sha256": "be59b96c38adc6bb59e75df052c6827584ec698528509423454d6d1f8baebc78"
+      },
+      {
+        "file": "evidence.json",
+        "sha256": "b4a38858ab0310ddc6d2ffa9c694eeb6c3221d8ea5bd3a5903e724e97b9a153e"
+      },
+      {
+        "file": "editorial.json",
+        "sha256": "a0b4bbb7d5d591779efdee093258af71e9888bb03f60b6db754c5fe66e59b072"
+      },
+      {
+        "file": "weekly_flow_context.json",
+        "sha256": "250d0321e3e8b38fc6647fef7c9cc05e167c20c484171c123e5376fe436f55c7"
+      }
+    ],
+    "flow_rows": [
+      {
+        "date": "2026-09-29",
+        "foreign": 1077,
+        "institution": -457,
+        "financial": -1426,
+        "trust": 912
+      },
+      {
+        "date": "2026-09-30",
+        "foreign": -4800,
+        "institution": 3989,
+        "financial": 4785,
+        "trust": -775
+      },
+      {
+        "date": "2026-10-01",
+        "foreign": -428,
+        "institution": -54,
+        "financial": -1424,
+        "trust": 1249
+      },
+      {
+        "date": "2026-10-02",
+        "foreign": 3071,
+        "institution": -2852,
+        "financial": -3270,
+        "trust": 582
+      },
+      {
+        "date": "2026-10-06",
+        "foreign": -928,
+        "institution": -911,
+        "financial": 400,
+        "trust": -1426
+      },
+      {
+        "date": "2026-10-07",
+        "foreign": -1053,
+        "institution": 650,
+        "financial": 1144,
+        "trust": -1019
+      },
+      {
+        "date": "2026-10-08",
+        "foreign": -4650,
+        "institution": 5204,
+        "financial": 6625,
+        "trust": -1487
+      },
+      {
+        "date": "2026-10-12",
+        "foreign": 3009,
+        "institution": -2837,
+        "financial": -1196,
+        "trust": -1405
+      },
+      {
+        "date": "2026-10-13",
+        "foreign": 1670,
+        "institution": -2237,
+        "financial": 1129,
+        "trust": -2866
+      },
+      {
+        "date": "2026-10-14",
+        "foreign": 3557,
+        "institution": -1983,
+        "financial": -2565,
+        "trust": 1098
+      },
+      {
+        "date": "2026-10-15",
+        "foreign": 5544,
+        "institution": -6024,
+        "financial": -3645,
+        "trust": -1740
+      },
+      {
+        "date": "2026-10-16",
+        "foreign": -4200,
+        "institution": 5077,
+        "financial": 1490,
+        "trust": 3383
+      },
+      {
+        "date": "2026-10-19",
+        "foreign": -345,
+        "institution": 715,
+        "financial": -828,
+        "trust": 1512
+      },
+      {
+        "date": "2026-10-20",
+        "foreign": -1544,
+        "institution": 898,
+        "financial": 3898,
+        "trust": -2897
+      },
+      {
+        "date": "2026-10-21",
+        "foreign": -3632,
+        "institution": 1573,
+        "financial": -2321,
+        "trust": 3647
+      },
+      {
+        "date": "2026-10-22",
+        "foreign": 1552,
+        "institution": -776,
+        "financial": 3514,
+        "trust": -4063
+      },
+      {
+        "date": "2026-10-23",
+        "foreign": 2177,
+        "institution": 353,
+        "financial": -774,
+        "trust": 1268
+      },
+      {
+        "date": "2026-10-26",
+        "foreign": 3451,
+        "institution": -4456,
+        "financial": -2748,
+        "trust": -1560
+      },
+      {
+        "date": "2026-10-27",
+        "foreign": 670,
+        "institution": -163,
+        "financial": -2948,
+        "trust": 3101
+      },
+      {
+        "date": "2026-10-28",
+        "foreign": -1476,
+        "institution": -592,
+        "financial": -4729,
+        "trust": 4266
+      },
+      {
+        "date": "2026-10-29",
+        "foreign": 86,
+        "institution": -805,
+        "financial": 1635,
+        "trust": -2479
+      },
+      {
+        "date": "2026-10-30",
+        "foreign": 6002,
+        "institution": -5806,
+        "financial": -3757,
+        "trust": -2353
+      },
+      {
+        "date": "2026-11-02",
+        "foreign": 1535,
+        "institution": -857,
+        "financial": -3864,
+        "trust": 2656
+      },
+      {
+        "date": "2026-11-03",
+        "foreign": -1552,
+        "institution": 884,
+        "financial": 4080,
+        "trust": -3312
+      },
+      {
+        "date": "2026-11-04",
+        "foreign": -1658,
+        "institution": 1624,
+        "financial": 179,
+        "trust": 1522
+      },
+      {
+        "date": "2026-11-05",
+        "foreign": 6830,
+        "institution": -7135,
+        "financial": -2289,
+        "trust": -4221
+      },
+      {
+        "date": "2026-11-06",
+        "foreign": 7171,
+        "institution": -4789,
+        "financial": -1002,
+        "trust": -3640
+      },
+      {
+        "date": "2026-11-09",
+        "foreign": 4190,
+        "institution": -3695,
+        "financial": -5520,
+        "trust": 1599
+      },
+      {
+        "date": "2026-11-10",
+        "foreign": -145,
+        "institution": 816,
+        "financial": -3632,
+        "trust": 4610
+      },
+      {
+        "date": "2026-11-11",
+        "foreign": -3805,
+        "institution": 2992,
+        "financial": 1474,
+        "trust": 1731
+      },
+      {
+        "date": "2026-11-12",
+        "foreign": 468,
+        "institution": -647,
+        "financial": 1214,
+        "trust": -1343
+      },
+      {
+        "date": "2026-11-13",
+        "foreign": 2729,
+        "institution": -2483,
+        "financial": -411,
+        "trust": -2206
+      },
+      {
+        "date": "2026-11-16",
+        "foreign": 1991,
+        "institution": -2121,
+        "financial": 523,
+        "trust": -3196
+      },
+      {
+        "date": "2026-11-17",
+        "foreign": 2989,
+        "institution": -3832,
+        "financial": -1906,
+        "trust": -1214
+      },
+      {
+        "date": "2026-11-18",
+        "foreign": -232,
+        "institution": 1389,
+        "financial": -1799,
+        "trust": 3042
+      },
+      {
+        "date": "2026-11-19",
+        "foreign": -1430,
+        "institution": 1279,
+        "financial": 168,
+        "trust": 810
+      },
+      {
+        "date": "2026-11-20",
+        "foreign": -314,
+        "institution": -276,
+        "financial": 3997,
+        "trust": -4284
+      },
+      {
+        "date": "2026-11-23",
+        "foreign": 3211,
+        "institution": -2117,
+        "financial": -1341,
+        "trust": -1091
+      },
+      {
+        "date": "2026-11-24",
+        "foreign": 3450,
+        "institution": -3332,
+        "financial": -8833,
+        "trust": 6157
+      },
+      {
+        "date": "2026-11-25",
+        "foreign": 4245,
+        "institution": -4413,
+        "financial": 2430,
+        "trust": -6864
+      },
+      {
+        "date": "2026-11-26",
+        "foreign": 1878,
+        "institution": -1734,
+        "financial": -4480,
+        "trust": 2362
+      },
+      {
+        "date": "2026-11-27",
+        "foreign": -5802,
+        "institution": 6369,
+        "financial": 2477,
+        "trust": 3983
+      },
+      {
+        "date": "2026-11-30",
+        "foreign": -6671,
+        "institution": 7705,
+        "financial": 2739,
+        "trust": 4881
+      },
+      {
+        "date": "2026-12-01",
+        "foreign": 171,
+        "institution": -2170,
+        "financial": 409,
+        "trust": -1844
+      },
+      {
+        "date": "2026-12-02",
+        "foreign": 339,
+        "institution": 38,
+        "financial": 1422,
+        "trust": -1540
+      },
+      {
+        "date": "2026-12-03",
+        "foreign": 1070,
+        "institution": -672,
+        "financial": -1953,
+        "trust": 1498
+      },
+      {
+        "date": "2026-12-04",
+        "foreign": 6451,
+        "institution": -7560,
+        "financial": -581,
+        "trust": -6656
+      },
+      {
+        "date": "2026-12-07",
+        "foreign": 1606,
+        "institution": -870,
+        "financial": -224,
+        "trust": -667
+      },
+      {
+        "date": "2026-12-08",
+        "foreign": -2917,
+        "institution": 2784,
+        "financial": 189,
+        "trust": 2477
+      },
+      {
+        "date": "2026-12-09",
+        "foreign": -857,
+        "institution": 953,
+        "financial": 2564,
+        "trust": -1559
+      },
+      {
+        "date": "2026-12-10",
+        "foreign": -1672,
+        "institution": 1621,
+        "financial": -545,
+        "trust": 2019
+      },
+      {
+        "date": "2026-12-11",
+        "foreign": 2990,
+        "institution": -1581,
+        "financial": 3455,
+        "trust": -4662
+      },
+      {
+        "date": "2026-12-14",
+        "foreign": 2955,
+        "institution": -3005,
+        "financial": -4893,
+        "trust": 2079
+      },
+      {
+        "date": "2026-12-15",
+        "foreign": -211,
+        "institution": -517,
+        "financial": 756,
+        "trust": -1365
+      },
+      {
+        "date": "2026-12-16",
+        "foreign": 1544,
+        "institution": -1219,
+        "financial": -3527,
+        "trust": 2185
+      },
+      {
+        "date": "2026-12-17",
+        "foreign": 1120,
+        "institution": -943,
+        "financial": -3050,
+        "trust": 1952
+      },
+      {
+        "date": "2026-12-18",
+        "foreign": 4135,
+        "institution": -4793,
+        "financial": -4637,
+        "trust": -172
+      },
+      {
+        "date": "2026-12-21",
+        "foreign": 745,
+        "institution": -155,
+        "financial": -2555,
+        "trust": 2160
+      },
+      {
+        "date": "2026-12-22",
+        "foreign": 128,
+        "institution": -739,
+        "financial": 1060,
+        "trust": -1906
+      },
+      {
+        "date": "2026-12-23",
+        "foreign": -2547,
+        "institution": 2541,
+        "financial": 1088,
+        "trust": 1498
+      },
+      {
+        "date": "2026-12-24",
+        "foreign": 637,
+        "institution": -1029,
+        "financial": -2768,
+        "trust": 1883
+      }
+    ],
+    "oi_revision": {
+      "current": 152180,
+      "previous_requeried": 149964,
+      "change_same_current_series": 2216,
+      "previous_original_snapshot": 150422,
+      "previous_original_date": "20261223",
+      "ls_current": 153748,
+      "ls_previous": 149964,
+      "ls_change": 3784,
+      "current_provider_difference": -1568,
+      "revision_cause": "Previous provider revision and current provider OI difference retained separately; no averaging or exact actor/rollover inference"
+    },
+    "futures": {
+      "daily_raw_rows": 195,
+      "active_rows": 30,
+      "active_start": "2026-11-13",
+      "last_daily": {
+        "timestamp": "2026-12-24 00:00:00",
+        "open": 803.0,
+        "high": 807.2,
+        "low": 794.25,
+        "close": 796.75,
+        "volume": 88106.0,
+        "sma5": 792.5899999999999,
+        "sma10": 782.61,
+        "sma20": 795.2524999999999,
+        "sma60": null,
+        "sma120": null,
+        "tenkan9": 772.9000000000001,
+        "kijun26": 790.725,
+        "span_a_forward26": 781.8125,
+        "span_b_forward26": null,
+        "cloud_a_today": null,
+        "cloud_b_today": null,
+        "atr14": 32.72679781673466,
+        "di_plus14": 21.21770948670733,
+        "di_minus14": 18.414110259353997,
+        "adx14": 13.034322396128136,
+        "rsi14": 40.86315020269505,
+        "macd": -0.6160464650465656,
+        "macd_signal": -1.6644061990298846,
+        "bb_upper": 841.8884783321848,
+        "bb_lower": 748.616521667815
+      },
+      "recent_daily": [
+        {
+          "timestamp": "2026-11-13 00:00:00",
+          "open": 843.15,
+          "high": 850.5,
+          "low": 810.55,
+          "close": 815.65,
+          "volume": 646
+        },
+        {
+          "timestamp": "2026-11-16 00:00:00",
+          "open": 818.75,
+          "high": 819.0,
+          "low": 778.3,
+          "close": 779.9,
+          "volume": 58
+        },
+        {
+          "timestamp": "2026-11-17 00:00:00",
+          "open": 767.0,
+          "high": 779.0,
+          "low": 760.0,
+          "close": 760.0,
+          "volume": 579
+        },
+        {
+          "timestamp": "2026-11-18 00:00:00",
+          "open": 781.0,
+          "high": 788.0,
+          "low": 761.0,
+          "close": 776.5,
+          "volume": 68
+        },
+        {
+          "timestamp": "2026-11-19 00:00:00",
+          "open": 782.0,
+          "high": 783.3,
+          "low": 762.0,
+          "close": 780.35,
+          "volume": 189
+        },
+        {
+          "timestamp": "2026-11-20 00:00:00",
+          "open": 755.0,
+          "high": 759.6,
+          "low": 739.0,
+          "close": 744.8,
+          "volume": 77
+        },
+        {
+          "timestamp": "2026-11-23 00:00:00",
+          "open": 714.35,
+          "high": 727.9,
+          "low": 700.0,
+          "close": 718.45,
+          "volume": 116
+        },
+        {
+          "timestamp": "2026-11-24 00:00:00",
+          "open": 773.25,
+          "high": 780.0,
+          "low": 760.0,
+          "close": 770.8,
+          "volume": 344
+        },
+        {
+          "timestamp": "2026-11-25 00:00:00",
+          "open": 736.0,
+          "high": 736.85,
+          "low": 711.0,
+          "close": 714.75,
+          "volume": 584
+        },
+        {
+          "timestamp": "2026-11-26 00:00:00",
+          "open": 721.5,
+          "high": 733.85,
+          "low": 715.9,
+          "close": 718.05,
+          "volume": 1106
+        },
+        {
+          "timestamp": "2026-11-27 00:00:00",
+          "open": 718.25,
+          "high": 751.9,
+          "low": 712.7,
+          "close": 749.65,
+          "volume": 589
+        },
+        {
+          "timestamp": "2026-11-30 00:00:00",
+          "open": 762.4,
+          "high": 800.2,
+          "low": 760.9,
+          "close": 799.85,
+          "volume": 1661
+        },
+        {
+          "timestamp": "2026-12-01 00:00:00",
+          "open": 811.0,
+          "high": 832.0,
+          "low": 801.9,
+          "close": 813.25,
+          "volume": 1058
+        },
+        {
+          "timestamp": "2026-12-02 00:00:00",
+          "open": 825.55,
+          "high": 841.85,
+          "low": 818.25,
+          "close": 823.6,
+          "volume": 422
+        },
+        {
+          "timestamp": "2026-12-03 00:00:00",
+          "open": 819.2,
+          "high": 856.2,
+          "low": 819.2,
+          "close": 851.5,
+          "volume": 492
+        },
+        {
+          "timestamp": "2026-12-04 00:00:00",
+          "open": 867.15,
+          "high": 881.45,
+          "low": 804.6,
+          "close": 805.9,
+          "volume": 2738
+        },
+        {
+          "timestamp": "2026-12-07 00:00:00",
+          "open": 822.55,
+          "high": 825.5,
+          "low": 786.85,
+          "close": 800.0,
+          "volume": 9956
+        },
+        {
+          "timestamp": "2026-12-08 00:00:00",
+          "open": 785.5,
+          "high": 815.0,
+          "low": 780.15,
+          "close": 813.0,
+          "volume": 19568
+        },
+        {
+          "timestamp": "2026-12-09 00:00:00",
+          "open": 805.45,
+          "high": 810.7,
+          "low": 797.5,
+          "close": 803.15,
+          "volume": 30079
+        },
+        {
+          "timestamp": "2026-12-10 00:00:00",
+          "open": 828.9,
+          "high": 833.9,
+          "low": 806.85,
+          "close": 819.05,
+          "volume": 85472
+        },
+        {
+          "timestamp": "2026-12-11 00:00:00",
+          "open": 789.0,
+          "high": 789.1,
+          "low": 767.8,
+          "close": 773.6,
+          "volume": 112563
+        },
+        {
+          "timestamp": "2026-12-14 00:00:00",
+          "open": 790.0,
+          "high": 791.85,
+          "low": 775.8,
+          "close": 779.15,
+          "volume": 97599
+        },
+        {
+          "timestamp": "2026-12-15 00:00:00",
+          "open": 774.2,
+          "high": 779.4,
+          "low": 742.0,
+          "close": 760.2,
+          "volume": 114708
+        },
+        {
+          "timestamp": "2026-12-16 00:00:00",
+          "open": 744.75,
+          "high": 772.15,
+          "low": 734.35,
+          "close": 765.45,
+          "volume": 119544
+        },
+        {
+          "timestamp": "2026-12-17 00:00:00",
+          "open": 789.45,
+          "high": 793.15,
+          "low": 775.85,
+          "close": 784.75,
+          "volume": 106939
+        },
+        {
+          "timestamp": "2026-12-18 00:00:00",
+          "open": 788.65,
+          "high": 799.3,
+          "low": 778.35,
+          "close": 782.55,
+          "volume": 111901
+        },
+        {
+          "timestamp": "2026-12-21 00:00:00",
+          "open": 794.8,
+          "high": 811.45,
+          "low": 784.45,
+          "close": 808.0,
+          "volume": 106643
+        },
+        {
+          "timestamp": "2026-12-22 00:00:00",
+          "open": 800.75,
+          "high": 807.65,
+          "low": 782.2,
+          "close": 785.45,
+          "volume": 88793
+        },
+        {
+          "timestamp": "2026-12-23 00:00:00",
+          "open": 786.5,
+          "high": 809.25,
+          "low": 784.6,
+          "close": 790.2,
+          "volume": 103024
+        },
+        {
+          "timestamp": "2026-12-24 00:00:00",
+          "open": 803.0,
+          "high": 807.2,
+          "low": 794.25,
+          "close": 796.75,
+          "volume": 88106
+        }
+      ],
+      "week_completed": {
+        "timestamp": "2026-12-25 00:00:00",
+        "open": 794.8,
+        "high": 811.45,
+        "low": 782.2,
+        "close": 796.75,
+        "volume": 386566.0
+      },
+      "week_partial": {
+        "timestamp": "2026-12-25 00:00:00",
+        "open": 794.8,
+        "high": 811.45,
+        "low": 782.2,
+        "close": 796.75,
+        "volume": 386566.0
+      },
+      "month_completed": null,
+      "month_partial": {
+        "timestamp": "2026-12-31 00:00:00",
+        "open": 811.0,
+        "high": 881.45,
+        "low": 734.35,
+        "close": 796.75,
+        "volume": 1199605.0
+      },
+      "oi": {
+        "current": 152180,
+        "previous_requeried": 149964,
+        "change_same_current_series": 2216,
+        "previous_original_snapshot": 150422,
+        "previous_original_date": "20261223",
+        "ls_current": 153748,
+        "ls_previous": 149964,
+        "ls_change": 3784,
+        "current_provider_difference": -1568,
+        "revision_cause": "Previous provider revision and current provider OI difference retained separately; no averaging or exact actor/rollover inference"
+      },
+      "oi_windows": [
+        {
+          "start": "2026-12-24 08:45",
+          "end": "2026-12-24 09:55",
+          "start_price": 804.95,
+          "end_price": 795.2,
+          "price_change": -9.75,
+          "start_oi": 150268,
+          "end_oi": 151498,
+          "oi_change": 1230
+        },
+        {
+          "start": "2026-12-24 09:55",
+          "end": "2026-12-24 11:55",
+          "start_price": 795.2,
+          "end_price": 798.45,
+          "price_change": 3.25,
+          "start_oi": 151498,
+          "end_oi": 151949,
+          "oi_change": 451
+        },
+        {
+          "start": "2026-12-24 11:55",
+          "end": "2026-12-24 14:35",
+          "start_price": 798.45,
+          "end_price": 801.85,
+          "price_change": 3.3999999999999773,
+          "start_oi": 151949,
+          "end_oi": 152848,
+          "oi_change": 899
+        },
+        {
+          "start": "2026-12-24 14:35",
+          "end": "2026-12-24 15:25",
+          "start_price": 801.85,
+          "end_price": 797.65,
+          "price_change": -4.2000000000000455,
+          "start_oi": 152848,
+          "end_oi": 152040,
+          "oi_change": -808
+        },
+        {
+          "start": "2026-12-24 15:25",
+          "end": "2026-12-24 15:45",
+          "start_price": 797.65,
+          "end_price": 796.75,
+          "price_change": -0.8999999999999773,
+          "start_oi": 152040,
+          "end_oi": 152180,
+          "oi_change": 140
+        }
+      ],
+      "intraday_points": [
+        {
+          "timestamp": "2026-12-24 08:45:00",
+          "open": 803.0,
+          "high": 807.2,
+          "low": 802.8,
+          "close": 804.95,
+          "volume": 2044,
+          "open_interest": 150268
+        },
+        {
+          "timestamp": "2026-12-24 08:55:00",
+          "open": 804.95,
+          "high": 805.5,
+          "low": 798.5,
+          "close": 799.75,
+          "volume": 4434,
+          "open_interest": 150738
+        },
+        {
+          "timestamp": "2026-12-24 09:05:00",
+          "open": 799.75,
+          "high": 800.95,
+          "low": 798.0,
+          "close": 799.85,
+          "volume": 4108,
+          "open_interest": 151055
+        },
+        {
+          "timestamp": "2026-12-24 09:15:00",
+          "open": 799.95,
+          "high": 804.05,
+          "low": 797.55,
+          "close": 803.2,
+          "volume": 3660,
+          "open_interest": 151026
+        },
+        {
+          "timestamp": "2026-12-24 09:25:00",
+          "open": 803.25,
+          "high": 804.8,
+          "low": 801.0,
+          "close": 803.1,
+          "volume": 3749,
+          "open_interest": 151357
+        },
+        {
+          "timestamp": "2026-12-24 09:35:00",
+          "open": 803.1,
+          "high": 803.3,
+          "low": 798.75,
+          "close": 798.9,
+          "volume": 2821,
+          "open_interest": 151288
+        },
+        {
+          "timestamp": "2026-12-24 09:45:00",
+          "open": 798.8,
+          "high": 799.0,
+          "low": 796.05,
+          "close": 796.75,
+          "volume": 4018,
+          "open_interest": 151417
+        },
+        {
+          "timestamp": "2026-12-24 09:55:00",
+          "open": 796.75,
+          "high": 797.35,
+          "low": 794.35,
+          "close": 795.2,
+          "volume": 2533,
+          "open_interest": 151498
+        },
+        {
+          "timestamp": "2026-12-24 10:05:00",
+          "open": 795.25,
+          "high": 797.55,
+          "low": 794.25,
+          "close": 797.5,
+          "volume": 2311,
+          "open_interest": 151559
+        },
+        {
+          "timestamp": "2026-12-24 10:15:00",
+          "open": 797.45,
+          "high": 799.95,
+          "low": 797.2,
+          "close": 799.6,
+          "volume": 2345,
+          "open_interest": 151515
+        },
+        {
+          "timestamp": "2026-12-24 10:25:00",
+          "open": 799.55,
+          "high": 801.65,
+          "low": 797.65,
+          "close": 801.4,
+          "volume": 2503,
+          "open_interest": 151404
+        },
+        {
+          "timestamp": "2026-12-24 10:35:00",
+          "open": 801.45,
+          "high": 802.65,
+          "low": 800.15,
+          "close": 802.65,
+          "volume": 2610,
+          "open_interest": 151528
+        },
+        {
+          "timestamp": "2026-12-24 10:45:00",
+          "open": 802.6,
+          "high": 803.65,
+          "low": 801.25,
+          "close": 802.05,
+          "volume": 1929,
+          "open_interest": 151698
+        },
+        {
+          "timestamp": "2026-12-24 10:55:00",
+          "open": 802.0,
+          "high": 803.25,
+          "low": 799.4,
+          "close": 799.9,
+          "volume": 1796,
+          "open_interest": 151684
+        },
+        {
+          "timestamp": "2026-12-24 11:05:00",
+          "open": 799.9,
+          "high": 800.0,
+          "low": 796.7,
+          "close": 799.55,
+          "volume": 1701,
+          "open_interest": 151700
+        },
+        {
+          "timestamp": "2026-12-24 11:15:00",
+          "open": 799.4,
+          "high": 800.8,
+          "low": 797.05,
+          "close": 797.55,
+          "volume": 1397,
+          "open_interest": 151688
+        },
+        {
+          "timestamp": "2026-12-24 11:25:00",
+          "open": 797.5,
+          "high": 799.6,
+          "low": 796.65,
+          "close": 797.15,
+          "volume": 1317,
+          "open_interest": 151710
+        },
+        {
+          "timestamp": "2026-12-24 11:35:00",
+          "open": 797.05,
+          "high": 798.75,
+          "low": 796.2,
+          "close": 798.3,
+          "volume": 1384,
+          "open_interest": 151784
+        },
+        {
+          "timestamp": "2026-12-24 11:45:00",
+          "open": 798.3,
+          "high": 801.6,
+          "low": 798.3,
+          "close": 799.35,
+          "volume": 1894,
+          "open_interest": 151827
+        },
+        {
+          "timestamp": "2026-12-24 11:55:00",
+          "open": 799.4,
+          "high": 799.65,
+          "low": 797.3,
+          "close": 798.45,
+          "volume": 1407,
+          "open_interest": 151949
+        },
+        {
+          "timestamp": "2026-12-24 12:05:00",
+          "open": 798.35,
+          "high": 799.0,
+          "low": 796.7,
+          "close": 798.7,
+          "volume": 1141,
+          "open_interest": 151950
+        },
+        {
+          "timestamp": "2026-12-24 12:15:00",
+          "open": 798.75,
+          "high": 800.1,
+          "low": 798.4,
+          "close": 799.65,
+          "volume": 991,
+          "open_interest": 151950
+        },
+        {
+          "timestamp": "2026-12-24 12:25:00",
+          "open": 799.6,
+          "high": 799.9,
+          "low": 797.3,
+          "close": 797.35,
+          "volume": 1126,
+          "open_interest": 151981
+        },
+        {
+          "timestamp": "2026-12-24 12:35:00",
+          "open": 797.45,
+          "high": 798.5,
+          "low": 797.15,
+          "close": 797.45,
+          "volume": 733,
+          "open_interest": 152060
+        },
+        {
+          "timestamp": "2026-12-24 12:45:00",
+          "open": 797.5,
+          "high": 798.8,
+          "low": 796.8,
+          "close": 798.4,
+          "volume": 979,
+          "open_interest": 152088
+        },
+        {
+          "timestamp": "2026-12-24 12:55:00",
+          "open": 798.45,
+          "high": 798.95,
+          "low": 797.25,
+          "close": 797.6,
+          "volume": 1031,
+          "open_interest": 152062
+        },
+        {
+          "timestamp": "2026-12-24 13:05:00",
+          "open": 797.55,
+          "high": 799.4,
+          "low": 797.05,
+          "close": 799.4,
+          "volume": 1260,
+          "open_interest": 152152
+        },
+        {
+          "timestamp": "2026-12-24 13:15:00",
+          "open": 799.35,
+          "high": 799.6,
+          "low": 797.4,
+          "close": 797.9,
+          "volume": 1082,
+          "open_interest": 152183
+        },
+        {
+          "timestamp": "2026-12-24 13:25:00",
+          "open": 797.9,
+          "high": 798.6,
+          "low": 797.0,
+          "close": 797.3,
+          "volume": 1164,
+          "open_interest": 152154
+        },
+        {
+          "timestamp": "2026-12-24 13:35:00",
+          "open": 797.25,
+          "high": 797.5,
+          "low": 796.0,
+          "close": 797.05,
+          "volume": 1423,
+          "open_interest": 152230
+        },
+        {
+          "timestamp": "2026-12-24 13:45:00",
+          "open": 797.0,
+          "high": 797.5,
+          "low": 796.05,
+          "close": 797.4,
+          "volume": 1242,
+          "open_interest": 152417
+        },
+        {
+          "timestamp": "2026-12-24 13:55:00",
+          "open": 797.35,
+          "high": 797.55,
+          "low": 795.45,
+          "close": 795.45,
+          "volume": 1065,
+          "open_interest": 152461
+        },
+        {
+          "timestamp": "2026-12-24 14:05:00",
+          "open": 795.5,
+          "high": 796.4,
+          "low": 794.25,
+          "close": 796.15,
+          "volume": 1414,
+          "open_interest": 152451
+        },
+        {
+          "timestamp": "2026-12-24 14:15:00",
+          "open": 796.1,
+          "high": 802.6,
+          "low": 795.75,
+          "close": 801.85,
+          "volume": 3765,
+          "open_interest": 152575
+        },
+        {
+          "timestamp": "2026-12-24 14:25:00",
+          "open": 801.85,
+          "high": 802.9,
+          "low": 800.4,
+          "close": 801.65,
+          "volume": 2531,
+          "open_interest": 152840
+        },
+        {
+          "timestamp": "2026-12-24 14:35:00",
+          "open": 801.7,
+          "high": 803.7,
+          "low": 801.0,
+          "close": 801.85,
+          "volume": 2400,
+          "open_interest": 152848
+        },
+        {
+          "timestamp": "2026-12-24 14:45:00",
+          "open": 801.8,
+          "high": 801.8,
+          "low": 799.65,
+          "close": 800.4,
+          "volume": 1853,
+          "open_interest": 152795
+        },
+        {
+          "timestamp": "2026-12-24 14:55:00",
+          "open": 800.35,
+          "high": 800.85,
+          "low": 798.25,
+          "close": 798.4,
+          "volume": 1920,
+          "open_interest": 152733
+        },
+        {
+          "timestamp": "2026-12-24 15:05:00",
+          "open": 798.4,
+          "high": 800.95,
+          "low": 798.3,
+          "close": 800.45,
+          "volume": 2202,
+          "open_interest": 152178
+        },
+        {
+          "timestamp": "2026-12-24 15:15:00",
+          "open": 800.45,
+          "high": 800.5,
+          "low": 798.15,
+          "close": 798.25,
+          "volume": 1966,
+          "open_interest": 151909
+        },
+        {
+          "timestamp": "2026-12-24 15:25:00",
+          "open": 798.2,
+          "high": 798.25,
+          "low": 797.2,
+          "close": 797.65,
+          "volume": 2740,
+          "open_interest": 152040
+        },
+        {
+          "timestamp": "2026-12-24 15:45:00",
+          "open": 796.75,
+          "high": 796.75,
+          "low": 796.75,
+          "close": 796.75,
+          "volume": 3705,
+          "open_interest": 152180
+        }
+      ],
+      "missing_oi_rows_excluded": [],
+      "minute_volume": 87694,
+      "daily_volume": 88106,
+      "ls_volume": 87694,
+      "vwap_eligible": false,
+      "volume_scope_review": {
+        "daily": 88106,
+        "minute_sum": 87694,
+        "ls_daily": 87694,
+        "difference": 412,
+        "missing_today_bar_label": [
+          "15:35"
+        ],
+        "exact_vwap_eligible": false,
+        "note": "Original Kiwoom labels preserved. 15:25→15:45 gap; closing comparison is 20min, not exact auction-only flow."
+      }
+    },
+    "limitations": [
+      "LS CVD 날짜앵커0·46공백·정규장마감미확정으로제외.과거latest대체금지.",
+      "키움/LS OI1,568차이·전일원본458차이·일봉/분봉거래량412차이.정확VWAP·동시호가전용량제외.",
+      "30일봉·11월부분·12월진행·이번주4일완료.60/120MA·완성일목구름·안정화장기지표부족.",
+      "0790추정곡선·0794금액부분표는실제잔고·평단아님.전일수량과단위불일치·만기/누적시작미확인.",
+      "부분옵션체인·체결시각미검증.실제딜러감마·감마플립·최대고통·먼풋잔존미산출.",
+      "전체만기수급·개별계약가격분리.기관중복합산·미검증원화환산금지.",
+      "직전완료야선비교확인.최종min3·NQ동시각반응은원본미재현으로구분.",
+      "박스20거래일표시와현월물1,656봉계산분리·2,070봉장기미확정·야간3분봉보류.",
+      "풋개인순수량OCR1셀정정은검토사본만.원본·비교근거보존.과거판소급변경/재전송없음."
+    ],
+    "intraday_oi": {
+      "windows": [
+        {
+          "start": "2026-12-24 08:45",
+          "end": "2026-12-24 09:55",
+          "start_price": 804.95,
+          "end_price": 795.2,
+          "price_change": -9.75,
+          "start_oi": 150268,
+          "end_oi": 151498,
+          "oi_change": 1230
+        },
+        {
+          "start": "2026-12-24 09:55",
+          "end": "2026-12-24 11:55",
+          "start_price": 795.2,
+          "end_price": 798.45,
+          "price_change": 3.25,
+          "start_oi": 151498,
+          "end_oi": 151949,
+          "oi_change": 451
+        },
+        {
+          "start": "2026-12-24 11:55",
+          "end": "2026-12-24 14:35",
+          "start_price": 798.45,
+          "end_price": 801.85,
+          "price_change": 3.3999999999999773,
+          "start_oi": 151949,
+          "end_oi": 152848,
+          "oi_change": 899
+        },
+        {
+          "start": "2026-12-24 14:35",
+          "end": "2026-12-24 15:25",
+          "start_price": 801.85,
+          "end_price": 797.65,
+          "price_change": -4.2000000000000455,
+          "start_oi": 152848,
+          "end_oi": 152040,
+          "oi_change": -808
+        },
+        {
+          "start": "2026-12-24 15:25",
+          "end": "2026-12-24 15:45",
+          "start_price": 797.65,
+          "end_price": 796.75,
+          "price_change": -0.8999999999999773,
+          "start_oi": 152040,
+          "end_oi": 152180,
+          "oi_change": 140
+        }
+      ],
+      "note": "원천 표시시각·마지막 단일가 별도",
+      "interpretation": "08:45 표시봉 종가804.95/OI150,268→09:55 795.20/OI151,498은 가격-9.75P와OI+1,230으로 하락 중 참여 증가다. 09:55→11:55 +3.25P/OI+451,11:55→14:35 +3.40P/OI+899는 가격·OI 동반 반등이다. 그러나14:35→15:25 가격-4.20P/OI-808로 반등 참여가 일부 축소됐고 마지막15:25→15:45 -0.90P/OI+140으로 마감은 다시 약했다. 0786 외국인 최종+637/마지막 증분+72,기관-1,029/증분-48·증권-2,768/증분-59는 정확한 동시호가 전용 매매가 아니다. 15:35 표시봉 공백을 임의 보충하지 않는다."
+    },
+    "original_summary_sha256": "473a0ef713f14ff14ba21a4a2a33763002838e1646cbb4274c9d8145f7570d7a",
+    "public_dom_verified": false,
+    "price_crosscheck_cells": 120,
+    "weekly_calibration_cutoff": "20261224",
+    "expiry_reference": {
+      "url": "https://file.koreainvestment.com/Storage/customer/guide/regards/service_06_1.html",
+      "retrieved_at": "2026-12-24T17:08:50.118537+09:00",
+      "sha256": "a7a65d42dd5b494e68441334c353cb3959b7dbf99c26e3651862b3cfec1124ef",
+      "rule": "monthly second Thursday; quarterly futures; Monday weekly and Thursday weekly except second Thursday",
+      "previous_weekly_expiry": "2026-12-21",
+      "current_weekly_expiry": "2026-12-24",
+      "next_monthly_option_standard_expiry": "2027-01-14",
+      "active_futures_standard_expiry": "2027-03-11",
+      "next_weekly_expiry": "2026-12-28",
+      "remaining_regular_sessions_after_today_to_dec_expiry": 0,
+      "krx_product_page_status": "Not accessible through web tool; official broker specification used",
+      "krx_product_url": "https://www.krx.co.kr/contents/OPN/01/01040202/OPN01040202.jsp",
+      "november_monthly": "2026-11-12",
+      "december_futures_options": "2026-12-10",
+      "calendar": "KRX 2026 official holiday list checked; weekly contracts separate",
+      "regular_session": {
+        "date": "20261224",
+        "regular_open": "08:45",
+        "regular_close": "15:45",
+        "stock_regular_close": "15:30",
+        "primary_contract": "A0173000",
+        "expired_december_close": "2026-12-10 15:20",
+        "night_open": "18:00"
+      }
+    },
+    "cash_provider_differences": [
+      {
+        "market": "cash",
+        "date": "20261224",
+        "actor": "institution",
+        "t1617": 15419,
+        "t1664": 15420
+      },
+      {
+        "market": "cash",
+        "date": "20261224",
+        "actor": "individual",
+        "t1617": -11795,
+        "t1664": -11796
+      },
+      {
+        "market": "cash",
+        "date": "20261223",
+        "actor": "individual",
+        "t1617": -10043,
+        "t1664": -10044
+      },
+      {
+        "market": "cash",
+        "date": "20261222",
+        "actor": "foreign",
+        "t1617": -11244,
+        "t1664": -11243
+      },
+      {
+        "market": "cash",
+        "date": "20261222",
+        "actor": "institution",
+        "t1617": 79,
+        "t1664": 80
+      },
+      {
+        "market": "cash",
+        "date": "20261222",
+        "actor": "individual",
+        "t1617": 9832,
+        "t1664": 9833
+      },
+      {
+        "market": "cash",
+        "date": "20261221",
+        "actor": "foreign",
+        "t1617": -4756,
+        "t1664": -4757
+      },
+      {
+        "market": "cash",
+        "date": "20261218",
+        "actor": "individual",
+        "t1617": -2573,
+        "t1664": -2574
+      },
+      {
+        "market": "cash",
+        "date": "20261217",
+        "actor": "foreign",
+        "t1617": -4258,
+        "t1664": -4259
+      },
+      {
+        "market": "cash",
+        "date": "20261217",
+        "actor": "institution",
+        "t1617": 8415,
+        "t1664": 8416
+      },
+      {
+        "market": "cash",
+        "date": "20261217",
+        "actor": "individual",
+        "t1617": -4454,
+        "t1664": -4455
+      },
+      {
+        "market": "cash",
+        "date": "20261215",
+        "actor": "foreign",
+        "t1617": -28081,
+        "t1664": -28082
+      },
+      {
+        "market": "cash",
+        "date": "20261215",
+        "actor": "institution",
+        "t1617": 2973,
+        "t1664": 2974
+      },
+      {
+        "market": "cash",
+        "date": "20261214",
+        "actor": "institution",
+        "t1617": 4136,
+        "t1664": 4137
+      },
+      {
+        "market": "cash",
+        "date": "20261211",
+        "actor": "institution",
+        "t1617": -5177,
+        "t1664": -5178
+      },
+      {
+        "market": "cash",
+        "date": "20261211",
+        "actor": "individual",
+        "t1617": 23092,
+        "t1664": 23093
+      },
+      {
+        "market": "cash",
+        "date": "20261210",
+        "actor": "institution",
+        "t1617": 1007,
+        "t1664": 1008
+      },
+      {
+        "market": "cash",
+        "date": "20261210",
+        "actor": "individual",
+        "t1617": -5042,
+        "t1664": -5043
+      },
+      {
+        "market": "cash",
+        "date": "20261209",
+        "actor": "institution",
+        "t1617": -3771,
+        "t1664": -3772
+      },
+      {
+        "market": "cash",
+        "date": "20261209",
+        "actor": "individual",
+        "t1617": 3395,
+        "t1664": 3396
+      },
+      {
+        "market": "cash",
+        "date": "20261208",
+        "actor": "institution",
+        "t1617": 2909,
+        "t1664": 2910
+      },
+      {
+        "market": "cash",
+        "date": "20261208",
+        "actor": "individual",
+        "t1617": -1522,
+        "t1664": -1523
+      },
+      {
+        "market": "cash",
+        "date": "20261207",
+        "actor": "individual",
+        "t1617": 80,
+        "t1664": 81
+      },
+      {
+        "market": "cash",
+        "date": "20261204",
+        "actor": "foreign",
+        "t1617": -10104,
+        "t1664": -10103
+      },
+      {
+        "market": "cash",
+        "date": "20261204",
+        "actor": "individual",
+        "t1617": -5068,
+        "t1664": -5069
+      },
+      {
+        "market": "cash",
+        "date": "20261203",
+        "actor": "foreign",
+        "t1617": 6489,
+        "t1664": 6490
+      },
+      {
+        "market": "cash",
+        "date": "20261203",
+        "actor": "individual",
+        "t1617": -22750,
+        "t1664": -22751
+      },
+      {
+        "market": "cash",
+        "date": "20261202",
+        "actor": "foreign",
+        "t1617": 10196,
+        "t1664": 10197
+      },
+      {
+        "market": "cash",
+        "date": "20261202",
+        "actor": "institution",
+        "t1617": -9736,
+        "t1664": -9737
+      },
+      {
+        "market": "cash",
+        "date": "20261201",
+        "actor": "institution",
+        "t1617": -4365,
+        "t1664": -4366
+      },
+      {
+        "market": "cash",
+        "date": "20261201",
+        "actor": "individual",
+        "t1617": -13920,
+        "t1664": -13921
+      },
+      {
+        "market": "cash",
+        "date": "20261130",
+        "actor": "institution",
+        "t1617": -10236,
+        "t1664": -10237
+      },
+      {
+        "market": "cash",
+        "date": "20261130",
+        "actor": "individual",
+        "t1617": -27871,
+        "t1664": -27872
+      },
+      {
+        "market": "cash",
+        "date": "20261127",
+        "actor": "individual",
+        "t1617": -17915,
+        "t1664": -17916
+      },
+      {
+        "market": "cash",
+        "date": "20261126",
+        "actor": "foreign",
+        "t1617": -885,
+        "t1664": -886
+      },
+      {
+        "market": "cash",
+        "date": "20261126",
+        "actor": "individual",
+        "t1617": -10747,
+        "t1664": -10748
+      },
+      {
+        "market": "cash",
+        "date": "20261125",
+        "actor": "foreign",
+        "t1617": -18192,
+        "t1664": -18193
+      },
+      {
+        "market": "cash",
+        "date": "20261124",
+        "actor": "institution",
+        "t1617": 8817,
+        "t1664": 8818
+      },
+      {
+        "market": "cash",
+        "date": "20261124",
+        "actor": "individual",
+        "t1617": -21329,
+        "t1664": -21330
+      },
+      {
+        "market": "cash",
+        "date": "20261123",
+        "actor": "institution",
+        "t1617": 1762,
+        "t1664": 1763
+      },
+      {
+        "market": "cash",
+        "date": "20261119",
+        "actor": "foreign",
+        "t1617": -4085,
+        "t1664": -4086
+      },
+      {
+        "market": "cash",
+        "date": "20261119",
+        "actor": "institution",
+        "t1617": 119,
+        "t1664": 120
+      },
+      {
+        "market": "cash",
+        "date": "20261118",
+        "actor": "institution",
+        "t1617": 4164,
+        "t1664": 4165
+      },
+      {
+        "market": "cash",
+        "date": "20261118",
+        "actor": "individual",
+        "t1617": -6168,
+        "t1664": -6169
+      },
+      {
+        "market": "cash",
+        "date": "20261117",
+        "actor": "foreign",
+        "t1617": -14189,
+        "t1664": -14190
+      },
+      {
+        "market": "cash",
+        "date": "20261117",
+        "actor": "institution",
+        "t1617": 5133,
+        "t1664": 5134
+      },
+      {
+        "market": "cash",
+        "date": "20261117",
+        "actor": "individual",
+        "t1617": 4309,
+        "t1664": 4310
+      },
+      {
+        "market": "cash",
+        "date": "20261116",
+        "actor": "individual",
+        "t1617": 12989,
+        "t1664": 12990
+      },
+      {
+        "market": "cash",
+        "date": "20261113",
+        "actor": "foreign",
+        "t1617": -5420,
+        "t1664": -5419
+      },
+      {
+        "market": "cash",
+        "date": "20261111",
+        "actor": "individual",
+        "t1617": -7144,
+        "t1664": -7145
+      },
+      {
+        "market": "cash",
+        "date": "20261110",
+        "actor": "foreign",
+        "t1617": 4440,
+        "t1664": 4439
+      },
+      {
+        "market": "cash",
+        "date": "20261110",
+        "actor": "institution",
+        "t1617": 4641,
+        "t1664": 4642
+      },
+      {
+        "market": "cash",
+        "date": "20261109",
+        "actor": "foreign",
+        "t1617": -5262,
+        "t1664": -5263
+      },
+      {
+        "market": "cash",
+        "date": "20261109",
+        "actor": "individual",
+        "t1617": -6608,
+        "t1664": -6609
+      },
+      {
+        "market": "cash",
+        "date": "20261106",
+        "actor": "institution",
+        "t1617": 17091,
+        "t1664": 17092
+      },
+      {
+        "market": "cash",
+        "date": "20261106",
+        "actor": "individual",
+        "t1617": 5210,
+        "t1664": 5211
+      },
+      {
+        "market": "cash",
+        "date": "20261105",
+        "actor": "foreign",
+        "t1617": -33740,
+        "t1664": -33741
+      },
+      {
+        "market": "cash",
+        "date": "20261104",
+        "actor": "institution",
+        "t1617": 11333,
+        "t1664": 11334
+      },
+      {
+        "market": "cash",
+        "date": "20261102",
+        "actor": "institution",
+        "t1617": 12244,
+        "t1664": 12245
+      },
+      {
+        "market": "cash",
+        "date": "20261102",
+        "actor": "individual",
+        "t1617": -13150,
+        "t1664": -13151
+      },
+      {
+        "market": "cash",
+        "date": "20261030",
+        "actor": "institution",
+        "t1617": 7539,
+        "t1664": 7540
+      },
+      {
+        "market": "cash",
+        "date": "20261028",
+        "actor": "individual",
+        "t1617": -17050,
+        "t1664": -17051
+      },
+      {
+        "market": "cash",
+        "date": "20261027",
+        "actor": "institution",
+        "t1617": 3037,
+        "t1664": 3038
+      },
+      {
+        "market": "cash",
+        "date": "20261027",
+        "actor": "individual",
+        "t1617": -9406,
+        "t1664": -9407
+      },
+      {
+        "market": "cash",
+        "date": "20261026",
+        "actor": "foreign",
+        "t1617": -6508,
+        "t1664": -6507
+      },
+      {
+        "market": "cash",
+        "date": "20261026",
+        "actor": "institution",
+        "t1617": 5811,
+        "t1664": 5812
+      },
+      {
+        "market": "cash",
+        "date": "20261023",
+        "actor": "foreign",
+        "t1617": -9790,
+        "t1664": -9789
+      },
+      {
+        "market": "cash",
+        "date": "20261023",
+        "actor": "institution",
+        "t1617": 8659,
+        "t1664": 8660
+      },
+      {
+        "market": "cash",
+        "date": "20261022",
+        "actor": "foreign",
+        "t1617": 372,
+        "t1664": 371
+      },
+      {
+        "market": "cash",
+        "date": "20261022",
+        "actor": "institution",
+        "t1617": -4465,
+        "t1664": -4466
+      },
+      {
+        "market": "cash",
+        "date": "20261021",
+        "actor": "individual",
+        "t1617": -11158,
+        "t1664": -11159
+      },
+      {
+        "market": "cash",
+        "date": "20261020",
+        "actor": "institution",
+        "t1617": -9564,
+        "t1664": -9565
+      },
+      {
+        "market": "cash",
+        "date": "20261016",
+        "actor": "foreign",
+        "t1617": 3205,
+        "t1664": 3204
+      },
+      {
+        "market": "cash",
+        "date": "20261016",
+        "actor": "institution",
+        "t1617": -6402,
+        "t1664": -6403
+      },
+      {
+        "market": "cash",
+        "date": "20261015",
+        "actor": "institution",
+        "t1617": 17120,
+        "t1664": 17121
+      },
+      {
+        "market": "cash",
+        "date": "20261014",
+        "actor": "institution",
+        "t1617": 8118,
+        "t1664": 8119
+      },
+      {
+        "market": "cash",
+        "date": "20261014",
+        "actor": "individual",
+        "t1617": -3747,
+        "t1664": -3748
+      },
+      {
+        "market": "cash",
+        "date": "20261008",
+        "actor": "institution",
+        "t1617": -16749,
+        "t1664": -16750
+      },
+      {
+        "market": "cash",
+        "date": "20261007",
+        "actor": "foreign",
+        "t1617": -26187,
+        "t1664": -26188
+      },
+      {
+        "market": "cash",
+        "date": "20261007",
+        "actor": "institution",
+        "t1617": -7100,
+        "t1664": -7101
+      },
+      {
+        "market": "cash",
+        "date": "20261006",
+        "actor": "institution",
+        "t1617": -36,
+        "t1664": -37
+      },
+      {
+        "market": "cash",
+        "date": "20261006",
+        "actor": "individual",
+        "t1617": 7440,
+        "t1664": 7441
+      },
+      {
+        "market": "cash",
+        "date": "20261001",
+        "actor": "institution",
+        "t1617": 3251,
+        "t1664": 3252
+      },
+      {
+        "market": "cash",
+        "date": "20260930",
+        "actor": "foreign",
+        "t1617": -20645,
+        "t1664": -20646
+      },
+      {
+        "market": "cash",
+        "date": "20260930",
+        "actor": "institution",
+        "t1617": -7992,
+        "t1664": -7993
+      },
+      {
+        "market": "cash",
+        "date": "20260930",
+        "actor": "individual",
+        "t1617": 12108,
+        "t1664": 12109
+      }
+    ],
+    "previous_snapshot_revisions": {
+      "items": [],
+      "status": "Not re-audited beyond current t1617/detail comparison; do not merge older snapshots"
+    },
+    "gamma_snapshot_review": {
+      "status": "PARTIAL_CHAIN_RESEARCH_ONLY",
+      "can_use_for_trading": false,
+      "oi_coverage_pct": 24.21028152091058,
+      "option_trade_timestamps_verified": false,
+      "dealer_gamma": null,
+      "zero_gamma": null,
+      "note": "March chain low coverage; March futures expiry differs from nearest monthly January options. Exclude dealer inference."
+    },
+    "program_windows_native_units": {
+      "1": {
+        "dates": [
+          "20261224"
+        ],
+        "tot3": 295796.0,
+        "cha3": 169577.0,
+        "bcha3": 126219.0
+      },
+      "3": {
+        "dates": [
+          "20261222",
+          "20261223",
+          "20261224"
+        ],
+        "tot3": 863618.0,
+        "cha3": 136914.0,
+        "bcha3": 726704.0
+      },
+      "5": {
+        "dates": [
+          "20261218",
+          "20261221",
+          "20261222",
+          "20261223",
+          "20261224"
+        ],
+        "tot3": 1377404.0,
+        "cha3": 238109.0,
+        "bcha3": 1139296.0
+      },
+      "20": {
+        "dates": [
+          "20261127",
+          "20261130",
+          "20261201",
+          "20261202",
+          "20261203",
+          "20261204",
+          "20261207",
+          "20261208",
+          "20261209",
+          "20261210",
+          "20261211",
+          "20261214",
+          "20261215",
+          "20261216",
+          "20261217",
+          "20261218",
+          "20261221",
+          "20261222",
+          "20261223",
+          "20261224"
+        ],
+        "tot3": 604332.0,
+        "cha3": 1199637.0,
+        "bcha3": -595304.0
+      }
+    },
+    "closing_flow_snapshots": {
+      "status": "NO_VERIFIED_TIMESTAMPED_ACTOR_AUCTION_SNAPSHOTS",
+      "scope": "0786 qualitative path visible; no numeric intraday actor attribution"
+    },
+    "basis_crosscheck": {
+      "market_basis": -6.86,
+      "theory_basis": null,
+      "ls_snapshot": {
+        "future_close": 796.75,
+        "cash_index": 803.61,
+        "market_basis": -6.86,
+        "theory_basis": null,
+        "market_minus_theory": null,
+        "scope": "March15:45 vs cash15:30 nonsynchronous"
+      },
+      "scope": "Non-synchronous closing comparison"
+    },
+    "selective_cash_review": {
+      "trade_date": "20261224",
+      "checked_at": "2026-12-24T17:01:50.050548+09:00",
+      "status": "SAME_EOD_200_STOCK_ROWS_VERIFIED",
+      "source_database": "source-file://3e9f262007146b6e/k200_position_tracker.db",
+      "snapshot_path": "source-file://1bbbd4ba4f2f0f6e/k200_tracker_snapshot.sqlite",
+      "snapshot_sha256": "930f217c6d5d5fb31bfcbc6f8a9e1c7f8ea7196d66b6446d109f0590865a0b9f",
+      "rows_csv": "source-file://d5a6520612d1cb13/k200_current_day_selective_flows.csv",
+      "rows_sha256": "fb2ef1075eb233db8fb3ef1ecdb7d177ba031ddd4686c83fe3a1c78cdd5419ee",
+      "rows": 2600,
+      "source_api": "Existing EOD Kiwoom REST ka10060 buy/sell amount and quantity collector",
+      "amount_unit": "Native stored amount fields, KRW conversion not independently verified; no cross-universe amount aggregation",
+      "scope": "Current stored KOSPI200 universe; Samsung Electronics and SK Hynix separately vs remaining 198. Not all KOSPI/KOSDAQ. No precise index contribution without constituent weights.",
+      "collection_status_counts": {
+        "OK": 200
+      },
+      "summary": [
+        {
+          "investor": "개인",
+          "stocks": 200,
+          "net_amount_native": -1122161.0,
+          "positive_stocks": 88,
+          "negative_stocks": 111,
+          "leaders": [
+            {
+              "code": "000660",
+              "name": "SK하이닉스",
+              "close": 1178000.0,
+              "net_amount_native": -292256.0
+            },
+            {
+              "code": "005930",
+              "name": "삼성전자",
+              "close": 183600.0,
+              "net_amount_native": -463850.0
+            }
+          ],
+          "other_198_net_amount_native": -366055.0,
+          "other_198_positive_stocks": 88,
+          "other_198_negative_stocks": 109
+        },
+        {
+          "investor": "국가",
+          "stocks": 200,
+          "net_amount_native": 0.0,
+          "positive_stocks": 0,
+          "negative_stocks": 0,
+          "leaders": [
+            {
+              "code": "000660",
+              "name": "SK하이닉스",
+              "close": 1178000.0,
+              "net_amount_native": 0.0
+            },
+            {
+              "code": "005930",
+              "name": "삼성전자",
+              "close": 183600.0,
+              "net_amount_native": 0.0
+            }
+          ],
+          "other_198_net_amount_native": 0.0,
+          "other_198_positive_stocks": 0,
+          "other_198_negative_stocks": 0
+        },
+        {
+          "investor": "금융투자",
+          "stocks": 200,
+          "net_amount_native": 516191.0,
+          "positive_stocks": 147,
+          "negative_stocks": 51,
+          "leaders": [
+            {
+              "code": "000660",
+              "name": "SK하이닉스",
+              "close": 1178000.0,
+              "net_amount_native": 163924.0
+            },
+            {
+              "code": "005930",
+              "name": "삼성전자",
+              "close": 183600.0,
+              "net_amount_native": 194234.0
+            }
+          ],
+          "other_198_net_amount_native": 158033.0,
+          "other_198_positive_stocks": 145,
+          "other_198_negative_stocks": 51
+        },
+        {
+          "investor": "기관계",
+          "stocks": 200,
+          "net_amount_native": 1430254.0,
+          "positive_stocks": 121,
+          "negative_stocks": 78,
+          "leaders": [
+            {
+              "code": "000660",
+              "name": "SK하이닉스",
+              "close": 1178000.0,
+              "net_amount_native": 457679.0
+            },
+            {
+              "code": "005930",
+              "name": "삼성전자",
+              "close": 183600.0,
+              "net_amount_native": 553983.0
+            }
+          ],
+          "other_198_net_amount_native": 418592.0,
+          "other_198_positive_stocks": 119,
+          "other_198_negative_stocks": 78
+        },
+        {
+          "investor": "기타금융",
+          "stocks": 200,
+          "net_amount_native": 4657.0,
+          "positive_stocks": 33,
+          "negative_stocks": 22,
+          "leaders": [
+            {
+              "code": "000660",
+              "name": "SK하이닉스",
+              "close": 1178000.0,
+              "net_amount_native": 130.0
+            },
+            {
+              "code": "005930",
+              "name": "삼성전자",
+              "close": 183600.0,
+              "net_amount_native": 5.0
+            }
+          ],
+          "other_198_net_amount_native": 4522.0,
+          "other_198_positive_stocks": 31,
+          "other_198_negative_stocks": 22
+        },
+        {
+          "investor": "기타법인",
+          "stocks": 200,
+          "net_amount_native": 32983.0,
+          "positive_stocks": 78,
+          "negative_stocks": 96,
+          "leaders": [
+            {
+              "code": "000660",
+              "name": "SK하이닉스",
+              "close": 1178000.0,
+              "net_amount_native": -5099.0
+            },
+            {
+              "code": "005930",
+              "name": "삼성전자",
+              "close": 183600.0,
+              "net_amount_native": 5702.0
+            }
+          ],
+          "other_198_net_amount_native": 32380.0,
+          "other_198_positive_stocks": 77,
+          "other_198_negative_stocks": 95
+        },
+        {
+          "investor": "내외국인",
+          "stocks": 200,
+          "net_amount_native": -11927.0,
+          "positive_stocks": 68,
+          "negative_stocks": 74,
+          "leaders": [
+            {
+              "code": "000660",
+              "name": "SK하이닉스",
+              "close": 1178000.0,
+              "net_amount_native": -5116.0
+            },
+            {
+              "code": "005930",
+              "name": "삼성전자",
+              "close": 183600.0,
+              "net_amount_native": -4929.0
+            }
+          ],
+          "other_198_net_amount_native": -1882.0,
+          "other_198_positive_stocks": 68,
+          "other_198_negative_stocks": 72
+        },
+        {
+          "investor": "보험",
+          "stocks": 200,
+          "net_amount_native": 1321.0,
+          "positive_stocks": 68,
+          "negative_stocks": 105,
+          "leaders": [
+            {
+              "code": "000660",
+              "name": "SK하이닉스",
+              "close": 1178000.0,
+              "net_amount_native": -484.0
+            },
+            {
+              "code": "005930",
+              "name": "삼성전자",
+              "close": 183600.0,
+              "net_amount_native": 10904.0
+            }
+          ],
+          "other_198_net_amount_native": -9099.0,
+          "other_198_positive_stocks": 67,
+          "other_198_negative_stocks": 104
+        },
+        {
+          "investor": "사모펀드",
+          "stocks": 200,
+          "net_amount_native": 545301.0,
+          "positive_stocks": 138,
+          "negative_stocks": 60,
+          "leaders": [
+            {
+              "code": "000660",
+              "name": "SK하이닉스",
+              "close": 1178000.0,
+              "net_amount_native": 246994.0
+            },
+            {
+              "code": "005930",
+              "name": "삼성전자",
+              "close": 183600.0,
+              "net_amount_native": 182711.0
+            }
+          ],
+          "other_198_net_amount_native": 115596.0,
+          "other_198_positive_stocks": 136,
+          "other_198_negative_stocks": 60
+        },
+        {
+          "investor": "연기금등",
+          "stocks": 200,
+          "net_amount_native": 107312.0,
+          "positive_stocks": 100,
+          "negative_stocks": 95,
+          "leaders": [
+            {
+              "code": "000660",
+              "name": "SK하이닉스",
+              "close": 1178000.0,
+              "net_amount_native": 12018.0
+            },
+            {
+              "code": "005930",
+              "name": "삼성전자",
+              "close": 183600.0,
+              "net_amount_native": 61929.0
+            }
+          ],
+          "other_198_net_amount_native": 33365.0,
+          "other_198_positive_stocks": 98,
+          "other_198_negative_stocks": 95
+        },
+        {
+          "investor": "외국인",
+          "stocks": 200,
+          "net_amount_native": -329151.0,
+          "positive_stocks": 87,
+          "negative_stocks": 113,
+          "leaders": [
+            {
+              "code": "000660",
+              "name": "SK하이닉스",
+              "close": 1178000.0,
+              "net_amount_native": -155210.0
+            },
+            {
+              "code": "005930",
+              "name": "삼성전자",
+              "close": 183600.0,
+              "net_amount_native": -90907.0
+            }
+          ],
+          "other_198_net_amount_native": -83034.0,
+          "other_198_positive_stocks": 87,
+          "other_198_negative_stocks": 111
+        },
+        {
+          "investor": "은행",
+          "stocks": 200,
+          "net_amount_native": -98.0,
+          "positive_stocks": 28,
+          "negative_stocks": 11,
+          "leaders": [
+            {
+              "code": "000660",
+              "name": "SK하이닉스",
+              "close": 1178000.0,
+              "net_amount_native": 303.0
+            },
+            {
+              "code": "005930",
+              "name": "삼성전자",
+              "close": 183600.0,
+              "net_amount_native": -494.0
+            }
+          ],
+          "other_198_net_amount_native": 93.0,
+          "other_198_positive_stocks": 27,
+          "other_198_negative_stocks": 10
+        },
+        {
+          "investor": "투신",
+          "stocks": 200,
+          "net_amount_native": 255564.0,
+          "positive_stocks": 132,
+          "negative_stocks": 67,
+          "leaders": [
+            {
+              "code": "000660",
+              "name": "SK하이닉스",
+              "close": 1178000.0,
+              "net_amount_native": 34795.0
+            },
+            {
+              "code": "005930",
+              "name": "삼성전자",
+              "close": 183600.0,
+              "net_amount_native": 104695.0
+            }
+          ],
+          "other_198_net_amount_native": 116074.0,
+          "other_198_positive_stocks": 130,
+          "other_198_negative_stocks": 67
+        }
+      ]
+    },
+    "quality_review": {
+      "core_hashes": "PASS",
+      "visual_nets": 54,
+      "monthly_scope": "Nov13-Dec24 only; November partial; 60/120MA/seeded ADX unavailable",
+      "weekly_complete_through": "20261224",
+      "expiry_week": false,
+      "daily_source": "Kiwoom primary; LS same OHLC; OI and volume conflicts disclosed",
+      "preview_only": false,
+      "monthly_complete_through": null,
+      "week_completed_actual_end": "20261224",
+      "week_label": "20261225 holiday; actual completed week ends12/24"
+    },
+    "option_quality_exclusions": [
+      {
+        "reason": "March gamma-chain partial coverage, unresolved per-option timestamps; no full January/weekly close chain"
+      }
+    ],
+    "volume_scope_review": {
+      "daily": 88106,
+      "minute_sum": 87694,
+      "ls_daily": 87694,
+      "difference": 412,
+      "missing_today_bar_label": [
+        "15:35"
+      ],
+      "exact_vwap_eligible": false,
+      "note": "Original Kiwoom labels preserved. 15:25→15:45 gap; closing comparison is 20min, not exact auction-only flow."
+    },
+    "previous_basis_snapshot": {
+      "status": "NOT_AVAILABLE_FOR_20261223"
+    },
+    "ocr_correction_review": {
+      "status": "ONE_CELL_CORRECTED_IN_REVIEW_COPY_ONLY",
+      "checked_cells": 54,
+      "corrected_cells": 1,
+      "source": "12 original PNGs visually checked; personal put net corrected in review copy using image arithmetic and independent LS daily source",
+      "corrected_original_value": -632,
+      "corrected_review_value": -532
+    },
+    "ls_archive_review": {
+      "code": "A0173000",
+      "as_of": "20261224",
+      "coverage": {
+        "daily_cvd_valid": false
+      },
+      "limitations": [
+        "Date-unresolved CVD excluded"
+      ]
+    },
+    "rollover_audit": {
+      "status": "D_PLUS_10_SEPARATE_MARCH_OBSERVATION",
+      "prior_audit_path": "source-file://c4478753fe51086e/rollover_audit.json",
+      "expired_december_current_oi": null,
+      "near_residual_scope": "December ended Dec10; stale quote not actual residual",
+      "march_today_kiwoom": 152180,
+      "march_today_ls": 153748,
+      "march_prior": 149964,
+      "march_change_kiwoom": 2216,
+      "march_change_ls": 3784,
+      "foreign_spread": "User-provided prior report only; no new independent holdings/roll volume",
+      "new_position_hypothesis": "Current dated price/OI/flow facts to be interpreted after source audit; no inferred actual holdings"
+    },
+    "expired_december_api": {
+      "trade_date": "20261210",
+      "contract": {
+        "code": "A016C000",
+        "name": "F 202612",
+        "expiry": "202612"
+      },
+      "regular_session": {
+        "open": 835.15,
+        "high": 840.95,
+        "low": 813.9,
+        "close": 827.25,
+        "volume": 86307.0,
+        "open_interest": null,
+        "previous_oi": 66208.0,
+        "oi_change": null
+      },
+      "warnings": [
+        {
+          "date": "20261112",
+          "type": "BAR_GAP",
+          "max_minutes": 20.0,
+          "note": "휴장/무체결/원천 누락 미구분. 완전 거래량 분석 제외"
+        },
+        {
+          "date": "20261112",
+          "type": "VOLUME_SCOPE_DIFFERENCE",
+          "daily": 122002.0,
+          "minute_sum": 119875.0
+        },
+        {
+          "date": "20261113",
+          "type": "BAR_GAP",
+          "max_minutes": 20.0,
+          "note": "휴장/무체결/원천 누락 미구분. 완전 거래량 분석 제외"
+        },
+        {
+          "date": "20261113",
+          "type": "VOLUME_SCOPE_DIFFERENCE",
+          "daily": 114342.0,
+          "minute_sum": 112089.0
+        },
+        {
+          "date": "20261116",
+          "type": "BAR_GAP",
+          "max_minutes": 20.0,
+          "note": "휴장/무체결/원천 누락 미구분. 완전 거래량 분석 제외"
+        },
+        {
+          "date": "20261116",
+          "type": "VOLUME_SCOPE_DIFFERENCE",
+          "daily": 129483.0,
+          "minute_sum": 126974.0
+        },
+        {
+          "date": "20261117",
+          "type": "BAR_GAP",
+          "max_minutes": 20.0,
+          "note": "휴장/무체결/원천 누락 미구분. 완전 거래량 분석 제외"
+        },
+        {
+          "date": "20261117",
+          "type": "VOLUME_SCOPE_DIFFERENCE",
+          "daily": 136825.0,
+          "minute_sum": 134877.0
+        },
+        {
+          "date": "20261118",
+          "type": "BAR_GAP",
+          "max_minutes": 20.0,
+          "note": "휴장/무체결/원천 누락 미구분. 완전 거래량 분석 제외"
+        },
+        {
+          "date": "20261118",
+          "type": "VOLUME_SCOPE_DIFFERENCE",
+          "daily": 128156.0,
+          "minute_sum": 124646.0
+        },
+        {
+          "date": "20261119",
+          "type": "BAR_GAP",
+          "max_minutes": 20.0,
+          "note": "휴장/무체결/원천 누락 미구분. 완전 거래량 분석 제외"
+        },
+        {
+          "date": "20261119",
+          "type": "VOLUME_SCOPE_DIFFERENCE",
+          "daily": 119706.0,
+          "minute_sum": 118016.0
+        },
+        {
+          "date": "20261120",
+          "type": "BAR_GAP",
+          "max_minutes": 20.0,
+          "note": "휴장/무체결/원천 누락 미구분. 완전 거래량 분석 제외"
+        },
+        {
+          "date": "20261120",
+          "type": "VOLUME_SCOPE_DIFFERENCE",
+          "daily": 130648.0,
+          "minute_sum": 128133.0
+        },
+        {
+          "date": "20261123",
+          "type": "BAR_GAP",
+          "max_minutes": 20.0,
+          "note": "휴장/무체결/원천 누락 미구분. 완전 거래량 분석 제외"
+        },
+        {
+          "date": "20261123",
+          "type": "VOLUME_SCOPE_DIFFERENCE",
+          "daily": 161560.0,
+          "minute_sum": 156557.0
+        },
+        {
+          "date": "20261124",
+          "type": "BAR_GAP",
+          "max_minutes": 20.0,
+          "note": "휴장/무체결/원천 누락 미구분. 완전 거래량 분석 제외"
+        },
+        {
+          "date": "20261124",
+          "type": "VOLUME_SCOPE_DIFFERENCE",
+          "daily": 147829.0,
+          "minute_sum": 145772.0
+        },
+        {
+          "date": "20261125",
+          "type": "BAR_GAP",
+          "max_minutes": 20.0,
+          "note": "휴장/무체결/원천 누락 미구분. 완전 거래량 분석 제외"
+        },
+        {
+          "date": "20261125",
+          "type": "VOLUME_SCOPE_DIFFERENCE",
+          "daily": 128663.0,
+          "minute_sum": 126825.0
+        },
+        {
+          "date": "20261126",
+          "type": "BAR_GAP",
+          "max_minutes": 20.0,
+          "note": "휴장/무체결/원천 누락 미구분. 완전 거래량 분석 제외"
+        },
+        {
+          "date": "20261126",
+          "type": "VOLUME_SCOPE_DIFFERENCE",
+          "daily": 123660.0,
+          "minute_sum": 122433.0
+        },
+        {
+          "date": "20261127",
+          "type": "BAR_GAP",
+          "max_minutes": 20.0,
+          "note": "휴장/무체결/원천 누락 미구분. 완전 거래량 분석 제외"
+        },
+        {
+          "date": "20261127",
+          "type": "VOLUME_SCOPE_DIFFERENCE",
+          "daily": 112206.0,
+          "minute_sum": 109793.0
+        },
+        {
+          "date": "20261130",
+          "type": "BAR_GAP",
+          "max_minutes": 20.0,
+          "note": "휴장/무체결/원천 누락 미구분. 완전 거래량 분석 제외"
+        },
+        {
+          "date": "20261130",
+          "type": "VOLUME_SCOPE_DIFFERENCE",
+          "daily": 129817.0,
+          "minute_sum": 124515.0
+        },
+        {
+          "date": "20261201",
+          "type": "BAR_GAP",
+          "max_minutes": 20.0,
+          "note": "휴장/무체결/원천 누락 미구분. 완전 거래량 분석 제외"
+        },
+        {
+          "date": "20261201",
+          "type": "VOLUME_SCOPE_DIFFERENCE",
+          "daily": 139714.0,
+          "minute_sum": 136379.0
+        },
+        {
+          "date": "20261202",
+          "type": "BAR_GAP",
+          "max_minutes": 20.0,
+          "note": "휴장/무체결/원천 누락 미구분. 완전 거래량 분석 제외"
+        },
+        {
+          "date": "20261202",
+          "type": "VOLUME_SCOPE_DIFFERENCE",
+          "daily": 109732.0,
+          "minute_sum": 105713.0
+        },
+        {
+          "date": "20261203",
+          "type": "BAR_GAP",
+          "max_minutes": 20.0,
+          "note": "휴장/무체결/원천 누락 미구분. 완전 거래량 분석 제외"
+        },
+        {
+          "date": "20261203",
+          "type": "VOLUME_SCOPE_DIFFERENCE",
+          "daily": 113585.0,
+          "minute_sum": 110136.0
+        },
+        {
+          "date": "20261204",
+          "type": "BAR_GAP",
+          "max_minutes": 20.0,
+          "note": "휴장/무체결/원천 누락 미구분. 완전 거래량 분석 제외"
+        },
+        {
+          "date": "20261204",
+          "type": "VOLUME_SCOPE_DIFFERENCE",
+          "daily": 182562.0,
+          "minute_sum": 179275.0
+        },
+        {
+          "date": "20261207",
+          "type": "BAR_GAP",
+          "max_minutes": 20.0,
+          "note": "휴장/무체결/원천 누락 미구분. 완전 거래량 분석 제외"
+        },
+        {
+          "date": "20261207",
+          "type": "VOLUME_SCOPE_DIFFERENCE",
+          "daily": 150922.0,
+          "minute_sum": 143185.0
+        },
+        {
+          "date": "20261208",
+          "type": "BAR_GAP",
+          "max_minutes": 20.0,
+          "note": "휴장/무체결/원천 누락 미구분. 완전 거래량 분석 제외"
+        },
+        {
+          "date": "20261208",
+          "type": "VOLUME_SCOPE_DIFFERENCE",
+          "daily": 107122.0,
+          "minute_sum": 100739.0
+        },
+        {
+          "date": "20261209",
+          "type": "BAR_GAP",
+          "max_minutes": 20.0,
+          "note": "휴장/무체결/원천 누락 미구분. 완전 거래량 분석 제외"
+        },
+        {
+          "date": "20261209",
+          "type": "VOLUME_SCOPE_DIFFERENCE",
+          "daily": 84638.0,
+          "minute_sum": 82611.0
+        },
+        {
+          "date": "20261210",
+          "type": "VOLUME_SCOPE_DIFFERENCE",
+          "daily": 86307.0,
+          "minute_sum": 84783.0
+        },
+        {
+          "date": "20261210",
+          "type": "EXACT_CLOSE_OI_UNAVAILABLE",
+          "observed_timestamp": "20261210151500",
+          "note": "정확한 15:20 OI 원천 없음. 15:15 관측을 마감 OI로 대입하지 않음."
+        }
+      ],
+      "errors": [],
+      "ready_for_manual_review": true,
+      "ready_for_publish": false,
+      "session_close_evidence": {
+        "official_close": "20261210152000",
+        "provider_last_10m_label": "20261210151500",
+        "note": "만기일 단축 최종 구간의 원본 시각을 보존. 정확한 마감 시점 OI로 재표기하지 않음."
+      },
+      "oi_alignment": {
+        "expected_rows": 880,
+        "matched_rows": 880,
+        "missing_count": 0,
+        "missing_timestamps": [],
+        "price_mismatch_count": 0,
+        "price_mismatch_timestamps": [],
+        "errors": []
+      },
+      "volume_profile_eligible": false,
+      "scope": "개별 월물 정규장 08:45~15:45, 분봉/OI 최근 28일. 야간 별도. 같은 날 전체 월물 수급을 실보유 잔고로 간주하지 않음. 2026-11-19 정규장은 09:45~16:45 적용. 2026-12-10 A016C000 만기일은 15:20 종료, API 최종 10분봉 원본 라벨은 15:15. 정확한 마감 시점 OI는 별도 검증 필요.",
+      "components": {
+        "daily": {
+          "path": "source-file://b3a1fc3dac0fc94b/daily.json",
+          "sha256": "e49f741515e94e45444e094a5eabb1422b297ee903c53ae4654813b8fd3a9e12"
+        },
+        "minute": {
+          "path": "source-file://49d70969d1d27d7c/minute.json",
+          "sha256": "f00e4f6f064f05b9dc41de51080e84d2904356c3d9d5aa15dc8bdcf24301802f"
+        },
+        "oi": {
+          "path": "source-file://9f73a96f504751eb/oi.json",
+          "sha256": "fad61332c3e82d89c311ab1455621889934fddc8aa0050e548c7da5017dc228e"
+        },
+        "volatility": {
+          "path": "source-file://48a5d63da2e39bc6/volatility.json",
+          "sha256": "6d71aefa12c140f687c392b24149d432ea9c29ed08531f4dd39616942d56fc83"
+        }
+      },
+      "bundle_path": "source-file://63ccd5bb27764c53/api_run_latest.json",
+      "bundle_sha256": "284864e6ba1503b9cf9bf993774dc0f356e68630ad95bc6e8c69cbc31277a345"
+    }
+  },
+  "flows": {
+    "cash": {
+      "1": {
+        "start": "20261224",
+        "end": "20261224",
+        "dates": [
+          "20261224"
+        ],
+        "observations": 1,
+        "complete": true,
+        "foreign": -4098,
+        "institution": 15419,
+        "financial": 5982,
+        "individual": -11795,
+        "trust": 2716,
+        "pension": 1189
+      },
+      "3": {
+        "start": "20261222",
+        "end": "20261224",
+        "dates": [
+          "20261222",
+          "20261223",
+          "20261224"
+        ],
+        "observations": 3,
+        "complete": true,
+        "foreign": -15136,
+        "institution": 25059,
+        "financial": 6984,
+        "individual": -12006,
+        "trust": 8169,
+        "pension": 41
+      },
+      "5": {
+        "start": "20261218",
+        "end": "20261224",
+        "dates": [
+          "20261218",
+          "20261221",
+          "20261222",
+          "20261223",
+          "20261224"
+        ],
+        "observations": 5,
+        "complete": true,
+        "foreign": -22567,
+        "institution": 42514,
+        "financial": 21427,
+        "individual": -23319,
+        "trust": 8361,
+        "pension": -151
+      },
+      "20": {
+        "start": "20261127",
+        "end": "20261224",
+        "dates": [
+          "20261127",
+          "20261130",
+          "20261201",
+          "20261202",
+          "20261203",
+          "20261204",
+          "20261207",
+          "20261208",
+          "20261209",
+          "20261210",
+          "20261211",
+          "20261214",
+          "20261215",
+          "20261216",
+          "20261217",
+          "20261218",
+          "20261221",
+          "20261222",
+          "20261223",
+          "20261224"
+        ],
+        "observations": 20,
+        "complete": true,
+        "foreign": -73810,
+        "institution": 42524,
+        "financial": -1462,
+        "individual": -94010,
+        "trust": 13743,
+        "pension": 19127
+      }
+    },
+    "futures": {
+      "1": {
+        "start": "20261224",
+        "end": "20261224",
+        "dates": [
+          "20261224"
+        ],
+        "observations": 1,
+        "complete": true,
+        "foreign": 637,
+        "institution": -1029,
+        "financial": -2768,
+        "individual": 435,
+        "trust": 1883,
+        "pension": -128
+      },
+      "3": {
+        "start": "20261222",
+        "end": "20261224",
+        "dates": [
+          "20261222",
+          "20261223",
+          "20261224"
+        ],
+        "observations": 3,
+        "complete": true,
+        "foreign": -1782,
+        "institution": 773,
+        "financial": -620,
+        "individual": 871,
+        "trust": 1475,
+        "pension": 128
+      },
+      "5": {
+        "start": "20261218",
+        "end": "20261224",
+        "dates": [
+          "20261218",
+          "20261221",
+          "20261222",
+          "20261223",
+          "20261224"
+        ],
+        "observations": 5,
+        "complete": true,
+        "foreign": 3098,
+        "institution": -4175,
+        "financial": -7812,
+        "individual": 956,
+        "trust": 3463,
+        "pension": 266
+      },
+      "20": {
+        "start": "20261127",
+        "end": "20261224",
+        "dates": [
+          "20261127",
+          "20261130",
+          "20261201",
+          "20261202",
+          "20261203",
+          "20261204",
+          "20261207",
+          "20261208",
+          "20261209",
+          "20261210",
+          "20261211",
+          "20261214",
+          "20261215",
+          "20261216",
+          "20261217",
+          "20261218",
+          "20261221",
+          "20261222",
+          "20261223",
+          "20261224"
+        ],
+        "observations": 20,
+        "complete": true,
+        "foreign": 3214,
+        "institution": -3242,
+        "financial": -8574,
+        "individual": 20,
+        "trust": 6244,
+        "pension": 449
+      }
+    },
+    "stock_futures": {
+      "1": {
+        "start": "20261224",
+        "end": "20261224",
+        "dates": [
+          "20261224"
+        ],
+        "observations": 1,
+        "complete": true,
+        "foreign": 4599,
+        "institution": -54787,
+        "financial": -62204,
+        "individual": 62581,
+        "trust": null,
+        "pension": null
+      },
+      "3": {
+        "start": "20261222",
+        "end": "20261224",
+        "dates": [
+          "20261222",
+          "20261223",
+          "20261224"
+        ],
+        "observations": 3,
+        "complete": true,
+        "foreign": 13056,
+        "institution": -262794,
+        "financial": -325583,
+        "individual": 246909,
+        "trust": null,
+        "pension": null
+      },
+      "5": {
+        "start": "20261218",
+        "end": "20261224",
+        "dates": [
+          "20261218",
+          "20261221",
+          "20261222",
+          "20261223",
+          "20261224"
+        ],
+        "observations": 5,
+        "complete": true,
+        "foreign": 27284,
+        "institution": -334600,
+        "financial": -452443,
+        "individual": 322106,
+        "trust": null,
+        "pension": null
+      },
+      "20": {
+        "start": "20261127",
+        "end": "20261224",
+        "dates": [
+          "20261127",
+          "20261130",
+          "20261201",
+          "20261202",
+          "20261203",
+          "20261204",
+          "20261207",
+          "20261208",
+          "20261209",
+          "20261210",
+          "20261211",
+          "20261214",
+          "20261215",
+          "20261216",
+          "20261217",
+          "20261218",
+          "20261221",
+          "20261222",
+          "20261223",
+          "20261224"
+        ],
+        "observations": 20,
+        "complete": true,
+        "foreign": -527052,
+        "institution": 9730,
+        "financial": 270576,
+        "individual": 536033,
+        "trust": null,
+        "pension": null
+      }
+    },
+    "call": {
+      "1": {
+        "start": "20261224",
+        "end": "20261224",
+        "dates": [
+          "20261224"
+        ],
+        "observations": 1,
+        "complete": true,
+        "foreign": -600,
+        "institution": -9,
+        "financial": -9,
+        "individual": 674,
+        "trust": 0,
+        "pension": 0
+      },
+      "3": {
+        "start": "20261222",
+        "end": "20261224",
+        "dates": [
+          "20261222",
+          "20261223",
+          "20261224"
+        ],
+        "observations": 3,
+        "complete": true,
+        "foreign": -770,
+        "institution": 2035,
+        "financial": 2062,
+        "individual": -1284,
+        "trust": -27,
+        "pension": 0
+      },
+      "5": {
+        "start": "20261218",
+        "end": "20261224",
+        "dates": [
+          "20261218",
+          "20261221",
+          "20261222",
+          "20261223",
+          "20261224"
+        ],
+        "observations": 5,
+        "complete": true,
+        "foreign": -771,
+        "institution": 2432,
+        "financial": 3206,
+        "individual": -1458,
+        "trust": -774,
+        "pension": 0
+      },
+      "20": {
+        "start": "20261127",
+        "end": "20261224",
+        "dates": [
+          "20261127",
+          "20261130",
+          "20261201",
+          "20261202",
+          "20261203",
+          "20261204",
+          "20261207",
+          "20261208",
+          "20261209",
+          "20261210",
+          "20261211",
+          "20261214",
+          "20261215",
+          "20261216",
+          "20261217",
+          "20261218",
+          "20261221",
+          "20261222",
+          "20261223",
+          "20261224"
+        ],
+        "observations": 20,
+        "complete": true,
+        "foreign": 2018,
+        "institution": -29674,
+        "financial": -14472,
+        "individual": 27658,
+        "trust": -15108,
+        "pension": 0
+      }
+    },
+    "put": {
+      "1": {
+        "start": "20261224",
+        "end": "20261224",
+        "dates": [
+          "20261224"
+        ],
+        "observations": 1,
+        "complete": true,
+        "foreign": 1021,
+        "institution": -517,
+        "financial": -493,
+        "individual": -532,
+        "trust": -24,
+        "pension": 0
+      },
+      "3": {
+        "start": "20261222",
+        "end": "20261224",
+        "dates": [
+          "20261222",
+          "20261223",
+          "20261224"
+        ],
+        "observations": 3,
+        "complete": true,
+        "foreign": 917,
+        "institution": -381,
+        "financial": -377,
+        "individual": -557,
+        "trust": -4,
+        "pension": 0
+      },
+      "5": {
+        "start": "20261218",
+        "end": "20261224",
+        "dates": [
+          "20261218",
+          "20261221",
+          "20261222",
+          "20261223",
+          "20261224"
+        ],
+        "observations": 5,
+        "complete": true,
+        "foreign": 2333,
+        "institution": -406,
+        "financial": -610,
+        "individual": -1761,
+        "trust": 4,
+        "pension": 0
+      },
+      "20": {
+        "start": "20261127",
+        "end": "20261224",
+        "dates": [
+          "20261127",
+          "20261130",
+          "20261201",
+          "20261202",
+          "20261203",
+          "20261204",
+          "20261207",
+          "20261208",
+          "20261209",
+          "20261210",
+          "20261211",
+          "20261214",
+          "20261215",
+          "20261216",
+          "20261217",
+          "20261218",
+          "20261221",
+          "20261222",
+          "20261223",
+          "20261224"
+        ],
+        "observations": 20,
+        "complete": true,
+        "foreign": 8104,
+        "institution": -10002,
+        "financial": -10302,
+        "individual": 742,
+        "trust": 140,
+        "pension": 0
+      }
+    }
+  },
+  "expiry_window": {
+    "start": "20260929",
+    "end": "20261224",
+    "observations": 61,
+    "calendar_complete": true,
+    "scope": "ALL_EXPIRY_FLOWS_NOT_ACTUAL_MARCH_POSITIONS",
+    "foreign": 43575,
+    "institution": -43183,
+    "financial": -36597,
+    "individual": -459,
+    "trust": -3690,
+    "pension": 2018
+  },
+  "selected_options": [],
+  "next_future": {
+    "scope": "March is now the active contract; compare with expired December separately",
+    "daily": {
+      "date": "20261224",
+      "open": "803.00",
+      "high": "807.20",
+      "low": "794.25",
+      "close": "796.75",
+      "sign": "2",
+      "change": "6.55",
+      "diff": "0.83",
+      "volume": 87694,
+      "diff_vol": "-14.47",
+      "openyak": 153748,
+      "openyakupdn": 3784,
+      "value": "17526333"
+    },
+    "previous": {
+      "date": "20261223",
+      "open": "786.50",
+      "high": "809.25",
+      "low": "784.60",
+      "close": "790.20",
+      "sign": "2",
+      "change": "4.75",
+      "diff": "0.60",
+      "volume": 102525,
+      "diff_vol": "16.19",
+      "openyak": 149964,
+      "openyakupdn": -2166,
+      "value": "20375406"
+    },
+    "oi_change_excluded": false
+  },
+  "charts": [
+    {
+      "file": "futures_wave_monthly_20261224.png",
+      "title": "월봉 · 부분/진행",
+      "interpretation": "881.45 이후 조정·회복 경쟁",
+      "kind": "price",
+      "source_note": "12/24 기준·원천 해시/상품 대조; 실제 보유원가 아님",
+      "sha256": "fc5dcc3d08b896b547233b82a5093317562bf387963a10b73c66e6eff84c2307",
+      "brief": {
+        "title": "월봉 · 부분/진행",
+        "result": "881.45 이후 조정·회복 경쟁",
+        "check": "일반④ 780 중첩 폐기 유지",
+        "note": "11월부분·12월진행·차수 미확정"
+      }
+    },
+    {
+      "file": "futures_wave_weekly_20261224.png",
+      "title": "주봉 · 4일 완료",
+      "interpretation": "782.55→796.75·야선 위2/4",
+      "kind": "price",
+      "source_note": "12/24 기준·원천 해시/상품 대조; 실제 보유원가 아님",
+      "sha256": "ccbfd90e559a8baca6766e2247d3f2a7bbfe57c17106ff256fb8865b39a9a992",
+      "brief": {
+        "title": "주봉 · 4일 완료",
+        "result": "782.55→796.75·야선 위2/4",
+        "check": "800.65 재지지·794.25 방어",
+        "note": "12/25 휴장·12/24 실제 주 마감"
+      }
+    },
+    {
+      "file": "futures_wave_daily_20261224.png",
+      "title": "일봉 · 갭상승 반납",
+      "interpretation": "직전12/23 검증판의794.65~796.35 회복 조건은 오늘 갭 출발로 통과했으나 다음800.65 박스 상단 안착은 실패했다. 실제3분봉 모형에서08:51 상승 추세 후보→09:03 상단 이탈 후 복귀로 확인돼 후보를 해제한다. 오후 재시도도14:48 재복귀했고 최종796.75는 박스 안이다. 12/21 고가811.45→12/23 809.25→오늘807.20으로 반등 고점은 낮아졌지만 오늘 저점794.25는 전일784.60보다 높아 압축이 관측된다. 선호는734.35 이후 회복 과정의 박스 재정비, 대안은881.45 이후 조정의 반등 종료와 재하락이다. 11/23 700→11/24 780→11/25 711→12/4 881.45에 붙였던 일반 상승④는780 중첩으로 폐기한 상태를 유지한다. 더 큰③/⑤·ABC와 하위 차수는 미확정이며 일반1·4파 중첩을 종가 회복으로 지우지 않는다.",
+      "kind": "price",
+      "source_note": "12/24 기준·원천 해시/상품 대조; 실제 보유원가 아님",
+      "sha256": "544d65b5818024651eb3c00e77da7186ca313a5f3300d4854462349b239c9033",
+      "brief": {
+        "title": "일봉 · 갭상승 반납",
+        "result": "30봉·807.20→796.75·SMA20 위",
+        "check": "박스800.65 아래·794.25 국지 경계",
+        "note": "전일 대비 상승·시가 대비 하락 구분"
+      }
+    },
+    {
+      "file": "futures_intraday_oi_20261224.png",
+      "title": "10분봉 · 반등 뒤 축소",
+      "interpretation": "08:45 표시봉 종가804.95/OI150,268→09:55 795.20/OI151,498은 가격-9.75P와OI+1,230으로 하락 중 참여 증가다. 09:55→11:55 +3.25P/OI+451,11:55→14:35 +3.40P/OI+899는 가격·OI 동반 반등이다. 그러나14:35→15:25 가격-4.20P/OI-808로 반등 참여가 일부 축소됐고 마지막15:25→15:45 -0.90P/OI+140으로 마감은 다시 약했다. 0786 외국인 최종+637/마지막 증분+72,기관-1,029/증분-48·증권-2,768/증분-59는 정확한 동시호가 전용 매매가 아니다. 15:35 표시봉 공백을 임의 보충하지 않는다.",
+      "kind": "price",
+      "source_note": "12/24 기준·원천 해시/상품 대조; 실제 보유원가 아님",
+      "sha256": "334382335ab8acb16941aaf75b718c897e8b4e4a76a44864ed034fd965552286",
+      "brief": {
+        "title": "10분봉 · 반등 뒤 축소",
+        "result": "OI 반등 증가 후14:35부터 축소",
+        "check": "800.65 회복 또는794.25 침범",
+        "note": "42표시봉·마지막20분 비교"
+      }
+    },
+    {
+      "file": "futures_flow_windows_20261224.png",
+      "title": "전체 만기 수급 | 외국인 소폭 매수·투신과 금투 충돌",
+      "interpretation": "당일 전체만기 지수선물 외국인+637·금투-2,768·투신+1,883·연기금-128·개인+435계약. 기관합계-1,029이나 금투 제외는+1,739로 내부 방향이 다르다. 외국인 최근3/5/20일 -1,782/+3,098/+3,214,투신+1,475/+3,463/+6,244,금투-620/-7,812/-8,574다. 외국인 당일 순매수 전환은 확인되지만 실제3월물 신규 롱량이나 보유잔고를 뜻하지 않는다. 기관과 하위 주체는 중복 합산하지 않는다.",
+      "kind": "flow",
+      "source_note": "12/24 기준·원천 해시/상품 대조; 실제 보유원가 아님",
+      "sha256": "3a59dfce89baa3692f0dd15b7c410aa4d2b2d60523b41bce53019b4bbd29bbf4"
+    },
+    {
+      "file": "futures_weekly_weights_20261224.png",
+      "title": "완료 주 해석 배율 | 12/24까지·완료4일",
+      "interpretation": "성탄절12/25 휴장으로12/21~12/24의4거래일은 완료 주다. 전주 마지막 종가782.55→이번주796.75는+14.20P(+1.81%)다. 주 첫 시가794.80→종가796.75는+1.95P로 별도다. 직전 완료 야선802.70→정규장796.75는-5.95P(-0.74%). 야선 위2/4·아래2/4로 과반이 없고 전주20.0%보다+30.0%p다. 이번주 가격과 전주 대비 비율은 함께 개선돼 기존 주간 변곡 규칙의 역행 경고 근거는 부족하지만,어제2/3에서 오늘2/4로 상대강도는 약화했다. 800.65 재지지·직전야선 회복이 단기 주의 해제 조건이며794.25 이탈이면 약화된다. 완료12/24까지 동행 해석 배율은 현물 외국인1.112·투신1.125,선물 외국인0.980·투신1.185이며 다음 날 예측배율은 모두1.000이다. 다음 주12/28 최종min3는 마지막 미국장·야선과 원본 계산을 개장 전 재현하기 전 확정하지 않는다.",
+      "kind": "flow",
+      "source_note": "12/24 기준·원천 해시/상품 대조; 실제 보유원가 아님",
+      "sha256": "54ede39479495bbe64da738f3109619005f73d33911fcc83d810933e55b22dbc"
+    },
+    {
+      "file": "options_contract_review_20261224.png",
+      "title": "현재 옵션 원천의 사용 범위 | 12/24",
+      "interpretation": "오늘 새0787에서 외국인 콜-600계약/-1억원·풋+1,021계약/+10억원이다. 선물 순매수와 콜 매도·풋 매수가 상쇄되는 활동으로, 상방 참여를 일방적으로 늘렸다고 보기 어렵다. 투신 콜0·풋-24/금액0,금투 콜-9/0·풋-493/-10억원이다. 단위 반올림과 전체만기 총계를 행사가별 실제 잔고·평균가로 바꾸지 않는다. 0790 당일·누적 외국인 우상향,금투 우하향,투신 우상향 추정 곡선은 관측 범위에서만 참고한다. 새0794는금액/순매수·780~822.5 부분표이고 전일 수량표와 단위가 달라 순수량 증감을 계산할 수 없다. 월물 표시와 누적 시작도 확인되지 않아 상단 콜 숏 축소·신규 콜 롱·먼 풋 보험 잔존/청산을 확정하지 않는다. 0791 전체 표·0793 개별계약은 미확보이며 오늘 해석을 전일 숫자로 채우지 않는다.",
+      "kind": "options",
+      "source_note": "12/24 기준·원천 해시/상품 대조; 실제 보유원가 아님",
+      "sha256": "b1db7bceb4d4593472424ebcb0e52c8053c5dbaf8b05076b4278c8ce03d4d448"
+    },
+    {
+      "file": "hts_0790_daily_20261224.png",
+      "title": "0790 당일 합성손익 원본",
+      "interpretation": "0790 12/24 일자·누적,선물포함·백만원,현물지수793.61~813.61에서외국인 두모드우상향·금투두모드우하향·투신두모드우상향 추정곡선을 확인했다. 실제 선물 지지·잔고·평단이 아니다. 0794는금액 모드이므로전일수량표와계약수차분금지;만기·누적시작·780~822.5 밖 행은 미확인이다.",
+      "kind": "source",
+      "source_note": "12/24 기준·원천 해시/상품 대조; 실제 보유원가 아님",
+      "sha256": "1b7c479fa19c86d7ece40fd32d1ddbc41c256403d9884d5762b7c98b619a331b"
+    },
+    {
+      "file": "hts_0790_cumulative_20261224.png",
+      "title": "0790 누적 합성손익 원본",
+      "interpretation": "0790 12/24 일자·누적,선물포함·백만원,현물지수793.61~813.61에서외국인 두모드우상향·금투두모드우하향·투신두모드우상향 추정곡선을 확인했다. 실제 선물 지지·잔고·평단이 아니다. 0794는금액 모드이므로전일수량표와계약수차분금지;만기·누적시작·780~822.5 밖 행은 미확인이다.",
+      "kind": "source",
+      "source_note": "12/24 기준·원천 해시/상품 대조; 실제 보유원가 아님",
+      "sha256": "1ee8bf39f846cfe67d7233fa8fc4d80679594677118e6a63a02ccf25414e57e6"
+    },
+    {
+      "file": "hts_0794_daily_20261224.png",
+      "title": "0794 당일 금액 추정 순매매 원본",
+      "interpretation": "0790 12/24 일자·누적,선물포함·백만원,현물지수793.61~813.61에서외국인 두모드우상향·금투두모드우하향·투신두모드우상향 추정곡선을 확인했다. 실제 선물 지지·잔고·평단이 아니다. 0794는금액 모드이므로전일수량표와계약수차분금지;만기·누적시작·780~822.5 밖 행은 미확인이다.",
+      "kind": "source",
+      "source_note": "12/24 기준·원천 해시/상품 대조; 실제 보유원가 아님",
+      "sha256": "9298971da089013a36dcd5dfa5941303441fbde123e6a7be15bdc0c76ab427c7"
+    },
+    {
+      "file": "hts_0794_cumulative_20261224.png",
+      "title": "0794 누적 금액 원본 · 표시기간12/24 하루",
+      "interpretation": "0790 12/24 일자·누적,선물포함·백만원,현물지수793.61~813.61에서외국인 두모드우상향·금투두모드우하향·투신두모드우상향 추정곡선을 확인했다. 실제 선물 지지·잔고·평단이 아니다. 0794는금액 모드이므로전일수량표와계약수차분금지;만기·누적시작·780~822.5 밖 행은 미확인이다.",
+      "kind": "source",
+      "source_note": "12/24 기준·원천 해시/상품 대조; 실제 보유원가 아님",
+      "sha256": "a35d00f6829e4f14a49a3cf3d2c6b1cd56cbd6874551715a51f54c1207226ff3"
+    },
+    {
+      "file": "hts_volatility_20261224.png",
+      "title": "0471 대표 변동성 원본",
+      "interpretation": "대표 IV와 행사가별 IV를 구분. 콜·풋 대표 IV는 API 날짜별 자료와 대조.",
+      "kind": "source",
+      "source_note": "12/24 기준·원천 해시/상품 대조; 실제 보유원가 아님",
+      "sha256": "f2a0a5bb16b72b045930802c6e4f8be7e9c41c26f59089b58c314860b64ccc95"
+    }
+  ],
+  "attempted_paths": [
+    "dated Kiwoom opt50030/29/62/24",
+    "LS t1617/t1664 history; t8429 and Kiwoom ka20006",
+    "LS t2214 dated option and next-future history; prior catalog only for identifiers; no current closing IV snapshot",
+    "LS t1633 date-bounded program history",
+    "12 original HTS captures; prior catalog used for identifiers only"
+  ],
+  "excluded_paths": [
+    "Partial gamma chain no signed dealer inference; current CVD eligibility disclosed",
+    "Current closing IV/delta/gamma unavailable; no later night quote substitution"
+  ],
+  "web_references": [
+    {
+      "url": "https://file.koreainvestment.com/Storage/customer/guide/regards/service_06_1.html",
+      "retrieved_at": "2026-12-24T17:08:50.118537+09:00",
+      "sha256": "a7a65d42dd5b494e68441334c353cb3959b7dbf99c26e3651862b3cfec1124ef",
+      "rule": "monthly second Thursday; quarterly futures; Monday weekly and Thursday weekly except second Thursday",
+      "previous_weekly_expiry": "2026-12-21",
+      "current_weekly_expiry": "2026-12-24",
+      "next_monthly_option_standard_expiry": "2027-01-14",
+      "active_futures_standard_expiry": "2027-03-11",
+      "next_weekly_expiry": "2026-12-28",
+      "remaining_regular_sessions_after_today_to_dec_expiry": 0,
+      "krx_product_page_status": "Not accessible through web tool; official broker specification used",
+      "krx_product_url": "https://www.krx.co.kr/contents/OPN/01/01040202/OPN01040202.jsp",
+      "november_monthly": "2026-11-12",
+      "december_futures_options": "2026-12-10",
+      "calendar": "KRX 2026 official holiday list checked; weekly contracts separate",
+      "regular_session": {
+        "date": "20261224",
+        "regular_open": "08:45",
+        "regular_close": "15:45",
+        "stock_regular_close": "15:30",
+        "primary_contract": "A0173000",
+        "expired_december_close": "2026-12-10 15:20",
+        "night_open": "18:00"
+      }
+    }
+  ]
+}
