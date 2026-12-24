@@ -1,48 +1,1698 @@
 {
   "schema_version": 1,
-  "trade_date": "20261223",
-  "source_session_date": "2026-12-22",
-  "generated_at": "2026-12-23T21:11:10.081853+09:00",
-  "status": "PARTIAL",
-  "can_use_for_context": false,
-  "partial_supplement_validated": false,
-  "indices": [],
+  "trade_date": "20261224",
+  "source_session_date": "2026-12-23",
+  "generated_at": "2026-12-24T21:14:27.173921+09:00",
+  "status": "OK",
+  "can_use_for_context": true,
+  "indices": [
+    {
+      "code": "NASDAQ",
+      "name": "나스닥종합",
+      "source_session_date": "2026-12-23",
+      "image": "us_context_NASDAQ_mtf.png",
+      "timeframes": {
+        "monthly": {
+          "bar_status": "complete",
+          "latest_bar": "2026-11-30T00:00:00",
+          "bar_count": 144,
+          "ohlc": {
+            "open": 25600.17,
+            "high": 26048.83,
+            "low": 22513.01,
+            "close": 24479.211
+          },
+          "returns_pct": {
+            "1": -3.765,
+            "5": -6.617,
+            "20": 41.504,
+            "60": 57.547
+          },
+          "moving_averages": {
+            "sma3": 25592.424,
+            "sma6": 25789.289,
+            "sma12": 24796.943,
+            "sma24": 22579.442,
+            "sma60": 17489.842
+          },
+          "mid_ma_normalized_slope": 0.1409,
+          "rsi14": 58.47,
+          "macd": 2127.3052,
+          "macd_signal": 2224.0158,
+          "macd_hist": -96.7107,
+          "bollinger": {
+            "upper": 28426.648,
+            "middle": 23341.091,
+            "lower": 18255.533,
+            "percent_b": 0.6119,
+            "width": 0.4358
+          },
+          "atr14": 1914.9217,
+          "levels": {
+            "previous_20_high": 27722.75,
+            "previous_20_low": 14784.03,
+            "previous_60_high": 27722.75,
+            "previous_60_low": 10088.83
+          },
+          "pivot_structure": {
+            "state": "HH/HL",
+            "confirmed_pivot_highs": 16,
+            "confirmed_pivot_lows": 17,
+            "latest_pivot_high": 27190.2109,
+            "latest_pivot_low": 24425.3398
+          },
+          "votes": {
+            "ma_alignment": {
+              "vote": 1,
+              "weight": 20.0,
+              "reason": "SMA3/12/24 정렬"
+            },
+            "price_position": {
+              "vote": -1,
+              "weight": 15.0,
+              "reason": "종가와 중기 이평의 ATR 거리"
+            },
+            "mid_ma_slope": {
+              "vote": 1,
+              "weight": 15.0,
+              "reason": "5봉 ATR 정규화 기울기 +0.141"
+            },
+            "rsi": {
+              "vote": 1,
+              "weight": 10.0,
+              "reason": "RSI14 58.47"
+            },
+            "macd": {
+              "vote": -1,
+              "weight": 15.0,
+              "reason": "MACD 히스토그램 부호와 3봉 변화"
+            },
+            "price_structure": {
+              "vote": 1,
+              "weight": 20.0,
+              "reason": "직전 20봉 돌파/이탈 및 확정 피벗 구조"
+            },
+            "bollinger": {
+              "vote": 0,
+              "weight": 5.0,
+              "reason": "%B 0.61, 밴드폭 비확대"
+            }
+          },
+          "valid_weight_pct": 100.0,
+          "missing_weight_pct": 0.0,
+          "score": 35.0,
+          "state": "상승",
+          "display_bar_is_partial": true,
+          "can_use": true
+        },
+        "weekly": {
+          "bar_status": "complete",
+          "latest_bar": "2026-12-18T00:00:00",
+          "bar_count": 627,
+          "ohlc": {
+            "open": 23623.199,
+            "high": 24897.029,
+            "low": 23045.119,
+            "close": 24888.18
+          },
+          "returns_pct": {
+            "1": 5.512,
+            "5": -0.987,
+            "20": -1.914,
+            "60": 7.254
+          },
+          "moving_averages": {
+            "sma5": 23882.03,
+            "sma10": 24665.822,
+            "sma20": 25682.46,
+            "sma60": 24576.451,
+            "sma120": 22052.527
+          },
+          "mid_ma_normalized_slope": -0.0732,
+          "rsi14": 48.688,
+          "macd": -313.2393,
+          "macd_signal": -16.1161,
+          "macd_hist": -297.1233,
+          "bollinger": {
+            "upper": 28237.346,
+            "middle": 25682.46,
+            "lower": 23127.574,
+            "percent_b": 0.3446,
+            "width": 0.199
+          },
+          "atr14": 1170.6327,
+          "levels": {
+            "previous_20_high": 27722.75,
+            "previous_20_low": 22513.01,
+            "previous_60_high": 27722.75,
+            "previous_60_low": 20690.25
+          },
+          "pivot_structure": {
+            "state": "혼조",
+            "confirmed_pivot_highs": 67,
+            "confirmed_pivot_lows": 84,
+            "latest_pivot_high": 27722.75,
+            "latest_pivot_low": 22513.0098
+          },
+          "votes": {
+            "ma_alignment": {
+              "vote": 0,
+              "weight": 20.0,
+              "reason": "SMA5/20/60 정렬"
+            },
+            "price_position": {
+              "vote": -1,
+              "weight": 15.0,
+              "reason": "종가와 중기 이평의 ATR 거리"
+            },
+            "mid_ma_slope": {
+              "vote": -1,
+              "weight": 15.0,
+              "reason": "5봉 ATR 정규화 기울기 -0.073"
+            },
+            "rsi": {
+              "vote": 0,
+              "weight": 10.0,
+              "reason": "RSI14 48.69"
+            },
+            "macd": {
+              "vote": 0,
+              "weight": 15.0,
+              "reason": "MACD 히스토그램 부호와 3봉 변화"
+            },
+            "price_structure": {
+              "vote": 0,
+              "weight": 20.0,
+              "reason": "직전 20봉 돌파/이탈 및 확정 피벗 구조"
+            },
+            "bollinger": {
+              "vote": 0,
+              "weight": 5.0,
+              "reason": "%B 0.34, 밴드폭 확대"
+            }
+          },
+          "valid_weight_pct": 100.0,
+          "missing_weight_pct": 0.0,
+          "score": -30.0,
+          "state": "중립-하락",
+          "display_bar_is_partial": true,
+          "can_use": true
+        },
+        "daily": {
+          "bar_status": "complete",
+          "latest_bar": "2026-12-23T00:00:00",
+          "bar_count": 3024,
+          "ohlc": {
+            "open": 24721.83,
+            "high": 25039.289,
+            "low": 24659.301,
+            "close": 25028.961
+          },
+          "returns_pct": {
+            "1": 1.144,
+            "5": 6.74,
+            "20": 5.458,
+            "60": -6.6
+          },
+          "moving_averages": {
+            "sma5": 24820.116,
+            "sma10": 24088.656,
+            "sma20": 24172.273,
+            "sma60": 25282.081,
+            "sma120": 25727.736,
+            "sma240": 24935.642
+          },
+          "mid_ma_normalized_slope": -0.0622,
+          "rsi14": 56.338,
+          "macd": -31.5709,
+          "macd_signal": -242.2523,
+          "macd_hist": 210.6814,
+          "bollinger": {
+            "upper": 25390.098,
+            "middle": 24172.273,
+            "lower": 22954.449,
+            "percent_b": 0.8517,
+            "width": 0.1008
+          },
+          "atr14": 560.5918,
+          "levels": {
+            "previous_20_high": 25174.381,
+            "previous_20_low": 22632.4,
+            "previous_60_high": 27722.75,
+            "previous_60_low": 22513.01
+          },
+          "pivot_structure": {
+            "state": "HH/HL",
+            "confirmed_pivot_highs": 371,
+            "confirmed_pivot_lows": 406,
+            "latest_pivot_high": 25174.3809,
+            "latest_pivot_low": 23045.1191
+          },
+          "votes": {
+            "ma_alignment": {
+              "vote": -1,
+              "weight": 20.0,
+              "reason": "SMA20/60/120 정렬"
+            },
+            "price_position": {
+              "vote": -1,
+              "weight": 15.0,
+              "reason": "종가와 중기 이평의 ATR 거리"
+            },
+            "mid_ma_slope": {
+              "vote": -1,
+              "weight": 15.0,
+              "reason": "5봉 ATR 정규화 기울기 -0.062"
+            },
+            "rsi": {
+              "vote": 1,
+              "weight": 10.0,
+              "reason": "RSI14 56.34"
+            },
+            "macd": {
+              "vote": 1,
+              "weight": 15.0,
+              "reason": "MACD 히스토그램 부호와 3봉 변화"
+            },
+            "price_structure": {
+              "vote": 1,
+              "weight": 20.0,
+              "reason": "직전 20봉 돌파/이탈 및 확정 피벗 구조"
+            },
+            "bollinger": {
+              "vote": 1,
+              "weight": 5.0,
+              "reason": "%B 0.85, 밴드폭 확대"
+            }
+          },
+          "valid_weight_pct": 100.0,
+          "missing_weight_pct": 0.0,
+          "score": 0.0,
+          "state": "중립·박스",
+          "display_bar_is_partial": false,
+          "can_use": true
+        },
+        "intraday_10m": {
+          "bar_status": "complete",
+          "latest_bar": "2026-12-23T15:50:00-05:00",
+          "bar_count": 840,
+          "ohlc": {
+            "open": 24960.805,
+            "high": 25037.98,
+            "low": 24960.805,
+            "close": 25028.963
+          },
+          "returns_pct": {
+            "1": 0.188,
+            "5": 0.263,
+            "20": 0.612,
+            "60": 1.889
+          },
+          "moving_averages": {
+            "ema5": 24990.878,
+            "ema10": 24973.016,
+            "ema20": 24942.715,
+            "ema60": 24861.107,
+            "ema120": 24763.081
+          },
+          "mid_ma_normalized_slope": 0.2149,
+          "rsi14": 77.986,
+          "macd": 41.414,
+          "macd_signal": 40.5593,
+          "macd_hist": 0.8547,
+          "bollinger": {
+            "upper": 25005.62,
+            "middle": 24949.032,
+            "lower": 24892.443,
+            "percent_b": 1.2063,
+            "width": 0.0045
+          },
+          "atr14": 27.211,
+          "levels": {
+            "previous_20_high": 24984.93,
+            "previous_20_low": 24851.703,
+            "previous_60_high": 24984.93,
+            "previous_60_low": 24560.293
+          },
+          "pivot_structure": {
+            "state": "HH/HL",
+            "confirmed_pivot_highs": 105,
+            "confirmed_pivot_lows": 110,
+            "latest_pivot_high": 24957.1543,
+            "latest_pivot_low": 24955.459
+          },
+          "votes": {
+            "ma_alignment": {
+              "vote": 1,
+              "weight": 20.0,
+              "reason": "EMA5/20/60 정렬"
+            },
+            "price_position": {
+              "vote": 1,
+              "weight": 15.0,
+              "reason": "종가와 중기 이평의 ATR 거리"
+            },
+            "mid_ma_slope": {
+              "vote": 1,
+              "weight": 15.0,
+              "reason": "5봉 ATR 정규화 기울기 +0.215"
+            },
+            "rsi": {
+              "vote": 1,
+              "weight": 10.0,
+              "reason": "RSI14 77.99"
+            },
+            "macd": {
+              "vote": 1,
+              "weight": 15.0,
+              "reason": "MACD 히스토그램 부호와 3봉 변화"
+            },
+            "price_structure": {
+              "vote": 1,
+              "weight": 20.0,
+              "reason": "직전 20봉 돌파/이탈 및 확정 피벗 구조"
+            },
+            "bollinger": {
+              "vote": 0,
+              "weight": 5.0,
+              "reason": "%B 1.21, 밴드폭 비확대"
+            }
+          },
+          "valid_weight_pct": 100.0,
+          "missing_weight_pct": 0.0,
+          "score": 95.0,
+          "state": "상승",
+          "display_bar_is_partial": false,
+          "can_use": true
+        }
+      }
+    },
+    {
+      "code": "SOX",
+      "name": "필라델피아 반도체",
+      "source_session_date": "2026-12-23",
+      "image": "us_context_SOX_mtf.png",
+      "timeframes": {
+        "monthly": {
+          "bar_status": "complete",
+          "latest_bar": "2026-11-30T00:00:00",
+          "bar_count": 144,
+          "ohlc": {
+            "open": 10762.48,
+            "high": 10890.94,
+            "low": 8129.24,
+            "close": 9438.71
+          },
+          "returns_pct": {
+            "1": -11.695,
+            "5": -33.749,
+            "20": 121.025,
+            "60": 146.234
+          },
+          "moving_averages": {
+            "sma3": 10918.71,
+            "sma6": 11641.537,
+            "sma12": 10329.206,
+            "sma24": 7892.442,
+            "sma60": 5398.189
+          },
+          "mid_ma_normalized_slope": 0.2396,
+          "rsi14": 54.526,
+          "macd": 1715.965,
+          "macd_signal": 1642.731,
+          "macd_hist": 73.234,
+          "bollinger": {
+            "upper": 14255.601,
+            "middle": 8519.282,
+            "lower": 2782.964,
+            "percent_b": 0.5801,
+            "width": 1.3467
+          },
+          "atr14": 1648.81,
+          "levels": {
+            "previous_20_high": 14655.29,
+            "previous_20_low": 3388.62,
+            "previous_60_high": 14655.29,
+            "previous_60_low": 2089.82
+          },
+          "pivot_structure": {
+            "state": "HH/HL",
+            "confirmed_pivot_highs": 14,
+            "confirmed_pivot_lows": 14,
+            "latest_pivot_high": 14655.29,
+            "latest_pivot_low": 7084.1299
+          },
+          "votes": {
+            "ma_alignment": {
+              "vote": 1,
+              "weight": 20.0,
+              "reason": "SMA3/12/24 정렬"
+            },
+            "price_position": {
+              "vote": -1,
+              "weight": 15.0,
+              "reason": "종가와 중기 이평의 ATR 거리"
+            },
+            "mid_ma_slope": {
+              "vote": 1,
+              "weight": 15.0,
+              "reason": "5봉 ATR 정규화 기울기 +0.240"
+            },
+            "rsi": {
+              "vote": 0,
+              "weight": 10.0,
+              "reason": "RSI14 54.53"
+            },
+            "macd": {
+              "vote": 0,
+              "weight": 15.0,
+              "reason": "MACD 히스토그램 부호와 3봉 변화"
+            },
+            "price_structure": {
+              "vote": 1,
+              "weight": 20.0,
+              "reason": "직전 20봉 돌파/이탈 및 확정 피벗 구조"
+            },
+            "bollinger": {
+              "vote": 0,
+              "weight": 5.0,
+              "reason": "%B 0.58, 밴드폭 비확대"
+            }
+          },
+          "valid_weight_pct": 100.0,
+          "missing_weight_pct": 0.0,
+          "score": 40.0,
+          "state": "상승",
+          "display_bar_is_partial": true,
+          "can_use": true
+        },
+        "weekly": {
+          "bar_status": "complete",
+          "latest_bar": "2026-12-18T00:00:00",
+          "bar_count": 627,
+          "ohlc": {
+            "open": 9160.56,
+            "high": 10210.64,
+            "low": 8838.3,
+            "close": 10194.41
+          },
+          "returns_pct": {
+            "1": 11.198,
+            "5": 0.474,
+            "20": -9.872,
+            "60": 46.116
+          },
+          "moving_averages": {
+            "sma5": 9264.006,
+            "sma10": 9846.215,
+            "sma20": 11015.25,
+            "sma60": 9906.192,
+            "sma120": 7552.984
+          },
+          "mid_ma_normalized_slope": -0.1234,
+          "rsi14": 47.583,
+          "macd": -442.9505,
+          "macd_signal": -154.4659,
+          "macd_hist": -288.4846,
+          "bollinger": {
+            "upper": 13723.768,
+            "middle": 11015.25,
+            "lower": 8306.731,
+            "percent_b": 0.3485,
+            "width": 0.4918
+          },
+          "atr14": 1140.9538,
+          "levels": {
+            "previous_20_high": 13349.96,
+            "previous_20_low": 8129.24,
+            "previous_60_high": 14655.29,
+            "previous_60_low": 6160.05
+          },
+          "pivot_structure": {
+            "state": "혼조",
+            "confirmed_pivot_highs": 77,
+            "confirmed_pivot_lows": 79,
+            "latest_pivot_high": 13349.96,
+            "latest_pivot_low": 8129.2402
+          },
+          "votes": {
+            "ma_alignment": {
+              "vote": 0,
+              "weight": 20.0,
+              "reason": "SMA5/20/60 정렬"
+            },
+            "price_position": {
+              "vote": -1,
+              "weight": 15.0,
+              "reason": "종가와 중기 이평의 ATR 거리"
+            },
+            "mid_ma_slope": {
+              "vote": -1,
+              "weight": 15.0,
+              "reason": "5봉 ATR 정규화 기울기 -0.123"
+            },
+            "rsi": {
+              "vote": 0,
+              "weight": 10.0,
+              "reason": "RSI14 47.58"
+            },
+            "macd": {
+              "vote": 0,
+              "weight": 15.0,
+              "reason": "MACD 히스토그램 부호와 3봉 변화"
+            },
+            "price_structure": {
+              "vote": 0,
+              "weight": 20.0,
+              "reason": "직전 20봉 돌파/이탈 및 확정 피벗 구조"
+            },
+            "bollinger": {
+              "vote": 0,
+              "weight": 5.0,
+              "reason": "%B 0.35, 밴드폭 확대"
+            }
+          },
+          "valid_weight_pct": 100.0,
+          "missing_weight_pct": 0.0,
+          "score": -30.0,
+          "state": "중립-하락",
+          "display_bar_is_partial": true,
+          "can_use": true
+        },
+        "daily": {
+          "bar_status": "complete",
+          "latest_bar": "2026-12-23T00:00:00",
+          "bar_count": 3024,
+          "ohlc": {
+            "open": 9559.72,
+            "high": 9857.64,
+            "low": 9499.32,
+            "close": 9831.27
+          },
+          "returns_pct": {
+            "1": 1.745,
+            "5": 4.924,
+            "20": 11.308,
+            "60": -22.154
+          },
+          "moving_averages": {
+            "sma5": 9998.794,
+            "sma10": 9505.296,
+            "sma20": 9424.091,
+            "sma60": 10477.581,
+            "sma120": 11212.358,
+            "sma240": 10557.87
+          },
+          "mid_ma_normalized_slope": -0.0825,
+          "rsi14": 51.845,
+          "macd": -33.7071,
+          "macd_signal": -179.3479,
+          "macd_hist": 145.6408,
+          "bollinger": {
+            "upper": 10373.63,
+            "middle": 9424.091,
+            "lower": 8474.551,
+            "percent_b": 0.7144,
+            "width": 0.2015
+          },
+          "atr14": 517.0699,
+          "levels": {
+            "previous_20_high": 10210.64,
+            "previous_20_low": 8129.24,
+            "previous_60_high": 13349.96,
+            "previous_60_low": 8129.24
+          },
+          "pivot_structure": {
+            "state": "혼조",
+            "confirmed_pivot_highs": 378,
+            "confirmed_pivot_lows": 397,
+            "latest_pivot_high": 10210.6396,
+            "latest_pivot_low": 8784.3799
+          },
+          "votes": {
+            "ma_alignment": {
+              "vote": -1,
+              "weight": 20.0,
+              "reason": "SMA20/60/120 정렬"
+            },
+            "price_position": {
+              "vote": -1,
+              "weight": 15.0,
+              "reason": "종가와 중기 이평의 ATR 거리"
+            },
+            "mid_ma_slope": {
+              "vote": -1,
+              "weight": 15.0,
+              "reason": "5봉 ATR 정규화 기울기 -0.082"
+            },
+            "rsi": {
+              "vote": 0,
+              "weight": 10.0,
+              "reason": "RSI14 51.84"
+            },
+            "macd": {
+              "vote": 0,
+              "weight": 15.0,
+              "reason": "MACD 히스토그램 부호와 3봉 변화"
+            },
+            "price_structure": {
+              "vote": 0,
+              "weight": 20.0,
+              "reason": "직전 20봉 돌파/이탈 및 확정 피벗 구조"
+            },
+            "bollinger": {
+              "vote": 0,
+              "weight": 5.0,
+              "reason": "%B 0.71, 밴드폭 확대"
+            }
+          },
+          "valid_weight_pct": 100.0,
+          "missing_weight_pct": 0.0,
+          "score": -50.0,
+          "state": "하락",
+          "display_bar_is_partial": false,
+          "can_use": true
+        },
+        "intraday_10m": {
+          "bar_status": "complete",
+          "latest_bar": "2026-12-23T15:50:00-05:00",
+          "bar_count": 840,
+          "ohlc": {
+            "open": 9761.812,
+            "high": 9857.538,
+            "low": 9761.812,
+            "close": 9831.265
+          },
+          "returns_pct": {
+            "1": 0.627,
+            "5": 0.78,
+            "20": 1.781,
+            "60": 3.39
+          },
+          "moving_averages": {
+            "ema5": 9784.871,
+            "ema10": 9761.834,
+            "ema20": 9731.658,
+            "ema60": 9703.158,
+            "ema120": 9726.953
+          },
+          "mid_ma_normalized_slope": 0.2516,
+          "rsi14": 81.589,
+          "macd": 35.6842,
+          "macd_signal": 28.1984,
+          "macd_hist": 7.4858,
+          "bollinger": {
+            "upper": 9801.31,
+            "middle": 9727.32,
+            "lower": 9653.33,
+            "percent_b": 1.2024,
+            "width": 0.0152
+          },
+          "atr14": 26.4096,
+          "levels": {
+            "previous_20_high": 9780.921,
+            "previous_20_low": 9641.97,
+            "previous_60_high": 9780.921,
+            "previous_60_low": 9501.283
+          },
+          "pivot_structure": {
+            "state": "HH/HL",
+            "confirmed_pivot_highs": 105,
+            "confirmed_pivot_lows": 110,
+            "latest_pivot_high": 9723.1846,
+            "latest_pivot_low": 9750.9629
+          },
+          "votes": {
+            "ma_alignment": {
+              "vote": 1,
+              "weight": 20.0,
+              "reason": "EMA5/20/60 정렬"
+            },
+            "price_position": {
+              "vote": 1,
+              "weight": 15.0,
+              "reason": "종가와 중기 이평의 ATR 거리"
+            },
+            "mid_ma_slope": {
+              "vote": 1,
+              "weight": 15.0,
+              "reason": "5봉 ATR 정규화 기울기 +0.252"
+            },
+            "rsi": {
+              "vote": 1,
+              "weight": 10.0,
+              "reason": "RSI14 81.59"
+            },
+            "macd": {
+              "vote": 1,
+              "weight": 15.0,
+              "reason": "MACD 히스토그램 부호와 3봉 변화"
+            },
+            "price_structure": {
+              "vote": 1,
+              "weight": 20.0,
+              "reason": "직전 20봉 돌파/이탈 및 확정 피벗 구조"
+            },
+            "bollinger": {
+              "vote": 1,
+              "weight": 5.0,
+              "reason": "%B 1.20, 밴드폭 확대"
+            }
+          },
+          "valid_weight_pct": 100.0,
+          "missing_weight_pct": 0.0,
+          "score": 100.0,
+          "state": "상승",
+          "display_bar_is_partial": false,
+          "can_use": true
+        }
+      }
+    },
+    {
+      "code": "DOW",
+      "name": "다우 산업평균",
+      "source_session_date": "2026-12-23",
+      "image": "us_context_DOW_mtf.png",
+      "timeframes": {
+        "monthly": {
+          "bar_status": "complete",
+          "latest_bar": "2026-11-30T00:00:00",
+          "bar_count": 144,
+          "ohlc": {
+            "open": 52008.23,
+            "high": 53710.609,
+            "low": 47998.859,
+            "close": 50823.73
+          },
+          "returns_pct": {
+            "1": -1.828,
+            "5": -2.858,
+            "20": 21.004,
+            "60": 47.385
+          },
+          "moving_averages": {
+            "sma3": 51166.697,
+            "sma6": 51915.036,
+            "sma12": 50370.834,
+            "sma24": 47323.7,
+            "sma60": 40366.703
+          },
+          "mid_ma_normalized_slope": 0.1711,
+          "rsi14": 61.879,
+          "macd": 2927.7046,
+          "macd_signal": 2992.3579,
+          "macd_hist": -64.6533,
+          "bollinger": {
+            "upper": 55040.921,
+            "middle": 48141.863,
+            "lower": 41242.804,
+            "percent_b": 0.6944,
+            "width": 0.2866
+          },
+          "atr14": 2709.6585,
+          "levels": {
+            "previous_20_high": 54744.328,
+            "previous_20_low": 36611.781,
+            "previous_60_high": 54744.328,
+            "previous_60_low": 28660.939
+          },
+          "pivot_structure": {
+            "state": "HH/HL",
+            "confirmed_pivot_highs": 16,
+            "confirmed_pivot_lows": 19,
+            "latest_pivot_high": 54744.3281,
+            "latest_pivot_low": 45057.2812
+          },
+          "votes": {
+            "ma_alignment": {
+              "vote": 1,
+              "weight": 20.0,
+              "reason": "SMA3/12/24 정렬"
+            },
+            "price_position": {
+              "vote": 1,
+              "weight": 15.0,
+              "reason": "종가와 중기 이평의 ATR 거리"
+            },
+            "mid_ma_slope": {
+              "vote": 1,
+              "weight": 15.0,
+              "reason": "5봉 ATR 정규화 기울기 +0.171"
+            },
+            "rsi": {
+              "vote": 1,
+              "weight": 10.0,
+              "reason": "RSI14 61.88"
+            },
+            "macd": {
+              "vote": -1,
+              "weight": 15.0,
+              "reason": "MACD 히스토그램 부호와 3봉 변화"
+            },
+            "price_structure": {
+              "vote": 1,
+              "weight": 20.0,
+              "reason": "직전 20봉 돌파/이탈 및 확정 피벗 구조"
+            },
+            "bollinger": {
+              "vote": 0,
+              "weight": 5.0,
+              "reason": "%B 0.69, 밴드폭 확대"
+            }
+          },
+          "valid_weight_pct": 100.0,
+          "missing_weight_pct": 0.0,
+          "score": 65.0,
+          "state": "상승",
+          "display_bar_is_partial": true,
+          "can_use": true
+        },
+        "weekly": {
+          "bar_status": "complete",
+          "latest_bar": "2026-12-18T00:00:00",
+          "bar_count": 627,
+          "ohlc": {
+            "open": 49018.961,
+            "high": 49850.109,
+            "low": 47513.969,
+            "close": 49574.629
+          },
+          "returns_pct": {
+            "1": 1.185,
+            "5": -5.297,
+            "20": -5.545,
+            "60": 5.015
+          },
+          "moving_averages": {
+            "sma5": 49650.313,
+            "sma10": 50787.273,
+            "sma20": 51740.489,
+            "sma60": 50049.356,
+            "sma120": 46695.118
+          },
+          "mid_ma_normalized_slope": -0.0846,
+          "rsi14": 44.126,
+          "macd": -293.3557,
+          "macd_signal": 129.3916,
+          "macd_hist": -422.7474,
+          "bollinger": {
+            "upper": 54795.051,
+            "middle": 51740.489,
+            "lower": 48685.927,
+            "percent_b": 0.1455,
+            "width": 0.1181
+          },
+          "atr14": 1638.5929,
+          "levels": {
+            "previous_20_high": 54744.328,
+            "previous_20_low": 47998.859,
+            "previous_60_high": 54744.328,
+            "previous_60_low": 45057.281
+          },
+          "pivot_structure": {
+            "state": "LH/LL",
+            "confirmed_pivot_highs": 73,
+            "confirmed_pivot_lows": 89,
+            "latest_pivot_high": 53710.6094,
+            "latest_pivot_low": 47998.8594
+          },
+          "votes": {
+            "ma_alignment": {
+              "vote": 0,
+              "weight": 20.0,
+              "reason": "SMA5/20/60 정렬"
+            },
+            "price_position": {
+              "vote": -1,
+              "weight": 15.0,
+              "reason": "종가와 중기 이평의 ATR 거리"
+            },
+            "mid_ma_slope": {
+              "vote": -1,
+              "weight": 15.0,
+              "reason": "5봉 ATR 정규화 기울기 -0.085"
+            },
+            "rsi": {
+              "vote": -1,
+              "weight": 10.0,
+              "reason": "RSI14 44.13"
+            },
+            "macd": {
+              "vote": -1,
+              "weight": 15.0,
+              "reason": "MACD 히스토그램 부호와 3봉 변화"
+            },
+            "price_structure": {
+              "vote": -1,
+              "weight": 20.0,
+              "reason": "직전 20봉 돌파/이탈 및 확정 피벗 구조"
+            },
+            "bollinger": {
+              "vote": -1,
+              "weight": 5.0,
+              "reason": "%B 0.15, 밴드폭 확대"
+            }
+          },
+          "valid_weight_pct": 100.0,
+          "missing_weight_pct": 0.0,
+          "score": -80.0,
+          "state": "하락",
+          "display_bar_is_partial": true,
+          "can_use": true
+        },
+        "daily": {
+          "bar_status": "complete",
+          "latest_bar": "2026-12-23T00:00:00",
+          "bar_count": 3024,
+          "ohlc": {
+            "open": 49840.129,
+            "high": 50118.84,
+            "low": 49794.078,
+            "close": 50106.461
+          },
+          "returns_pct": {
+            "1": 0.653,
+            "5": 4.571,
+            "20": 0.175,
+            "60": -2.422
+          },
+          "moving_averages": {
+            "sma5": 49647.188,
+            "sma10": 49050.789,
+            "sma20": 49914.72,
+            "sma60": 51038.711,
+            "sma120": 51879.984,
+            "sma240": 50576.777
+          },
+          "mid_ma_normalized_slope": -0.0433,
+          "rsi14": 50.654,
+          "macd": -426.3304,
+          "macd_signal": -541.8998,
+          "macd_hist": 115.5695,
+          "bollinger": {
+            "upper": 51997.714,
+            "middle": 49914.72,
+            "lower": 47831.727,
+            "percent_b": 0.546,
+            "width": 0.0835
+          },
+          "atr14": 714.4582,
+          "levels": {
+            "previous_20_high": 51429.328,
+            "previous_20_low": 47513.969,
+            "previous_60_high": 53710.609,
+            "previous_60_low": 47513.969
+          },
+          "pivot_structure": {
+            "state": "LH/LL",
+            "confirmed_pivot_highs": 400,
+            "confirmed_pivot_lows": 400,
+            "latest_pivot_high": 50979.7188,
+            "latest_pivot_low": 47513.9688
+          },
+          "votes": {
+            "ma_alignment": {
+              "vote": -1,
+              "weight": 20.0,
+              "reason": "SMA20/60/120 정렬"
+            },
+            "price_position": {
+              "vote": -1,
+              "weight": 15.0,
+              "reason": "종가와 중기 이평의 ATR 거리"
+            },
+            "mid_ma_slope": {
+              "vote": -1,
+              "weight": 15.0,
+              "reason": "5봉 ATR 정규화 기울기 -0.043"
+            },
+            "rsi": {
+              "vote": 0,
+              "weight": 10.0,
+              "reason": "RSI14 50.65"
+            },
+            "macd": {
+              "vote": 1,
+              "weight": 15.0,
+              "reason": "MACD 히스토그램 부호와 3봉 변화"
+            },
+            "price_structure": {
+              "vote": -1,
+              "weight": 20.0,
+              "reason": "직전 20봉 돌파/이탈 및 확정 피벗 구조"
+            },
+            "bollinger": {
+              "vote": 0,
+              "weight": 5.0,
+              "reason": "%B 0.55, 밴드폭 비확대"
+            }
+          },
+          "valid_weight_pct": 100.0,
+          "missing_weight_pct": 0.0,
+          "score": -55.0,
+          "state": "하락",
+          "display_bar_is_partial": false,
+          "can_use": true
+        },
+        "intraday_10m": {
+          "bar_status": "complete",
+          "latest_bar": "2026-12-23T15:50:00-05:00",
+          "bar_count": 840,
+          "ohlc": {
+            "open": 50080.809,
+            "high": 50118.84,
+            "low": 50065.891,
+            "close": 50106.461
+          },
+          "returns_pct": {
+            "1": 0.044,
+            "5": 0.196,
+            "20": 0.386,
+            "60": 1.029
+          },
+          "moving_averages": {
+            "ema5": 50067.244,
+            "ema10": 50045.306,
+            "ema20": 50009.694,
+            "ema60": 49900.001,
+            "ema120": 49746.538
+          },
+          "mid_ma_normalized_slope": 0.1904,
+          "rsi14": 74.379,
+          "macd": 48.5779,
+          "macd_signal": 47.3108,
+          "macd_hist": 1.2671,
+          "bollinger": {
+            "upper": 50107.07,
+            "middle": 50016.021,
+            "lower": 49924.973,
+            "percent_b": 0.9967,
+            "width": 0.0036
+          },
+          "atr14": 35.4629,
+          "levels": {
+            "previous_20_high": 50089.262,
+            "previous_20_low": 49876.32,
+            "previous_60_high": 50089.262,
+            "previous_60_low": 49585.398
+          },
+          "pivot_structure": {
+            "state": "LH/LL",
+            "confirmed_pivot_highs": 111,
+            "confirmed_pivot_lows": 112,
+            "latest_pivot_high": 50042.7383,
+            "latest_pivot_low": 50001.0195
+          },
+          "votes": {
+            "ma_alignment": {
+              "vote": 1,
+              "weight": 20.0,
+              "reason": "EMA5/20/60 정렬"
+            },
+            "price_position": {
+              "vote": 1,
+              "weight": 15.0,
+              "reason": "종가와 중기 이평의 ATR 거리"
+            },
+            "mid_ma_slope": {
+              "vote": 1,
+              "weight": 15.0,
+              "reason": "5봉 ATR 정규화 기울기 +0.190"
+            },
+            "rsi": {
+              "vote": 1,
+              "weight": 10.0,
+              "reason": "RSI14 74.38"
+            },
+            "macd": {
+              "vote": 1,
+              "weight": 15.0,
+              "reason": "MACD 히스토그램 부호와 3봉 변화"
+            },
+            "price_structure": {
+              "vote": 1,
+              "weight": 20.0,
+              "reason": "직전 20봉 돌파/이탈 및 확정 피벗 구조"
+            },
+            "bollinger": {
+              "vote": 0,
+              "weight": 5.0,
+              "reason": "%B 1.00, 밴드폭 비확대"
+            }
+          },
+          "valid_weight_pct": 100.0,
+          "missing_weight_pct": 0.0,
+          "score": 95.0,
+          "state": "상승",
+          "display_bar_is_partial": false,
+          "can_use": true
+        }
+      }
+    },
+    {
+      "code": "NIKKEI225",
+      "name": "니케이225",
+      "source_session_date": "2026-12-24",
+      "image": "us_context_NIKKEI225_mtf.png",
+      "timeframes": {
+        "monthly": {
+          "bar_status": "complete",
+          "latest_bar": "2026-11-30T00:00:00",
+          "bar_count": 144,
+          "ohlc": {
+            "open": 62972.02,
+            "high": 63615.32,
+            "low": 56436.648,
+            "close": 60070.75
+          },
+          "returns_pct": {
+            "1": -5.087,
+            "5": -14.261,
+            "20": 68.655,
+            "60": 115.913
+          },
+          "moving_averages": {
+            "sma3": 63371.526,
+            "sma6": 65141.808,
+            "sma12": 60836.799,
+            "sma24": 51173.571,
+            "sma60": 39646.229
+          },
+          "mid_ma_normalized_slope": 0.2513,
+          "rsi14": 59.283,
+          "macd": 7040.8447,
+          "macd_signal": 6738.0791,
+          "macd_hist": 302.7656,
+          "bollinger": {
+            "upper": 74692.244,
+            "middle": 53796.281,
+            "lower": 32900.319,
+            "percent_b": 0.6501,
+            "width": 0.7769
+          },
+          "atr14": 5929.8215,
+          "levels": {
+            "previous_20_high": 72831.727,
+            "previous_20_low": 30792.74,
+            "previous_60_high": 72831.727,
+            "previous_60_low": 24681.74
+          },
+          "pivot_structure": {
+            "state": "HH/HL",
+            "confirmed_pivot_highs": 16,
+            "confirmed_pivot_lows": 20,
+            "latest_pivot_high": 72831.7266,
+            "latest_pivot_low": 50558.9102
+          },
+          "votes": {
+            "ma_alignment": {
+              "vote": 1,
+              "weight": 20.0,
+              "reason": "SMA3/12/24 정렬"
+            },
+            "price_position": {
+              "vote": -1,
+              "weight": 15.0,
+              "reason": "종가와 중기 이평의 ATR 거리"
+            },
+            "mid_ma_slope": {
+              "vote": 1,
+              "weight": 15.0,
+              "reason": "5봉 ATR 정규화 기울기 +0.251"
+            },
+            "rsi": {
+              "vote": 1,
+              "weight": 10.0,
+              "reason": "RSI14 59.28"
+            },
+            "macd": {
+              "vote": 0,
+              "weight": 15.0,
+              "reason": "MACD 히스토그램 부호와 3봉 변화"
+            },
+            "price_structure": {
+              "vote": 1,
+              "weight": 20.0,
+              "reason": "직전 20봉 돌파/이탈 및 확정 피벗 구조"
+            },
+            "bollinger": {
+              "vote": 0,
+              "weight": 5.0,
+              "reason": "%B 0.65, 밴드폭 비확대"
+            }
+          },
+          "valid_weight_pct": 100.0,
+          "missing_weight_pct": 0.0,
+          "score": 50.0,
+          "state": "상승",
+          "display_bar_is_partial": true,
+          "can_use": true
+        },
+        "weekly": {
+          "bar_status": "complete",
+          "latest_bar": "2026-12-18T00:00:00",
+          "bar_count": 626,
+          "ohlc": {
+            "open": 58118.898,
+            "high": 60915.441,
+            "low": 56803.629,
+            "close": 60482.352
+          },
+          "returns_pct": {
+            "1": 5.069,
+            "5": -1.079,
+            "20": -6.028,
+            "60": 22.683
+          },
+          "moving_averages": {
+            "sma5": 58627.89,
+            "sma10": 60302.413,
+            "sma20": 63376.119,
+            "sma60": 59561.248,
+            "sma120": 49577.49
+          },
+          "mid_ma_normalized_slope": -0.1028,
+          "rsi14": 47.531,
+          "macd": -1008.5202,
+          "macd_signal": -102.9004,
+          "macd_hist": -905.6198,
+          "bollinger": {
+            "upper": 70979.604,
+            "middle": 63376.119,
+            "lower": 55772.633,
+            "percent_b": 0.3097,
+            "width": 0.2399
+          },
+          "atr14": 3725.163,
+          "levels": {
+            "previous_20_high": 70798.617,
+            "previous_20_low": 56436.648,
+            "previous_60_high": 72831.727,
+            "previous_60_low": 48235.301
+          },
+          "pivot_structure": {
+            "state": "LH/LL",
+            "confirmed_pivot_highs": 85,
+            "confirmed_pivot_lows": 91,
+            "latest_pivot_high": 62157.8398,
+            "latest_pivot_low": 56436.6484
+          },
+          "votes": {
+            "ma_alignment": {
+              "vote": 0,
+              "weight": 20.0,
+              "reason": "SMA5/20/60 정렬"
+            },
+            "price_position": {
+              "vote": -1,
+              "weight": 15.0,
+              "reason": "종가와 중기 이평의 ATR 거리"
+            },
+            "mid_ma_slope": {
+              "vote": -1,
+              "weight": 15.0,
+              "reason": "5봉 ATR 정규화 기울기 -0.103"
+            },
+            "rsi": {
+              "vote": 0,
+              "weight": 10.0,
+              "reason": "RSI14 47.53"
+            },
+            "macd": {
+              "vote": 0,
+              "weight": 15.0,
+              "reason": "MACD 히스토그램 부호와 3봉 변화"
+            },
+            "price_structure": {
+              "vote": -1,
+              "weight": 20.0,
+              "reason": "직전 20봉 돌파/이탈 및 확정 피벗 구조"
+            },
+            "bollinger": {
+              "vote": 0,
+              "weight": 5.0,
+              "reason": "%B 0.31, 밴드폭 확대"
+            }
+          },
+          "valid_weight_pct": 100.0,
+          "missing_weight_pct": 0.0,
+          "score": -50.0,
+          "state": "하락",
+          "display_bar_is_partial": true,
+          "can_use": true
+        },
+        "daily": {
+          "bar_status": "complete",
+          "latest_bar": "2026-12-24T00:00:00",
+          "bar_count": 2937,
+          "ohlc": {
+            "open": 60687.25,
+            "high": 61036.02,
+            "low": 60390.578,
+            "close": 60615.391
+          },
+          "returns_pct": {
+            "1": 0.696,
+            "5": 1.421,
+            "20": 5.42,
+            "60": -7.988
+          },
+          "moving_averages": {
+            "sma5": 60749.347,
+            "sma10": 59599.218,
+            "sma20": 59806.098,
+            "sma60": 62150.374,
+            "sma120": 64112.049,
+            "sma240": 61325.898
+          },
+          "mid_ma_normalized_slope": -0.0578,
+          "rsi14": 52.271,
+          "macd": -53.7673,
+          "macd_signal": -370.1312,
+          "macd_hist": 316.3639,
+          "bollinger": {
+            "upper": 61960.638,
+            "middle": 59806.098,
+            "lower": 57651.559,
+            "percent_b": 0.6878,
+            "width": 0.0721
+          },
+          "atr14": 1334.9413,
+          "levels": {
+            "previous_20_high": 62157.84,
+            "previous_20_low": 56803.629,
+            "previous_60_high": 70798.617,
+            "previous_60_low": 56436.648
+          },
+          "pivot_structure": {
+            "state": "혼조",
+            "confirmed_pivot_highs": 414,
+            "confirmed_pivot_lows": 396,
+            "latest_pivot_high": 61653.9102,
+            "latest_pivot_low": 56803.6289
+          },
+          "votes": {
+            "ma_alignment": {
+              "vote": -1,
+              "weight": 20.0,
+              "reason": "SMA20/60/120 정렬"
+            },
+            "price_position": {
+              "vote": -1,
+              "weight": 15.0,
+              "reason": "종가와 중기 이평의 ATR 거리"
+            },
+            "mid_ma_slope": {
+              "vote": -1,
+              "weight": 15.0,
+              "reason": "5봉 ATR 정규화 기울기 -0.058"
+            },
+            "rsi": {
+              "vote": 0,
+              "weight": 10.0,
+              "reason": "RSI14 52.27"
+            },
+            "macd": {
+              "vote": 0,
+              "weight": 15.0,
+              "reason": "MACD 히스토그램 부호와 3봉 변화"
+            },
+            "price_structure": {
+              "vote": 0,
+              "weight": 20.0,
+              "reason": "직전 20봉 돌파/이탈 및 확정 피벗 구조"
+            },
+            "bollinger": {
+              "vote": 0,
+              "weight": 5.0,
+              "reason": "%B 0.69, 밴드폭 비확대"
+            }
+          },
+          "valid_weight_pct": 100.0,
+          "missing_weight_pct": 0.0,
+          "score": -50.0,
+          "state": "하락",
+          "display_bar_is_partial": false,
+          "can_use": true
+        },
+        "intraday_10m": {
+          "bar_status": "complete",
+          "latest_bar": "2026-12-24T15:20:00+09:00",
+          "bar_count": 759,
+          "ohlc": {
+            "open": 60716.262,
+            "high": 60735.43,
+            "low": 60615.391,
+            "close": 60615.391
+          },
+          "returns_pct": {
+            "1": -0.177,
+            "5": -0.021,
+            "20": 0.301,
+            "60": -0.194
+          },
+          "moving_averages": {
+            "ema5": 60654.361,
+            "ema10": 60632.416,
+            "ema20": 60596.993,
+            "ema60": 60601.052,
+            "ema120": 60570.277
+          },
+          "mid_ma_normalized_slope": 0.1059,
+          "rsi14": 52.556,
+          "macd": 39.9212,
+          "macd_signal": 30.3781,
+          "macd_hist": 9.543,
+          "bollinger": {
+            "upper": 60714.709,
+            "middle": 60584.073,
+            "lower": 60453.437,
+            "percent_b": 0.6199,
+            "width": 0.0043
+          },
+          "atr14": 89.1734,
+          "levels": {
+            "previous_20_high": 60725.25,
+            "previous_20_low": 60390.578,
+            "previous_60_high": 61036.02,
+            "previous_60_low": 60182.461
+          },
+          "pivot_structure": {
+            "state": "LH/LL",
+            "confirmed_pivot_highs": 100,
+            "confirmed_pivot_lows": 93,
+            "latest_pivot_high": 60589.6211,
+            "latest_pivot_low": 60455.0898
+          },
+          "votes": {
+            "ma_alignment": {
+              "vote": 0,
+              "weight": 20.0,
+              "reason": "EMA5/20/60 정렬"
+            },
+            "price_position": {
+              "vote": 1,
+              "weight": 15.0,
+              "reason": "종가와 중기 이평의 ATR 거리"
+            },
+            "mid_ma_slope": {
+              "vote": 1,
+              "weight": 15.0,
+              "reason": "5봉 ATR 정규화 기울기 +0.106"
+            },
+            "rsi": {
+              "vote": 0,
+              "weight": 10.0,
+              "reason": "RSI14 52.56"
+            },
+            "macd": {
+              "vote": 0,
+              "weight": 15.0,
+              "reason": "MACD 히스토그램 부호와 3봉 변화"
+            },
+            "price_structure": {
+              "vote": -1,
+              "weight": 20.0,
+              "reason": "직전 20봉 돌파/이탈 및 확정 피벗 구조"
+            },
+            "bollinger": {
+              "vote": 0,
+              "weight": 5.0,
+              "reason": "%B 0.62, 밴드폭 확대"
+            }
+          },
+          "valid_weight_pct": 100.0,
+          "missing_weight_pct": 0.0,
+          "score": 10.0,
+          "state": "중립·박스",
+          "display_bar_is_partial": false,
+          "can_use": true
+        }
+      }
+    }
+  ],
   "checks": {
     "NASDAQ": {
-      "status": "FAILED",
-      "error": "Partial missing OHLC"
+      "status": "OK",
+      "daily_audit": {
+        "source": "Yahoo chart API delayed secondary",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1418533200&period2=1798088400&interval=1d&events=history&includePrePost=false",
+        "timezone": "America/New_York",
+        "raw_sha256": "e57253101fc34e4c71969487e5e85f4cebfc2cb133e0c4c8da2aee1f58ade89d",
+        "identical_duplicates_removed": 0,
+        "empty_placeholder_rows_removed": 0,
+        "missing_volume_rows": 0,
+        "ohlc_missing": 0,
+        "invalid_ohlc": 0,
+        "rows": 3024,
+        "latest": "2026-12-23T09:30:00-05:00",
+        "independent_official_price_crosscheck": false
+      },
+      "calendar_missing": 0,
+      "calendar_unexpected": 0,
+      "intraday_status": "OK",
+      "intraday_audit": {
+        "source": "Yahoo chart API delayed secondary",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1795410000&period2=1798088400&interval=5m&events=history&includePrePost=false",
+        "timezone": "America/New_York",
+        "raw_sha256": "9028cc82be1d6583b501b08086d0238207e46967a819ac29ea56da4182a0969b",
+        "identical_duplicates_removed": 0,
+        "empty_placeholder_rows_removed": 0,
+        "missing_volume_rows": 0,
+        "ohlc_missing": 0,
+        "invalid_ohlc": 0,
+        "rows": 1682,
+        "latest": "2026-12-23T16:00:00-05:00",
+        "independent_official_price_crosscheck": false
+      },
+      "intraday_source_gaps": [],
+      "close_crosscheck_gap_pct": 0.0,
+      "intraday_can_use": true
     },
     "SOX": {
-      "status": "FAILED",
-      "error": "Partial missing OHLC"
+      "status": "OK",
+      "daily_audit": {
+        "source": "Yahoo chart API delayed secondary",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?period1=1418533200&period2=1798088400&interval=1d&events=history&includePrePost=false",
+        "timezone": "America/New_York",
+        "raw_sha256": "d30f015f453e1b4022c8e69ebf596f585ba862daddbf083dfd4222335337e4d6",
+        "identical_duplicates_removed": 0,
+        "empty_placeholder_rows_removed": 0,
+        "missing_volume_rows": 0,
+        "ohlc_missing": 0,
+        "invalid_ohlc": 0,
+        "rows": 3024,
+        "latest": "2026-12-23T09:30:00-05:00",
+        "independent_official_price_crosscheck": false
+      },
+      "calendar_missing": 0,
+      "calendar_unexpected": 0,
+      "intraday_status": "OK",
+      "intraday_audit": {
+        "source": "Yahoo chart API delayed secondary",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?period1=1795410000&period2=1798088400&interval=5m&events=history&includePrePost=false",
+        "timezone": "America/New_York",
+        "raw_sha256": "00d1b68cf211f75705e7f5f3aebf5c4434fc8b328a1e415e7db54acb10808f97",
+        "identical_duplicates_removed": 0,
+        "empty_placeholder_rows_removed": 0,
+        "missing_volume_rows": 0,
+        "ohlc_missing": 0,
+        "invalid_ohlc": 0,
+        "rows": 1682,
+        "latest": "2026-12-23T16:00:00-05:00",
+        "independent_official_price_crosscheck": false
+      },
+      "intraday_source_gaps": [],
+      "close_crosscheck_gap_pct": 0.0,
+      "intraday_can_use": true
     },
     "DOW": {
-      "status": "FAILED",
-      "error": "Partial missing OHLC"
+      "status": "OK",
+      "daily_audit": {
+        "source": "Yahoo chart API delayed secondary",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?period1=1418533200&period2=1798088400&interval=1d&events=history&includePrePost=false",
+        "timezone": "America/New_York",
+        "raw_sha256": "439ece9270685e2d05b51f78ed9bd6ca7d22637dba604674c270da94fae68a5b",
+        "identical_duplicates_removed": 0,
+        "empty_placeholder_rows_removed": 0,
+        "missing_volume_rows": 0,
+        "ohlc_missing": 0,
+        "invalid_ohlc": 0,
+        "rows": 3024,
+        "latest": "2026-12-23T09:30:00-05:00",
+        "independent_official_price_crosscheck": false
+      },
+      "calendar_missing": 0,
+      "calendar_unexpected": 0,
+      "intraday_status": "OK",
+      "intraday_audit": {
+        "source": "Yahoo chart API delayed secondary",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?period1=1795410000&period2=1798088400&interval=5m&events=history&includePrePost=false",
+        "timezone": "America/New_York",
+        "raw_sha256": "d23c70380ec041b4b32046291a15907b6404f5b01e1ef4428e2001112288a4d6",
+        "identical_duplicates_removed": 0,
+        "empty_placeholder_rows_removed": 0,
+        "missing_volume_rows": 0,
+        "ohlc_missing": 0,
+        "invalid_ohlc": 0,
+        "rows": 1682,
+        "latest": "2026-12-23T16:00:00-05:00",
+        "independent_official_price_crosscheck": false
+      },
+      "intraday_source_gaps": [],
+      "close_crosscheck_gap_pct": 0.0,
+      "intraday_can_use": true
     },
     "NIKKEI225": {
-      "status": "FAILED",
-      "error": "Nikkei complete daily sessions missing from active intraday window"
+      "status": "OK",
+      "source": "Validated same-date Nikkei Yahoo cache",
+      "input_hashes": {
+        "source-file://56533f617c972d71/nikkei225_daily_20261224.csv": "6d311332a207d8845cfffbaebbac91429e753d644fc6cb7448d6f779b0917008",
+        "source-file://63dc3b1266616c79/nikkei225_5m_20261224.csv": "4a8e40c8f77e7e6f48e79955185e6ea962ed45f9b86f32a3015c2c1183cdafab"
+      },
+      "upstream_validation_sha256": "fd3fb99d3f92f7df667c68bc34970f3f1618c874a567f3b863759c6bf8bbbb5b",
+      "intraday_status": "OK",
+      "intraday_source_gaps": [],
+      "intraday_active_window_gaps": [],
+      "intraday_can_use": true,
+      "intraday_analysis_window": {
+        "start": "2026-11-24T09:00:00+09:00",
+        "end": "2026-12-24T15:20:00+09:00",
+        "complete_sessions": 23,
+        "bars_10m": 759,
+        "minimum_bars": 140,
+        "gap_excluded_through": null,
+        "source_gap_recovered": null,
+        "filled_bars": 0,
+        "policy": "Only complete sessions after the last source-gap day; indicators restart in this window",
+        "daily_session_crosscheck": "MATCH"
+      },
+      "close_crosscheck_gap_pct": 0.0,
+      "latest_session_10m_bars": 33
     }
   },
   "limitations": [
-    "미국 일봉OHLC와니케이연속기간검증실패.원본보존·현재통합판단제외.",
-    "니케이는별도공식단일원천검증차트참고."
+    "거래소 공식 가격 독립 검증 아님",
+    "미국 현물과 선물은 별도 상품",
+    "월·주 진행봉은 점수에서 제외",
+    "나스닥·SOX 중복 요인을 독립 점수로 더하지 않음",
+    "정확한 코스피 상승 기여도는 직전 종목 비중이 없으면 산출하지 않음",
+    "휴장으로 같은 미국 세션이 여러 한국 거래일에 연결될 수 있어 관측수와 고유 미국 세션수를 분리함. 상관·일치율은 검증된 예측 승률이 아님"
   ],
   "source_analysis_file": "us_context_latest.json",
-  "source_analysis_sha256": "666e3b754b1aa528d0fe3252f45f986bcd366304e12293161d48724e16384bae",
+  "source_analysis_sha256": "71d3486798837e1cc27605c11374568a158f26225df7ed40db8b12df81913a83",
   "validation_file": "us_context_validation_latest.json",
-  "validation_sha256": "ea28ef942a947634efde72714c4d59ead59ab867c59c5774b04402cb705a2723",
+  "validation_sha256": "cdc0af5e128b568e8702607b8425d7f37f32a0c8a974a8f27bd2610068a8b7d9",
   "evidence_zip": {
     "file": "us_context_evidence_latest.zip",
-    "as_of": "20261223",
-    "generated_at": "2026-12-23T21:11:11+09:00",
-    "file_count": 5,
-    "bytes": 259821,
-    "sha256": "be8e9861024f78aa12e7949fd09baca4ef51cc3ae7a47fbc068adfa5336a06af"
+    "as_of": "20261224",
+    "generated_at": "2026-12-24T21:14:28+09:00",
+    "file_count": 8,
+    "bytes": 382662,
+    "sha256": "f06ae6b3f5cf307356eab97b1f6a1572af91b89dfa0dc98c2ec2f58a0eca7089"
   },
-  "original_source_analysis_sha256": "666e3b754b1aa528d0fe3252f45f986bcd366304e12293161d48724e16384bae",
-  "original_validation_sha256": "c03029c65ec65121cd5228e66616c608fbad96dae514a076ff744dae4b0ec55e",
+  "original_source_analysis_sha256": "64a6bf32c1d37bb94518ddf4071e714172743648c58dd05547ca8961b742ae29",
+  "original_validation_sha256": "20dfd54434b4a45a15d5bd7795410728f2eb6eaed73bb2296e4d35ed4e6980e6",
   "public_copy_sanitized": true,
   "source_validation_scope": "Upstream raw hashes refer to preserved originals;public hashes and ZIP privacy manifest identify derived exports."
 }
