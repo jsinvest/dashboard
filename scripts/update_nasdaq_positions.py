@@ -191,11 +191,25 @@ def trend_scores(closes, ends):
     return scores
 
 
-def index_weeks(positions, today, prices_file=None, reference_file=None, latest_file=None):
+def completed_session(market_now, regular_close_hour):
+    today = market_now.date()
+    friday = week_start(today) + timedelta(days=4)
+    # Nasdaq's annual cash-market calendar closes Christmas Day and sets
+    # 1 p.m. ET on the preceding Thursday when Christmas falls on Friday.
+    christmas_friday = (friday.month, friday.day) == (12, 25)
+    final_session = friday - timedelta(days=christmas_friday)
+    close_hour = regular_close_hour - 3 if christmas_friday else regular_close_hour
+    if today > final_session or (today == final_session and market_now.hour >= close_hour):
+        return final_session
+    previous_friday = friday - timedelta(days=7)
+    return previous_friday - timedelta(days=(previous_friday.month, previous_friday.day) == (12, 25))
+
+
+def index_weeks(positions, today, prices_file=None, reference_file=None, latest_file=None, *, completed_end=None):
     first_day = date.fromisoformat(positions[0]["date"])
     start = first_day - timedelta(days=first_day.weekday())
     # The US week must have finished. A delayed CFTC release need not shorten the NDX chart.
-    end = today - timedelta(days=(today.weekday() - 5) % 7 + 1)
+    end = completed_end or today - timedelta(days=(today.weekday() - 5) % 7 + 1)
     if end < start:
         return {}
     completed = [start + timedelta(weeks=i) for i in range((end-start).days // 7 + 1)]
@@ -205,7 +219,7 @@ def index_weeks(positions, today, prices_file=None, reference_file=None, latest_
         if end in archive:
             ref[end] = archive[end]
     if max(ref, default=None) != end:
-        # FRED can lag Friday's close. Accept Nasdaq's dated final Friday value only.
+        # FRED can lag the final session. Require Nasdaq's close for that session.
         if max(ref, default=None) != end - timedelta(days=1):
             raise ValueError("NDX reference archive does not reach the final week")
         page = unescape(re.sub(r"<[^>]+>", " ", read_source(latest_file, NDX_OFFICIAL).decode("utf-8")))
@@ -341,12 +355,9 @@ def main():
         # 21:00 UTC is at or after the regular close in both US time offsets.
         market_now = datetime.now(timezone.utc)
         close_hour = 21
-    price_date = market_now.date()
-    # index_weeks accepts dates after the completed week and still verifies the final close.
-    if market_now.weekday() == 4 and market_now.hour >= close_hour:
-        price_date += timedelta(days=1)
-    bars = index_weeks(rows, price_date, args.ndx_daily,
-                       args.ndx_reference, args.ndx_latest)
+    bars = index_weeks(rows, market_now.date(), args.ndx_daily,
+                       args.ndx_reference, args.ndx_latest,
+                       completed_end=completed_session(market_now, close_hour))
     panel = render(rows, estimates, digest, bars)
     output.mkdir(parents=True, exist_ok=True)
     publish_if_changed(history, (json.dumps(snapshot, separators=(",", ":")) + "\n").encode())
