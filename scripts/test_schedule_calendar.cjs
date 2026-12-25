@@ -77,3 +77,18 @@ test('upcoming dates use whole Korean calendar days across years without reorder
  assert.equal(calendar.dayDistance('2027-01-02','2026-12-31'),2);
  assert.deepEqual(entries.map(entry=>entry.index),before);
 });
+
+test('original list grouping preserves source edit indices after filters and keeps undated records separate',()=>{
+ const items=Object.freeze([
+  Object.freeze({sortKey:'2026-12-31',text:'일반 일정'}),
+  Object.freeze({sortKey:'2026-12-31',text:'검색 대표',isRepresentative:true}),
+  Object.freeze({sortKey:'2027-01-01',text:'검색 다음 해'}),
+  Object.freeze({sortKey:'9999-99-99',text:'검색 미정1'}),
+  Object.freeze({sortKey:'9999-99-99',text:'검색 미정2'})
+ ]),before=JSON.stringify(items),groups=calendar.listGroups(calendar.filterEntries(calendar.entriesFor(items),'검색'));
+ assert.deepEqual(groups.map(g=>g.key),['2026-12-31','2027-01-01','undated-3','undated-4']);
+ assert.deepEqual(groups.flatMap(g=>g.entries.map(e=>e.index)),[1,2,3,4]);
+ assert.equal(groups[0].entries[0].item,items[1]);
+ assert.equal(calendar.listGroups(calendar.entriesFor(items))[0].entries.length,2);
+ assert.equal(JSON.stringify(items),before);
+});

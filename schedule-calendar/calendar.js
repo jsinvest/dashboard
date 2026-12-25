@@ -8,7 +8,7 @@
   const CATEGORIES={economy:'경제지표',earnings:'실적',listing:'상장·공모',overseas:'해외',holiday:'배당·휴장',general:'주요 일정'};
   const FILTERS=[['all','전체'],['primary','대표 일정'],['economy','경제지표'],['business','실적·공모'],['overseas','해외'],['holiday','배당·휴장']];
   const instances=new WeakMap();
-  const PANEL_STORAGE_KEY='j-dashboard.schedule-panel-width.v1';
+  const PANEL_STORAGE_KEY='j-dashboard.schedule-panel-width.v1',VIEW_STORAGE_KEY='j-dashboard.schedule-view.v1';
   const articleUrl=typeof document!=='undefined'&&document.currentScript?.src?new URL('articles.json',document.currentScript.src).href:null;
   let articleRequest;
   const pad=value=>String(value).padStart(2,'0');
@@ -96,14 +96,17 @@
     for(const entry of entries){const key=entry.date||'undated';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(entry);}
     return groups;
   }
+  // Keep the original list's separate undated rows and full-source edit indices.
+  function listGroups(entries){const groups=new Map();for(const entry of entries){const key=entry.date||'undated-'+entry.index;if(!groups.has(key))groups.set(key,{key,entries:[]});groups.get(key).entries.push(entry);}return [...groups.values()];}
   function upcomingEntries(entries,today,limit=5){return entries.filter(entry=>entry.date&&entry.date>=today).sort((a,b)=>a.date.localeCompare(b.date)||a.index-b.index).slice(0,limit);}
   function dayDistance(date,today){return Math.round((Date.parse(date+'T00:00:00Z')-Date.parse(today+'T00:00:00Z'))/DAY);}
   function labelDate(key){const date=new Date(key+'T00:00:00Z');return `${date.getUTCMonth()+1}월 ${date.getUTCDate()}일 (${WEEKDAYS[date.getUTCDay()]})`;}
   function create(host){
     const doc=host.ownerDocument,win=doc.defaultView;
-    const state={month:todayKey().slice(0,7),selected:todayKey(),open:false,query:'',filter:'all',entries:[],options:{},focusDate:null,articles:null,articleError:false};
+    const state={month:todayKey().slice(0,7),selected:todayKey(),open:false,view:'calendar',listMonthOnly:false,query:'',filter:'all',entries:[],options:{},focusDate:null,articles:null,articleError:false};
     let widths={desktop:null,mobile:null},drag=null;
     try{const saved=JSON.parse(win.localStorage.getItem(PANEL_STORAGE_KEY));for(const mode of ['desktop','mobile'])if(Number.isFinite(saved?.[mode])&&saved[mode]>0)widths[mode]=saved[mode];}catch{}
+    try{const saved=win.localStorage.getItem(VIEW_STORAGE_KEY);if(['calendar','list'].includes(saved))state.view=saved;}catch{}
     const el=(tag,className,text)=>{const node=doc.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node;};
     const button=(text,className,action)=>{const node=el('button',className,text);node.type='button';if(action)node.dataset.action=action;return node;};
     host.classList.add('sc-calendar');
@@ -121,6 +124,54 @@
     refs['panel-count'].after(sizeControls);
     for(const weekday of WEEKDAYS)refs.weekdays.append(el('span','',weekday));
     for(const [key,label] of FILTERS){const node=button(label,'sc-filter','filter');node.dataset.filter=key;refs.filters.append(node);}
+    const viewBar=el('div','sc-view-bar'),viewGroup=el('div','sc-view-toggle');
+    viewGroup.setAttribute('role','group');viewGroup.setAttribute('aria-label','일정 보기 선택');
+    for(const [key,title] of [['calendar','캘린더형'],['list','리스트형 · 원래 보기']]){const node=button(title,'sc-view-button','view');node.dataset.view=key;viewGroup.append(node);}
+    const viewNote=el('span','sc-view-note');viewNote.setAttribute('role','status');viewBar.append(viewGroup,viewNote);host.prepend(viewBar);
+    const listView=el('section','sc-list-view'),listHeading=el('div','sc-list-heading'),scopeLabel=el('label'),scope=el('input'),listCount=el('p','sc-list-count');
+    scope.type='checkbox';scope.dataset.listScope='month';scopeLabel.append(scope,doc.createTextNode('선택한 달만'));
+    listHeading.append(el('h3','','일정 리스트'),scopeLabel,listCount);listView.append(listHeading,el('p','sc-list-help','날짜별 대표 일정을 누르면 그날의 전체 일정과 관련 기사가 펼쳐집니다. 검색·분류는 두 보기에 같이 적용됩니다.'));
+    const listTable=el('table','sc-list-table'),listHead=el('thead'),headRow=el('tr'),listBody=el('tbody');
+    for(const title of ['날짜','요일','일정 · 클릭하여 펼치기'])headRow.append(el('th','',title));listHead.append(headRow);listTable.append(listHead,listBody);listView.append(listTable);host.querySelector('.sc-layout').after(listView);
+    function appendListArticles(parent,item){
+      const articles=articlesFor(item,state.articles);if(!articles.length)return;
+      const section=el('section','sc-articles');section.setAttribute('aria-label','관련 기사');section.append(el('h4','',`관련 기사 · ${articles.length}건`));
+      for(const article of articles){const link=el('a','sc-article-link');link.href=article.url;link.target='_blank';link.rel='noopener noreferrer';link.append(el('span','sc-article-meta',`${article.publisher}${article.kind==='official'?' · 공식 뉴스룸':''}${article.published_at?' · '+article.published_at:''}`),el('strong','sc-article-title',article.title),el('span','sc-article-open','원문 읽기 ↗'));section.append(link);}parent.append(section);
+    }
+    function drawList(entries){
+      const shown=state.listMonthOnly?entries.filter(entry=>entry.date?.startsWith(state.month)):entries;
+      const expanded=new Set([...listBody.querySelectorAll('details[open]')].map(node=>node.dataset.scheduleKey));listBody.replaceChildren();
+      listView.dataset.count=String(shown.length);listCount.textContent=`${state.listMonthOnly?state.month.replace('-','.')+' · ':'전체 기간 · '}${shown.length}건 / 전체 ${state.entries.length}건`;scope.checked=state.listMonthOnly;
+      const groups=listGroups(shown);
+      for(const group of groups){
+        const first=group.entries[0],rep=group.entries.find(entry=>entry.item.isRepresentative===true)||first,row=el('tr'),dateCell=el('td'),dayCell=el('td','',first.item.day||'—'),contentCell=el('td');
+        if(first.date)dateCell.append(el('small','sc-list-year',first.date.slice(0,4)));dateCell.append(doc.createTextNode(first.item.date||'날짜 미정'));
+        const details=el('details','sc-list-group');details.dataset.scheduleKey=group.key;details.open=expanded.has(group.key);
+        const summary=el('summary');summary.append(el('span','sc-list-representative',rep.item.text),el('span','sc-list-number',`${group.entries.length}건`));const chevron=el('span','sc-list-chevron','▾');chevron.setAttribute('aria-hidden','true');summary.append(chevron);details.append(summary);
+        const items=el('div','sc-list-items');
+        group.entries.forEach((entry,i)=>{const card=el('div','sc-list-item'),body=el('div','sc-list-content');body.append(el('span','sc-list-label'+(entry.index===rep.index?' is-primary':''),entry.index===rep.index?'대표':`일정 ${i+1}`));const text=el('div','sc-list-text');appendText(text,entry.item.text);appendListArticles(text,entry.item);body.append(text);card.append(body);
+          if(state.options.editMode){const actions=el('div','sc-event-actions');for(const [action,title] of [['primary',entry.index===rep.index?'현재 대표':'대표로 선택'],['edit','수정'],['delete','삭제']]){const node=button(title,'sc-manage-button','manage');node.dataset.manage=action;node.dataset.index=String(entry.index);node.disabled=action==='primary'&&entry.index===rep.index;actions.append(node);}card.append(actions);}items.append(card);
+        });details.append(items);contentCell.append(details);
+        if(state.options.editMode&&first.date){const node=button('날짜 전체 삭제','sc-delete-day sc-list-delete-date','delete-list-date');node.dataset.target=first.date;node.setAttribute('aria-label',`${first.date} 일정 ${group.entries.length}건 모두 삭제`);dateCell.append(node);}
+        row.append(dateCell,dayCell,contentCell);listBody.append(row);
+      }
+      if(!shown.length){const row=el('tr'),cell=el('td','sc-list-empty',state.options.error?'일정 자료를 불러오지 못했어요. 새로고침해 주세요.':'표시할 일정이 없습니다. 검색·분류 또는 선택한 달을 바꿔 보세요.');cell.colSpan=3;row.append(cell);listBody.append(row);}
+    }
+    function syncView(entries){
+      const isList=state.view==='list';host.classList.toggle('is-list-view',isList);listView.hidden=!isList;
+      host.querySelector('.sc-heading h2').textContent=isList?'증시 일정 리스트':'증시 일정 캘린더';
+      host.querySelector('.sc-search input').placeholder=isList?'전체 일정·종목·키워드 검색':'이 달의 일정·종목·키워드 검색';
+      for(const node of viewGroup.children)node.setAttribute('aria-pressed',String(node.dataset.view===state.view));viewNote.textContent=isList?'날짜별 대표 일정 → 펼쳐보기':'날짜 선택 → 크기 조절 가능한 상세 탭';
+      if(isList&&!state.options.error)refs['month-count'].textContent=refs['month-count'].textContent.replace('날짜를 선택해 자세히 보기',`리스트는 ${state.listMonthOnly?'선택한 달':'전체 기간'} 표시`);
+      drawList(entries);
+    }
+    function openListDate(key,focus){
+      state.selected=key;state.open=false;if(key==='undated')state.listMonthOnly=false;else state.month=key.slice(0,7);draw();
+      const target=[...listBody.querySelectorAll('details')].find(node=>key==='undated'?node.dataset.scheduleKey.startsWith('undated-'):node.dataset.scheduleKey===key);
+      if(target){target.open=true;target.scrollIntoView({block:'center'});if(focus)target.querySelector('summary').focus({preventScroll:true});}
+      else viewNote.textContent='현재 검색·분류 조건에 맞는 일정이 없습니다.';
+    }
+
     const isMobile=()=>win.matchMedia('(max-width: 760px)').matches;
     const visibleEntries=()=>filterEntries(state.entries,state.query,state.filter);
     const widthMode=()=>isMobile()?'mobile':'desktop';
@@ -176,6 +227,7 @@
     }
     function openDate(key,focusPanel=false){
       if(key!=='undated'&&!validDate(key))return;
+      if(state.view==='list'){openListDate(key,focusPanel);return;}
       state.selected=key;state.open=true;
       if(key!=='undated'){state.month=key.slice(0,7);state.focusDate=key;}
       draw();
@@ -274,14 +326,17 @@
       }
       if(!dayEntries.length)agenda.append(el('p','sc-agenda-empty',state.options.error?'일정을 불러오지 못했어요. 새로고침해 주세요.':'표시할 일정이 없어요. 다른 날짜를 선택해 보세요.'));
       if(dayEntries.length){const more=button('일정 상세·관련 기사 보기 ↗','sc-agenda-more','open-date');more.dataset.target=state.selected;agenda.append(more);}
-      drawPanel(entries);syncPanel();
+      drawPanel(entries);syncPanel();syncView(entries);
     }
+    host.addEventListener('change',event=>{if(event.target===scope){state.listMonthOnly=scope.checked;draw();}});
     host.addEventListener('input',event=>{if(event.target.matches('.sc-search input')){state.query=event.target.value;draw();}});
     host.addEventListener('click',event=>{
       if(event.target===refs.backdrop){closePanel();return;}
       const node=event.target.closest('button[data-action]');if(!node||!host.contains(node))return;
       const action=node.dataset.action;
-      if(action==='select-date')openDate(node.dataset.date,true);
+      if(action==='view'){if(!['calendar','list'].includes(node.dataset.view))return;state.open=false;state.view=node.dataset.view;try{win.localStorage.setItem(VIEW_STORAGE_KEY,state.view);}catch{}draw();viewGroup.querySelector(`[data-view="${state.view}"]`)?.focus({preventScroll:true});}
+      else if(action==='delete-list-date'&&state.options.editMode)state.options.onDeleteDate?.(node.dataset.target);
+      else if(action==='select-date')openDate(node.dataset.date,true);
       else if(action==='open-date')openDate(node.dataset.target,true);
       else if(action==='undated')openDate('undated',true);
       else if(action==='close')closePanel();
@@ -313,8 +368,8 @@
     const panel=host.closest('[data-tab-panel]');
     if(panel)new win.MutationObserver(syncPanel).observe(panel,{attributes:true,attributeFilter:['class','style']});
     if(articleUrl)loadArticles().then(data=>{state.articles=data;draw();}).catch(()=>{state.articleError=true;draw();});
-    return {render(options){state.options=options;state.entries=entriesFor(options.items);draw();},openDate,close:closePanel,getState:()=>({month:state.month,selected:state.selected,open:state.open,query:state.query,filter:state.filter})};
+    return {render(options){state.options=options;state.entries=entriesFor(options.items);draw();},openDate,close:closePanel,getState:()=>({month:state.month,selected:state.selected,open:state.open,query:state.query,filter:state.filter,view:state.view,listMonthOnly:state.listMonthOnly})};
   }
   function render(host,options){if(!host)return;let instance=instances.get(host);if(!instance){instance=create(host);instances.set(host,instance);}instance.render(options);return instance;}
-  return {render,dateKey,validDate,todayKey,shiftDate,shiftMonth,monthCells,entriesFor,filterEntries,groupEntries,upcomingEntries,dayDistance,eventKey,safeArticleUrl,normalizeArticles,articlesFor,mergeScheduleEdit,panelWidthLimits,clampPanelWidth};
+  return {render,dateKey,validDate,todayKey,shiftDate,shiftMonth,monthCells,entriesFor,filterEntries,groupEntries,listGroups,upcomingEntries,dayDistance,eventKey,safeArticleUrl,normalizeArticles,articlesFor,mergeScheduleEdit,panelWidthLimits,clampPanelWidth};
 });
