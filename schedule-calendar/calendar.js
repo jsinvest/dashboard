@@ -8,7 +8,45 @@
   const CATEGORIES={economy:'경제지표',earnings:'실적',listing:'상장·공모',overseas:'해외',holiday:'배당·휴장',general:'주요 일정'};
   const FILTERS=[['all','전체'],['primary','대표 일정'],['economy','경제지표'],['business','실적·공모'],['overseas','해외'],['holiday','배당·휴장']];
   const instances=new WeakMap();
+  const articleUrl=typeof document!=='undefined'&&document.currentScript?.src?new URL('articles.json',document.currentScript.src).href:null;
+  let articleRequest;
   const pad=value=>String(value).padStart(2,'0');
+  function eventKey(item){return JSON.stringify([String(item.sortKey||''),String(item.text||'').trim()]);}
+  function safeArticleUrl(value){
+    if(typeof value!=='string'||!/^https?:\/\//i.test(value))return null;
+    try{
+      const url=new URL(value),name=url.hostname.toLowerCase();
+      if(url.username||url.password||!name.includes('.')||name.endsWith('.local')||name.endsWith('.localhost')||['localhost','t.me','telegram.me'].includes(name))return null;
+      if(/^(0|10|127)\.|^169\.254\.|^192\.168\.|^172\.(1[6-9]|2\d|3[01])\./.test(name)||name.includes(':'))return null;
+      if([...url.searchParams.keys()].some(key=>/^(key|token|access_token|auth|password|admin_key)$/i.test(key)))return null;
+      return url.href;
+    }catch{return null;}
+  }
+  function normalizeArticles(values){
+    const seen=new Set(),result=[];
+    for(const article of Array.isArray(values)?values:[]){
+      if(!article||typeof article!=='object')continue;
+      const url=safeArticleUrl(article.url),title=typeof article.title==='string'?article.title.trim():'',publisher=typeof article.publisher==='string'?article.publisher.trim():'';
+      if(!url||!title||!publisher||seen.has(url))continue;
+      seen.add(url);result.push({url,title,publisher,published_at:validDate(article.published_at)?article.published_at:null,kind:article.kind==='official'?'official':'news'});
+    }
+    return result;
+  }
+  function articlesFor(item,registry){
+    const key=eventKey(item),inline=!item.articles_for||item.articles_for===key?item.articles:[];
+    return normalizeArticles([...(Array.isArray(inline)?inline:[]),...((registry?.entries||[]).filter(entry=>eventKey(entry)===key).flatMap(entry=>Array.isArray(entry.articles)?entry.articles:[]))]);
+  }
+  function mergeScheduleEdit(original,parsed){
+    const result={...original,...parsed};
+    if(Array.isArray(original.articles)&&original.articles.length)result.articles_for=original.articles_for||eventKey(original);
+    return result;
+  }
+  function loadArticles(){
+    if(!articleRequest)articleRequest=fetch(articleUrl,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'}).then(response=>{
+      if(!response.ok)throw new Error('Article links unavailable');return response.json();
+    }).then(data=>{if(data?.schema_version!==1||!Array.isArray(data.entries)||!data.entries.every(entry=>entry&&typeof entry.sortKey==='string'&&typeof entry.text==='string'&&Array.isArray(entry.articles)))throw new Error('Invalid article registry');return data;});
+    return articleRequest;
+  }
   function dateKey(date){return `${date.getUTCFullYear()}-${pad(date.getUTCMonth()+1)}-${pad(date.getUTCDate())}`;}
   function validDate(value){
     if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value)||value==='9999-99-99')return false;
@@ -54,7 +92,7 @@
   function labelDate(key){const date=new Date(key+'T00:00:00Z');return `${date.getUTCMonth()+1}월 ${date.getUTCDate()}일 (${WEEKDAYS[date.getUTCDay()]})`;}
   function create(host){
     const doc=host.ownerDocument,win=doc.defaultView;
-    const state={month:todayKey().slice(0,7),selected:null,open:false,query:'',filter:'all',entries:[],options:{},focusDate:null};
+    const state={month:todayKey().slice(0,7),selected:todayKey(),open:false,query:'',filter:'all',entries:[],options:{},focusDate:null,articles:null,articleError:false};
     const el=(tag,className,text)=>{const node=doc.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node;};
     const button=(text,className,action)=>{const node=el('button',className,text);node.type='button';if(action)node.dataset.action=action;return node;};
     host.classList.add('sc-calendar');
@@ -63,6 +101,7 @@
       <div class="sc-caption"><p class="sc-month-count" role="status" aria-live="polite"></p><button type="button" class="sc-undated" data-action="undated"></button></div>
       <div class="sc-layout"><div class="sc-month-board"><div class="sc-weekdays" aria-hidden="true"></div><div class="sc-grid" role="group" aria-label="월간 일정"></div><div class="sc-legend"><span><i class="sc-dot economy"></i>경제지표</span><span><i class="sc-dot listing"></i>상장·공모</span><span><i class="sc-dot earnings"></i>실적</span><span><i class="sc-dot holiday"></i>배당·휴장</span><span><i class="sc-dot overseas"></i>해외</span></div></div><div class="sc-backdrop" hidden></div><aside class="sc-sidebar" aria-label="선택한 날짜 일정" hidden><div class="sc-panel-head"><div><span class="sc-panel-eyebrow">SELECTED DAY</span><h3 class="sc-panel-date"></h3><p class="sc-panel-count" role="status" aria-live="polite"></p></div><button type="button" data-action="close" class="sc-close" aria-label="일정 상세 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="sc-panel-scroll"><div class="sc-event-list"></div><section class="sc-upcoming"><div class="sc-upcoming-heading"><h4>다가오는 일정</h4><span>D-Day</span></div><div class="sc-upcoming-list"></div></section></div></aside></div>`;
     const refs={};
+    const agenda=el('section','sc-mobile-agenda');agenda.setAttribute('aria-label','선택한 날의 일정 목록');host.querySelector('.sc-month-board').after(agenda);
     for(const name of ['filters','month','month-count','undated','grid','weekdays','sidebar','panel-date','panel-count','event-list','upcoming-list','backdrop'])refs[name]=host.querySelector('.sc-'+name);
     for(const weekday of WEEKDAYS)refs.weekdays.append(el('span','',weekday));
     for(const [key,label] of FILTERS){const node=button(label,'sc-filter','filter');node.dataset.filter=key;refs.filters.append(node);}
@@ -92,7 +131,8 @@
       const expression=/https?:\/\/[^\s<>"']+/g;let offset=0;
       for(const match of String(text||'').matchAll(expression)){
         container.append(doc.createTextNode(String(text).slice(offset,match.index)));
-        const anchor=el('a','sc-source-link',match[0]);anchor.href=match[0];anchor.target='_blank';anchor.rel='noopener noreferrer';container.append(anchor);offset=match.index+match[0].length;
+        const url=safeArticleUrl(match[0]);
+        if(url){const anchor=el('a','sc-source-link',match[0]);anchor.href=url;anchor.target='_blank';anchor.rel='noopener noreferrer';container.append(anchor);}else container.append(doc.createTextNode(match[0]));offset=match.index+match[0].length;
       }
       container.append(doc.createTextNode(String(text||'').slice(offset)));
     }
@@ -110,6 +150,16 @@
         if(entry.index===representative.index)meta.append(el('span','sc-primary-label','대표 일정'));
         card.append(meta);
         const content=el('div','sc-event-content');appendText(content,entry.item.text);card.append(content);
+        const articles=articlesFor(entry.item,state.articles);
+        if(articles.length){
+          const section=el('section','sc-articles');section.setAttribute('aria-label','관련 기사');section.append(el('h4','',`관련 기사 · ${articles.length}건`));
+          for(const article of articles){
+            const link=el('a','sc-article-link');link.href=article.url;link.target='_blank';link.rel='noopener noreferrer';
+            link.append(el('span','sc-article-meta',`${article.publisher}${article.kind==='official'?' · 공식 뉴스룸':''}${article.published_at?' · '+article.published_at:''}`),el('strong','sc-article-title',article.title),el('span','sc-article-open','원문 읽기 ↗'));
+            section.append(link);
+          }
+          card.append(section);
+        }
         if(state.options.editMode){
           const actions=el('div','sc-event-actions');
           for(const [action,label] of [['primary',entry.index===representative.index?'현재 대표':'대표로 선택'],['edit','수정'],['delete','삭제']]){
@@ -135,7 +185,7 @@
       const entries=visibleEntries(),groups=groupEntries(entries),monthEntries=entries.filter(entry=>entry.date?.startsWith(state.month));
       const total=state.entries.filter(entry=>entry.date?.startsWith(state.month)).length;
       const updated=new Date(state.options.updatedAt||'');
-      host.querySelector('.sc-data-updated').textContent=Number.isFinite(updated.getTime())?`일정 수정 ${new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(updated)} · 전체 ${state.entries.length}건`:`전체 ${state.entries.length}건`;
+      host.querySelector('.sc-data-updated').textContent=(Number.isFinite(updated.getTime())?`일정 수정 ${new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(updated)} · 전체 ${state.entries.length}건`:`전체 ${state.entries.length}건`)+(state.articleError?' · 기사 링크를 불러오지 못했어요':'');
       refs.month.textContent=state.month.replace('-','.');
       refs.grid.setAttribute('aria-label',`${state.month.slice(0,4)}년 ${Number(state.month.slice(5))}월 일정`);
       refs['month-count'].textContent=`${Number(state.month.slice(5))}월 ${total}건${state.query||state.filter!=='all'?` 중 ${monthEntries.length}건 표시`:''} · 날짜를 선택해 자세히 보기`;
@@ -146,6 +196,7 @@
       for(const node of refs.filters.children){const active=node.dataset.filter===state.filter;node.classList.toggle('is-active',active);node.setAttribute('aria-pressed',String(active));}
       refs.grid.replaceChildren();
       const today=todayKey();
+      if(!state.selected)state.selected=today.startsWith(state.month)?today:monthEntries[0]?.date||state.month+'-01';
       for(const key of monthCells(state.month)){
         const currentMonth=key.startsWith(state.month),dayEntries=groups.get(key)||[],date=new Date(key+'T00:00:00Z');
         const node=button('','sc-day'+(!currentMonth?' is-outside':'')+(key===today?' is-today':'')+(state.selected===key?' is-selected':''),'select-date');
@@ -156,8 +207,18 @@
         const previews=el('span','sc-day-events');
         const ordered=dayEntries.slice().sort((a,b)=>Number(b.item.isRepresentative===true)-Number(a.item.isRepresentative===true)||a.index-b.index);
         for(const entry of ordered.slice(0,3)){const chip=el('span','sc-event-chip '+entry.category,entry.title);chip.title=entry.title;previews.append(chip);}
-        if(dayEntries.length>3)previews.append(el('span','sc-more',`+${dayEntries.length-3}건 더보기`));node.append(previews);refs.grid.append(node);
+        if(dayEntries.length>3)previews.append(el('span','sc-more',`+${dayEntries.length-3}건 더보기`));node.append(previews);
+        const dots=el('span','sc-day-dots');dots.setAttribute('aria-hidden','true');for(const category of [...new Set(dayEntries.map(entry=>entry.category))])dots.append(el('i','sc-dot '+category));node.append(dots);refs.grid.append(node);
       }
+      agenda.replaceChildren();
+      const dayEntries=groups.get(state.selected)||[],agendaHead=el('div','sc-agenda-heading');
+      agendaHead.append(el('h3','',state.selected==='undated'?'날짜 미정':labelDate(state.selected)),el('span','',`${dayEntries.length}건`));agenda.append(agendaHead);
+      for(const entry of dayEntries){
+        const node=button('','sc-agenda-item','open-date');node.dataset.target=state.selected;
+        node.append(el('span','sc-dot '+entry.category),el('strong','',entry.title));const count=articlesFor(entry.item,state.articles).length;if(count)node.append(el('span','sc-agenda-article-count',`기사 ${count}`));agenda.append(node);
+      }
+      if(!dayEntries.length)agenda.append(el('p','sc-agenda-empty',state.options.error?'일정을 불러오지 못했어요. 새로고침해 주세요.':'표시할 일정이 없어요. 다른 날짜를 선택해 보세요.'));
+      if(dayEntries.length){const more=button('일정 상세·관련 기사 보기 ↗','sc-agenda-more','open-date');more.dataset.target=state.selected;agenda.append(more);}
       drawPanel(entries);syncPanel();
     }
     host.addEventListener('input',event=>{if(event.target.matches('.sc-search input')){state.query=event.target.value;draw();}});
@@ -166,7 +227,7 @@
       const node=event.target.closest('button[data-action]');if(!node||!host.contains(node))return;
       const action=node.dataset.action;
       if(action==='select-date')openDate(node.dataset.date,true);
-      else if(action==='open-date')openDate(node.dataset.target);
+      else if(action==='open-date')openDate(node.dataset.target,true);
       else if(action==='undated')openDate('undated',true);
       else if(action==='close')closePanel();
       else if(action==='today')openDate(todayKey(),true);
@@ -193,8 +254,9 @@
     win.addEventListener('resize',syncPanel);
     const panel=host.closest('[data-tab-panel]');
     if(panel)new win.MutationObserver(syncPanel).observe(panel,{attributes:true,attributeFilter:['class','style']});
+    if(articleUrl)loadArticles().then(data=>{state.articles=data;draw();}).catch(()=>{state.articleError=true;draw();});
     return {render(options){state.options=options;state.entries=entriesFor(options.items);draw();},openDate,close:closePanel,getState:()=>({month:state.month,selected:state.selected,open:state.open,query:state.query,filter:state.filter})};
   }
   function render(host,options){if(!host)return;let instance=instances.get(host);if(!instance){instance=create(host);instances.set(host,instance);}instance.render(options);return instance;}
-  return {render,dateKey,validDate,todayKey,shiftDate,shiftMonth,monthCells,entriesFor,filterEntries,groupEntries,upcomingEntries,dayDistance};
+  return {render,dateKey,validDate,todayKey,shiftDate,shiftMonth,monthCells,entriesFor,filterEntries,groupEntries,upcomingEntries,dayDistance,eventKey,safeArticleUrl,normalizeArticles,articlesFor,mergeScheduleEdit};
 });

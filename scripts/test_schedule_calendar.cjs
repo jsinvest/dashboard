@@ -2,6 +2,30 @@ const assert=require('node:assert/strict');
 const {test}=require('node:test');
 const calendar=require('../schedule-calendar/calendar.js');
 
+test('article links accept public sources and reject executable, local or credential URLs',()=>{
+ for(const value of ['javascript:alert(1)','data:text/html,test','file:///C:/secret','https://localhost/a','http://127.0.0.1/a','http://2130706433/a','http://10.0.0.1/a','http://172.20.0.1/a','https://user:pass@example.com/a','https://example.com/a?token=secret','https://t.me/private','//example.com'])assert.equal(calendar.safeArticleUrl(value),null,value);
+ assert.equal(calendar.safeArticleUrl('https://www.yna.co.kr/view/AKR20260110039900009'),'https://www.yna.co.kr/view/AKR20260110039900009');
+});
+test('article bindings require exact event identity, deduplicate URLs and preserve source arrays',()=>{
+ const item={sortKey:'2027-01-05',text:'정오 행사'},article={title:'행사 안내',publisher:'공식 뉴스룸',url:'https://example.com/article',published_at:'2026-12-03',kind:'official'};
+ item.articles=[article];const registry={entries:[{...item,articles:[article,{...article,url:'javascript:alert(1)'}]}]};
+ const before=JSON.stringify({item,registry});assert.equal(calendar.articlesFor(item,registry).length,1);assert.equal(JSON.stringify({item,registry}),before);
+ assert.equal(calendar.articlesFor({sortKey:'2027-01-06',text:item.text},registry).length,0);
+ assert.equal(calendar.articlesFor({sortKey:item.sortKey,text:'다른 행사'},registry).length,0);
+});
+test('editing an event keeps unknown metadata but hides old articles until reviewed',()=>{
+ const original={date:'1월 5일',sortKey:'2027-01-05',text:'기존 행사',isRepresentative:true,custom:{source:'keep'},articles:[{title:'행사 기사',publisher:'매체',url:'https://example.com/a',kind:'news'}]};
+ const before=JSON.stringify(original),same=calendar.mergeScheduleEdit(original,{text:original.text});assert.equal(calendar.articlesFor(same).length,1);
+ const edited=calendar.mergeScheduleEdit(original,{sortKey:'2027-01-06',text:'변경 행사'});assert.equal(calendar.articlesFor(edited).length,0);assert.equal(edited.custom.source,'keep');assert.equal(edited.articles.length,1);assert.equal(JSON.stringify(original),before);
+ const restored=calendar.mergeScheduleEdit(edited,{sortKey:original.sortKey,text:original.text});assert.equal(calendar.articlesFor(restored).length,1);
+});
+test('publication validation detects wrong bindings, malformed articles and duplicates',()=>{
+ const {validate}=require('./validate_schedule_articles.cjs'),registry=require('../schedule-calendar/articles.json');
+ assert.equal(validate(registry,{schedules:registry.entries}).status,'PASS');
+ assert.throws(()=>validate(registry,{schedules:[]}),/absent or changed/);
+ const broken=structuredClone(registry);broken.entries[0].articles.push(broken.entries[0].articles[0]);assert.throws(()=>validate(broken),/duplicate article/);
+});
+
 test('Korean calendar day follows Seoul at the UTC midnight boundary',()=>{
  assert.equal(calendar.todayKey(new Date('2026-12-31T14:59:59Z')),'2026-12-31');
  assert.equal(calendar.todayKey(new Date('2026-12-31T15:00:00Z')),'2027-01-01');
