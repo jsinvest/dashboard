@@ -457,7 +457,9 @@
 </style>
 <link rel="stylesheet" href="supply-zone/cash-review.css?v=20260908b">
 <script src="scripts/cash-index-review.js?v=20260908b"></script>
-<script src="scripts/futures-index-context.js?v=20261119-optional-index"></script>
+<link rel="stylesheet" href="scripts/futures-price-map.css?v=20261225">
+<script src="scripts/futures-price-map.js?v=20261225"></script>
+<script src="scripts/futures-index-context.js?v=20261225-price-map"></script>
 <link rel="stylesheet" href="news/dashboard.css">
 <link rel="stylesheet" href="leader-mapping/news.css?v=1">
 <link rel="stylesheet" href="leader-mapping/calendar.css?v=1">
@@ -4148,7 +4150,8 @@ function supplyMapMobileRow(item,referencePrice){
     <div class="supply-map-mobile-copy"><b>${activity?'관찰':side==='support'?'무효':side==='resistance'?'돌파':'기준'}:</b> ${escapeHtml(rule||'확인 불가')}</div>
   </div>`;
 }
-function renderSupplyPriceMap(currentItem,supports,resistances,referencePrice,referenceSource){
+function renderSupplyPriceMap(currentItem,supports,resistances,referencePrice,referenceSource,priceSeries){
+  if(priceSeries&&window.FuturesPriceMap)return window.FuturesPriceMap.render(priceSeries,currentItem,supports,resistances,referencePrice);
   if(!Number.isFinite(referencePrice))return '';
   const selectedSupports=supports.filter(item=>item.bounds).slice(0,3).map((item,index)=>({...item,mapRank:index+1}));
   const selectedResistances=resistances.filter(item=>item.bounds).slice(0,3).map((item,index)=>({...item,mapRank:index+1}));
@@ -4234,7 +4237,7 @@ function renderSupplyPriceMap(currentItem,supports,resistances,referencePrice,re
     ${desktop}${mobile}
   </section>`;
 }
-function renderSupplyAssessment(assessment,currentPrice,referenceSource){
+function renderSupplyAssessment(assessment,currentPrice,referenceSource,priceSeries){
   if(!assessment) return '<span style="color:var(--text-dim)">종합 평가 없음</span>';
   const referencePrice=Number(currentPrice);
   const enriched=(assessment.levels||[]).map((level,index)=>({level,index,bounds:supplyAssessmentBounds(level),side:supplyAssessmentSide(level,referencePrice)}));
@@ -4298,7 +4301,7 @@ function renderSupplyAssessment(assessment,currentPrice,referenceSource){
   </div>`:'';
   const conclusion=assessment.dashboard_conclusion || assessment.stance || '판단 불가';
   const conclusionDetail=assessment.dashboard_conclusion_detail || assessment.headline || '';
-  const priceMap=renderSupplyPriceMap(current[0],supports,resistances,referencePrice,referenceSource);
+  const priceMap=renderSupplyPriceMap(current[0],supports,resistances,referencePrice,referenceSource,priceSeries);
   const secondaryLevels=`<details class="supply-level-details"><summary>전체 지지·저항 근거 펼쳐보기</summary><div class="supply-level-details-body">
     ${currentCards}
     <div class="supply-level-layout">${supplyAssessmentSection('down','▼ 하단 지지','가까운 → 먼',supports)}${supplyAssessmentSection('up','▲ 상단 저항','가까운 → 먼',resistances)}</div>
