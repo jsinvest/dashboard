@@ -2,6 +2,17 @@ const assert=require('node:assert/strict');
 const {test}=require('node:test');
 const calendar=require('../schedule-calendar/calendar.js');
 
+test('panel width keeps room for the calendar and clamps stale or invalid preferences',()=>{
+ const desktop=calendar.panelWidthLimits(1360),tablet=calendar.panelWidthLimits(682),phone=calendar.panelWidthLimits(390,true);
+ assert.deepEqual(desktop,{min:280,max:720});assert.equal(682-tablet.max>=298,true);
+ assert.equal(calendar.clampPanelWidth(900,tablet,300),tablet.max);
+ assert.equal(calendar.clampPanelWidth(100,desktop,360),280);
+ assert.equal(calendar.clampPanelWidth(null,phone,390),390);
+ assert.equal(calendar.clampPanelWidth(NaN,desktop,360),360);
+ assert.equal(calendar.clampPanelWidth(720,phone,390),390);
+ assert.deepEqual(calendar.panelWidthLimits(280,true),{min:280,max:280});
+});
+
 test('article links accept public sources and reject executable, local or credential URLs',()=>{
  for(const value of ['javascript:alert(1)','data:text/html,test','file:///C:/secret','https://localhost/a','http://127.0.0.1/a','http://2130706433/a','http://10.0.0.1/a','http://172.20.0.1/a','https://user:pass@example.com/a','https://example.com/a?token=secret','https://t.me/private','//example.com'])assert.equal(calendar.safeArticleUrl(value),null,value);
  assert.equal(calendar.safeArticleUrl('https://www.yna.co.kr/view/AKR20260110039900009'),'https://www.yna.co.kr/view/AKR20260110039900009');

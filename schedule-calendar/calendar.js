@@ -8,9 +8,18 @@
   const CATEGORIES={economy:'경제지표',earnings:'실적',listing:'상장·공모',overseas:'해외',holiday:'배당·휴장',general:'주요 일정'};
   const FILTERS=[['all','전체'],['primary','대표 일정'],['economy','경제지표'],['business','실적·공모'],['overseas','해외'],['holiday','배당·휴장']];
   const instances=new WeakMap();
+  const PANEL_STORAGE_KEY='j-dashboard.schedule-panel-width.v1';
   const articleUrl=typeof document!=='undefined'&&document.currentScript?.src?new URL('articles.json',document.currentScript.src).href:null;
   let articleRequest;
   const pad=value=>String(value).padStart(2,'0');
+  function panelWidthLimits(available,mobile=false){
+    const space=Math.max(0,Number(available)||0);
+    const max=mobile?space:Math.max(0,Math.min(720,Math.floor(space*.6),space-298));
+    return {min:Math.min(mobile?300:280,max),max};
+  }
+  function clampPanelWidth(value,limits,fallback){
+    return Math.round(Math.max(limits.min,Math.min(limits.max,Number.isFinite(value)&&value>0?value:fallback)));
+  }
   function eventKey(item){return JSON.stringify([String(item.sortKey||''),String(item.text||'').trim()]);}
   function safeArticleUrl(value){
     if(typeof value!=='string'||!/^https?:\/\//i.test(value))return null;
@@ -93,6 +102,8 @@
   function create(host){
     const doc=host.ownerDocument,win=doc.defaultView;
     const state={month:todayKey().slice(0,7),selected:todayKey(),open:false,query:'',filter:'all',entries:[],options:{},focusDate:null,articles:null,articleError:false};
+    let widths={desktop:null,mobile:null},drag=null;
+    try{const saved=JSON.parse(win.localStorage.getItem(PANEL_STORAGE_KEY));for(const mode of ['desktop','mobile'])if(Number.isFinite(saved?.[mode])&&saved[mode]>0)widths[mode]=saved[mode];}catch{}
     const el=(tag,className,text)=>{const node=doc.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node;};
     const button=(text,className,action)=>{const node=el('button',className,text);node.type='button';if(action)node.dataset.action=action;return node;};
     host.classList.add('sc-calendar');
@@ -103,11 +114,36 @@
     const refs={};
     const agenda=el('section','sc-mobile-agenda');agenda.setAttribute('aria-label','선택한 날의 일정 목록');host.querySelector('.sc-month-board').after(agenda);
     for(const name of ['filters','month','month-count','undated','grid','weekdays','sidebar','panel-date','panel-count','event-list','upcoming-list','backdrop'])refs[name]=host.querySelector('.sc-'+name);
+    const handle=el('div','sc-resize-handle');handle.tabIndex=0;handle.setAttribute('role','separator');handle.setAttribute('aria-orientation','vertical');handle.setAttribute('aria-label','일정 상세 너비 조절');handle.title='왼쪽 경계를 드래그하거나 좌우 방향키로 너비 조절 · 두 번 클릭하면 기본 너비';
+    refs.sidebar.id=(host.id||'schedule-calendar')+'-sidebar';handle.setAttribute('aria-controls',refs.sidebar.id);refs.sidebar.prepend(handle);
+    const sizeControls=el('div','sc-panel-size');sizeControls.append(el('span','','너비'));
+    for(const [action,label,title] of [['narrow','−','일정 상세 좁게'],['widen','＋','일정 상세 넓게'],['reset-width','기본','일정 상세 너비 초기화']]){const node=button(label,'sc-size-button',action);node.setAttribute('aria-label',title);node.title=title;sizeControls.append(node);}
+    refs['panel-count'].after(sizeControls);
     for(const weekday of WEEKDAYS)refs.weekdays.append(el('span','',weekday));
     for(const [key,label] of FILTERS){const node=button(label,'sc-filter','filter');node.dataset.filter=key;refs.filters.append(node);}
     const isMobile=()=>win.matchMedia('(max-width: 760px)').matches;
     const visibleEntries=()=>filterEntries(state.entries,state.query,state.filter);
+    const widthMode=()=>isMobile()?'mobile':'desktop';
+    const widthLimits=()=>panelWidthLimits(isMobile()?win.innerWidth:(host.clientWidth||win.innerWidth),isMobile());
+    const defaultWidth=()=>isMobile()?Math.min(440,win.innerWidth):(win.innerWidth<=1100?300:360);
+    const currentWidth=()=>clampPanelWidth(widths[widthMode()],widthLimits(),defaultWidth());
+    function saveWidths(){try{win.localStorage.setItem(PANEL_STORAGE_KEY,JSON.stringify(widths));}catch{}}
+    function setWidth(value,persist=true){widths[widthMode()]=value===null?null:clampPanelWidth(value,widthLimits(),defaultWidth());syncPanel();if(persist)saveWidths();}
+    function finishResize(commit=true){
+      if(!drag)return;const previous=drag;drag=null;
+      host.classList.remove('is-resizing');
+      if(!commit)widths[previous.mode]=previous.preferred;
+      if(handle.hasPointerCapture(previous.id))handle.releasePointerCapture(previous.id);
+      syncPanel();if(commit)saveWidths();
+    }
     function syncPanel(){
+      if(drag&&(drag.mode!==widthMode()||!state.open||!host.getClientRects().length))finishResize(false);
+      const limits=widthLimits(),width=currentWidth(),cssWidth=width+'px';
+      if(host.style.getPropertyValue('--sc-panel-width')!==cssWidth)host.style.setProperty('--sc-panel-width',cssWidth);
+      handle.setAttribute('aria-valuemin',String(limits.min));handle.setAttribute('aria-valuemax',String(limits.max));handle.setAttribute('aria-valuenow',String(width));handle.setAttribute('aria-valuetext',`${width}픽셀`);
+      handle.setAttribute('aria-disabled',String(limits.min===limits.max));handle.tabIndex=limits.min===limits.max?-1:0;
+      sizeControls.querySelector('[data-action="narrow"]').disabled=width<=limits.min;
+      sizeControls.querySelector('[data-action="widen"]').disabled=width>=limits.max;
       refs.sidebar.hidden=!state.open;
       refs.backdrop.hidden=!(state.open&&isMobile());
       host.classList.toggle('has-panel',state.open);
@@ -115,6 +151,25 @@
       if(state.open&&isMobile()){refs.sidebar.setAttribute('role','dialog');refs.sidebar.setAttribute('aria-modal','true');}
       else{refs.sidebar.removeAttribute('role');refs.sidebar.removeAttribute('aria-modal');}
     }
+    handle.addEventListener('pointerdown',event=>{
+      if(!state.open||event.button!==0||widthLimits().min===widthLimits().max)return;
+      event.preventDefault();handle.focus({preventScroll:true});
+      drag={id:event.pointerId,x:event.clientX,width:currentWidth(),mode:widthMode(),preferred:widths[widthMode()]};
+      handle.setPointerCapture(event.pointerId);host.classList.add('is-resizing');
+    });
+    handle.addEventListener('pointermove',event=>{if(drag?.id===event.pointerId){event.preventDefault();setWidth(drag.width+drag.x-event.clientX,false);}});
+    handle.addEventListener('pointerup',event=>{if(drag?.id===event.pointerId)finishResize();});
+    handle.addEventListener('pointercancel',()=>finishResize(false));
+    handle.addEventListener('lostpointercapture',()=>finishResize());
+    handle.addEventListener('dblclick',()=>setWidth(null));
+    handle.addEventListener('keydown',event=>{
+      if(!['ArrowLeft','ArrowRight','Home','End','Enter'].includes(event.key))return;
+      event.preventDefault();
+      if(event.key==='Enter')setWidth(null);
+      else if(event.key==='Home')setWidth(widthLimits().min);
+      else if(event.key==='End')setWidth(widthLimits().max);
+      else setWidth(currentWidth()+(event.key==='ArrowLeft'?1:-1)*(event.shiftKey?80:20));
+    });
     function closePanel(restoreFocus=true){
       state.open=false;syncPanel();
       if(restoreFocus){const target=state.focusDate&&host.querySelector(`[data-date="${state.focusDate}"]`);(target||host.querySelector('[data-action="undated"]')).focus({preventScroll:true});}
@@ -230,6 +285,8 @@
       else if(action==='open-date')openDate(node.dataset.target,true);
       else if(action==='undated')openDate('undated',true);
       else if(action==='close')closePanel();
+      else if(action==='narrow'||action==='widen')setWidth(currentWidth()+(action==='widen'?40:-40));
+      else if(action==='reset-width')setWidth(null);
       else if(action==='today')openDate(todayKey(),true);
       else if(action==='previous'||action==='next'){state.month=shiftMonth(state.month,action==='previous'?-1:1);state.selected=null;state.open=false;draw();}
       else if(action==='filter'){state.filter=node.dataset.filter;draw();}
@@ -246,17 +303,18 @@
       if(!state.open||!host.getClientRects().length)return;
       if(event.key==='Escape'){event.preventDefault();closePanel();}
       if(event.key==='Tab'&&isMobile()){
-        const nodes=[...refs.sidebar.querySelectorAll('button:not(:disabled),a[href],input')].filter(node=>node.getClientRects().length),first=nodes[0],last=nodes.at(-1);
+        const nodes=[...refs.sidebar.querySelectorAll('button:not(:disabled),a[href],input,[role="separator"][tabindex="0"]')].filter(node=>node.getClientRects().length),first=nodes[0],last=nodes.at(-1);
         if(event.shiftKey&&doc.activeElement===first){event.preventDefault();last?.focus();}
         else if(!event.shiftKey&&doc.activeElement===last){event.preventDefault();first?.focus();}
       }
     });
     win.addEventListener('resize',syncPanel);
+    if(win.ResizeObserver)new win.ResizeObserver(syncPanel).observe(host);
     const panel=host.closest('[data-tab-panel]');
     if(panel)new win.MutationObserver(syncPanel).observe(panel,{attributes:true,attributeFilter:['class','style']});
     if(articleUrl)loadArticles().then(data=>{state.articles=data;draw();}).catch(()=>{state.articleError=true;draw();});
     return {render(options){state.options=options;state.entries=entriesFor(options.items);draw();},openDate,close:closePanel,getState:()=>({month:state.month,selected:state.selected,open:state.open,query:state.query,filter:state.filter})};
   }
   function render(host,options){if(!host)return;let instance=instances.get(host);if(!instance){instance=create(host);instances.set(host,instance);}instance.render(options);return instance;}
-  return {render,dateKey,validDate,todayKey,shiftDate,shiftMonth,monthCells,entriesFor,filterEntries,groupEntries,upcomingEntries,dayDistance,eventKey,safeArticleUrl,normalizeArticles,articlesFor,mergeScheduleEdit};
+  return {render,dateKey,validDate,todayKey,shiftDate,shiftMonth,monthCells,entriesFor,filterEntries,groupEntries,upcomingEntries,dayDistance,eventKey,safeArticleUrl,normalizeArticles,articlesFor,mergeScheduleEdit,panelWidthLimits,clampPanelWidth};
 });
