@@ -476,22 +476,6 @@
   <div class="time-display"><span class="kr-time" id="krTime"></span><span id="nyTime" style="margin-left:14px;"></span></div>
 </header>
 
-<div class="search-section">
-  <span class="search-label">종목 검색</span>
-  <div class="search-wrapper">
-    <input class="search-input" id="stockSearch" type="text" placeholder="종목명 또는 코드 (예: 삼성전자, 005930, AAPL)" />
-    <button class="search-btn" onclick="searchStock()">차트 보기</button>
-  </div>
-  <div class="quick-btns">
-    <button class="quick-btn" onclick="openChart('KRX:005930','삼성전자')">삼성전자</button>
-    <button class="quick-btn" onclick="openChart('KRX:000660','SK하이닉스')">SK하이닉스</button>
-    <button class="quick-btn" onclick="openChart('NASDAQ:NVDA','NVIDIA')">NVDA</button>
-    <button class="quick-btn" onclick="openChart('NASDAQ:TSLA','Tesla')">TSLA</button>
-    <button class="quick-btn" onclick="openChart('NASDAQ:AAPL','Apple')">AAPL</button>
-    <button class="quick-btn" onclick="openChart('KRX:042660','한화오션')">한화오션</button>
-  </div>
-</div>
-
 <div class="tab-menu">
   <button class="tab-btn active" data-tab="all">전체</button>
   <button class="tab-btn" data-tab="korea">국내</button>
@@ -3479,14 +3463,7 @@ setInterval(loadAllYasunCharts, 60000);
 setInterval(loadAllEtfCharts, 10*60*1000);
 window.addEventListener('resize', ()=>{loadAllYasunCharts(); loadAllEtfCharts();});
 
-// ── 종목 검색 ──
-const symbolMap={'삼성전자':'KRX:005930','sk하이닉스':'KRX:000660','카카오':'KRX:035720','네이버':'KRX:035420','현대차':'KRX:005380','기아':'KRX:000270','셀트리온':'KRX:068270','포스코홀딩스':'KRX:005490','lg화학':'KRX:051910','삼성바이오로직스':'KRX:207940','한화오션':'KRX:042660','hd현대중공업':'KRX:329180','삼성중공업':'KRX:010140','lg에너지솔루션':'KRX:373220'};
-function searchStock(){
-  const input=document.getElementById('stockSearch').value.trim();if(!input)return;
-  const lower=input.toLowerCase().replace(/\s/g,'');
-  const symbol=symbolMap[lower]||((/^\d{6}$/.test(input))?'KRX:'+input:(/^[A-Za-z]+$/.test(input)?'NASDAQ:'+input.toUpperCase():input.toUpperCase()));
-  openChart(symbol,input);
-}
+// ── 공통 차트 모달 ──
 function openChart(symbol,name){
   document.getElementById('modalTitle').textContent='📈 '+name+'  ·  '+symbol;
   document.getElementById('modalBody').innerHTML='<div class="tradingview-widget-container" style="height:100%"><div class="tradingview-widget-container__widget" style="height:100%"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>'+JSON.stringify({symbol,interval:"D",timezone:"Asia/Seoul",theme:"dark",style:"1",locale:"kr",toolbar_bg:"#111318",hide_side_toolbar:false,allow_symbol_change:true,save_image:false,height:"100%",width:"100%",withdateranges:true})+'<\/script><\/div>';
@@ -3495,7 +3472,6 @@ function openChart(symbol,name){
 function closeModal(){document.getElementById('chartModal').classList.remove('active');document.getElementById('modalBody').innerHTML='';}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
 document.getElementById('chartModal').addEventListener('click',function(e){if(e.target===this)closeModal();});
-document.getElementById('stockSearch').addEventListener('keydown',e=>{if(e.key==='Enter')searchStock();});
 
 // ── ADR ──
 function calcADR(){

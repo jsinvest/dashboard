@@ -2,12 +2,16 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>CTA 추세추종 · 코스피 / 나스닥100</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#152534;font:15px/1.55 "Malgun Gothic",system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:clamp(12px,3vw,32px)}header,.strip,.tools,.filters,.stats{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:12px}h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,34px);letter-spacing:-.055em}h2{font-size:18px;letter-spacing:-.03em}.muted,small{color:#526575}nav{display:flex;gap:6px}button,select{font:inherit;color:inherit;background:white;border:1px solid #cbd5dc;border-radius:6px;padding:5px 12px;cursor:pointer}button[aria-pressed=true]{background:#173844;border-color:#173844;color:white}button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #26799d;outline-offset:2px}.box{background:white;border:1px solid #d7e0e6;border-radius:12px;padding:clamp(12px,2.4vw,24px);margin-top:12px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}.stats small,.stats b{display:block}.stats b{font-size:clamp(18px,3vw,28px);font-variant-numeric:tabular-nums}.score{color:#b32938}.tools{justify-content:space-between;margin-bottom:10px}.filters{gap:4px}.filters button{font-size:13px;padding:3px 9px}svg{display:block;width:100%;height:auto;touch-action:pan-y;background:#fff}svg text{font:12px system-ui,sans-serif;fill:#506374}output{display:block;padding:7px 10px;background:#f0f4f5;border-radius:5px;font-variant-numeric:tabular-nums;font-size:13px;margin-top:5px}.table-wrap{max-height:330px;overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{padding:6px 9px;border-bottom:1px solid #e4eaec}th{position:sticky;top:0;background:#f2f5f6}td:first-child,th:first-child{text-align:left}tbody tr:hover{background:#f3f7f9}.foot{margin:10px 0;font-size:13px}.alert{color:#913b0b}.positive{color:#9a3245}.negative{color:#245b91}summary{cursor:pointer;font-weight:600}.strip{justify-content:space-between}#signals td button{border:none;background:none;padding:1px 0;text-decoration:underline;color:#284c60}@media(max-width:620px){.stats{grid-template-columns:1fr 1fr}.box{padding:11px}td,th{padding:5px;font-size:12px}.filters button{padding:4px 7px}svg text{font-size:15px}}@media print{body{background:white}.box{break-inside:avoid}.table-wrap{max-height:none}nav,.filters{display:none}}
+.date-range{margin:4px 0 14px;padding:10px 12px;border:1px solid #cbd7df;border-radius:8px;background:#f6f9fb}.date-range summary{font-size:14px;color:#254d61}.date-range form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto;gap:10px;align-items:end;margin-top:12px}.date-range label{display:grid;gap:5px;min-width:0;font-size:13px}.date-range input{font:inherit;min-width:0;width:100%;max-width:100%;min-height:42px;padding:7px;border:1px solid #bdcbd6;border-radius:6px;color:#152534;background:white}.date-range input:focus-visible{outline:3px solid #26799d;outline-offset:2px}.date-range button{min-height:42px}.date-range .alert{color:#973b18}button:disabled{cursor:default;opacity:.45}@media(max-width:620px){.date-range form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.date-range input{font-size:16px}.date-range button{font-size:14px;min-height:44px;padding:6px}.date-range{padding:10px}.date-range form>label{grid-column:1/-1}}@media print{.date-range{display:none}}
 </style></head><body><main>
 <header id="cta-heading"><h1>CTA 추세추종</h1><nav aria-label="시장 선택"><button data-market="kospi">코스피</button><button data-market="nasdaq">나스닥</button></nav></header>
 <div class="box"><div class="strip"><h2 id="market-title"></h2><span class="muted" id="date"></span></div><p id="stale" class="alert" hidden>이번 주 검증 대기 · 아래 수치는 마지막으로 확인된 주 기준입니다.</p>
 <div class="stats"><div><small>CTA 추세 점수</small><b class="score" id="score"></b></div><div><small>전주 대비</small><b id="delta"></b></div><div><small>2010년 이후 낮은 순위</small><b id="rank"></b></div><div><small>현물 지수 종가</small><b id="close"></b></div></div></div>
 <section class="box"><h2>일간 CTA 점수 · 최신 정규장</h2><p class="foot" id="daily-summary"></p><div class="table-wrap"><table id="daily-cta"><thead><tr><th>거래일</th><th>종가</th><th>CTA</th><th>전일 대비</th></tr></thead><tbody></tbody></table></div><p class="muted foot">진행 중인 주의 일간 값은 주봉 통계에서 제외됩니다.</p><p class="foot" id="cftc-summary"></p></section>
 <section class="box"><div class="tools"><h2>추세 점수와 지수 주봉</h2><div class="filters" aria-label="차트 기간"><button data-range="0">전체</button><button data-range="260">5년</button><button data-range="156">3년</button><button data-range="52">1년</button><button data-range="26">6개월</button><button data-range="13">3개월</button><button data-range="4">1개월</button></div></div>
+<details class="date-range" id="custom-range"><summary>기간 직접 선택</summary>
+<form id="date-range-form" novalidate><label>시작일<input type="date" id="range-start" required></label><label>종료일<input type="date" id="range-end" required></label><button type="submit">기간 적용</button><button type="button" id="clear-date-range">기존 기간으로</button></form>
+<p class="muted foot" id="date-range-bounds"></p><p class="alert foot" id="date-range-error" role="alert" hidden></p></details>
 <div class="tools"><div class="filters" aria-label="차트 확대 및 이동"><button id="zoom-in" aria-label="확대">＋ 확대</button><button id="zoom-out" aria-label="축소">− 축소</button><button id="pan-back">◀ 이전</button><button id="pan-forward">다음 ▶</button><button id="reset-chart">최신</button></div><label><input type="checkbox" id="auto-scale" checked> CTA 세로 확대</label></div><p id="chart-window" class="muted foot"></p>
 <svg id="chart" viewBox="0 0 1000 370" tabindex="0" role="img" aria-label="위는 빨간색 CTA 점수, 아래는 같은 주의 현물 캔들입니다. 좌우 방향키로 주를 선택할 수 있습니다."></svg><output id="point"></output>
 <p class="muted foot">동그라미는 점수가 선택한 기준 이하로 처음 내려간 주입니다. 차트에 마우스를 올리거나 좌우 방향키로 해당 주를 확인할 수 있습니다.</p></section>
@@ -28,6 +32,23 @@ const signed=(n,places)=> (n>0?'+':'')+n.toFixed(places);
 const weekKey=iso=>Math.floor((Date.parse(iso+'T00:00:00Z')-Date.UTC(1970,0,5))/604800000);
 let market=location.hash==='#nasdaq'?'nasdaq':'kospi',range=13,offset=0,threshold=-80,visible=[],active=0,geometry,events=[];
 const ranges=[4,13,26,52,156,260,0];
+const customRanges={kospi:null,nasdaq:null};
+function filterDateRange(rows,start,end){
+  const valid=value=>/^\d{4}-\d{2}-\d{2}$/.test(value||'')&&Number.isFinite(Date.parse(value+'T00:00:00Z'))&&new Date(value+'T00:00:00Z').toISOString().slice(0,10)===value;
+  if(!valid(start)||!valid(end))return {error:'시작일과 종료일을 올바르게 입력해 주세요.'};
+  if(start>end)return {error:'시작일은 종료일보다 늦을 수 없습니다.'};
+  if(!rows.length)return {error:'표시할 완료 주봉 자료가 없습니다.'};
+  if(start<rows[0][0]||end>rows.at(-1)[0])return {error:'현재 자료 범위 안에서 날짜를 선택해 주세요.'};
+  const selected=rows.filter(row=>row[0]>=start&&row[0]<=end);
+  if(!selected.length)return {error:'선택한 기간에 마감된 주봉이 없습니다. 기존 차트를 유지합니다.'};
+  return {rows:selected};
+}
+function setDateInputs(){
+  const chosen=customRanges[market];
+  byId('range-start').value=chosen?chosen.start:visible[0][0];byId('range-end').value=chosen?chosen.end:visible.at(-1)[0];
+  byId('date-range-form').dataset.market=market;byId('date-range-error').hidden=true;
+}
+function leaveCustomRange(){customRanges[market]=null;offset=0;byId('date-range-error').hidden=true;}
 function eventList(rows){
   const lookup=new Map(rows.map(r=>[weekKey(r[0]),r]));
   return rows.flatMap((r,i)=>{
@@ -52,17 +73,18 @@ function selectPoint(i){
 function draw(rows){
   const latest=weekKey(rows.at(-1)[0]),first=weekKey(rows[0][0]);
   offset=range?Math.max(0,Math.min(offset,Math.max(0,latest-first-range+1))):0;
-  const end=latest-offset;
-  visible=range?rows.filter(r=>weekKey(r[0])>end-range&&weekKey(r[0])<=end):rows;
+  const custom=customRanges[market];
+  visible=custom?filterDateRange(rows,custom.start,custom.end).rows:(range?rows.filter(r=>weekKey(r[0])>latest-offset-range&&weekKey(r[0])<=latest-offset):rows);
+  const end=custom?weekKey(visible.at(-1)[0]):latest-offset;
   if(!visible.length){offset=0;return draw(rows);}
-  byId('chart-window').textContent=visible[0][0]+' ~ '+visible.at(-1)[0]+' · '+visible.length+'주';
-  byId('pan-back').disabled=!range||end-range<first;
-  byId('pan-forward').disabled=!range||offset===0;
-  byId('zoom-in').disabled=range===4;byId('zoom-out').disabled=range===0;
+  byId('chart-window').textContent=visible[0][0]+' ~ '+visible.at(-1)[0]+' · '+visible.length+'주'+(custom?' · 직접 선택':'');
+  byId('pan-back').disabled=!!custom||!range||end-range<first;
+  byId('pan-forward').disabled=!!custom||!range||offset===0;
+  byId('zoom-in').disabled=!!custom||range===4;byId('zoom-out').disabled=!!custom||range===0;
   const start=weekKey(visible[0][0]),left=65,right=975,space=(right-left)/(end-start+1);
   const x=r=>left+(weekKey(r[0])-start+.5)*space;
   const low=Math.min(...visible.map(r=>r[3])),high=Math.max(...visible.map(r=>r[2]));
-  const zoom=range>0&&range<=52&&byId('auto-scale').checked;
+  const zoom=(custom?visible.length<=52:range>0&&range<=52)&&byId('auto-scale').checked;
   const minScore=Math.min(...visible.map(r=>r[5])),maxScore=Math.max(...visible.map(r=>r[5]));
   const pad=Math.max(5,(maxScore-minScore)*.1);
   const scoreLo=zoom?Math.max(-100,Math.floor((minScore-pad)/10)*10):-100;
@@ -79,7 +101,7 @@ function draw(rows){
   for(const n of [high,(high+low)/2,low])parts.push(line(left,py(n),right,py(n),'#d7dee3'),label(left-8,py(n)+4,Math.round(n).toLocaleString()));
   parts.push(label(left,16,'CTA 추세 점수'+(zoom?' · 확대 축':' · 전체 축'),'start'),label(left,191,names[market]+' 현물 주봉 · 포인트','start'));
   const labels=Math.min(5,visible.length-1);
-  for(let j=0;j<=labels;j++){const r=visible[Math.round((visible.length-1)*j/Math.max(labels,1))],x0=x(r);parts.push(line(x0,25,x0,330,'#d9e0e4','2 5'),label(x0,355,range&&range<=26?r[0].slice(5):r[0].slice(0,7),j===labels?'end':j===0?'start':'middle'));}
+  for(let j=0;j<=labels;j++){const r=visible[Math.round((visible.length-1)*j/Math.max(labels,1))],x0=x(r);parts.push(line(x0,25,x0,330,'#d9e0e4','2 5'),label(x0,355,(custom?visible.length<=26:range&&range<=26)?r[0].slice(5):r[0].slice(0,7),j===labels?'end':j===0?'start':'middle'));}
   const wick=[[],[]],body=[[],[]],path=[],signalDays=new Set(events.map(e=>e.r[0]));
   visible.forEach((r,i)=>{
     const x0=x(r).toFixed(2),side=Number(r[4]<r[1]);
@@ -90,15 +112,18 @@ function draw(rows){
   });
   ['#ad3849','#326c9a'].forEach((col,i)=>{for(const [series,width] of [[wick,Math.min(1.1,space*.5)],[body,Math.min(26,Math.max(.7,space*.64))]])parts.push('<path fill="none" stroke="'+col+'" stroke-width="'+width+'" d="'+series[i].join('')+'"/>');});
   parts.push('<path d="'+path.join('')+'" stroke="#bf243c" fill="none" stroke-width="2.1"/>');
-  if(range&&range<=26)visible.forEach(r=>parts.push('<circle cx="'+x(r)+'" cy="'+sy(r[5])+'" r="3" fill="#bf243c"/>'));
+  if(custom?visible.length<=26:range&&range<=26)visible.forEach(r=>parts.push('<circle cx="'+x(r)+'" cy="'+sy(r[5])+'" r="3" fill="#bf243c"/>'));
   visible.filter(r=>signalDays.has(r[0])).forEach(r=>parts.push('<circle cx="'+x(r)+'" cy="'+sy(r[5])+'" r="3" fill="white" stroke="#a82438"/>'));
   parts.push('<line id="cursor" y1="24" y2="330" stroke="#496979" stroke-dasharray="3 4"/>');
   byId('chart').innerHTML=parts.join('');selectPoint(visible.length-1);
+  for(const id of ['range-start','range-end']){byId(id).min=rows[0][0];byId(id).max=rows.at(-1)[0];}
+  byId('date-range-bounds').textContent='선택 가능 '+rows[0][0]+' ~ '+rows.at(-1)[0]+' · 주봉 마감일 기준, 시작일·종료일 모두 포함';
+  if(byId('date-range-form').dataset.market!==market)setDateInputs();
 }
 function render(){
   const rows=data[market].weeks,r=rows.at(-1),prior=rows.at(-2);
   group('market').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.market===market)));
-  group('range').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.range)===range)));
+  group('range').forEach(b=>b.setAttribute('aria-pressed',String(!customRanges[market]&&Number(b.dataset.range)===range)));
   byId('market-title').textContent=names[market];byId('date').textContent=rows[0][0]+' ~ '+r[0]+' 마감';
   byId('score').textContent=signed(r[5],1);byId('delta').textContent=signed(r[5]-prior[5],1)+'점';
   byId('rank').textContent=(1+rows.filter(b=>b[5]<r[5]).length)+' / '+rows.length+'주';
@@ -108,15 +133,17 @@ function render(){
 }
 group('market').forEach(b=>b.onclick=()=>{market=b.dataset.market;location.hash=market;render()});
 window.addEventListener('hashchange',()=>{market=location.hash==='#nasdaq'?'nasdaq':'kospi';render()});
-group('range').forEach(b=>b.onclick=()=>{range=Number(b.dataset.range);offset=0;render()});
+group('range').forEach(b=>b.onclick=()=>{leaveCustomRange();range=Number(b.dataset.range);render();setDateInputs()});
 byId('zoom-in').onclick=()=>{range=ranges[Math.max(0,ranges.indexOf(range)-1)];render()};
 byId('zoom-out').onclick=()=>{range=ranges[Math.min(ranges.length-1,ranges.indexOf(range)+1)];render()};
 byId('pan-back').onclick=()=>{offset+=Math.max(1,Math.floor(range/2));render()};
 byId('pan-forward').onclick=()=>{offset=Math.max(0,offset-Math.max(1,Math.floor(range/2)));render()};
-byId('reset-chart').onclick=()=>{offset=0;render()};
+byId('reset-chart').onclick=()=>{leaveCustomRange();render();setDateInputs()};
+byId('date-range-form').onsubmit=e=>{e.preventDefault();const start=byId('range-start').value,end=byId('range-end').value,result=filterDateRange(data[market].weeks,start,end);byId('date-range-error').textContent=result.error||'';byId('date-range-error').hidden=!result.error;if(result.error)return;customRanges[market]={start,end};render()};
+byId('clear-date-range').onclick=()=>{leaveCustomRange();render();setDateInputs()};
 byId('auto-scale').onchange=render;
 byId('threshold').onchange=e=>{threshold=Number(e.target.value);render()};
-byId('signals').onclick=e=>{const btn=e.target.closest('button[data-date]');if(!btn)return;const day=btn.dataset.date;if(!visible.some(r=>r[0]===day)){range=0;render()}selectPoint(visible.findIndex(r=>r[0]===day));byId('chart').focus()};
+byId('signals').onclick=e=>{const btn=e.target.closest('button[data-date]');if(!btn)return;const day=btn.dataset.date;if(!visible.some(r=>r[0]===day)){leaveCustomRange();range=0;render();setDateInputs()}selectPoint(visible.findIndex(r=>r[0]===day));byId('chart').focus()};
 byId('chart').onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();selectPoint(active+(e.key==='ArrowRight'?1:-1))}};
 byId('chart').onpointermove=e=>{const rect=byId('chart').getBoundingClientRect();const x=(e.clientX-rect.left)*1000/rect.width;let a=0,b=visible.length-1;while(a<b){const m=(a+b)>>1;if((geometry.x(visible[m])+geometry.x(visible[m+1]))/2<x)a=m+1;else b=m}selectPoint(a)};
 render();
