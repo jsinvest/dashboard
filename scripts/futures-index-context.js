@@ -1,5 +1,9 @@
 /* Futures remain primary. Cash-index analysis is a dated, folded supplement. */
 async function renderFuturesIndexContext(data) {
+  if(window.FuturesReadingView)return window.FuturesReadingView.mount(data,renderFuturesLegacyIndexContext);
+  return renderFuturesLegacyIndexContext(data);
+}
+async function renderFuturesLegacyIndexContext(data,target) {
   if (data.schema_version !== 'futures-options-review-v1' ||
       !['F202609','F202612','F202703'].includes(data.futures_contract) ||
       data.contract_code !== ({F202609:'A0169000',F202612:'A016C000',F202703:'A0173000'}[data.futures_contract]) ||
@@ -17,7 +21,7 @@ async function renderFuturesIndexContext(data) {
     if (typeof file !== 'string' || !file || !/^[a-zA-Z0-9_.-]+$/.test(file)) throw new Error('선물 자료 파일명 오류');
     return 'supply-zone/'+file+'?v='+encodeURIComponent(data.generated_at);
   };
-  const panel = document.querySelector('[data-tab-panel="supply"]');
+  const panel = target || document.querySelector('[data-tab-panel="supply"]');
   const flow = data.derivatives_evidence.all_expiry_flow;
   const chart = item => `<article class="chart-card cash-card"><div class="card-header"><h3>${esc(item.title)}</h3></div><p>${esc(item.brief?.result || item.interpretation)}</p>${item.brief?`<p><strong>${esc(item.brief.check)}</strong></p>`:''}<a href="${asset(item.file)}" target="_blank" rel="noopener"><img class="cash-chart" src="${asset(item.file)}" alt="${esc(item.title)}" /></a><small class="cash-note">${esc(item.source_note)}</small></article>`;
   const sourceCharts = data.charts.filter(x=>x.kind!=='price' && x.kind!=='gamma_research');

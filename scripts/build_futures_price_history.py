@@ -50,6 +50,7 @@ if __name__ == '__main__':
     p.add_argument('--source',type=Path,required=True)
     p.add_argument('--edition',type=Path,required=True)
     p.add_argument('--output-dir',type=Path,required=True)
+    p.add_argument('--reading-analysis',type=Path,help='Fresh dated direction/levels; absent means judgement withheld')
     args=p.parse_args()
     raw=args.source.read_bytes()
     result=build(json.loads(raw),json.loads(args.edition.read_text(encoding='utf-8-sig')))
@@ -62,5 +63,13 @@ if __name__ == '__main__':
         assert target.read_text(encoding='utf-8')==content, 'Preserve existing different history'
     else:
         target.write_text(content,encoding='utf-8')
+    # Every actual history publication also stages the stable reading layout.
+    # Missing fresh judgement never falls back to an earlier directional view.
+    from build_futures_reading_view import stage
+    edition_raw=args.edition.read_bytes()
+    analysis=json.loads(args.reading_analysis.read_text(encoding='utf-8-sig')) if args.reading_analysis else None
+    reading=stage(json.loads(edition_raw),result,args.output_dir,analysis,hashlib.sha256(edition_raw).hexdigest())
     print(json.dumps({'status':'VERIFIED','file':name,'bars':len(result['bars']),
-                      'first':result['bars'][0]['date'],'last':result['bars'][-1]['date']},ensure_ascii=False))
+                      'first':result['bars'][0]['date'],'last':result['bars'][-1]['date'],
+                      'reading_manifest':'reading_view_latest.json','reading_html':reading['html']['file'],
+                      'reading_data':reading['data']['file'],'reading_status':reading['status']},ensure_ascii=False))
