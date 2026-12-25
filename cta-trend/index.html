@@ -3,19 +3,19 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#152534;font:15px/1.55 "Malgun Gothic",system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:clamp(12px,3vw,32px)}header,.strip,.tools,.filters,.stats{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:12px}h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,34px);letter-spacing:-.055em}h2{font-size:18px;letter-spacing:-.03em}.muted,small{color:#526575}nav{display:flex;gap:6px}button,select{font:inherit;color:inherit;background:white;border:1px solid #cbd5dc;border-radius:6px;padding:5px 12px;cursor:pointer}button[aria-pressed=true]{background:#173844;border-color:#173844;color:white}button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #26799d;outline-offset:2px}.box{background:white;border:1px solid #d7e0e6;border-radius:12px;padding:clamp(12px,2.4vw,24px);margin-top:12px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}.stats small,.stats b{display:block}.stats b{font-size:clamp(18px,3vw,28px);font-variant-numeric:tabular-nums}.score{color:#b32938}.tools{justify-content:space-between;margin-bottom:10px}.filters{gap:4px}.filters button{font-size:13px;padding:3px 9px}svg{display:block;width:100%;height:auto;touch-action:pan-y;background:#fff}svg text{font:12px system-ui,sans-serif;fill:#506374}output{display:block;padding:7px 10px;background:#f0f4f5;border-radius:5px;font-variant-numeric:tabular-nums;font-size:13px;margin-top:5px}.table-wrap{max-height:330px;overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{padding:6px 9px;border-bottom:1px solid #e4eaec}th{position:sticky;top:0;background:#f2f5f6}td:first-child,th:first-child{text-align:left}tbody tr:hover{background:#f3f7f9}.foot{margin:10px 0;font-size:13px}.alert{color:#913b0b}.positive{color:#9a3245}.negative{color:#245b91}summary{cursor:pointer;font-weight:600}.strip{justify-content:space-between}#signals td button{border:none;background:none;padding:1px 0;text-decoration:underline;color:#284c60}@media(max-width:620px){.stats{grid-template-columns:1fr 1fr}.box{padding:11px}td,th{padding:5px;font-size:12px}.filters button{padding:4px 7px}svg text{font-size:15px}}@media print{body{background:white}.box{break-inside:avoid}.table-wrap{max-height:none}nav,.filters{display:none}}
 .date-range{margin:4px 0 14px;padding:10px 12px;border:1px solid #cbd7df;border-radius:8px;background:#f6f9fb}.date-range summary{font-size:14px;color:#254d61}.date-range form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto;gap:10px;align-items:end;margin-top:12px}.date-range label{display:grid;gap:5px;min-width:0;font-size:13px}.date-range input{font:inherit;min-width:0;width:100%;max-width:100%;min-height:42px;padding:7px;border:1px solid #bdcbd6;border-radius:6px;color:#152534;background:white}.date-range input:focus-visible{outline:3px solid #26799d;outline-offset:2px}.date-range button{min-height:42px}.date-range .alert{color:#973b18}button:disabled{cursor:default;opacity:.45}@media(max-width:620px){.date-range form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.date-range input{font-size:16px}.date-range button{font-size:14px;min-height:44px;padding:6px}.date-range{padding:10px}.date-range form>label{grid-column:1/-1}}@media print{.date-range{display:none}}
-</style></head><body><main>
+</style><link rel="stylesheet" href="score-range.css?v=20261225"></head><body><main>
 <header id="cta-heading"><h1>CTA 추세추종</h1><nav aria-label="시장 선택"><button data-market="kospi">코스피</button><button data-market="nasdaq">나스닥</button></nav></header>
 <div class="box"><div class="strip"><h2 id="market-title"></h2><span class="muted" id="date"></span></div><p id="stale" class="alert" hidden>이번 주 검증 대기 · 아래 수치는 마지막으로 확인된 주 기준입니다.</p>
 <div class="stats"><div><small>CTA 추세 점수</small><b class="score" id="score"></b></div><div><small>전주 대비</small><b id="delta"></b></div><div><small>2010년 이후 낮은 순위</small><b id="rank"></b></div><div><small>현물 지수 종가</small><b id="close"></b></div></div></div>
-<section class="box"><h2>일간 CTA 점수 · 최신 정규장</h2><p class="foot" id="daily-summary"></p><div class="table-wrap"><table id="daily-cta"><thead><tr><th>거래일</th><th>종가</th><th>CTA</th><th>전일 대비</th></tr></thead><tbody></tbody></table></div><p class="muted foot">진행 중인 주의 일간 값은 주봉 통계에서 제외됩니다.</p><p class="foot" id="cftc-summary"></p></section>
-<section class="box"><div class="tools"><h2>추세 점수와 지수 주봉</h2><div class="filters" aria-label="차트 기간"><button data-range="0">전체</button><button data-range="260">5년</button><button data-range="156">3년</button><button data-range="52">1년</button><button data-range="26">6개월</button><button data-range="13">3개월</button><button data-range="4">1개월</button></div></div>
+
+<div id="sb-capture"><section class="box sb-panel" id="score-box-preview"><span class="sb-eyebrow">CTA SCORE · 3M / 6M RELATIVE SCALE</span><h2>CTA 원점수 · 3개월·6개월 상대 위치</h2><p id="sb-basis" class="sb-basis"></p><p id="sb-latest" class="sb-latest"></p><p id="sb-past" class="sb-past" hidden></p><div class="sb-cards"><article id="sb-card-13" class="sb-card"></article><article id="sb-card-26" class="sb-card"></article></div><div class="sb-controls" role="group" aria-label="CTA 원점수 선 박스"><span>CTA 선 박스</span><button type="button" data-score-box="13">3개월 범위</button><button type="button" data-score-box="26">6개월 범위</button><button type="button" data-score-box="0">박스 끄기</button></div><p class="sb-formula">기간 환산점수 = (기준 원점수 − 구간 최저 원점수) ÷ (구간 최고 − 구간 최저) × 200 − 100<br>범위 내 위치 % = (환산점수 + 100) ÷ 2 · 중간 반올림 없이 계산</p><p class="sb-limits">원래 CTA 점수와 빨간 선은 그대로 유지합니다. 각 기간의 최저=−100, 최고=+100, 중앙=0인 상대 척도입니다. 실제 매수 여력·수급 유입률·확률이나 보유 잔고를 뜻하지 않습니다. 최저=최고이거나 완료 주봉이 13·26개보다 적으면 표시 불가입니다. 현물 주봉에는 박스를 표시하지 않습니다.</p></section><section class="box"><div class="tools"><h2>추세 점수와 지수 주봉</h2><div class="filters" aria-label="차트 기간"><button data-range="0">전체</button><button data-range="260">5년</button><button data-range="156">3년</button><button data-range="52">1년</button><button data-range="26">6개월</button><button data-range="13">3개월</button><button data-range="4">1개월</button></div></div>
 <details class="date-range" id="custom-range"><summary>기간 직접 선택</summary>
 <form id="date-range-form" novalidate><label>시작일<input type="date" id="range-start" required></label><label>종료일<input type="date" id="range-end" required></label><button type="submit">기간 적용</button><button type="button" id="clear-date-range">기존 기간으로</button></form>
 <p class="muted foot" id="date-range-bounds"></p><p class="alert foot" id="date-range-error" role="alert" hidden></p></details>
 <div class="tools"><div class="filters" aria-label="차트 확대 및 이동"><button id="zoom-in" aria-label="확대">＋ 확대</button><button id="zoom-out" aria-label="축소">− 축소</button><button id="pan-back">◀ 이전</button><button id="pan-forward">다음 ▶</button><button id="reset-chart">최신</button></div><label><input type="checkbox" id="auto-scale" checked> CTA 세로 확대</label></div><p id="chart-window" class="muted foot"></p>
-<svg id="chart" viewBox="0 0 1000 370" tabindex="0" role="img" aria-label="위는 빨간색 CTA 점수, 아래는 같은 주의 현물 캔들입니다. 좌우 방향키로 주를 선택할 수 있습니다."></svg><output id="point"></output>
+<p id="sb-caption" class="sb-caption"></p><svg id="chart" viewBox="0 0 1000 370" tabindex="0" role="img" aria-label="위는 빨간색 CTA 점수, 아래는 같은 주의 현물 캔들입니다. 좌우 방향키로 주를 선택할 수 있습니다."></svg><output id="point"></output>
 <p class="muted foot">동그라미는 점수가 선택한 기준 이하로 처음 내려간 주입니다. 차트에 마우스를 올리거나 좌우 방향키로 해당 주를 확인할 수 있습니다.</p></section>
-<section class="box"><div class="tools"><h2>저점 신호 이후 지수 반응</h2><label>진입 기준 <select id="threshold"><option value="-80">−80점</option><option value="-70">−70점</option></select></label></div>
+</div><section class="box"><h2>일간 CTA 점수 · 최신 정규장</h2><p class="foot" id="daily-summary"></p><div class="table-wrap"><table id="daily-cta"><thead><tr><th>거래일</th><th>종가</th><th>CTA</th><th>전일 대비</th></tr></thead><tbody></tbody></table></div><p class="muted foot">진행 중인 주의 일간 값은 주봉 통계에서 제외됩니다.</p><p class="foot" id="cftc-summary"></p></section><section class="box"><div class="tools"><h2>저점 신호 이후 지수 반응</h2><label>진입 기준 <select id="threshold"><option value="-80">−80점</option><option value="-70">−70점</option></select></label></div>
 <p id="hit" class="foot"></p><div class="table-wrap"><table id="signals"><thead><tr><th>신호 주 마감</th><th>CTA 점수</th><th>다음 주 장중 저가</th><th>다음 주 종가</th><th>4주 후 종가</th></tr></thead><tbody></tbody></table></div>
 <p class="muted foot">수익률 기준은 신호 주의 종가입니다. 다음 주 장중 저가는 그다음 달력 주의 최저가까지 변한 비율입니다. 한 주 내내 신호 주 종가보다 높게 거래되면 양수입니다. 휴장 주는 건너뛰어 대체하지 않으며 아직 끝나지 않은 주는 집계에서 제외합니다.</p></section>
 <details class="box"><summary>빨간 선의 산식과 자료</summary><p class="foot">현물 지수의 21·63·126거래일 로그수익률을 각각 63거래일 일간 변동성과 기간의 제곱근으로 나눈 뒤 tanh를 적용합니다. 세 값을 같은 비중으로 평균해 −100~+100점으로 표시합니다. 2009년 자료는 첫 주 계산에만 사용합니다. 점수가 낮을수록 최근 하락 추세가 강합니다.</p><p class="foot">빨간 선은 이 대시보드의 추세추종 모델입니다. MacroCharts의 산식은 확인되지 않았습니다. 실제 펀드의 계약 수는 별도 CFTC 자료에서 확인합니다.</p><p class="muted foot" id="source"></p></details></main>
@@ -46,7 +46,7 @@ function filterDateRange(rows,start,end){
 function setDateInputs(){
   const chosen=customRanges[market];
   byId('range-start').value=chosen?chosen.start:visible[0][0];byId('range-end').value=chosen?chosen.end:visible.at(-1)[0];
-  byId('date-range-form').dataset.market=market;byId('date-range-error').hidden=true;
+  byId('date-range-form').dataset.activeMarket=market;byId('date-range-error').hidden=true;
 }
 function leaveCustomRange(){customRanges[market]=null;offset=0;byId('date-range-error').hidden=true;}
 function eventList(rows){
@@ -85,12 +85,12 @@ function draw(rows){
   const x=r=>left+(weekKey(r[0])-start+.5)*space;
   const low=Math.min(...visible.map(r=>r[3])),high=Math.max(...visible.map(r=>r[2]));
   const zoom=(custom?visible.length<=52:range>0&&range<=52)&&byId('auto-scale').checked;
-  const minScore=Math.min(...visible.map(r=>r[5])),maxScore=Math.max(...visible.map(r=>r[5]));
+  const extra=window.CtaScoreBox?.axisExtent(rows,visible)||[];const minScore=Math.min(...visible.map(r=>r[5]),...extra),maxScore=Math.max(...visible.map(r=>r[5]),...extra);
   const pad=Math.max(5,(maxScore-minScore)*.1);
   const scoreLo=zoom?Math.max(-100,Math.floor((minScore-pad)/10)*10):-100;
   const scoreHi=zoom?Math.min(100,Math.ceil((maxScore+pad)/10)*10):100;
   const sy=v=>28+(scoreHi-v)/Math.max(scoreHi-scoreLo,1)*118,py=v=>203+(high-v)/Math.max(high-low,.01)*126;
-  geometry={x};const parts=[];
+  geometry={x,py,sy,low,high,scoreLo,scoreHi,left,right,space};const parts=[];
   const line=(x1,y1,x2,y2,color,dash='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-dasharray="'+dash+'"/>';
   const label=(x0,y,t,anchor='end')=>'<text x="'+x0+'" y="'+y+'" text-anchor="'+anchor+'">'+t+'</text>';
   if(threshold>scoreLo){const top=sy(Math.min(threshold,scoreHi));parts.push('<rect x="'+left+'" y="'+top+'" width="'+(right-left)+'" height="'+(sy(scoreLo)-top)+'" fill="#fff0ef"/>');}
@@ -118,7 +118,7 @@ function draw(rows){
   byId('chart').innerHTML=parts.join('');selectPoint(visible.length-1);
   for(const id of ['range-start','range-end']){byId(id).min=rows[0][0];byId(id).max=rows.at(-1)[0];}
   byId('date-range-bounds').textContent='선택 가능 '+rows[0][0]+' ~ '+rows.at(-1)[0]+' · 주봉 마감일 기준, 시작일·종료일 모두 포함';
-  if(byId('date-range-form').dataset.market!==market)setDateInputs();
+  if(byId('date-range-form').dataset.activeMarket!==market)setDateInputs();
 }
 function render(){
   const rows=data[market].weeks,r=rows.at(-1),prior=rows.at(-2);
@@ -148,4 +148,4 @@ byId('chart').onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.prev
 byId('chart').onpointermove=e=>{const rect=byId('chart').getBoundingClientRect();const x=(e.clientX-rect.left)*1000/rect.width;let a=0,b=visible.length-1;while(a<b){const m=(a+b)>>1;if((geometry.x(visible[m])+geometry.x(visible[m+1]))/2<x)a=m+1;else b=m}selectPoint(a)};
 render();
 </script><script src="../scripts/publication-status.js?v=20261201" data-publication-menu="cta-trend" defer></script>
-</body></html>
+<script src="score-range.js?v=20261225"></script></body></html>
