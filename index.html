@@ -3642,6 +3642,18 @@ let marketAssetBase = MARKET_LOCAL_BASE;
 function analysisList(items){
   return `<ul style="margin:8px 0 0 18px;line-height:1.75;color:var(--text)">${(items||[]).map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul>`;
 }
+// 후보 목록에서만 수치 항목을 숨기고 거래대금과 차트 설명은 유지한다.
+function candidateChartText(chart){
+  const text=String(chart ?? '').trim();
+  const metric=/^(?:(?:\d+\s*일선?\s*)?이격(?:도|률)?|거래량(?:\s*비율)?)\s*[:：]?\s*[+−-]?\s*[\d,]+(?:\.\d+)?\s*(?:%|배|[xX]|(?:만|억)?주)$/;
+  const parts=text.split(/(\s*[·|/]\s*|,\s+)/);
+  let result='';
+  for(let i=0;i<parts.length;i+=2){
+    if(!parts[i] || metric.test(parts[i]))continue;
+    result+=(result ? parts[i-1] : '')+parts[i];
+  }
+  return result;
+}
 function renderStockCandidates(data){
   const asOf=String(data.as_of||'');
   const asOfLabel=/^\d{8}$/.test(asOf)
@@ -3654,7 +3666,11 @@ function renderStockCandidates(data){
   </tr>`).join('');
   const candidateGroups = ['KOSPI','KOSDAQ'].map(m=>{
     const marketRows=(data.candidate_stocks||[]).filter(x=>x.market===m);
-    const rows=marketRows.map(x=>`<li><strong>${escapeHtml(x.name)}</strong> <span class="code">${escapeHtml(x.code)}</span> · ${escapeHtml(x.sector)} · ${escapeHtml(x.chart)}</li>`).join('');
+    const rows=marketRows.map(x=>{
+      const details=[x.sector,candidateChartText(x.chart)].filter(Boolean).map(escapeHtml);
+      const label=`<strong>${escapeHtml(x.name)}</strong> <span class="code">${escapeHtml(x.code)}</span>`;
+      return `<li>${[label,...details].join(' · ')}</li>`;
+    }).join('');
     return `<div class="chart-card" style="padding:12px 14px"><strong style="color:var(--accent)">${m} 1차 후보 ${marketRows.length}</strong><ul style="margin:8px 0 0 18px;line-height:1.65">${rows}</ul></div>`;
   }).join('');
   if(!finalRows && !candidateGroups)return '';
