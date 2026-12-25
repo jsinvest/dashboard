@@ -74,4 +74,11 @@ class CloseTests(unittest.TestCase):
    def verified(repo,commit,receipt,timeout):return {**receipt,'status':'PUBLIC_VERIFIED_IN_TEST_FIXTURE'}
    with patch.object(sys,'argv',argv),patch.object(p,'completed_dates',return_value=(date.fromisoformat(self.obj['as_of']),None,None,None,None)),patch.object(p,'verify',side_effect=verified):self.assertEqual(p.main(),0)
    git(root,'fetch','-q','origin','main');changed=git(root,'diff','--name-only',baseline,'origin/main').splitlines();self.assertEqual(sorted(changed),['representative-etf/20261224.json','representative-etf/latest.json']);self.assertEqual((root/'unrelated.txt').read_text(),'user change');self.assertEqual((root/'private-local.txt').read_text(),'keep');self.assertEqual(git(root,'diff','--cached','--name-only'),'unrelated.txt')
+   first_commit=git(root,'rev-parse','origin/main');next_data=copy.deepcopy(self.obj);next_data.update(as_of='2026-12-28',previous_trade_date='2026-12-24')
+   for item in next_data['items']:
+    item.update(previous_close=item['close'],change=0,percent=0)
+    for mode,rows in item['charts'].items():rows.append({**rows[-1],'time':'2026-12-28'+rows[-1]['time'][10:]})
+   next_raw=c.encode(next_data);c.atomic(candidates/'latest.json',next_raw);c.atomic(candidates/'last_attempt.json',c.encode({'status':'READY','as_of':'2026-12-28','payload_sha256':c.digest(next_raw)}))
+   with patch.object(sys,'argv',argv),patch.object(p,'completed_dates',return_value=(date(2026,12,28),None,None,None,None)),patch.object(p,'verify',side_effect=verified):self.assertEqual(p.main(),0)
+   git(root,'fetch','-q','origin','main');self.assertEqual(sorted(git(root,'diff','--name-only',first_commit,'origin/main').splitlines()),['representative-etf/20261228.json','representative-etf/latest.json']);self.assertEqual(len(list((self.folder/'worktrees').iterdir())),1);self.assertFalse((self.folder/'worktrees/current/unrelated.txt').exists());self.assertTrue(git(root,'show','origin/main:representative-etf/20261224.json'));self.assertEqual(git(root,'diff','--cached','--name-only'),'unrelated.txt')
 if __name__=='__main__':unittest.main()

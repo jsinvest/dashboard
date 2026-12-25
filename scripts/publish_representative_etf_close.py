@@ -46,9 +46,16 @@ def main():
   if old and material(old)==material(obj):
    commit=git(args.repo,'log','-1','--format=%H','origin/main','--','representative-etf/latest.json').decode().strip();repo=args.repo;status='VERIFIED_SAME_SOURCE_NOOP'
   else:
-   name=obj['as_of'].replace('-','')+'-'+digest(raw)[:12]+'-'+datetime.now().strftime('%H%M%S%f');repo=args.worktree_root/name;repo.parent.mkdir(parents=True,exist_ok=True);git(args.repo,'worktree','add','--detach',str(repo),'origin/main')
+   repo=args.worktree_root/'current';repo.parent.mkdir(parents=True,exist_ok=True)
+   if repo.exists():
+    assert Path(git(repo,'rev-parse','--show-toplevel').decode().strip()).resolve()==repo.resolve() and not git(repo,'status','--porcelain'),'Dedicated ETF worktree has changes; preserve them'
+    git(repo,'fetch','origin','main');git(repo,'checkout','--detach','origin/main')
+   else:git(args.repo,'worktree','add','--detach','--no-checkout',str(repo),'origin/main')
+   # Reuse a small worktree instead of copying the entire dashboard archive daily.
+   git(repo,'sparse-checkout','set','--no-cone',*['/'+x for x in [*files,'representative-etf/catalog.json','scripts/verify_representative_etf_public.cjs']])
+   git(repo,'read-tree','-mu','HEAD')
    for path in files:atomic(repo/path,raw)
-   git(repo,'add','--',*files);git(repo,'diff','--cached','--check');git(repo,'commit','-m','Update representative ETF regular close '+obj['as_of'])
+   git(repo,'add','--',*files);assert sorted(git(repo,'diff','--cached','--name-only').decode().splitlines())==sorted(files),'Out-of-scope staged paths blocked';git(repo,'diff','--cached','--check');git(repo,'commit','-m','Update representative ETF regular close '+obj['as_of'])
    for attempt in range(3):
     pushed=subprocess.run(['git','-C',str(repo),'push','origin','HEAD:main'],capture_output=True)
     if pushed.returncode==0:break
