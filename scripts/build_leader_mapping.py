@@ -43,12 +43,13 @@ assert source_time.strftime('%Y%m%d')==DATE
 clock=source_time.strftime('%H:%M'); iso=datetime.strptime(DATE,'%Y%m%d').strftime('%Y-%m-%d'); short=f'{int(DATE[4:6])}/{int(DATE[6:8])}'
 scan,ss=data.scan_map(); scan_clock=datetime.fromtimestamp(scans[-1].stat().st_mtime,ZoneInfo('Asia/Seoul')).strftime('%H:%M') if scans else '자료 없음'
 stats=data.sector_stats(stock)
-dates=data.available_dates(); all_stats={}; history_hashes={}
+dates=data.available_dates(); all_stats={}; history_hashes={}; calendar_days={}
 for date in dates:
  hp,hs,st,ex=data.read_xlsx(date)
  assert not st[[f'c{i}' for i in range(16)]].isna().any().any(), f'History null: {date}'
  assert not st.duplicated(['c5','c6']).any(), f'History duplicate: {date}'
  all_stats[date]=data.sector_stats(st); history_hashes[date]=digest(hp)
+ calendar_days[date]=data.calendar_day(hp,date,st,all_stats[date])
 # Identify missing sessions against the verified official calendar, without fabricating history.
 calendar_raw=json.loads(Path(calendar['raw_path']).read_text(encoding='utf-8-sig'))
 holidays={row['calnd_dd'].replace('-','') for row in calendar_raw['block1']}
@@ -76,7 +77,7 @@ for market,items in configs.items():
   daily[key]={'name':name,'score':f"시장별 비교순위 {stat['rank']}위 · {stat['sample']}종목 · {short} {clock} 장중",'stocks':rows}
   links[key]=[x[0] for x in items[1:]] if not i else [center]
   x,y,r=(300,180,78) if not i else [(115,65,52),(485,65,52),(115,300,52),(485,300,52)][i-1]
-  label={'정유·석유제품·LPG':'정유·석유','가스·LNG·도시가스':'가스·LNG','기계·산업장비':'기계·장비','소프트웨어·IT서비스':'SW·IT','통신장비·광네트워크':'통신·네트워크','시험·인증·리서치':'시험·인증','은행·금융지주':'은행·금융','ESS·에너지저장':'ESS·저장','의료기기·진단':'의료·진단','전자부품·디스플레이':'전자·디스플레이','전력기기·전선·전력망':'전력기기·전선','자동차·일반부품':'자동차·부품'}.get(name,name)
+  label=data.map_label(name)
   names=rows[0]['name'] if rows else '자료 없음'
   kicker=('단일 종목 집중' if stat['sample']==1 else '시장별 상대강도 후보') if not i else ('단일 종목 집중' if stat['sample']==1 else f"비교 {stat['rank']}위 · {stat['sample']}종목")
   nodes.append(f'<g class="eco-node {"leader-center" if not i else ""}" data-eco-sector="{key}" data-node-market="{market}" role="button" tabindex="0"><circle cx="{x}" cy="{y}" r="{r}"/><text class="eco-kicker" x="{x}" y="{y-24}">{kicker}</text><text class="eco-name" x="{x}" y="{y}">{label}</text><text class="eco-score" textLength="{min(len(names)*12,100)}" lengthAdjust="spacingAndGlyphs" x="{x}" y="{y+23}">{names}</text></g>')
@@ -135,6 +136,7 @@ except Exception as error:
  # Keep the last dated series visible, never relabel stale membership.
  audit['toss_classification']={'status':'NOT_VERIFIED','requested_date':DATE}
  print('Toss classification not updated:',error,file=sys.stderr)
+html=data.embed_calendar(html,calendar_days,missing_dates)
 args.output.write_text(html,encoding='utf-8')
 audit['missing_trading_dates']=missing_dates
 audit['expected_trading_days']=len(expected_dates)

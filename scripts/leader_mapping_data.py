@@ -172,6 +172,39 @@ def stock_rows(stock, market, sector_name, count, scan_by_code):
     return out
 
 
+def map_label(name):
+    return {'정유·석유제품·LPG':'정유·석유','가스·LNG·도시가스':'가스·LNG','기계·산업장비':'기계·장비','소프트웨어·IT서비스':'SW·IT','통신장비·광네트워크':'통신·네트워크','시험·인증·리서치':'시험·인증','은행·금융지주':'은행·금융','ESS·에너지저장':'ESS·저장','의료기기·진단':'의료·진단','전자부품·디스플레이':'전자·디스플레이','전력기기·전선·전력망':'전력기기·전선','자동차·일반부품':'자동차·부품'}.get(name,name)
+
+
+def calendar_day(path, date, stock, stats):
+    """Supplement the cumulative ranks with each original day's top five stocks."""
+    from zoneinfo import ZoneInfo
+    stamp = datetime.fromtimestamp(Path(path).stat().st_mtime, ZoneInfo('Asia/Seoul'))
+    day = {'clock': stamp.strftime('%H:%M') if stamp.strftime('%Y%m%d') == date else None}
+    for market in ('KOSPI', 'KOSDAQ'):
+        day[market] = []
+        for item in stats[market][:5]:
+            stocks = stock_rows(stock, market, item['sector'], 5, {})
+            assert stocks and stocks[0]['name'] == item['leader']
+            assert len(stocks) == min(5, item['sample'])
+            day[market].append({
+                'sector': item['sector'], 'label': map_label(item['sector']),
+                'sample': item['sample'],
+                'stocks': [[s['name'], s['leaderScore']] for s in stocks],
+            })
+        assert len(day[market]) == 5
+    return day
+
+
+def embed_calendar(html, days, missing):
+    raw = json.dumps({'days': days, 'missing': missing}, ensure_ascii=False, separators=(',', ':'))
+    tag = '<script type="application/json" id="leaderCalendarData">'
+    out, count = re.subn(re.escape(tag) + r'.*?</script>',
+                         lambda _: tag + raw.replace('<', r'\u003c') + '</script>', html, flags=re.S)
+    assert count == 1, 'Missing or duplicate leader calendar data'
+    return out
+
+
 def cumulative(all_stats, dates):
     result = {}
     for market in ["KOSPI", "KOSDAQ"]:
