@@ -6,6 +6,8 @@
 <title>J's Trading Dashboard</title>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="etf-weights/view.css?v=20261204-quarter">
+<link rel="stylesheet" href="schedule-calendar/calendar.css?v=20261225">
+<script src="schedule-calendar/calendar.js?v=20261225"></script>
 <style>
   :root{--bg:#0a0c10;--bg2:#111318;--bg3:#181c24;--border:#1e2330;--accent:#00e5ff;--up:#2ed573;--down:#ff4757;--text:#e2e8f0;--text-dim:#64748b;--text-muted:#334155;}
   *{margin:0;padding:0;box-sizing:border-box;}
@@ -904,10 +906,7 @@
         <input id="scheduleInput" type="text" placeholder="예: 5월 24일 일요일 트럼프 연설" />
         <button onclick="addSchedule()">등록</button>
       </div>
-      <table class="schedule-table">
-        <thead><tr><th>날짜</th><th>요일</th><th>대표 일정 · 펼치기</th></tr></thead>
-        <tbody id="scheduleBody"></tbody>
-      </table>
+      <div id="scheduleCalendar" aria-label="증시 일정 캘린더"></div>
     </div>
   </div>
 
@@ -2652,6 +2651,7 @@ refreshLayoutManager('all');
 const DASHBOARD_API = "https://j-dashboard-proxy.love98321.workers.dev/api/dashboard";
 const ADMIN_KEY = new URLSearchParams(window.location.search).get('key') || '';
 let dashboardData = { schedules: [], links: [], memos: [] };
+let scheduleDataUpdatedAt=null, scheduleDataLoadError=false;
 function publicBookmarkLinks(items){
   return (Array.isArray(items) ? items : []).filter(item=>String(item?.name || '').replace(/\s/g,'')!=='제이의투자노트');
 }
@@ -2661,6 +2661,8 @@ async function fetchDashboardData(){
     const res = await fetch(DASHBOARD_API, {cache:'no-store'});
     if(!res.ok) throw new Error('HTTP '+res.status);
     const data = await res.json();
+    scheduleDataUpdatedAt=data.updatedAt||null;
+    scheduleDataLoadError=false;
     dashboardData = {
       schedules: Array.isArray(data.schedules) ? data.schedules.map(normalizeScheduleItem) : [],
       links: publicBookmarkLinks(data.links),
@@ -2668,6 +2670,7 @@ async function fetchDashboardData(){
     };
     sortSchedules();
   }catch(e){
+    scheduleDataLoadError=true;
     console.error('dashboard data load failed', e);
     dashboardData = { schedules: [], links: [], memos: [] };
   }
@@ -2760,36 +2763,15 @@ function groupSchedulesByDate(items){
   return groups;
 }
 function loadSchedules(){
-  const body=document.getElementById('scheduleBody'); if(!body) return;
-  const items=getSortedSchedules();
-  const expandedKeys=new Set([...body.querySelectorAll('.schedule-group[open]')].map(group=>group.dataset.scheduleKey));
-  body.innerHTML = items.length ? '' : '<tr><td colspan="3" style="color:var(--text-dim);">등록된 일정이 없습니다.</td></tr>';
-  groupSchedulesByDate(items).forEach(group=>{
-    const representativeEntry=group.items.find(({item})=>item.isRepresentative===true) || group.items[0];
-    const representative=representativeEntry.item;
-    const detailItems=group.items.map(({item,index},detailIndex)=>{
-      const isRepresentative=index===representativeEntry.index;
-      const primaryButton=isRepresentative
-        ? '<button class="schedule-primary-btn is-primary" type="button" disabled>현재 대표</button>'
-        : `<button class="schedule-primary-btn" type="button" onclick="setScheduleRepresentative(${index})">대표로 선택</button>`;
-      const manage=IS_EDIT_MODE ? `<div class="schedule-detail-actions">${primaryButton}<button class="schedule-edit-btn" onclick="editSchedule(${index})">수정</button><button class="schedule-del-btn" onclick="deleteSchedule(${index})">삭제</button></div>` : '';
-      const label=isRepresentative ? '대표' : `일정 ${detailIndex+1}`;
-      return `<div class="schedule-detail-item"><div class="schedule-detail-content"><span class="schedule-detail-label${isRepresentative?' is-primary':''}">${label}</span><span>${escapeHtml(item.text)}</span></div>${manage}</div>`;
-    }).join('');
-    const tr=document.createElement('tr');
-    tr.innerHTML=`<td>${escapeHtml(group.date)}</td><td>${escapeHtml(group.day)}</td><td><details class="schedule-group" data-schedule-key="${escapeHtml(group.key)}"${expandedKeys.has(group.key)?' open':''}><summary><span class="schedule-representative">${escapeHtml(representative.text)}</span><span class="schedule-count">${group.items.length}건</span><span class="schedule-chevron" aria-hidden="true">&#9662;</span></summary><div class="schedule-detail-list">${detailItems}</div></details></td>`;
-    if(IS_EDIT_MODE && /^\d{4}-\d{2}-\d{2}$/.test(group.key) && group.key!=='9999-99-99'){
-      const deleteDateButton=document.createElement('button');
-      deleteDateButton.type='button';
-      deleteDateButton.className='schedule-del-btn schedule-date-delete';
-      deleteDateButton.textContent='날짜 전체 삭제';
-      deleteDateButton.setAttribute('aria-label',`${group.key.slice(0,4)}년 ${group.date} 일정 ${group.items.length}건 모두 삭제`);
-      deleteDateButton.addEventListener('click',()=>deleteScheduleDate(group.key));
-      tr.firstElementChild.appendChild(deleteDateButton);
-    }
-    body.appendChild(tr);
+  const host=document.getElementById('scheduleCalendar'); if(!host) return;
+  ScheduleCalendar.render(host,{
+    items:getSortedSchedules(), editMode:IS_EDIT_MODE,
+    updatedAt:scheduleDataUpdatedAt, error:scheduleDataLoadError,
+    onPrimary:setScheduleRepresentative, onEdit:editSchedule,
+    onDelete:deleteSchedule, onDeleteDate:deleteScheduleDate
   });
 }
+
 async function setScheduleRepresentative(index){
   if(!IS_EDIT_MODE) return;
   if(!ADMIN_KEY){
