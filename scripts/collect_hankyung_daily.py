@@ -15,6 +15,13 @@ KST = timezone(timedelta(hours=9))
 def write(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2), 'utf-8')
 
+def listed_summary(cell):
+    """Use only the site's own hover-summary bullets, never invent PDF content."""
+    lines = [re.sub(r'\s+', ' ', li.get_text(' ', strip=True)).strip()
+             for li in cell.select('.layerPop ul li')]
+    lines = list(dict.fromkeys(line for line in lines if line))
+    return ' · '.join(lines) if lines else '한경 컨센서스 목록 내용 미제공'
+
 def parse(raw, day, direction, url):
     soup = BeautifulSoup(raw, 'html.parser')
     query = parse_qs(urlparse(url).query)
@@ -55,7 +62,7 @@ def parse(raw, day, direction, url):
             records.append(dict(date=values[0], name=match[1], code=match[2], title=match[3],
                 broker=values[5], author=values[4], price=price, previous_price=None,
                 status='기업 리포트', source=url, report_url=urljoin(BASE,title_link['href']),
-                opinion=values[3], summary='한경 기업 리포트 목록 표시값 · 목표가 방향 미분류',
+                opinion=values[3], summary=listed_summary(cells[1]),
                 comparison_verified=False, validation_issue='' if match[2].isdigit() else '영문 포함 종목코드: 기존 6자리 숫자 스키마에서 보류'))
             continue
         prices = [int(v.replace(',', '')) if re.fullmatch(r'[0-9,]+', v) else 0 for v in values[4:6]]
@@ -64,7 +71,7 @@ def parse(raw, day, direction, url):
         records.append(dict(date=day, name=match[1], code=match[2], title=match[3],
                             broker=values[3], author=values[2], price=prices[0], previous_price=prices[1],
                             status='목표주가 상향' if direction == 'up' else '목표주가 하향', source=url,
-                            summary='한경 목록 표시값입니다. 증권사 원문·SEIBro 대조 미완료로 이전 목표가와 상향률은 확정하지 않습니다.',
+                            summary=listed_summary(cells[1]),
                             comparison_verified=False, validation_issue=issue))
     return records, max(pages, default=1)
 

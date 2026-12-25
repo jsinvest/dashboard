@@ -33,12 +33,40 @@ const originalSignalTable=renderSignalTable;
 renderSignalTable=function(rows,d){return originalSignalTable(rows,d).replace('<th>원문</th>','<th>텔레그램</th><th>출처</th>');};
 const originalDetail=renderReportDetail;
 renderReportDetail=function(rows){let html=originalDetail(rows);rows.forEach(r=>{const needle=`<td>${escapeHtml(r['종목명'])}</td>`;html=html.replace(needle,`<td>${escapeHtml(r['종목명'])}${periodBadge(r)}</td>`)});return html;};
+// Sort the complete filtered summary before applying the 200-row display limit.
+let reportSummarySort={key:'',direction:'asc'};
+const reportNameOrder=new Intl.Collator('ko',{numeric:true,sensitivity:'base'});
+function sortReportSummary(rows){
+ const {key,direction}=reportSummarySort;if(!key)return rows;
+ const sign=direction==='asc'?1:-1;
+ return rows.map((row,index)=>({row,index})).sort((a,b)=>{
+  const av=String(a.row[key]??'').trim(),bv=String(b.row[key]??'').trim();
+  // Missing values stay last in both directions; equal values keep their order.
+  if(!av||!bv)return av? -1:bv?1:a.index-b.index;
+  return sign*(key==='종목명'?reportNameOrder.compare(av,bv):av.localeCompare(bv))||a.index-b.index;
+ }).map(item=>item.row);
+}
+function reportSortHeading(key){
+ const active=reportSummarySort.key===key,direction=active?reportSummarySort.direction:'none';
+ const next=active&&direction==='asc'?'내림차순':'오름차순',label=`${key} ${next} 정렬`;
+ return `<th scope="col" aria-sort="${direction==='none'?'none':direction==='asc'?'ascending':'descending'}"><span class="report-sort-heading">${key}<button type="button" class="report-sort-button" data-report-sort="${key}" data-direction="${direction}" aria-label="${label}" title="${label}" onclick="toggleReportSummarySort('${key}')"><span class="report-sort-triangles" aria-hidden="true"><span>▲</span><span>▼</span></span></button></span></th>`;
+}
+function toggleReportSummarySort(key){
+ if(!['종목명','최고가날짜'].includes(key))return;
+ reportSummarySort={key,direction:reportSummarySort.key===key&&reportSummarySort.direction==='asc'?'desc':'asc'};
+ searchReports();
+ document.querySelector(`[data-report-sort="${key}"]`)?.focus({preventScroll:true});
+}
+const originalSummary=renderReportSummary;
+renderReportSummary=function(rows){return originalSummary(rows).replace('<th>종목명</th>',reportSortHeading('종목명')).replace('<th>최고가날짜</th>',reportSortHeading('최고가날짜'));};
 searchReports=function(){
  const q=document.getElementById('reportSearchInput').value.trim(),box=document.getElementById('reportResults');lastReportQuery=q;
  const rows=reportPeriodRows(reportData.details),source=reportMode==='detail'?rows:periodSummary(rows);
- const results=source.filter(r=>!q||reportMatch(r,q)).sort((a,b)=>(b['날짜']||b['최근날짜']).localeCompare(a['날짜']||a['최근날짜']));
+ let results=source.filter(r=>!q||reportMatch(r,q)).sort((a,b)=>(b['날짜']||b['최근날짜']).localeCompare(a['날짜']||a['최근날짜']));
+ if(reportMode==='summary')results=sortReportSummary(results);
  box.className=results.length?'':'report-empty';box.innerHTML=results.length?(reportMode==='detail'?renderReportDetail(results.slice(0,200)):renderReportSummary(results.slice(0,200))):'선택한 분기에 검색 결과가 없습니다.';
- document.getElementById('reportPeriodResultCount').textContent=`검색 ${results.length.toLocaleString()}건${results.length>200?' · 최신 200건 표시':''} · 최고목표가는 선택한 분기 내 기준`;
+ const sorted=reportMode==='summary'&&reportSummarySort.key;
+ document.getElementById('reportPeriodResultCount').textContent=`검색 ${results.length.toLocaleString()}건${results.length>200?(sorted?' · 정렬 순서대로 200건 표시':' · 최신 200건 표시'):''}${sorted?` · ${reportSummarySort.key} ${reportSummarySort.direction==='asc'?'오름차순':'내림차순'}`:''} · 최고목표가는 선택한 분기 내 기준`;
 };
 renderSignalList=function(direction){
  const up=direction==='up',q=document.getElementById(up?'reportUpSearch':'reportDownSearch').value.trim(),cat=document.getElementById(up?'reportUpCategory':'reportDownCategory').value;

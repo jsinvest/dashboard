@@ -18,6 +18,13 @@ class RefreshTests(unittest.TestCase):
         self.assertEqual(rows[0]['status'],'기업 리포트')
         self.assertEqual(rows[0]['validation_issue'],'')
 
+    def test_only_listed_hover_summary_is_used(self):
+        html=source().replace('</a>', '</a><div class="layerPop"><ul><li>첫째 내용</li><li>둘째 &amp; 내용</li></ul></div>')
+        rows,_=parse(html,'2026-12-11','business',URL)
+        self.assertEqual(rows[0]['summary'],'첫째 내용 · 둘째 & 내용')
+        empty,_=parse(source(),'2026-12-11','business',URL)
+        self.assertEqual(empty[0]['summary'],'한경 컨센서스 목록 내용 미제공')
+
     def test_missing_price_is_not_zero_or_a_signal(self):
         rows,_=parse(source('0'),'2026-12-11','business',URL)
         self.assertIsNone(rows[0]['price'])

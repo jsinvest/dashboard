@@ -32,7 +32,7 @@ def main(run,messages,apply=False):
             if r['validation_issue']: held.append(r); continue
             (business if direction=='business' else parsed).append(r)
             row={'날짜':r['date'],'종목코드':r['code'],'종목명':r['name'],'목표주가':r['price'],
-                 '제목':r['title'],'내용':'한경 컨센서스 목록 기준 · 증권사 원문 대조 미완료',
+                 '제목':r['title'],'내용':r['summary'],
                  '기관':r['broker'],'상향건수':None,'전체건수':None,'출처':'한경 컨센서스','원문URL':r['source']}
             key=dedupe_key(row)
             if key not in seen: db['details'].append(row);seen.add(key);added['reports']+=1
@@ -64,7 +64,7 @@ def main(run,messages,apply=False):
     sig['meta'].update(source='기존 DAJU 자료 + 한경 컨센서스',explicit_target_cut_count=sum(r['구분']=='목표주가 하향' for r in sig['down']),
         note='한경 컨센서스의 명시적 목표주가 하향과 기존 DAJU 실적·컨센서스 하향 자료를 함께 보존합니다. 목표가 0원·방향 충돌은 보류합니다.',
         target_price_source_checked_through=max(v['days']),target_price_latest_list_date=max(r['날짜'] for r in sig['up']+sig['down'] if r['구분'] in ['목표주가 상향','목표주가 하향']),
-        target_price_source_note='한경 목록 표시 날짜·목표가 기준이며 증권사 원문 독립 대조 미완료입니다. 기존 DAJU 자료의 출처는 개별 행에 보존합니다.')
+        target_price_source_note='한경 목록 표시 날짜·목표가·내용 기준입니다. 기존 DAJU 자료의 출처는 개별 행에 보존합니다.')
     for n,key in [('report_data.json','details'),('report_signal_data.json','up'),('report_signal_data.json','down')]:
         current=db if key=='details' else sig
         assert not (Counter(map(canon,original[n][key]))-Counter(map(canon,current[key])))
