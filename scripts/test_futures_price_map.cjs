@@ -1,4 +1,4 @@
-const assert=require('node:assert/strict'),{parseDaily,geometry,labels}=require('./futures-price-map.js');
+const assert=require('node:assert/strict'),{parseDaily,extendHistory,geometry,labels}=require('./futures-price-map.js');
 const data={as_of:'2026-12-24',futures_contract:'F202703',contract_code:'A0173000',current_price:796.75,data_validation:{ready_for_editorial_review:true},session_references:{regular:{is_final:true,open:803,high:807.2,low:794.25,close:796.75}}};
 const source={as_of:data.as_of,contract:data.futures_contract,code:data.contract_code,checks:{ready_for_editorial_review:true}};
 const file='futures_mar_daily_20261224.csv',csv='timestamp,open,high,low,close,volume\n2026-12-23,786.5,809.25,784.6,790.2,103024\n2026-12-24,803,807.2,794.25,796.75,88106\n';
@@ -14,4 +14,8 @@ test('unfinished regular session',()=>assert.throws(()=>parseDaily(csv,{...data,
 test('next edition selects its own date and expiry',()=>{const d={...data,as_of:'2027-03-12',futures_contract:'F202706',contract_code:'A0176000'};assert.equal(parseDaily(csv.replaceAll('2026-12-23','2027-03-11').replaceAll('2026-12-24','2027-03-12'),d,{...source,as_of:d.as_of,contract:d.futures_contract,code:d.contract_code},'futures_jun_daily_20270312.csv').contract,'F202706');});
 const bars=parseDaily(csv,data,source,file).bars,zones=[{bounds:{low:780,high:790}},{bounds:{low:800.65,high:803.7}}];
 for(const width of [390,1080])test('identical price shares Y coordinate '+width,()=>{const g=geometry(bars,zones,796.75,width,450);assert.equal(g.y(bars[1].close),g.y(data.current_price));assert(g.y(780)>g.y(803.7));assert.equal(g.y(g.high),g.top);assert.equal(g.y(g.low),g.bottom);const a=labels([...Array(8)].map(()=>({bounds:{low:796,high:797}})),g.y,43,397,43);for(let i=1;i<a.length;i++)assert(a[i].labelY-a[i-1].labelY>=43);assert(a[0].labelY>=43&&a.at(-1).labelY<=397);});
-console.log(checks+' checks passed');
+const series=parseDaily(csv,data,source,file),doc={schema:'futures-price-history-v1',as_of:data.as_of,contract:data.futures_contract,code:data.contract_code,source_validated:true,source_sha256:'a'.repeat(64),source:'Kiwoom',bars:series.bars.map(b=>({...b,volume:1}))};
+ test('verified extended history matches existing edition',()=>assert.equal(extendHistory(doc,data,source,series).bars.length,2));
+ test('extended history cannot change current edition OHLC',()=>assert.throws(()=>extendHistory({...doc,bars:doc.bars.map((b,i)=>i?b:{...b,open:786.55})},data,source,series)));
+ test('extended history rejects zero volume or wrong expiry',()=>{assert.throws(()=>extendHistory({...doc,bars:doc.bars.map(b=>({...b,volume:0}))},data,source,series));assert.throws(()=>extendHistory({...doc,contract:'F202612'},data,source,series));});
+ console.log(checks+' checks passed');
