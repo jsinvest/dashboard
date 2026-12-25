@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="etf-weights/view.css?v=20261204-quarter">
 <link rel="stylesheet" href="schedule-calendar/calendar.css?v=20261225-views">
 <script src="schedule-calendar/calendar.js?v=20261225-views"></script>
+<script src="representative-etf/view.js?v=20261225-close"></script>
 <style>
   :root{--bg:#0a0c10;--bg2:#111318;--bg3:#181c24;--border:#1e2330;--accent:#00e5ff;--up:#2ed573;--down:#ff4757;--text:#e2e8f0;--text-dim:#64748b;--text-muted:#334155;}
   *{margin:0;padding:0;box-sizing:border-box;}
@@ -725,157 +726,158 @@
 
   <!-- 대표ETF -->
   <div class="tab-panel" data-tab-panel="etf">
-    <div class="section-title">대표ETF · DAILY / INTRADAY</div>
+    <div class="section-title">대표ETF · 장 마감 확정 자료</div>
+    <p id="representativeEtfStatus" role="status" aria-live="polite" style="color:var(--text-dim);font-size:13px;line-height:1.8;margin-bottom:8px;">장 마감 확정 자료를 불러오고 있어요.</p><p style="color:var(--text-dim);font-size:12px;line-height:1.8;margin-bottom:16px;">가격·등락률은 직전 유효 거래일 종가 대비입니다. 분봉은 장 마감에 저장한 KRX 정규장 자료이며, 주봉은 확정 일봉을 집계합니다. 무체결 분은 임의로 채우지 않습니다.</p>
     <div class="grid-3">
       <div class="chart-card">
-        <div class="card-header"><span class="card-title">KODEX 반도체</span><span class="card-tag tag-kr">NAVER · 091160</span></div>
+        <div class="card-header"><span class="card-title">KODEX 반도체</span><span class="card-tag tag-kr">키움 · 091160</span></div>
         <div class="naver-chart-wrap">
           <div class="naver-chart-info">
             <div><span class="naver-price" id="etf091160Price">--</span><span id="etf091160Change" style="margin-left:8px;font-size:12px;"></span></div>
-            <span style="color:var(--text-muted);font-size:11px;" id="etf091160Date">로딩중...</span>
+            <span style="color:#94a3b8;font-size:11px;" id="etf091160Date">로딩중...</span>
           </div>
           <div class="tf-row" data-chart="etf091160">
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf091160','1m')">1분</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf091160','5m')">5분</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf091160','30m')">30분</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf091160','1d')">일봉</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf091160','1w')">주봉</button>
+            <button class="tf-btn" data-interval="1m" onclick="setEtfCloseInterval('etf091160','1m')">1분</button>
+            <button class="tf-btn" data-interval="5m" onclick="setEtfCloseInterval('etf091160','5m')">5분</button>
+            <button class="tf-btn" data-interval="30m" onclick="setEtfCloseInterval('etf091160','30m')">30분</button>
+            <button class="tf-btn" data-interval="1d" onclick="setEtfCloseInterval('etf091160','1d')">일봉</button>
+            <button class="tf-btn" data-interval="1w" onclick="setEtfCloseInterval('etf091160','1w')">주봉</button>
           </div>
           <canvas class="naver-canvas" id="etf091160Canvas"></canvas>
         </div>
       </div>
       <div class="chart-card">
-        <div class="card-header"><span class="card-title">KODEX 2차전지산업</span><span class="card-tag tag-kr">NAVER · 305720</span></div>
+        <div class="card-header"><span class="card-title">KODEX 2차전지산업</span><span class="card-tag tag-kr">키움 · 305720</span></div>
         <div class="naver-chart-wrap">
           <div class="naver-chart-info">
             <div><span class="naver-price" id="etf305720Price">--</span><span id="etf305720Change" style="margin-left:8px;font-size:12px;"></span></div>
-            <span style="color:var(--text-muted);font-size:11px;" id="etf305720Date">로딩중...</span>
+            <span style="color:#94a3b8;font-size:11px;" id="etf305720Date">로딩중...</span>
           </div>
           <div class="tf-row" data-chart="etf305720">
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf305720','1m')">1분</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf305720','5m')">5분</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf305720','30m')">30분</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf305720','1d')">일봉</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf305720','1w')">주봉</button>
+            <button class="tf-btn" data-interval="1m" onclick="setEtfCloseInterval('etf305720','1m')">1분</button>
+            <button class="tf-btn" data-interval="5m" onclick="setEtfCloseInterval('etf305720','5m')">5분</button>
+            <button class="tf-btn" data-interval="30m" onclick="setEtfCloseInterval('etf305720','30m')">30분</button>
+            <button class="tf-btn" data-interval="1d" onclick="setEtfCloseInterval('etf305720','1d')">일봉</button>
+            <button class="tf-btn" data-interval="1w" onclick="setEtfCloseInterval('etf305720','1w')">주봉</button>
           </div>
           <canvas class="naver-canvas" id="etf305720Canvas"></canvas>
         </div>
       </div>
       <div class="chart-card">
-        <div class="card-header"><span class="card-title">HANARO 전력설비투자</span><span class="card-tag tag-kr">NAVER · 491820</span></div>
+        <div class="card-header"><span class="card-title">HANARO 전력설비투자</span><span class="card-tag tag-kr">키움 · 491820</span></div>
         <div class="naver-chart-wrap">
           <div class="naver-chart-info">
             <div><span class="naver-price" id="etf491820Price">--</span><span id="etf491820Change" style="margin-left:8px;font-size:12px;"></span></div>
-            <span style="color:var(--text-muted);font-size:11px;" id="etf491820Date">로딩중...</span>
+            <span style="color:#94a3b8;font-size:11px;" id="etf491820Date">로딩중...</span>
           </div>
           <div class="tf-row" data-chart="etf491820">
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf491820','1m')">1분</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf491820','5m')">5분</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf491820','30m')">30분</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf491820','1d')">일봉</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf491820','1w')">주봉</button>
+            <button class="tf-btn" data-interval="1m" onclick="setEtfCloseInterval('etf491820','1m')">1분</button>
+            <button class="tf-btn" data-interval="5m" onclick="setEtfCloseInterval('etf491820','5m')">5분</button>
+            <button class="tf-btn" data-interval="30m" onclick="setEtfCloseInterval('etf491820','30m')">30분</button>
+            <button class="tf-btn" data-interval="1d" onclick="setEtfCloseInterval('etf491820','1d')">일봉</button>
+            <button class="tf-btn" data-interval="1w" onclick="setEtfCloseInterval('etf491820','1w')">주봉</button>
           </div>
           <canvas class="naver-canvas" id="etf491820Canvas"></canvas>
         </div>
       </div>
       <div class="chart-card">
-        <div class="card-header"><span class="card-title">TIME Korea플러스배당액티브</span><span class="card-tag tag-kr">NAVER · 441800</span></div>
+        <div class="card-header"><span class="card-title">TIME Korea플러스배당액티브</span><span class="card-tag tag-kr">키움 · 441800</span></div>
         <div class="naver-chart-wrap">
           <div class="naver-chart-info">
             <div><span class="naver-price" id="etf441800Price">--</span><span id="etf441800Change" style="margin-left:8px;font-size:12px;"></span></div>
-            <span style="color:var(--text-muted);font-size:11px;" id="etf441800Date">로딩중...</span>
+            <span style="color:#94a3b8;font-size:11px;" id="etf441800Date">로딩중...</span>
           </div>
           <div class="tf-row" data-chart="etf441800">
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf441800','1m')">1분</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf441800','5m')">5분</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf441800','30m')">30분</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf441800','1d')">일봉</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf441800','1w')">주봉</button>
+            <button class="tf-btn" data-interval="1m" onclick="setEtfCloseInterval('etf441800','1m')">1분</button>
+            <button class="tf-btn" data-interval="5m" onclick="setEtfCloseInterval('etf441800','5m')">5분</button>
+            <button class="tf-btn" data-interval="30m" onclick="setEtfCloseInterval('etf441800','30m')">30분</button>
+            <button class="tf-btn" data-interval="1d" onclick="setEtfCloseInterval('etf441800','1d')">일봉</button>
+            <button class="tf-btn" data-interval="1w" onclick="setEtfCloseInterval('etf441800','1w')">주봉</button>
           </div>
           <canvas class="naver-canvas" id="etf441800Canvas"></canvas>
         </div>
       </div>
       <div class="chart-card">
-        <div class="card-header"><span class="card-title">KODEX 은행</span><span class="card-tag tag-kr">NAVER · 091170</span></div>
+        <div class="card-header"><span class="card-title">KODEX 은행</span><span class="card-tag tag-kr">키움 · 091170</span></div>
         <div class="naver-chart-wrap">
           <div class="naver-chart-info">
             <div><span class="naver-price" id="etf091170Price">--</span><span id="etf091170Change" style="margin-left:8px;font-size:12px;"></span></div>
-            <span style="color:var(--text-muted);font-size:11px;" id="etf091170Date">로딩중...</span>
+            <span style="color:#94a3b8;font-size:11px;" id="etf091170Date">로딩중...</span>
           </div>
           <div class="tf-row" data-chart="etf091170">
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf091170','1m')">1분</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf091170','5m')">5분</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf091170','30m')">30분</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf091170','1d')">일봉</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf091170','1w')">주봉</button>
+            <button class="tf-btn" data-interval="1m" onclick="setEtfCloseInterval('etf091170','1m')">1분</button>
+            <button class="tf-btn" data-interval="5m" onclick="setEtfCloseInterval('etf091170','5m')">5분</button>
+            <button class="tf-btn" data-interval="30m" onclick="setEtfCloseInterval('etf091170','30m')">30분</button>
+            <button class="tf-btn" data-interval="1d" onclick="setEtfCloseInterval('etf091170','1d')">일봉</button>
+            <button class="tf-btn" data-interval="1w" onclick="setEtfCloseInterval('etf091170','1w')">주봉</button>
           </div>
           <canvas class="naver-canvas" id="etf091170Canvas"></canvas>
         </div>
       </div>
       <div class="chart-card">
-        <div class="card-header"><span class="card-title">TIME K바이오액티브</span><span class="card-tag tag-kr">NAVER · 463050</span></div>
+        <div class="card-header"><span class="card-title">TIME K바이오액티브</span><span class="card-tag tag-kr">키움 · 463050</span></div>
         <div class="naver-chart-wrap">
           <div class="naver-chart-info">
             <div><span class="naver-price" id="etf463050Price">--</span><span id="etf463050Change" style="margin-left:8px;font-size:12px;"></span></div>
-            <span style="color:var(--text-muted);font-size:11px;" id="etf463050Date">로딩중...</span>
+            <span style="color:#94a3b8;font-size:11px;" id="etf463050Date">로딩중...</span>
           </div>
           <div class="tf-row" data-chart="etf463050">
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf463050','1m')">1분</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf463050','5m')">5분</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf463050','30m')">30분</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf463050','1d')">일봉</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf463050','1w')">주봉</button>
+            <button class="tf-btn" data-interval="1m" onclick="setEtfCloseInterval('etf463050','1m')">1분</button>
+            <button class="tf-btn" data-interval="5m" onclick="setEtfCloseInterval('etf463050','5m')">5분</button>
+            <button class="tf-btn" data-interval="30m" onclick="setEtfCloseInterval('etf463050','30m')">30분</button>
+            <button class="tf-btn" data-interval="1d" onclick="setEtfCloseInterval('etf463050','1d')">일봉</button>
+            <button class="tf-btn" data-interval="1w" onclick="setEtfCloseInterval('etf463050','1w')">주봉</button>
           </div>
           <canvas class="naver-canvas" id="etf463050Canvas"></canvas>
         </div>
       </div>
       <div class="chart-card">
-        <div class="card-header"><span class="card-title">HANARO Fn조선해운</span><span class="card-tag tag-kr">NAVER · 441540</span></div>
+        <div class="card-header"><span class="card-title">HANARO Fn조선해운</span><span class="card-tag tag-kr">키움 · 441540</span></div>
         <div class="naver-chart-wrap">
           <div class="naver-chart-info">
             <div><span class="naver-price" id="etf441540Price">--</span><span id="etf441540Change" style="margin-left:8px;font-size:12px;"></span></div>
-            <span style="color:var(--text-muted);font-size:11px;" id="etf441540Date">로딩중...</span>
+            <span style="color:#94a3b8;font-size:11px;" id="etf441540Date">로딩중...</span>
           </div>
           <div class="tf-row" data-chart="etf441540">
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf441540','1m')">1분</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf441540','5m')">5분</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf441540','30m')">30분</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf441540','1d')">일봉</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf441540','1w')">주봉</button>
+            <button class="tf-btn" data-interval="1m" onclick="setEtfCloseInterval('etf441540','1m')">1분</button>
+            <button class="tf-btn" data-interval="5m" onclick="setEtfCloseInterval('etf441540','5m')">5분</button>
+            <button class="tf-btn" data-interval="30m" onclick="setEtfCloseInterval('etf441540','30m')">30분</button>
+            <button class="tf-btn" data-interval="1d" onclick="setEtfCloseInterval('etf441540','1d')">일봉</button>
+            <button class="tf-btn" data-interval="1w" onclick="setEtfCloseInterval('etf441540','1w')">주봉</button>
           </div>
           <canvas class="naver-canvas" id="etf441540Canvas"></canvas>
         </div>
       </div>
       <div class="chart-card">
-        <div class="card-header"><span class="card-title">PLUS K방산</span><span class="card-tag tag-kr">NAVER · 449450</span></div>
+        <div class="card-header"><span class="card-title">PLUS K방산</span><span class="card-tag tag-kr">키움 · 449450</span></div>
         <div class="naver-chart-wrap">
           <div class="naver-chart-info">
             <div><span class="naver-price" id="etf449450Price">--</span><span id="etf449450Change" style="margin-left:8px;font-size:12px;"></span></div>
-            <span style="color:var(--text-muted);font-size:11px;" id="etf449450Date">로딩중...</span>
+            <span style="color:#94a3b8;font-size:11px;" id="etf449450Date">로딩중...</span>
           </div>
           <div class="tf-row" data-chart="etf449450">
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf449450','1m')">1분</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf449450','5m')">5분</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf449450','30m')">30분</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf449450','1d')">일봉</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf449450','1w')">주봉</button>
+            <button class="tf-btn" data-interval="1m" onclick="setEtfCloseInterval('etf449450','1m')">1분</button>
+            <button class="tf-btn" data-interval="5m" onclick="setEtfCloseInterval('etf449450','5m')">5분</button>
+            <button class="tf-btn" data-interval="30m" onclick="setEtfCloseInterval('etf449450','30m')">30분</button>
+            <button class="tf-btn" data-interval="1d" onclick="setEtfCloseInterval('etf449450','1d')">일봉</button>
+            <button class="tf-btn" data-interval="1w" onclick="setEtfCloseInterval('etf449450','1w')">주봉</button>
           </div>
           <canvas class="naver-canvas" id="etf449450Canvas"></canvas>
         </div>
       </div>
       <div class="chart-card">
-        <div class="card-header"><span class="card-title">KODEX 로봇액티브</span><span class="card-tag tag-kr">NAVER · 445290</span></div>
+        <div class="card-header"><span class="card-title">KODEX 로봇액티브</span><span class="card-tag tag-kr">키움 · 445290</span></div>
         <div class="naver-chart-wrap">
           <div class="naver-chart-info">
             <div><span class="naver-price" id="etf445290Price">--</span><span id="etf445290Change" style="margin-left:8px;font-size:12px;"></span></div>
-            <span style="color:var(--text-muted);font-size:11px;" id="etf445290Date">로딩중...</span>
+            <span style="color:#94a3b8;font-size:11px;" id="etf445290Date">로딩중...</span>
           </div>
           <div class="tf-row" data-chart="etf445290">
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf445290','1m')">1분</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf445290','5m')">5분</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf445290','30m')">30분</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf445290','1d')">일봉</button>
-            <button class="tf-btn" onclick="setNaverEtfInterval('etf445290','1w')">주봉</button>
+            <button class="tf-btn" data-interval="1m" onclick="setEtfCloseInterval('etf445290','1m')">1분</button>
+            <button class="tf-btn" data-interval="5m" onclick="setEtfCloseInterval('etf445290','5m')">5분</button>
+            <button class="tf-btn" data-interval="30m" onclick="setEtfCloseInterval('etf445290','30m')">30분</button>
+            <button class="tf-btn" data-interval="1d" onclick="setEtfCloseInterval('etf445290','1d')">일봉</button>
+            <button class="tf-btn" data-interval="1w" onclick="setEtfCloseInterval('etf445290','1w')">주봉</button>
           </div>
           <canvas class="naver-canvas" id="etf445290Canvas"></canvas>
         </div>
@@ -1244,7 +1246,7 @@
   </div>
 
 </div>
-<footer>J's Trading Dashboard · KR/US10Y/Night Futures by yasun.gg · ETF by Naver via Worker · Global data by yasun.gg</footer>
+<footer>J's Trading Dashboard · KR/US10Y/Night Futures by yasun.gg · 대표ETF 확정종가 by Kiwoom REST · Global data by yasun.gg</footer>
 
 <script>
 // ── 시계 ──
@@ -1322,6 +1324,7 @@ function showDashboardTab(tab){
   });
   if(typeof refreshLayoutManager === 'function') refreshLayoutManager(tab);
   if(typeof window.loadLiveMonitor === 'function') window.loadLiveMonitor(tab);
+  if(tab==='etf'||tab==='all') loadAllEtfCharts();
 }
 document.querySelectorAll('.tab-btn').forEach(btn=>{
   btn.addEventListener('click',()=>showDashboardTab(btn.dataset.tab));
@@ -3057,104 +3060,9 @@ document.addEventListener('DOMContentLoaded',async ()=>{
 const YASUN_PROXY = "https://j-dashboard-proxy.love98321.workers.dev";
 
 
-// ── 대표ETF: 네이버 캔들차트 ──
-const etfChartConfigs = {
-  etf091160:{symbol:'091160', interval:'1d'},
-  etf305720:{symbol:'305720', interval:'1d'},
-  etf491820:{symbol:'491820', interval:'1d'},
-  etf441800:{symbol:'441800', interval:'1d'},
-  etf091170:{symbol:'091170', interval:'1d'},
-  etf463050:{symbol:'463050', interval:'1d'},
-  etf441540:{symbol:'441540', interval:'1d'},
-  etf449450:{symbol:'449450', interval:'1d'},
-  etf445290:{symbol:'445290', interval:'1d'}
-};
-
-function naverTimeframeForInterval(interval){
-  // 네이버 API가 분봉을 지원하면 minute 계열로 요청하고,
-  // 지원하지 않는 종목/시간대는 카드에 오류 문구가 표시된다.
-  if(interval === '1d' || interval === '1w') return 'day';
-  return interval;
-}
-
-function naverEtfUrl(symbol, interval='1d'){
-  const now = new Date();
-  const end = now.toISOString().slice(0,10).replace(/-/g,'');
-  const daysBack = interval === '1m' ? 7 : interval === '5m' ? 14 : interval === '30m' ? 45 : 900;
-  const startDate = new Date(Date.now() - daysBack*24*60*60*1000);
-  const start = startDate.toISOString().slice(0,10).replace(/-/g,'');
-  const timeframe = naverTimeframeForInterval(interval);
-  return `${YASUN_PROXY}/naver/chart?symbol=${encodeURIComponent(symbol)}&start=${start}&end=${end}&timeframe=${encodeURIComponent(timeframe)}`;
-}
-
-function normalizeNaverCandles(raw){
-  let rows = Array.isArray(raw) ? raw : (raw?.data || raw?.result || raw?.candles || []);
-  if(rows.length && Array.isArray(rows[0]) && String(rows[0][0]).includes('날짜')) rows = rows.slice(1);
-  const toNum = v => Number(String(v ?? '').replace(/,/g,''));
-  return rows.map(r=>{
-    const time = r.localDate || r.date || r.time || r.timestamp || r[0];
-    const open = toNum(r.openPrice ?? r.open ?? r.o ?? r[1]);
-    const high = toNum(r.highPrice ?? r.high ?? r.h ?? r[2]);
-    const low = toNum(r.lowPrice ?? r.low ?? r.l ?? r[3]);
-    const close = toNum(r.closePrice ?? r.close ?? r.c ?? r[4]);
-    const volume = toNum(r.accumulatedTradingVolume ?? r.volume ?? r.v ?? r[5] ?? 0);
-    if(!time || !Number.isFinite(open) || !Number.isFinite(high) || !Number.isFinite(low) || !Number.isFinite(close)) return null;
-    return {time,open,high,low,close,volume};
-  }).filter(Boolean);
-}
-function parseNaverResponseText(text){
-  let cleaned = String(text || '').trim();
-  cleaned = cleaned.replace(/^\uFEFF/, '');
-  cleaned = cleaned.replace(/^\)\]\}',?/, '').trim();
-  try {
-    return JSON.parse(cleaned);
-  } catch(e1) {
-    try {
-      return JSON.parse(cleaned.replace(/'/g, '"'));
-    } catch(e2) {
-      throw new Error('parse fail: ' + cleaned.slice(0,80));
-    }
-  }
-}
-
-function updateEtfTfButtons(idPrefix){
-  const cfg = etfChartConfigs[idPrefix];
-  if(!cfg) return;
-  document.querySelectorAll(`.tf-row[data-chart="${idPrefix}"] .tf-btn`).forEach(btn=>{
-    btn.classList.toggle('active', btn.textContent === labelForInterval(cfg.interval));
-  });
-}
-
-async function loadNaverEtfChart(idPrefix){
-  const cfg = etfChartConfigs[idPrefix];
-  if(!cfg) return;
-  updateEtfTfButtons(idPrefix);
-  try{
-    const url = naverEtfUrl(cfg.symbol, cfg.interval);
-    const res = await fetch(url, {cache:'no-store'});
-    const text = await res.text();
-    if(!res.ok) throw new Error('HTTP '+res.status+' '+text.slice(0,60));
-    const raw = parseNaverResponseText(text);
-    let data = normalizeNaverCandles(raw);
-    if(cfg.interval === '1w') data = aggregateWeekly(data);
-    if(!data.length) throw new Error('empty data');
-    drawYasunChart(`${idPrefix}Canvas`, data, `${idPrefix}Price`, `${idPrefix}Change`, `${idPrefix}Date`, cfg.interval);
-  }catch(e){
-    console.error('ETF', cfg.symbol, cfg.interval, e);
-    const p=document.getElementById(`${idPrefix}Price`);
-    const d=document.getElementById(`${idPrefix}Date`);
-    if(p) p.textContent='오류';
-    if(d) d.textContent=String(e.message || e).slice(0,30);
-  }
-}
-function setNaverEtfInterval(idPrefix, interval){
-  if(!etfChartConfigs[idPrefix]) return;
-  etfChartConfigs[idPrefix].interval = interval;
-  loadNaverEtfChart(idPrefix);
-}
-function loadAllEtfCharts(){
-  Object.keys(etfChartConfigs).forEach(loadNaverEtfChart);
-}
+// ── 대표ETF: 검증된 키움 정규장 확정 자료만 표시 ──
+function setEtfCloseInterval(idPrefix,interval){RepresentativeEtfClose.select(idPrefix,interval);}
+function loadAllEtfCharts(){return RepresentativeEtfClose.load();}
 
 function yasunUrl(symbol, interval, limit){
   const path = `/api/candles?symbol=${encodeURIComponent(symbol)}&interval=${interval}&limit=${limit}`;
@@ -3460,8 +3368,8 @@ function loadAllYasunCharts(){
 loadAllYasunCharts();
 loadAllEtfCharts();
 setInterval(loadAllYasunCharts, 60000);
-setInterval(loadAllEtfCharts, 10*60*1000);
-window.addEventListener('resize', ()=>{loadAllYasunCharts(); loadAllEtfCharts();});
+
+window.addEventListener('resize', ()=>{loadAllYasunCharts(); RepresentativeEtfClose.redraw();});
 
 // ── 공통 차트 모달 ──
 function openChart(symbol,name){
