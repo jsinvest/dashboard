@@ -1,0 +1,14 @@
+.integrated-flow-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+body:has(.tab-btn[data-tab="flow-integrated"].active) #layoutManager{display:none}
+.integrated-flow-top button{padding:7px 11px;border:1px solid var(--border);border-radius:6px;background:var(--bg3);color:var(--text);cursor:pointer}
+.integrated-flow-note{font-size:12px;color:#a8bbcf;line-height:1.7;margin:0 0 13px}
+.integrated-flow-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.integrated-flow-box{min-width:0;padding:12px;border:1px solid var(--border);border-radius:10px;background:#0b1320}
+.integrated-flow-box header{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding:0;margin:0 0 5px;border:0;background:none;position:static}
+.integrated-flow-box h3{font-size:16px;margin:0;color:#dce9f7}
+.integrated-flow-box header a{font-size:12px;color:var(--accent)}
+.integrated-flow-scope,.integrated-flow-state{font-size:11px;line-height:1.6;color:#a8bbcf;margin:4px 0 8px}
+.integrated-flow-box iframe{display:block;width:100%;min-width:0;height:1300px;border:0;background:#0b1320}
+.integrated-flow-box iframe[hidden]{display:none}
+@media(max-width:1250px){.integrated-flow-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.integrated-flow-box{padding:8px}.integrated-flow-top{gap:7px}.integrated-flow-box h3{font-size:15px}}

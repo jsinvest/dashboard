@@ -494,6 +494,7 @@
   <button class="tab-btn" data-tab="leaders">[당일 주도주]</button>
   <button class="tab-btn" data-tab="market">[시장분석자료]</button>
   <button class="tab-btn" data-tab="supply">[선물옵션매물대]</button>
+  <button class="tab-btn" data-tab="flow-integrated">수급 통합</button>
   <button class="tab-btn" data-tab="program-live">[프로그램 수급 🔒]</button>
   <button class="tab-btn" data-tab="investor-live">[투자자별 수급 🔒]</button>
   <button class="tab-btn" data-tab="cvd-live">[선물 CVD 🔒]</button>
@@ -1187,6 +1188,24 @@
     </div>
   </div>
 
+  <div class="tab-panel hidden" data-tab-panel="flow-integrated" data-live-monitor="integrated">
+    <div class="integrated-flow-top"><div class="section-title">수급 통합 · 프로그램 / 투자자별</div><button type="button" id="integrated-flow-retry">연결 다시 확인</button></div>
+    <p id="integrated-flow-status" class="integrated-flow-note" role="status">요약 카드·차트·신호를 함께 확인합니다.</p>
+    <div class="integrated-flow-grid">
+      <section class="integrated-flow-box" aria-labelledby="integrated-program-title">
+        <header><h3 id="integrated-program-title">프로그램 수급</h3><a id="integrated-program-open" target="_blank" rel="noopener" hidden>원래 화면 ↗</a></header>
+        <p class="integrated-flow-scope">선택 종목 합산 · 당일 누적 / 최근 5분 · 프로그램 차트와 신호</p>
+        <p id="integrated-program-status" class="integrated-flow-state" role="status">연결 대기</p>
+        <iframe id="integrated-program-frame" title="수급 통합 프로그램 요약·차트·신호" referrerpolicy="no-referrer" allowfullscreen hidden></iframe>
+      </section>
+      <section class="integrated-flow-box" aria-labelledby="integrated-investor-title">
+        <header><h3 id="integrated-investor-title">투자자별 수급</h3><a id="integrated-investor-open" target="_blank" rel="noopener" hidden>원래 화면 ↗</a></header>
+        <p class="integrated-flow-scope">코스피 외국인+기관 합산 · 연기금 별도 · 투자자별 차트와 신호</p>
+        <p id="integrated-investor-status" class="integrated-flow-state" role="status">연결 대기</p>
+        <iframe id="integrated-investor-frame" title="수급 통합 투자자별 요약·차트·신호" referrerpolicy="no-referrer" allowfullscreen hidden></iframe>
+      </section>
+    </div>
+  </div>
   <div class="tab-panel hidden" data-tab-panel="investor-live" data-live-monitor="investor">
     <div class="section-title">투자자별 수급 · 외국인+기관 합산</div>
     <p>비밀번호 없이 보는 코스피 통합시장 수급입니다. 평일 08:00~15:30 자동 수집 · 연기금 별도 표시.</p>
@@ -1314,6 +1333,8 @@ document.addEventListener('DOMContentLoaded',openCtaRoute);
 
 function showDashboardTab(tab){
   if(tab === 'cta-trend') history.replaceState(null, '', '#cta-trend/' + ctaMarket);
+  else if(tab === 'flow-integrated') history.replaceState(null, '', '#flow-integrated');
+  else if(location.hash === '#flow-integrated') history.replaceState(null, '', location.pathname + location.search);
   else if(tab !== 'leaders' && location.hash === '#leader-ranks') history.replaceState(null, '', location.pathname + location.search);
   else if(location.hash.startsWith('#cta-trend/')) history.replaceState(null, '', location.pathname + location.search);
   if(tab==='news'){showDailyCheck('news');tab='daily-report';}
@@ -4304,7 +4325,9 @@ loadSupplyZone();
 <script src="scripts/dashboard-freshness.js"></script>
 <script src="market-analysis/us-context/view.js?v=20261201-reference"></script>
 <script src="market-analysis/research-recovery.js?v=20261201-independent"></script>
-<script src="live-monitors/dashboard.js?v=20261217-public-viewers"></script>
+<script src="live-monitors/dashboard.js?v=20261226-integrated"></script>
+<link rel="stylesheet" href="live-monitors/integrated.css?v=20261226">
+<script src="live-monitors/integrated.js?v=20261226"></script>
 <script src="etf-weights/view.js?v=20261204-quarter"></script>
 <link rel="stylesheet" href="report-periods/style.css?v=20261226-sort"><script src="report-periods/app.js?v=20261226-sort" defer></script>
 <script src="scripts/publication-status.js?v=20261218" defer></script>

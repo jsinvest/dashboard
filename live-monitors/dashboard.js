@@ -25,7 +25,9 @@
       .finally(()=>{clearTimeout(timeout);if(manifestPromise===pending)manifestPromise=null;});
     manifestPromise=pending;return pending;
   };
+  window.LiveMonitorConnection=Object.freeze({get:getManifest});
   window.loadLiveMonitor=async(tab,options={})=>{
+    if(tab==='flow-integrated'){await window.loadIntegratedFlow?.(options);return;}
     const kind=known[tab];if(!kind)return;
     const prefix=kind==='program'?'programLive':kind==='investor'?'investorLive':'cvdLive';
     const frame=document.getElementById(prefix+'Frame'),status=document.getElementById(prefix+'Status'),link=document.getElementById(prefix+'Open');

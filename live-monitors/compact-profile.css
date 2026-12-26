@@ -1,0 +1,36 @@
+html[data-flow-integrated],html[data-flow-integrated] body{height:auto!important;min-height:0!important;margin:0;background:#0b1320}
+html[data-flow-integrated] #viewerContent{height:auto;min-height:0}
+html[data-flow-integrated] .viewer-banner{display:none!important}
+html[data-flow-integrated] .integrated-source{margin:0 0 10px;padding:9px 12px;border:1px solid #30455e;border-radius:8px;background:#101e2e;color:#aec2d6;font:12px/1.6 system-ui;overflow-wrap:anywhere}
+html[data-flow-integrated="program"] #viewerContent> :not(main):not(#notice):not(.integrated-source){display:none!important}
+html[data-flow-integrated="program"] #notice{display:none!important}
+html[data-flow-integrated="program"] #viewerContent>main{display:block;min-height:0;max-width:none;margin:0;padding:0}
+html[data-flow-integrated="program"] main>.content{min-height:0;padding:0;border:0;background:transparent}
+html[data-flow-integrated="program"] .content> :not(.cards):not(.chart-panel){display:none!important}
+html[data-flow-integrated="program"] .content>.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}
+html[data-flow-integrated="program"] .cards article{min-width:0;padding:12px}
+html[data-flow-integrated="program"] .cards strong{font-size:clamp(20px,2.8vw,28px);overflow-wrap:anywhere}
+html[data-flow-integrated="program"] .chart-panel{padding:0;border:0;background:transparent}
+html[data-flow-integrated="program"] .chart-panel> :not(.abrupt-panel):not(#flowChart){display:none!important}
+html[data-flow-integrated="program"] .abrupt-panel{margin:0 0 10px;padding:12px}
+html[data-flow-integrated="program"] .abrupt-panel>.slope-grid{display:block;margin:7px 0}
+html[data-flow-integrated="program"] .abrupt-panel>.slope-grid>div:not(:last-child),html[data-flow-integrated="program"] .abrupt-panel>details{display:none!important}
+html[data-flow-integrated="program"] #abruptSignals{max-height:150px;overflow:auto}
+html[data-flow-integrated="program"] #flowChart{margin:0;padding:12px;min-width:0}
+html[data-flow-integrated="program"] #flowChart>p:not(#historyScope):not(#combinedBaseline):not(#zoomRange),html[data-flow-integrated="program"] #flowChart>details,html[data-flow-integrated="program"] #chartShareWarnings{display:none!important}
+html[data-flow-integrated="program"] .live-leg-link{display:none!important}
+html[data-flow-integrated="program"] #flowChart .flow-chart-toolbar{flex-wrap:wrap}
+html[data-flow-integrated="program"] #flowChart canvas{max-width:100%}
+html[data-flow-integrated="investor"] #viewerContent>main{max-width:none;margin:0;padding:0}
+html[data-flow-integrated="investor"] main> :not(#summary):not(#cards):not(.integrated-chart-panel){display:none!important}
+html[data-flow-integrated="investor"] #summary,html[data-flow-integrated="investor"] #cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 9px}
+html[data-flow-integrated="investor"] .card{min-width:0;padding:12px;overflow-wrap:anywhere}
+html[data-flow-integrated="investor"] .card strong{font-size:clamp(18px,2.8vw,26px)}
+html[data-flow-integrated="investor"] .integrated-chart-panel{padding:12px;margin:10px 0;min-width:0;overflow:hidden}
+html[data-flow-integrated="investor"] .integrated-chart-panel h2{font-size:17px;margin:0 0 8px}
+html[data-flow-integrated="investor"] #flowDirection{padding:10px;margin:8px 0}
+html[data-flow-integrated="investor"] #flowDirection strong{font-size:19px!important}
+html[data-flow-integrated="investor"] .integrated-chart-panel p{font-size:12px;line-height:1.6}
+html[data-flow-integrated="investor"] .integrated-plot-viewport{width:100%;min-width:0;overflow-x:auto}
+html[data-flow-integrated="investor"] .integrated-scroll-hint{display:none}
+@media(max-width:520px){html[data-flow-integrated="program"] .content>.cards{grid-template-columns:1fr}html[data-flow-integrated="investor"] #summary{grid-template-columns:1fr}html[data-flow-integrated="investor"] #cards{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-flow-integrated] .integrated-source{font-size:11px}html[data-flow-integrated="program"] #flowChart{padding:8px}html[data-flow-integrated="investor"] .integrated-plot-viewport svg{display:block;min-width:900px}html[data-flow-integrated="investor"] .integrated-scroll-hint{display:block}}
