@@ -31,6 +31,23 @@ for (const owner of ['foreign','institution']) {
     assert(!/NaN|undefined|Infinity/.test(result.html), 'Invalid chart data');
   }
 }
+// Keep the independent daily cash/ownership series aligned with the validated close.
+const cash = load('cash.json');
+if (cash.as_of !== comp.asOf) {
+  const python = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
+  require('node:child_process').execFileSync(python,
+    [path.join(__dirname, 'refresh_flow_cash.py'), folder], {stdio:'inherit'});
+}
+const verified = load('cash.json');
+assert(verified.as_of === comp.asOf && verified.ownership.as_of === comp.asOf, 'Cash and holdings close mismatch');
+const dates = verified.calendar.expected_sessions;
+assert(dates.at(-1) === comp.asOf && dates.length === verified.rows.length && dates.length === verified.ownership.rows.length);
+dates.forEach((date,i) => {
+  const flow = verified.rows[i], own = verified.ownership.rows[i];
+  assert(date === flow.date && date === own.date && (!i || date > dates[i-1]) && verified.index[date] > 0, 'Invalid date '+date);
+  assert(flow.foreign === flow.foreign_registered + flow.foreign_other && Number.isSafeInteger(flow.institution));
+  assert(Math.abs(100*Number(own.foreign_market_cap_won)/Number(own.market_cap_won)-own.pct) <= .00501, 'Ownership mismatch '+date);
+});
 const target = path.join(folder,'index.html');
 const old = fs.readFileSync(target,'utf8');
 const begin = '<div id="app">', end = '</div></main>';
