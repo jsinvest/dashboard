@@ -223,6 +223,26 @@ def trading_day_before(value, holidays):
     return value
 
 
+def weekly_source_schedule(now, holidays):
+    """The ETF owner requests fixed Friday pairs, without holiday substitution."""
+    saturday = now.date() - timedelta(days=(now.weekday() - 5) % 7)
+    if now < datetime.combine(saturday, time(9), KST):
+        saturday -= timedelta(days=7)
+    scheduled = saturday - timedelta(days=1)
+    required = scheduled
+    skipped = []
+    while True:
+        start = required - timedelta(days=7)
+        if start.year != now.year or required.year != now.year:
+            raise ValueError("직전 연도의 공식 거래일 달력이 추가로 필요합니다")
+        closed = [d for d in (start, required) if d in holidays]
+        if not closed:
+            return required, scheduled, skipped
+        skipped.append({"start": start.isoformat(), "end": required.isoformat(),
+                        "official_holidays": [d.isoformat() for d in closed]})
+        required -= timedelta(days=7)
+
+
 def expected_day(cadence, hour, now, holidays):
     if cadence == "previous-trade":
         target = now.date() - timedelta(days=1)
@@ -236,10 +256,7 @@ def expected_day(cadence, hour, now, holidays):
     if cadence == "news":
         return now.date() if now.hour >= 7 else now.date() - timedelta(days=1)
     if cadence == "weekly":
-        saturday = now.date() - timedelta(days=(now.weekday() - 5) % 7)
-        if now < datetime.combine(saturday, time(9), KST):
-            saturday -= timedelta(days=7)
-        return trading_day_before(saturday - timedelta(days=1), holidays)
+        return weekly_source_schedule(now, holidays)[0]
     target = now.date() if now.hour >= hour else now.date() - timedelta(days=1)
     return trading_day_before(target, holidays)
 
@@ -576,6 +593,11 @@ def audit(root, workspace, source, ref, base, now, calendar_path):
         key, label, path, cadence, hour = spec
         expected = expected_day(cadence, hour, now, holidays)
         row = dict(id=key, label=label, path=path, cadence=cadence, expected_date=expected.isoformat() if expected else None, issues=[])
+        if cadence == "weekly":
+            _, scheduled, skipped = weekly_source_schedule(now, holidays)
+            row.update(scheduled_weekly_date=scheduled.isoformat(),
+                       fixed_friday_periods_skipped_for_official_holiday=skipped,
+                       weekly_date_policy="Fixed Friday source pairs; no prior-trading-day substitution. Producer partial/skip evidence is checked separately.")
         try:
             path, member, body, metadata = publication_evidence(lambda p: read_object(root, commit, p), key, path)
             row.update(path=path, zip_member=member, **metadata)

@@ -11,6 +11,37 @@ import dashboard_upload_audit as a
 
 
 class PublicationDecisions(unittest.TestCase):
+    def test_weekly_fixed_friday_holiday_does_not_require_a_thursday_substitute(self):
+        now = a.datetime.fromisoformat("2026-12-26T22:00:00+09:00")
+        holidays = {a.date(2026, 12, 25)}
+        required, scheduled, skipped = a.weekly_source_schedule(now, holidays)
+        self.assertEqual(required, a.date(2026, 12, 18))
+        self.assertEqual(scheduled, a.date(2026, 12, 25))
+        self.assertEqual(skipped, [{"start": "2026-12-18", "end": "2026-12-25",
+                                    "official_holidays": ["2026-12-25"]}])
+        self.assertEqual(a.expected_day("trade", 21, now, holidays), a.date(2026, 12, 24))
+
+    def test_weekly_pair_with_closed_start_is_not_a_complete_source_period(self):
+        now = a.datetime.fromisoformat("2026-04-11T22:00:00+09:00")
+        required, scheduled, skipped = a.weekly_source_schedule(now, {a.date(2026, 4, 3)})
+        self.assertEqual(required, a.date(2026, 3, 27))
+        self.assertEqual(scheduled, a.date(2026, 4, 10))
+        self.assertEqual(len(skipped), 2)
+
+    def test_regular_weekly_deadline_and_missing_publication_remain_required(self):
+        before = a.datetime.fromisoformat("2026-12-19T08:59:59+09:00")
+        due = before.replace(hour=9, minute=0, second=0)
+        self.assertEqual(a.expected_day("weekly", 9, before, set()), a.date(2026, 12, 11))
+        self.assertEqual(a.expected_day("weekly", 9, due, set()), a.date(2026, 12, 18))
+        result = a.completion_state([{"id": "etf", "expected_date": "2026-12-18",
+                                     "public_date": "2026-12-11", "issues": ["EXPECTED_DATE_NOT_PUBLISHED"]}])
+        self.assertEqual(a.completion_exit_code(result), 2)
+
+    def test_weekly_source_pair_cannot_assume_previous_year_calendar(self):
+        now = a.datetime.fromisoformat("2027-01-02T22:00:00+09:00")
+        with self.assertRaisesRegex(ValueError, "직전 연도"):
+            a.expected_day("weekly", 9, now, {a.date(2027, 1, 1)})
+
     def test_cash_uses_its_22_hour_deadline_independently_of_market(self):
         specs = {row[0]: row for row in a.SPECS}
         for clock, cash_day in [("21:00:00", "2026-12-02"), ("21:59:59", "2026-12-02"), ("22:00:00", "2026-12-03")]:
