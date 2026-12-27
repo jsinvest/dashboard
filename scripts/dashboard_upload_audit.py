@@ -195,36 +195,92 @@ def publication_evidence(read, key, legacy_path):
     return path, members[key], body, metadata
 
 
-def calendar_evidence(path, now):
+class VerifiedHolidays(set):
+    """Holidays are meaningful only within independently verified years."""
+
+    def __init__(self):
+        super().__init__()
+        self.years = set()
+        self.errors = {}
+
+
+def verified_calendar_file(path, now, year, current=False):
     d = json.loads(path.read_text(encoding="utf-8-sig"))
-    if (d.get("status") != "VERIFIED" or day(d.get("trade_date")) != now.date()
-            or d.get("calendar_year") != now.year
-            or datetime.fromisoformat(d["checked_at_kst"]).astimezone(KST).date() != now.date()):
+    checked = datetime.fromisoformat(d["checked_at_kst"])
+    if (d.get("status") != "VERIFIED" or d.get("calendar_year") != year
+            or d.get("market") != "KRX" or checked.utcoffset() is None
+            or checked.astimezone(KST).date() > now.date()
+            or d.get("source_url") != "https://open.krx.co.kr/contents/MKD/01/0110/01100305/MKD01100305.jsp"
+            or d.get("data_url") != "https://open.krx.co.kr/contents/OPN/99/OPN99000001.jspx"):
+        raise ValueError("KRX 공식 달력 연도/출처/검증시각 불일치")
+    if current and (day(d.get("trade_date")) != now.date() or year != now.year
+                    or checked.astimezone(KST).date() != now.date()):
         raise ValueError("당일 KRX 공식 달력 검증이 필요합니다")
     raw = Path(d["raw_path"]).read_bytes()
     if sha(raw) != d["raw_sha256"]:
         raise ValueError("KRX 달력 원문 해시 불일치")
     rows = json.loads(raw)["block1"]
     holidays = {day(x["calnd_dd"]) for x in rows}
-    if len(holidays) != len(rows) or len(rows) != d["holiday_count"]:
+    if (len(rows) < 5 or len(holidays) != len(rows) or len(rows) != d["holiday_count"]
+            or any(not str(x.get("holdy_nm", "")).strip() for x in rows)):
         raise ValueError("KRX 휴장일 중복 또는 건수 불일치")
-    if not all(x.year == now.year for x in holidays):
+    if not all(x.year == year for x in holidays):
         raise ValueError("KRX 휴장일 연도 불일치")
     return holidays, {"path": str(path), "sha256": sha(path.read_bytes()),
-                      "raw_sha256": sha(raw), "checked_at_kst": d["checked_at_kst"]}
+                      "raw_sha256": sha(raw), "checked_at_kst": d["checked_at_kst"],
+                      "calendar_year": year, "status": "VERIFIED"}
 
 
-def trading_day_before(value, holidays):
-    year = value.year
-    while value.weekday() >= 5 or value in holidays:
-        value -= timedelta(days=1)
-    if value.year != year:
+def calendar_evidence(path, now, previous_path=None):
+    holidays = VerifiedHolidays()
+    evidence = {"path": str(path), "years": {}, "errors": {}}
+    paths = [(now.year, path, True)]
+    if previous_path is not None or now.month == 1:
+        if previous_path is None:
+            candidates = sorted(path.parent.parent.glob(
+                str(now.year - 1) + "*/calendar_validation_*.json"))
+            previous_path = candidates[-1] if candidates else None
+        paths.append((now.year - 1, previous_path, False))
+    for year, candidate, current in paths:
+        try:
+            if candidate is None:
+                raise ValueError("직전 연도의 공식 거래일 달력이 추가로 필요합니다")
+            days, record = verified_calendar_file(candidate, now, year, current)
+            holidays.update(days)
+            holidays.years.add(year)
+            evidence["years"][str(year)] = record
+            if current:
+                evidence.update(record)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            holidays.errors[year] = type(error).__name__ + ":" + str(error)[:180]
+            evidence["errors"][str(year)] = holidays.errors[year]
+    evidence["status"] = "VERIFIED" if now.year in holidays.years else "UNRESOLVED"
+    return holidays, evidence
+
+
+def require_calendar_year(value, holidays, reference_year):
+    if isinstance(holidays, VerifiedHolidays):
+        if value.year not in holidays.years:
+            raise ValueError("KRX 공식 달력 UNRESOLVED " + str(value.year) + ": "
+                             + holidays.errors.get(value.year, "해당 연도 원문 검증 없음"))
+    elif value.year != reference_year:
+        # Plain sets are retained for same-year schedule tests, never as proof
+        # of an unverified adjacent year's open sessions.
         raise ValueError("직전 연도의 공식 거래일 달력이 추가로 필요합니다")
-    return value
+
+
+def trading_day_before(value, holidays, reference_year=None):
+    reference_year = reference_year or value.year
+    while True:
+        require_calendar_year(value, holidays, reference_year)
+        if value.weekday() < 5 and value not in holidays:
+            return value
+        value -= timedelta(days=1)
 
 
 def weekly_source_schedule(now, holidays):
     """The ETF owner requests fixed Friday pairs, without holiday substitution."""
+    require_calendar_year(now.date(), holidays, now.year)
     saturday = now.date() - timedelta(days=(now.weekday() - 5) % 7)
     if now < datetime.combine(saturday, time(9), KST):
         saturday -= timedelta(days=7)
@@ -233,8 +289,8 @@ def weekly_source_schedule(now, holidays):
     skipped = []
     while True:
         start = required - timedelta(days=7)
-        if start.year != now.year or required.year != now.year:
-            raise ValueError("직전 연도의 공식 거래일 달력이 추가로 필요합니다")
+        for value in (start, required):
+            require_calendar_year(value, holidays, now.year)
         closed = [d for d in (start, required) if d in holidays]
         if not closed:
             return required, scheduled, skipped
@@ -245,10 +301,9 @@ def weekly_source_schedule(now, holidays):
 
 def expected_day(cadence, hour, now, holidays):
     if cadence == "previous-trade":
+        require_calendar_year(now.date(), holidays, now.year)
         target = now.date() - timedelta(days=1)
-        if target.year != now.year:
-            raise ValueError("직전 연도의 공식 거래일 달력이 추가로 필요합니다")
-        return trading_day_before(target, holidays)
+        return trading_day_before(target, holidays, now.year)
     if cadence == "cta-weekly":
         return cta_due_week(now)
     if cadence == "source":
@@ -257,8 +312,9 @@ def expected_day(cadence, hour, now, holidays):
         return now.date() if now.hour >= 7 else now.date() - timedelta(days=1)
     if cadence == "weekly":
         return weekly_source_schedule(now, holidays)[0]
+    require_calendar_year(now.date(), holidays, now.year)
     target = now.date() if now.hour >= hour else now.date() - timedelta(days=1)
-    return trading_day_before(target, holidays)
+    return trading_day_before(target, holidays, now.year)
 
 
 def observed_day(key, d):
@@ -585,19 +641,25 @@ def completion_exit_code(result):
     return 2 if result["blocking_items"] else 0
 
 
-def audit(root, workspace, source, ref, base, now, calendar_path):
+def audit(root, workspace, source, ref, base, now, calendar_path, previous_calendar=None):
     commit = git(root, "rev-parse", ref).decode().strip()
-    holidays, calendar = calendar_evidence(calendar_path, now)
+    holidays, calendar = calendar_evidence(calendar_path, now, previous_calendar)
     stamp = now.strftime("%Y%m%d%H%M%S")
     def inspect(spec):
         key, label, path, cadence, hour = spec
-        expected = expected_day(cadence, hour, now, holidays)
-        row = dict(id=key, label=label, path=path, cadence=cadence, expected_date=expected.isoformat() if expected else None, issues=[])
-        if cadence == "weekly":
-            _, scheduled, skipped = weekly_source_schedule(now, holidays)
-            row.update(scheduled_weekly_date=scheduled.isoformat(),
-                       fixed_friday_periods_skipped_for_official_holiday=skipped,
-                       weekly_date_policy="Fixed Friday source pairs; no prior-trading-day substitution. Producer partial/skip evidence is checked separately.")
+        expected = None
+        row = dict(id=key, label=label, path=path, cadence=cadence, expected_date=None, issues=[])
+        try:
+            expected = expected_day(cadence, hour, now, holidays)
+            row["expected_date"] = expected.isoformat() if expected else None
+            if cadence == "weekly":
+                _, scheduled, skipped = weekly_source_schedule(now, holidays)
+                row.update(scheduled_weekly_date=scheduled.isoformat(),
+                           fixed_friday_periods_skipped_for_official_holiday=skipped,
+                           weekly_date_policy="Fixed Friday source pairs; no prior-trading-day substitution. Producer partial/skip evidence is checked separately.")
+        except (ValueError, KeyError, TypeError) as error:
+            row.update(expected_date_status="UNRESOLVED", calendar_status="UNRESOLVED")
+            row["issues"].append("CALENDAR_UNRESOLVED:" + type(error).__name__ + ":" + str(error)[:180])
         try:
             path, member, body, metadata = publication_evidence(lambda p: read_object(root, commit, p), key, path)
             row.update(path=path, zip_member=member, **metadata)
@@ -710,6 +772,8 @@ if __name__ == "__main__":
     parser.add_argument("--base-url", default="https://jsinvest.github.io/dashboard/")
     parser.add_argument("--now", type=datetime.fromisoformat)
     parser.add_argument("--calendar", type=Path)
+    parser.add_argument("--previous-calendar", type=Path,
+                        help="Verified prior-year KRX record; January otherwise discovers the latest prior-year record alongside --calendar.")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--repair-futures-bundle", action="store_true")
     args = parser.parse_args()
@@ -718,10 +782,8 @@ if __name__ == "__main__":
         print(json.dumps(repair_bundle(args.repo_root, args.ref, now), ensure_ascii=False))
     else:
         paths = sorted((args.source_root / "output/eod_admin_task" / now.strftime("%Y%m%d")).glob("calendar_validation_*.json"))
-        calendar = args.calendar or (paths[-1] if paths else None)
-        if calendar is None:
-            parser.error("당일 공식 달력 검증을 먼저 실행하세요: scripts/verify_krx_trading_calendar.ps1 -TradeDate YYYYMMDD")
-        payload = audit(args.repo_root, args.workspace_root, args.source_root, args.ref, args.base_url, now, calendar)
+        calendar = args.calendar or (paths[-1] if paths else args.source_root / "output/eod_admin_task" / now.strftime("%Y%m%d") / "calendar_validation_REQUIRED.json")
+        payload = audit(args.repo_root, args.workspace_root, args.source_root, args.ref, args.base_url, now, calendar, args.previous_calendar)
         output = args.output or args.workspace_root / "reports/dashboard-health" / (now.strftime("%Y%m%d_%H%M%S") + ".json")
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

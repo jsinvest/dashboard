@@ -5,9 +5,139 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 
 import dashboard_upload_audit as a
+
+
+class YearBoundaryCalendars(unittest.TestCase):
+    """Offline date fixtures only; no future execution or market observations."""
+
+    def record(self, root, year, checked, trade_date=None):
+        folder = root / str(year)
+        folder.mkdir(exist_ok=True)
+        closed = (["2026-01-01", "2026-03-02", "2026-05-05", "2026-12-25", "2026-12-31"]
+                  if year == 2026 else ["2027-01-01", "2027-02-08", "2027-03-01", "2027-05-05", "2027-12-31"])
+        raw = folder / "raw.json"
+        raw.write_text(json.dumps({"block1": [{"calnd_dd": d, "holdy_nm": "OFFLINE_FIXTURE"} for d in closed]}))
+        d = {"status": "VERIFIED", "calendar_year": year, "market": "KRX",
+             "checked_at_kst": checked, "raw_path": str(raw), "raw_sha256": a.sha(raw.read_bytes()),
+             "holiday_count": len(closed),
+             "source_url": "https://open.krx.co.kr/contents/MKD/01/0110/01100305/MKD01100305.jsp",
+             "data_url": "https://open.krx.co.kr/contents/OPN/99/OPN99000001.jspx"}
+        if trade_date:
+            d["trade_date"] = trade_date
+        p = folder / "calendar_validation_fixture.json"
+        p.write_text(json.dumps(d), encoding="utf-8")
+        return p
+
+    def calendars(self, root, clock="2027-01-04T22:00:00+09:00"):
+        now = a.datetime.fromisoformat(clock)
+        current = self.record(root, 2027, clock, now.strftime("%Y%m%d"))
+        previous = self.record(root, 2026, "2026-12-27T22:00:00+09:00", "20261227")
+        return now, current, previous
+
+    def mocked_audit(self, root, now, current, previous):
+        bodies = {}
+        for key, label, path, cadence, hour in a.SPECS:
+            d = {"as_of": now.date().isoformat(), "file": "fixture.zip", "html_sha256": a.sha(b"fixture")}
+            bodies[path] = json.dumps(d).encode()
+        def git(root, *args):
+            if args[0] in {"rev-parse", "log"}:
+                return b"offline-fixture"
+            raise AssertionError("Unexpected Git operation")
+        def observed(key, payload):
+            return (a.date(2026, 12, 18) if key == "etf" else
+                    a.date(2026, 12, 30) if key == "position-bands" else now.date())
+        with (patch.object(a, "git", side_effect=git),
+              patch.object(a, "publication_evidence", side_effect=lambda read, key, path: (path, None, bodies[path], {})),
+              patch.object(a, "read_object", side_effect=lambda root, ref, path: bodies[path]),
+              patch.object(a, "fetch", side_effect=lambda base, path, stamp: b"fixture" if path == "cta-trend/index.html" else bodies.get(path, b"{}")),
+              patch.object(a, "observed_day", side_effect=observed),
+              patch.object(a, "json_issues", return_value=[]),
+              patch.object(a, "check_assets", return_value=[]),
+              patch.object(a, "validate_cta"), patch.object(a, "verify_bundle")):
+            return a.audit(root, root, root, "fixture", "https://offline.invalid/", now, current, previous)
+
+    def test_fixed_friday_pairs_across_both_verified_years(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for clock, expected in [("2027-01-02T22:00:00+09:00", "2026-12-18"),
+                                    ("2027-01-04T22:00:00+09:00", "2026-12-18"),
+                                    ("2027-01-09T22:00:00+09:00", "2026-12-18"),
+                                    ("2027-01-16T08:59:59+09:00", "2026-12-18"),
+                                    ("2027-01-16T09:00:00+09:00", "2027-01-15")]:
+                now, current, previous = self.calendars(root, clock)
+                holidays, evidence = a.calendar_evidence(current, now, previous)
+                self.assertEqual(holidays.years, {2026, 2027})
+                self.assertEqual(a.expected_day("weekly", 9, now, holidays).isoformat(), expected)
+            now = a.datetime.fromisoformat("2027-01-04T22:00:00+09:00")
+            self.assertEqual(a.expected_day("previous-trade", 0, now, holidays), a.date(2026, 12, 30))
+            self.assertEqual(a.expected_day("trade", 21, now, holidays), a.date(2027, 1, 4))
+
+    def test_full_eighteen_rows_continue_with_missing_previous_year(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            now, current, previous = self.calendars(root)
+            result = self.mocked_audit(root, now, current, root / "missing.json")
+            self.assertEqual(result["summary"]["items"], 18)
+            self.assertEqual(result["summary"]["exit_code"], 2)
+            rows = {x["id"]: x for x in result["items"]}
+            self.assertEqual(rows["etf"]["expected_date_status"], "UNRESOLVED")
+            self.assertEqual(rows["position-bands"]["expected_date_status"], "UNRESOLVED")
+            for key in ["market-ai", "cash", "news", "reports", "cta"]:
+                self.assertEqual(rows[key]["issues"], [])
+
+    def test_bad_prior_raw_hash_blocks_only_dependent_rows(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            now, current, previous = self.calendars(root)
+            d = json.loads(previous.read_text())
+            Path(d["raw_path"]).write_bytes(b"tampered")
+            result = self.mocked_audit(root, now, current, previous)
+            self.assertEqual(result["summary"]["items"], 18)
+            self.assertEqual(result["summary"]["exit_code"], 2)
+            self.assertIn("해시 불일치", result["calendar"]["errors"]["2026"])
+            self.assertFalse(next(x for x in result["items"] if x["id"] == "market-ai")["issues"])
+
+    def test_missing_current_year_cannot_use_verified_previous_year(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            now, current, previous = self.calendars(root)
+            result = self.mocked_audit(root, now, root / "missing.json", previous)
+            self.assertEqual(result["summary"]["items"], 18)
+            rows = {x["id"]: x for x in result["items"]}
+            self.assertEqual(rows["cash"]["calendar_status"], "UNRESOLVED")
+            self.assertEqual(rows["market-ai"]["calendar_status"], "UNRESOLVED")
+            self.assertEqual(rows["news"]["issues"], [])
+
+    def test_full_audit_with_verified_pair_and_adjacent_discovery(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            now, current, previous = self.calendars(root)
+            result = self.mocked_audit(root, now, current, None)
+            self.assertEqual(result["summary"]["items"], 18)
+            self.assertEqual(result["summary"]["exit_code"], 0)
+            self.assertEqual(set(result["calendar"]["years"]), {"2026", "2027"})
+
+    def test_wrong_year_source_and_stale_current_proof_are_not_accepted(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            now, current, previous = self.calendars(root)
+            d = json.loads(previous.read_text())
+            d["calendar_year"] = 2027
+            previous.write_text(json.dumps(d))
+            holidays, evidence = a.calendar_evidence(current, now, previous)
+            self.assertEqual(holidays.years, {2027})
+            with self.assertRaises(ValueError):
+                a.expected_day("weekly", 9, now, holidays)
+            d = json.loads(current.read_text())
+            d["checked_at_kst"] = "2027-01-03T22:00:00+09:00"
+            current.write_text(json.dumps(d))
+            holidays, evidence = a.calendar_evidence(current, now, previous)
+            with self.assertRaises(ValueError):
+                a.expected_day("trade", 21, now, holidays)
 
 
 class PublicationDecisions(unittest.TestCase):
