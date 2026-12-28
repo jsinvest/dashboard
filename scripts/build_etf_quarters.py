@@ -1,4 +1,4 @@
-"""Build sector rankings from paired daily ETF reports; no collection or publishing."""
+"""Build sector rankings from paired daily ETF reports; include dated ETF holdings; never publish."""
 import argparse
 import csv
 import hashlib
@@ -65,7 +65,7 @@ def rank(last, hits):
     return visible,len(below),len(unknown)
 
 
-def build(root, end, calendars):
+def build(root, end, calendars, history=None):
     holidays=set()
     years=set()
     for path in calendars:
@@ -96,6 +96,8 @@ def build(root, end, calendars):
                 sectors,top=daily(buf,row)
             except Exception as exc:
                 raise ValueError(f'{dt}: {exc}') from exc
+            if history is not None:
+                history[str(dt)] = (sectors, top, int(row["etf_total"]))
             hashes[str(dt)]=sha(buf)
             zero+=int(not top)
             for i,(sector,grade) in enumerate(top,1):
@@ -120,14 +122,30 @@ def main():
     p.add_argument('--as-of',required=True,type=date.fromisoformat)
     p.add_argument('--calendar',type=Path,nargs='+',required=True)
     p.add_argument('--output',type=Path,default=Path('etf-weights/quarters.json'))
+    p.add_argument('--etf-data', type=Path, default=Path.home()/'Documents/Codex/2026-10-28/time-etf-x20-2/outputs')
+    p.add_argument('--strength', type=Path, help='Parent of 한국 for Toss mapping when replaying a snapshot')
     args=p.parse_args()
-    result=build(args.root,args.as_of,args.calendar)
+    history = {}
+    result=build(args.root,args.as_of,args.calendar,history)
     if args.output.exists():
         old=json.loads(args.output.read_text('utf8'))
         require(result['as_of']>=old['as_of'],'stale date')
         dates={d for q in result['quarters'] for d in q['source_hashes']}
         require(all(d in dates for q in old['quarters'] for d in q['source_hashes']),'lost history')
-    args.output.write_bytes((json.dumps(result,ensure_ascii=False,allow_nan=False,separators=(',',':'))+'\n').encode())
+    from etf_leader_periods import enrich
+    live = Path('etf-weights/quarters.json')
+    seed = args.output if args.output.exists() else live
+    previous = json.loads(seed.read_bytes())['periodData']
+    latest = json.loads(live.with_name('latest.json').read_bytes())
+    result['periodData'] = enrich(result, history, args.calendar, args.strength or args.root.parent,
+                                  args.etf_data, latest, previous, rank)
+    raw = (json.dumps(result,ensure_ascii=False,allow_nan=False,separators=(',',':'))+'\n').encode()
+    if not args.output.exists() or json.loads(args.output.read_bytes()) != result:
+        temp = args.output.with_suffix('.json.tmp')
+        with temp.open('xb') as stream:
+            stream.write(raw)
+        temp.replace(args.output)
+    print('ETF periods', result['periodData']['periods'])
     for q in result['quarters']:
         print(q['id'],q['as_of'],q['days'],len(q['rows']),q['below'],q['unknown'],q['missing'])
 

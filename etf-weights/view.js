@@ -56,16 +56,373 @@
       panel.querySelector('select').onchange=showQuarter;
       showQuarter();
       panel.dataset.state='ready';
+      await enrich(panel);
     }catch(e){panel.dataset.state='error';panel.textContent='분기 자료를 표시할 수 없습니다. '+e.message;}
   }
-  function showQuarter(){
-    const q=quarterData.quarters.find(v=>v.id===root.querySelector('#eqQuarter').value);
+  let extra,mode='quarter',pane='sector';
+  const $=s=>root.querySelector(s);
+  const opts=xs=>xs.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('');
+  const section=(key,title)=>`<button type="button" data-pane="${key}" aria-pressed="${key===pane}">${title}</button>`;
+  async function enrich(panel){
+    try{
+      const a=quarterData.periodData;
+      if(a.version!==1||a.csv!==quarterData.csv_sha256||a.as_of!==quarterData.as_of||
+          quarterData.quarters.some(q=>JSON.stringify(q.source_hashes)!==JSON.stringify(a.quarterHashes[q.id]))||
+          !a.sessions||!a.union||!a.months.length||a.months.some(q=>!q.days||!a.periods[q.id]||q.rows.some(x=>x.count!==x.events.length||x.price<x.ma20)))throw Error('stale');
+      extra=a;
+      const selector=$('#eqQuarter').parentElement;
+      selector.before(Object.assign(document.createElement('div'),{className:'ep-tools',innerHTML:
+        '<button type="button" data-period="quarter" aria-pressed="true">분기</button><button type="button" data-period="month" aria-pressed="false">월간</button>'}));
+      selector.id='epQ';
+      selector.insertAdjacentHTML('afterend',`<label hidden id="epM">월 선택 <select id="eqMonth">${opts(a.months.map(q=>[q.id,q.id.replace('-','년 ')+'월']))}</select></label>`);
+      $('#eqMonth').onchange=showQuarter;
+      $('#eqResults').insertAdjacentHTML('beforebegin',`<div class="ep-tools ep-tabs">${section('sector','주도섹터')}${section('stock','반복 등장 종목')}${section('industry','토스 업종별 변화')}</div>`);
+      panel.querySelectorAll('[data-period]').forEach(b=>b.onclick=()=>{
+        mode=b.dataset.period;
+        panel.querySelectorAll('[data-period]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+        $('#epQ').hidden=mode!=='quarter';$('#epM').hidden=mode==='quarter';
+        showQuarter();
+      });
+      panel.querySelectorAll('[data-pane]').forEach(b=>b.onclick=()=>switchPane(b.dataset.pane));
+      showQuarter();
+      panel.dataset.periods='ready';
+    }catch(e){
+      extra=null;panel.dataset.periods='unavailable';
+      panel.insertAdjacentHTML('afterbegin','<p class="ew-note">월간·종목 자료가 없거나 분기 원본과 달라 기존 분기만 표시합니다.</p>');
+    }
+  }
+  function switchPane(key,sector=''){
+    pane=key;
+    root.querySelectorAll('[data-pane]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pane===key));
+    showQuarter(sector);
+  }
+  const diff=v=>v==null?'미확인':`<strong class="${v>0?'ew-up':v<0?'ew-down':''}">${signed(v)}%p</strong>`;
+  const wt=x=>x==null?'미확인':n(x)+'%';
+  function showQuarter(sector=''){
+    const monthly=mode==='month';
+    const q=monthly?extra.months.find(v=>v.id===$('#eqMonth').value):quarterData.quarters.find(v=>v.id===$('#eqQuarter').value);
+    const panel=$('#eqResults');
+    $('#ewLeaders h3').textContent=(monthly?'월간':'분기')+' 누적 주도섹터';
+    if(extra&&pane==='stock')return showStocks(panel,q,typeof sector==='string'?sector:'');
+    if(extra&&pane==='industry')return showIndustries(panel,q);
+    const expanded=new Set([...panel.querySelectorAll('.eq-item[open]')].map(el=>el.dataset.sector));
+    renderSectors(q,monthly);
+    if(!extra)return;
+    const p=extra.periods[q.id];
+    panel.insertAdjacentHTML('afterbegin',`<p class="ep-meta">${esc(p.start)} ~ ${esc(p.end)} · ${q.id===(monthly?extra.months[0]:quarterData.quarters[0]).id?'진행 중':q.missing.length?'일부 거래일 누락':'집계 종료'} · TOP10 중 구성 확인 ${p.covered}/${p.allHits}건</p>`);
+    const dayBox=document.createElement('div');
+    panel.querySelector('.eq-list').before(dayBox);
+    historyBox(dayBox,q);
+    panel.querySelectorAll('.eq-history').forEach((el,i)=>{
+      const name=q.rows[i].sector;
+      const btn=document.createElement('button');btn.type='button';btn.className='ep-link';btn.textContent=name+' 구성종목과 비중 보기 →';
+      btn.onclick=()=>{switchPane('stock',name);$('#ewLeaders').scrollIntoView({block:'start'})};
+      const card=el.closest('.eq-item');
+      card.dataset.sector=name;
+      const slot=document.createElement('section');
+      slot.className='ep-inside';
+      slot.innerHTML=`<div class="ep-inside-head"><b>${esc(name)} 구성종목</b></div>
+        <small class="ep-inside-hint">종합 순위는 등장일 → 증가 ETF 수 → 평균 증감 순입니다.</small>
+        <div class="ep-compare ep-scroll" role="region" tabindex="0" aria-label="${esc(name)} 보유 종목 순위">${stockHeader}<div class="ep-inline-list"></div></div>
+        <small>순위 분모는 이 기간 해당 섹터의 선정 ETF에서 확인한 고유 종목 수입니다. 증가 / 비교와 평균에는 양끝 비중을 확인한 ETF만 포함합니다.</small>`;
+      slot.querySelector('.ep-inside-head').append(btn);
+      el.before(slot);
+      function populate(){
+        if(!card.open||slot.dataset.ready)return;
+        const hits=extra.selected.filter(([d,s])=>s===name&&d>=p.start&&d<=p.end);
+        const model=periodModel(q,name);
+        slot.querySelector('b').textContent=(monthly?Number(q.id.slice(-2))+'월 ':q.id.slice(-2)+' ')+name+' 구성종목 · '+(model.ok?'전체 '+model.rows.length+'개':'미확인');
+        const history=document.createElement('div');el.append(history);
+        historyBox(history,q,name);
+        slot.querySelector('.ep-inside-hint').textContent='구성 확인 '+model.ok+'/'+hits.length+' ETF×일 · '+slot.querySelector('.ep-inside-hint').textContent;
+        drawHoldings(slot.querySelector('.ep-inline-list'),model,model.rows);
+        slot.dataset.ready='true';
+      }
+      card.addEventListener('toggle',populate);
+      if(expanded.has(name)){card.open=true;populate()}
+    });
+  }
+  function historyBox(host,q,sector=''){
+    const groups=extra.union[q.id];
+    const dates=Object.keys(extra.sessions).filter(d=>q.id.includes('Q')?
+        d.slice(0,4)+'-Q'+Math.ceil(Number(d.slice(5,7))/3)===q.id:d.startsWith(q.id)).sort().reverse();
+    const daily=new Map();
+    for(const row of extra.selected){
+      if(!daily.has(row[0]))daily.set(row[0],new Map());
+      daily.get(row[0]).set(row[1],row);
+    }
+    const status=(day,s)=>{
+      const rec=extra.sessions[day];
+      if(!rec||rec.status==='missing')return '미확인';
+      if(rec.status==='holiday')return '휴장 · '+rec.name;
+      if(!rec.universe.includes(s))return '표본 밖';
+      if(daily.get(day)?.has(s))return '선정';
+      return rec.outside.includes(s)?'조건 충족 · 10위 밖':'TOP10 제외';
+    };
+    function change(day,s){
+      const prior=extra.sessions[day]?.previous;
+      const now=daily.get(day)?.get(s),prev=daily.get(prior)?.get(s);
+      if(!prior||extra.sessions[prior]?.status!=='ok'||!extra.sessions[prior].universe.includes(s))return '전일 미확인';
+      if(!now)return prev?'이탈 · 전일 '+prev[3]+'위':'';
+      if(!prev)return '신규 진입';
+      const shift=prev[3]-now[3];
+      return (shift>0?'▲ '+shift:shift<0?'▼ '+(-shift):'유지')+' · 전일 '+prev[3]+'위';
+    }
+    const item=(day,s,byDay)=>{
+      const row=daily.get(day)?.get(s),flag=status(day,s);
+      const badge=row?row[3]+'위 · '+row[4]:flag;
+      const label=byDay?s:day.slice(5);
+      const delta=flag==='미확인'||flag.startsWith('휴장')||flag==='표본 밖'?'':change(day,s);
+      return `<div class="ep-day-item" data-date="${day}" data-name="${esc(s)}"><b>${esc(label)}</b>
+        <div><strong>${esc(badge)}</strong>　${esc(delta)}${row?`<small>${esc(row[5])} · ${esc(row[2])}</small>`:''}</div></div>`;
+    };
+    const group=groups.find(x=>x.name===sector);
+    const box=document.createElement('details');box.className='ep-history';
+    box.innerHTML=`<summary>일별 TOP10 · 섹터 순위 이력${group?'　최근 '+group.latest[0].slice(5)+' '+group.latest[3]+'위':''}</summary>
+      <div class="ep-history-inner">
+      <div class="ep-tools"><label>조회일 <select class="ep-day">${opts(dates.map(d=>[d,d+(extra.sessions[d].status==='holiday'?' 휴장':extra.sessions[d].status==='missing'?' 미확인':'')]))}</select></label>
+      <label>섹터 이력 <select class="ep-track">${opts([['','일별 전체'],...groups.map(x=>[x.name,x.name])])}</select></label></div>
+      <p class="ep-day-title"></p><div class="ep-ranking" tabindex="0"></div>
+      <small>일별 순위와 등급은 선정 당시 기록입니다. 전 거래일에 없던 섹터의 재진입도 신규로 표시합니다. 휴장은 건너뛰고 전 거래일 미확인 시 순위 변화를 계산하지 않습니다. 10위 밖은 조건을 통과하고 TOP10에서 빠진 원본이 있을 때만 표시합니다.</small></div>`;
+    host.append(box);
+    const day=box.querySelector('.ep-day'),track=box.querySelector('.ep-track');
+    day.value=q.as_of;track.value=group?sector:'';
+    function render(){
+      const date=day.value,s=track.value,rec=extra.sessions[date],selected=daily.get(date);
+      const header=box.querySelector('.ep-day-title'),list=box.querySelector('.ep-ranking');
+      if(s){
+        const x=groups.find(v=>v.name===s);
+        header.textContent=s+' · 전체 누적 '+x.unionRank+'위 · '+x.count+'일 · 최근 선정 '+x.latest[0]+' '+x.latest[3]+'위';
+        list.innerHTML=dates.map(d=>item(d,s,false)).join('');
+      }else{
+        const label=rec.status==='holiday'?'휴장 · '+rec.name:rec.status==='missing'?'원본 미확인':'선정 '+(selected?.size||0)+'개';
+        header.textContent=date+' · '+label;
+        list.innerHTML=[...(selected?.keys()||[])].map(name=>item(date,name,true)).join('');
+        if(rec.status==='ok'){
+          const exits=[...(daily.get(rec.previous)?.keys()||[])].filter(name=>!selected?.has(name)&&rec.universe.includes(name));
+          const more=[...new Set([...rec.outside,...exits])];
+          if(more.length)list.innerHTML+='<small>조건 충족 후 10위 밖 또는 전일 대비 이탈</small>'+more.map(name=>item(date,name,true)).join('');
+        }
+      }
+      list.scrollTop=0;
+    }
+    day.onchange=()=>{track.value='';render()};
+    track.onchange=render;
+    box.ontoggle=()=>{if(box.open)render()};
+  }
+  const stockHeader=`<div class="ep-columns"><span>종목 종합 순위 · 보유 종목</span><span>등장일</span><span>ETF 수</span><span>증가 / 비교</span><span>평균 증감</span></div>`;
+  // Competition ranking is derived from the full cohort before applying any display filters.
+  function metricRanks(rows,value){
+    const freq=new Map();
+    for(const x of rows){const v=value(x);freq.set(v,(freq.get(v)||0)+1)}
+    const ranks=new Map();let higher=0;
+    for(const v of [...freq.keys()].sort((a,b)=>b-a)){
+      ranks.set(v,{rank:higher+1,tied:freq.get(v)});
+      higher+=freq.get(v);
+    }
+    return ranks;
+  }
+  const metricText=(m,total)=>(m.tied>1?'공동 ':'')+m.rank+'위/'+total;
+  const metricEvidence=(label,m)=>label+' · 더 큰 값 '+(m.rank-1)+'종목 · 같은 값 '+m.tied+'종목(본인 포함)';
+  function rankStocks(p,hits){
+    const byCode=new Map(),observed=new Map();let ok=0;
+    for(const [day,sec,c,i,g] of hits){
+      if(!observed.has(c))observed.set(c,new Set([p.start,p.end]));
+      observed.get(c).add(day);
+      const weights=extra.weights[day+'/'+c];if(!weights)continue;ok++;
+      for(const code of Object.keys(weights)){
+        if(!byCode.has(code))byCode.set(code,{code,days:new Set(),funds:new Set(),hits:[],a:0,first:0});
+        const x=byCode.get(code);x.days.add(day);x.funds.add(c);x.hits.push([day,c,g,i]);x.a+=+(g==='A급');x.first+=+(i===1);
+      }
+    }
+    const rows=[...byCode.values()];
+    for(const x of rows){
+      x.positive=x.negative=x.valid=0;let sum=0;
+      for(const c of x.funds){
+        const a=extra.weights[p.start+'/'+c],b=extra.weights[p.end+'/'+c];if(!a||!b||p.start===p.end)continue;
+        const delta=(b[x.code]??0)-(a[x.code]??0);
+        sum+=delta;
+        x.valid++;x.positive+=+(delta>=.0000005);x.negative+=+(delta<=-.0000005);
+      }
+      x.mean=x.valid?sum/x.valid:null;
+    }
+    const avg=x=>x.mean??-Infinity;
+    rows.sort((x,y)=>y.days.size-x.days.size||y.positive-x.positive||avg(y)-avg(x)||y.hits.length-x.hits.length||y.a-x.a||y.first-x.first||x.code.localeCompare(y.code));
+    const days=metricRanks(rows,x=>x.days.size),funds=metricRanks(rows,x=>x.funds.size);
+    rows.forEach((x,i)=>{
+      x.rank=i+1;
+      x.dayRank=days.get(x.days.size);
+      x.fundRank=funds.get(x.funds.size);
+    });
+    return {p,rows,ok,byCode,observed};
+  }
+  const periodCache=new WeakMap();
+  function periodModel(q,scope){
+    if(!periodCache.has(q)){
+      const p=extra.periods[q.id],all=extra.selected.filter(([d])=>p.start<=d&&d<=p.end);
+      const visible=new Map(q.rows.map(x=>[x.sector,x.rank]));
+      const groups=extra.union[q.id],models=new Map(),members=new Map();
+      const full=rankStocks(p,all);
+      models.set('',full);
+      for(const group of groups){
+        const sector=group.name,card=visible.get(sector);
+        const sub=rankStocks(p,all.filter(x=>x[1]===sector));
+        models.set(sector,sub);
+        for(const stock of sub.rows){
+          if(!members.has(stock.code))members.set(stock.code,[]);
+          members.get(stock.code).push({sector,card,union:group.unionRank,stock,size:sub.rows.length});
+        }
+      }
+      for(const list of members.values())list.sort((a,b)=>(a.card??Infinity)-(b.card??Infinity)||a.union-b.union);
+      const context={members,full: {byCode:full.byCode,rows:full.rows},shown:visible.size,unionSize:groups.length,period:q.id};
+      for(const [name,model] of models)model.context={...context,name};
+      periodCache.set(q,models);
+    }
+    return periodCache.get(q).get(scope);
+  }
+  function membership(ctx,code){
+    const stock=ctx.full.byCode.get(code),items=ctx.members.get(code)||[];
+    const period=ctx.period.replace(/^(\d+)-(\d+)$/,(_,y,m)=>y+'년 '+Number(m)+'월').replace('-Q','년 Q');
+    return `<span class="ep-members">
+      <span class="ep-m-head">${esc(period)} · ETF 주도섹터 <span class="ep-global">전체 종목 ${stock.rank}위/${ctx.full.rows.length}</span></span>
+      <span class="ep-m-grid">${items.map(({sector,card,union,stock:x,size})=>`<span data-member="${esc(sector)}" class="ep-m-item${card?'':' ep-hidden-sector'}">
+        <strong>${esc(sector)} ${card?card+'위/'+ctx.shown:'숨김'}</strong>
+        <span>섹터 내 종목 ${x.rank}위/${size}</span>
+        <span class="ep-m-note">${card?'관측 '+x.days.size+'일':'전체 '+union+'위/'+ctx.unionSize}</span>
+      </span>`).join('')}</span>
+      <span class="ep-m-legend">주도섹터는 20일선 이상 ${ctx.shown}개 기준 · 숨김은 전체 ${ctx.unionSize}개 기준</span>
+    </span>`;
+  }
+  function drawHoldings(container,{p,ok,byCode,observed,rows,context},show,searching=false){
+    const total=rows.length;
+    container.innerHTML=show.map(x=>`<details class="ep-row" data-stock="${x.code}"><summary>
+      <span class="ep-id"><span class="ep-overall">종합 <span class="ep-number">${x.rank}</span>위 / ${total}</span><span><b>${esc(extra.stocks[x.code][0])}</b><small>${x.code} · 토스 업종 ${esc(extra.stocks[x.code][1].join(' · '))}</small></span></span>
+      <span class="ep-days"><span class="ep-value">${x.days.size}일</span><small>${metricText(x.dayRank,total)}</small></span>
+      <span class="ep-funds"><span class="ep-value">${x.funds.size}개</span><small>${metricText(x.fundRank,total)}</small></span>
+      <span class="ep-ratio${x.valid&&x.positive===x.valid?' ep-all-up':''}">${x.valid?x.positive+'/'+x.valid:'—'}</span>
+      <span class="ep-change">${diff(x.mean)}</span>
+      ${searching?membership(context,x.code):''}
+      </summary><div class="ep-body"></div></details>`).join('')||`<p>${ok?'검색 결과가 없습니다.':'당시 국내 주식 구성표를 확인할 수 없습니다.'}</p>`;
+    container.querySelectorAll('[data-stock]').forEach(el=>el.ontoggle=()=>{
+      const body=el.lastElementChild,x=byCode.get(el.dataset.stock);
+      if(!el.open||body.childElementCount)return;
+      body.innerHTML=(searching?'':membership(context,x.code))+`<p class="ep-evidence">${context.name?esc(context.name)+' 내 종목':'전체 종목'} · ${esc(extra.stocks[x.code][0])} · ${x.code} · 토스 업종 ${esc(extra.stocks[x.code][1].join(' · '))}<br>${metricEvidence("등장일",x.dayRank)}<br>${metricEvidence("ETF 수",x.fundRank)}<br>ETF×일 ${x.hits.length}회 · A급 ${x.a} · B급 ${x.hits.length-x.a} · 1위 ${x.first}회 · 비교 가능 ${x.valid}/${x.funds.size}개</p><section class="ep-source"><b>선정일 대표 ETF 보유 내역 · 기간 전체</b>${context.members.get(x.code).map(({sector,stock})=>`<small><b>${esc(sector)}</b> · ${stock.hits.map(([d,c])=>esc(d.slice(5)+' '+extra.funds[c]+' ('+c+')')).join(' / ')}</small>`).join('')}</section>`+[...x.funds].sort().map(c=>{
+        const seq=[...observed.get(c)].sort().map(d=>{const w=extra.weights[d+'/'+c];return w?w[x.code]??0:null});
+        const a=seq[0],b=seq.at(-1);let add=0,exit=0,up=0,down=0,valid=0;
+        for(let i=1;i<seq.length;i++){
+          const prev=seq[i-1],now=seq[i];if(now==null||prev==null)continue;valid++;
+          if(!prev&&now)add++;else if(prev&&!now)exit++;else if(Math.abs(now-prev)>=.0000005)now>prev?up++:down++;
+        }
+        const days=x.hits.filter(h=>h[1]===c).map(h=>h[0].slice(5)+' '+h[2][0]).sort();
+        return `<div data-fund="${esc(c)}"><b>${esc(extra.funds[c])}</b> · ${esc(c)}<br>${p.start.slice(5)} ${wt(a)} → ${p.end.slice(5)} ${wt(b)} · ${diff(a==null||b==null||seq.length<2?null:b-a)}
+        <small>신규 ${add} · 편출 ${exit} · 확대 ${up} · 축소 ${down} · 비교 ${valid}/${seq.length-1}구간</small><small>포함 ${days.length}회 · ${esc(days.join(' / '))}</small></div>`;
+      }).join('');
+    });
+  }
+  function showStocks(panel,q,sector){
+    const p=extra.periods[q.id],all=extra.selected.filter(x=>x[0]>=p.start&&x[0]<=p.end);
+    const groups=extra.union[q.id];
+    panel.innerHTML=`<div class="ep-tools ep-main"><label>섹터 <select id="epSector" aria-label="일별 TOP10 진입 섹터의 주도섹터 순위">${opts([['','TOP10 진입 전체 ('+groups.length+'개)'],...groups.slice().sort((a,b)=>(a.rank||Infinity)-(b.rank||Infinity)||a.unionRank-b.unionRank).map(x=>[x.name,(x.rank?'주도 누적 '+x.rank+'위':'숨김 · 전체 '+x.unionRank+'위')+' · '+x.name+' ('+x.count+'일)'])])}</select></label>
+      <div class="ep-limit" role="group" aria-label="목록 크기">
+        <button type="button" data-limit="3" aria-pressed="false">TOP3</button>
+        <button type="button" data-limit="5" aria-pressed="false">TOP5</button>
+        <button type="button" data-limit="all" aria-pressed="true">전체</button>
+      </div><span hidden id="epCount" aria-live="polite"></span></div>
+      <div class="ep-tools ep-filters">
+      <input id="epSearch" type="search" aria-label="종목명 또는 종목코드" placeholder="종목명 또는 코드">
+      <label>토스 대분류 <select id="epClass"></select></label>
+      <select id="epRise" aria-label="ETF별 기간 비중 변화"><option value="">비중 변화 전체</option><option value="some">증가한 ETF 있음</option><option value="every">모든 관련 ETF에서 증가</option><option value="down">모든 관련 ETF에서 감소</option></select></div>
+      <div id="epUnion"></div>
+      <p class="ep-meta" id="epCoverage"></p>
+      <p class="ep-explain ep-order">종합 순위는 등장일 → 증가 ETF 수 → 평균 증감 순이며, 필터 적용 전 전체 종목이 기준입니다.</p>
+      <div id="epCompare" class="ep-compare">
+        ${stockHeader}
+        <div id="epList"></div>
+      </div>
+      <p class="ep-explain">비교 가능 ETF의 비중 차이를 단순평균했습니다. 개별 종목의 매매 신호가 아닙니다.</p>
+      <p class="ep-explain">TOP10 선정 섹터의 대표 ETF가 보유한 종목입니다. A·B 등급과 일별 TOP10 순위는 섹터 기준입니다.</p>
+      <details class="eq-info"><summary>선정 기준과 관측일 보기</summary>
+      <p>섹터 전체 누적 순위에는 기간 중 한 번이라도 일별 TOP10에 든 섹터가 모두 포함됩니다. 카드 순위는 기간 말 대표 ETF가 20일선 이상인 섹터만 비교합니다. 대표 RS와 평균 등락률 양수, 응집도 강·중이 공통 조건입니다. A는 20일선 이상이고 거래대금이 20일 평균 이상, B는 A 외에 10일선 회복·돌파와 거래대금 20억 원 이상입니다.</p>
+      <p>순위 분모는 선택한 기간·섹터의 TOP10 대표 ETF가 선정일에 직접 보유한 것으로 확인된 고유 종목 수입니다. 등장일과 ETF 수는 각각 더 큰 값을 가진 종목 수에 1을 더해 순위를 매깁니다. 동률이면 공동 순위로 표시합니다.</p>
+      <p>같은 날 여러 ETF가 보유해도 등장일은 하루입니다. 등장일이 같으면 증가 ETF 수, 그다음 평균 증감이 큰 순서입니다. 이후에는 ETF×일, A급 횟수, 1위 횟수, 종목코드 순으로 정렬합니다. 검색과 분류 필터는 기존 순번을 유지합니다.</p>
+      <p>ETF 수는 선정일에 이 종목을 보유한 서로 다른 ETF 수입니다. 증가 / 비교는 비중이 증가한 ETF 수와 양끝 구성표를 모두 확인한 ETF 수입니다. 평균 증감은 비교 가능한 각 ETF의 기간 끝 비중에서 시작 비중을 뺀 값의 단순평균입니다. 신규·편출을 포함하며 비중 차이는 소수점 6자리 %p로 판정합니다. 비교할 ETF가 없으면 미확인으로 처리합니다.</p>
+      <p>세부 횟수는 기간 양끝 유효일과 해당 ETF 선정일을 날짜순으로 비교합니다. 보유 시작·종료는 신규·편출, 계속 보유한 종목의 변화는 확대·축소로 셉니다. 누락된 관측 구간은 건너뛰어 계산하지 않습니다. 확인된 구성표 내 미보유만 0%로 봅니다.</p>
+      <p>FunETF에 날짜를 지정했으며 응답에 기준일이 별도로 없습니다. 해외형과 구성 미확인 구간은 제외했습니다. 토스 업종 필터는 ${esc(extra.mapDate)} 고정 분류입니다. 비중 변화는 실제 매매를 뜻하지 않습니다.</p><div id="epDates"></div></details>
+      `;
+    $('#epSector').value=sector;
+    function rank(){
+      const hits=all.filter(x=>!$('#epSector').value||x[1]===$('#epSector').value);
+      const selectedGroup=groups.find(x=>x.name===$('#epSector').value);
+      const union=$('#epUnion');
+      union.innerHTML=`<small>기간 중 일별 TOP10에 든 ${groups.length}개 섹터 · 누적 순위는 선정일 수 → A급 일수 → 1위 횟수 순</small>`;
+      if(selectedGroup){
+        const z=selectedGroup;
+        union.insertAdjacentHTML('beforeend',`<b>${esc(z.name)} · 주도섹터 ${z.rank?z.rank+'위/'+q.rows.length:'숨김'} · 전체 누적 ${z.unionRank}위/${groups.length} · 최근 선정 ${z.latest[0].slice(5)} 일별 ${z.latest[3]}위</b>`);
+      }
+      historyBox(union,q,selectedGroup?.name);
+      const model=periodModel(q,$('#epSector').value);
+      const {ok,rows}=model;
+      $('#epCompare .ep-columns span').textContent=(selectedGroup?selectedGroup.name+' 내':'전체')+' 종목 종합 순위 · 보유 종목';
+      $('#epDates').innerHTML=hits.slice().sort().map(([d,s,c,i,g,nm])=>`<small>${esc(d)} · ${esc(s)} ${i}위 ${esc(g)} · ${esc(nm)} ${esc(c)} ${extra.weights[d+'/'+c]?'':' · 구성 제외'}</small>`).join('');
+      const classes=[...new Set(rows.flatMap(x=>extra.stocks[x.code][1]))].sort();
+      $('#epClass').innerHTML=opts([['','전체'],...classes.map(s=>[s,s])]);
+      function list(){
+        const query=$('#epSearch').value.toLowerCase().trim(),cls=$('#epClass').value;
+        const direction=$('#epRise').value;
+        const matches=rows.filter(x=>(!direction||(direction==="some"?x.positive>0:direction==="every"?x.positive===x.funds.size:x.negative===x.funds.size))&&(!cls||extra.stocks[x.code][1].includes(cls))&&(extra.stocks[x.code][0]+' '+x.code).toLowerCase().includes(query));
+        const limit=panel.querySelector('[data-limit][aria-pressed=true]').dataset.limit;
+        const show=limit==='all'?matches:matches.slice(0,Number(limit));
+        $('#epCount').textContent=(show.length===rows.length?'전체 '+rows.length+'종목':show.length+'종목 표시 · 순위 기준 전체 '+rows.length+'종목');
+        $('#epCompare').classList.toggle('ep-compact',show.length<=5);
+        $('#epCoverage').textContent=`${p.start} ~ ${p.end} · 구성 확인 ${ok}/${hits.length} ETF×일 · ${$('#epCount').textContent}`;
+        drawHoldings($('#epList'),model,show,!!query);
+      }
+      panel.querySelectorAll('[data-limit]').forEach(btn=>btn.onclick=()=>{
+        panel.querySelectorAll('[data-limit]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));
+        list();
+      });
+      $('#epSearch').oninput=list;$('#epClass').onchange=list;$('#epRise').onchange=list;list();
+    }
+    $('#epSector').onchange=()=>{
+      $('#epSearch').value='';$('#epRise').value='';
+      panel.querySelectorAll('[data-limit]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.limit==='all')));
+      rank();
+    };rank();
+  }
+  function showIndustries(panel,q){
+    const w=extra.weekly[q.id];
+    if(!w){panel.innerHTML='<p class="ew-note">이 기간에는 액티브 상위 20개 주간 구성 비교 자료가 없습니다. 첫 관측일은 2026-10-23입니다.</p>';return}
+    panel.innerHTML=`<div class="ep-tools"><select id="epMap" aria-label="토스 분류 시점"><option value="fixed">${esc(extra.mapDate)} 고정 분류 · 과거 비교용</option>${w.same?'<option value="same">비교 종료일 당시 분류</option>':''}</select>
+      <select id="epDepth" aria-label="분류 단계">${opts(['대분류','중분류','소분류'].map((s,i)=>[i,s]))}</select>
+      <select id="epSort" aria-label="정렬">${opts([[1,'신규 많은 순'],[3,'편출 많은 순'],[5,'순편입 순'],[6,'확대 많은 순'],[7,'축소 많은 순'],[12,'순비중 증가 순'],[-12,'순비중 감소 순']])}</select></div>
+      <div id="epTotal"></div><details class="eq-info"><summary>비교 범위 · 중복과 결측 확인</summary>
+      <p>일별 주도섹터와 별도로, 종료일을 기준으로 주간 국내 주식 액티브 순자산 상위 20개 중 양일 구성표를 검증한 ETF만 집계합니다. 상위 20위 진입·이탈 자체는 편입·편출에서 제외합니다. 2026년 11월 13일과 20일 종료 구간은 각각 19개입니다. 실제 집계한 기간과 ETF 수는 아래에서 확인할 수 있습니다.</p>
+      <p>신규와 편출은 ETF별 보유 시작·종료, 확대·축소는 계속 보유한 주식의 모든 비중 변동입니다. 순비중은 신규·편출을 포함한 변화의 단순합입니다. 시장 비중이나 실매매액이 아니며 가격과 자산 규모의 영향이 있습니다. 토스 복수 소속은 각 업종에 한 번씩, 전체에는 한 번만 셉니다. 당시 분류는 종료일의 검증된 분류표가 있는 구간만 집계합니다.</p><div id="epIntervals"></div></details><div id="epBins"></div>`;
+    function render(){
+      const z=w[$('#epMap').value],stats=z.total,sort=Number($('#epSort').value),lev=Number($('#epDepth').value);
+      $('#epTotal').innerHTML=`<p class="ep-meta">부분 집계 · ${esc(z.intervals[0][0])} ~ ${esc(z.intervals.at(-1)[1])} · ${z.intervals.reduce((n,a)=>n+a[2],0)} ETF×주</p>
+        <div class="eq-stats"><span>신규 <b>${stats[1]}건</b> / ${stats[2]}종목</span><span>편출 <b>${stats[3]}건</b> / ${stats[4]}종목</span><span>확대 ${stats[6]} · 축소 ${stats[7]}</span></div>
+        <p>직접 편입 ${z.unique}종목 중 대분류 복수 소속 ${z.multiCodes}개 · 미매핑 ${z.unmapped}개</p>`;
+      $('#epIntervals').innerHTML=z.intervals.map(([s,d,k])=>`<small>${esc(s)} → ${esc(d)} · ${k}개 ETF</small>`).join('');
+      const rows=z.bins[lev].slice().sort((x,y)=>Math.sign(sort)*(y[Math.abs(sort)]-x[Math.abs(sort)])||x[0].localeCompare(y[0],'ko'));
+      $('#epBins').innerHTML=rows.map(x=>`<details class="ep-row"><summary><div><b>${esc(x[0])}</b><small>신규 ${x[1]} · 편출 ${x[3]} · 순편입 ${signed(x[5],0)}건</small></div>
+        <div>${diff(x[12])}<small>확대 ${x[6]} · 축소 ${x[7]}</small></div></summary>
+        <div class="ep-body"><div>신규 ${x[1]}건 / ${x[2]}종목 · ${diff(x[10])}<small>${esc(x[15]||'—')}</small></div>
+        <div>편출 ${x[3]}건 / ${x[4]}종목 · ${diff(x[11])}<small>${esc(x[16]||'—')}</small></div>
+        <div>확대 ${x[6]}건 · ${diff(x[8])} · 축소 ${x[7]}건 · ${diff(x[9])}<small>0.10%p 이상 확대 ${x[13]} · 축소 ${x[14]} / 확대 중 1CU 수량 증가 ${x[20]}건</small>
+        <small>확대 상위 ${esc(x[17]||'—')} · 축소 상위 ${esc(x[19]||'—')}</small></div>
+        <div>2주 이상 해당 업종 편입 ETF<small>${esc(x[18]||'없음')} · 횟수는 신규 종목 건수</small></div></div></details>`).join('');
+    }
+    for(const s of ['#epSort','#epMap','#epDepth'])$(s).onchange=render;
+    render();
+  }
+  function renderSectors(q,monthly){
     root.querySelector('#eqResults').innerHTML=`
       <p class="ew-muted">자료 기준일 ${esc(q.as_of)} · 국내 섹터 ETF ${n(q.snapshot_etfs,0)}개 · 조회 시점 가격 기준</p>
       <div class="eq-stats"><span>집계 <b>${q.days}일</b></span><span>표시 <b>${q.rows.length}개</b></span><span>20일선 아래 <b>${q.below}개 숨김</b></span>${q.unknown?`<span>가격 미확인 ${q.unknown}개 숨김</span>`:''}</div>
       <p>조건충족 TOP10에 자주 든 섹터부터 표시합니다. 동률은 A급 일수, 1위 횟수 순으로 비교합니다.</p>
       <details class="eq-info"><summary>집계 기준 · 누락 ${q.missing.length}일 · 선정 0개 ${q.zero}일</summary>
-      <p>분기마다 새로 집계하며 A급(주도)과 B급(반등)을 모두 셉니다. 기준일 대표 ETF가 20일선 이상인 섹터만 표시합니다. 대표 ETF가 달라져도 섹터의 과거 진입 기록은 유지합니다. 진입률은 진입일 수를 자료가 있는 거래일 수로 나눈 값입니다. 종가 확정 여부는 검증하지 않았습니다.</p>
+      <p>${monthly?"월마다":"분기마다"} 새로 집계하며 A급(주도)과 B급(반등)을 모두 셉니다. 기준일 대표 ETF가 20일선 이상인 섹터만 표시합니다. 대표 ETF가 달라져도 섹터의 과거 진입 기록은 유지합니다. 진입률은 진입일 수를 자료가 있는 거래일 수로 나눈 값입니다. 종가 확정 여부는 검증하지 않았습니다.</p>
       <p>자료가 없는 거래일은 제외했습니다. ${q.missing.map(esc).join(' · ')||'누락 없음'}</p></details>
       <div class="eq-list">${q.rows.map(x=>`<details class="eq-item"><summary>
       <span class="eq-rank">${x.rank}</span><span class="eq-name"><b>${esc(x.sector)}</b><small>${esc(x.etf)} · ${esc(x.code)}</small></span>
