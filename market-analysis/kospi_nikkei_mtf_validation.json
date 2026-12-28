@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "trade_date": "20261224",
-  "generated_at_kst": "2026-12-24T20:31:04+09:00",
+  "trade_date": "20261228",
+  "generated_at_kst": "2026-12-28T20:32:03+09:00",
   "status": "OK",
   "can_use_for_decision": true,
   "source_policy": {
@@ -20,14 +20,14 @@
       "issues": [],
       "history_counts": {
         "daily": 1800,
-        "weekly": 383,
+        "weekly": 384,
         "monthly": 89,
         "intraday_5m": 2689,
         "intraday_15m": 931
       },
       "latest_complete_bars": {
-        "daily": "2026-12-24",
-        "intraday_15m": "2026-12-24T15:30:00+09:00"
+        "daily": "2026-12-28",
+        "intraday_15m": "2026-12-28T15:30:00+09:00"
       },
       "target_session_bar_counts": {
         "5m": 78,
@@ -39,24 +39,24 @@
         "source_rows": 78,
         "resampled_rows": 27,
         "open": {
-          "source": 5293.32,
-          "resampled": 5293.32
+          "source": 5173.2,
+          "resampled": 5173.2
         },
         "high": {
-          "source": 5297.6,
-          "resampled": 5297.6
+          "source": 5234.55,
+          "resampled": 5234.55
         },
         "low": {
-          "source": 5230.48,
-          "resampled": 5230.48
+          "source": 5125.49,
+          "resampled": 5125.49
         },
         "close": {
-          "source": 5246.43,
-          "resampled": 5246.43
+          "source": 5139.09,
+          "resampled": 5139.09
         },
         "volume": {
-          "source": 166544.0,
-          "resampled": 166544.0
+          "source": 200860.0,
+          "resampled": 200860.0
         },
         "status": "MATCH"
       },
@@ -70,15 +70,15 @@
           "api_id": "ka20006",
           "exchange_name": "KRX",
           "exchange_timezone": "Asia/Seoul",
-          "requested_base_date": "2026-12-24",
+          "requested_base_date": "2026-12-28",
           "pages": 3,
           "source_rows": 1800,
           "usable_rows": 1800,
           "duplicate_rows_removed": 0,
           "invalid_ohlc_rows_removed": 0,
-          "latest_timestamp": "2026-12-24T00:00:00",
-          "raw_file": "kospi_ka20006_daily_20261224.json",
-          "raw_sha256": "31d15dfe66b445967e0dbc4d6aa85d0ccf0b6f41faf871d01cc0ce519387e532"
+          "latest_timestamp": "2026-12-28T00:00:00",
+          "raw_file": "kospi_ka20006_daily_20261228.json",
+          "raw_sha256": "10e498f503e1ac02598432a8a461b26ca3283d428f8f3853adea1edec7097a12"
         },
         {
           "instrument": "KOSPI",
@@ -89,39 +89,39 @@
           "api_id": "ka20005",
           "exchange_name": "KRX",
           "exchange_timezone": "Asia/Seoul",
-          "requested_base_date": "2026-12-24",
+          "requested_base_date": "2026-12-28",
           "pages": 3,
           "source_rows": 2700,
           "usable_rows": 2700,
           "duplicate_rows_removed": 0,
           "invalid_ohlc_rows_removed": 0,
-          "latest_timestamp": "2026-12-24T15:30:00+09:00",
-          "raw_file": "kospi_ka20005_5m_20261224.json",
-          "raw_sha256": "55d1e346b85c9cadf185fabd9e011e9a275b6677ac111fe1c17b60c41d3c1b1c"
+          "latest_timestamp": "2026-12-28T15:30:00+09:00",
+          "raw_file": "kospi_ka20005_5m_20261228.json",
+          "raw_sha256": "2b44275885c96e2dc2fbb57108967d9d89d39766cce4b311aea838b593d9e369"
         }
       ],
       "official_close_crosscheck": {
         "status": "MATCH",
-        "message": "키움 ka20001 5,246.43 / ka20006 5,246.43 / 차이 0.0000% (허용 0.10% 이내)",
+        "message": "키움 ka20001 5,139.09 / ka20006 5,139.09 / 차이 0.0000% (허용 0.10% 이내)",
         "file": "source-file://8bdc32ae3dc9cd75/wise_final_latest.json",
-        "file_sha256": "e91b1e2334907ae785ecdbba87a2e5d5dd50362521e48aef716e01243bf23ded",
-        "trade_date": "2026-12-24",
+        "file_sha256": "60c5a2c8bc8646a366df10981f202e2bbc907d7361a4e5673c428e9f9e8a66b8",
+        "trade_date": "2026-12-28",
         "official_source": "Kiwoom REST ka20001 (update_wise final 검증본)",
         "chart_source": "Kiwoom REST ka20006",
-        "official_close": 5246.43,
-        "chart_close": 5246.43,
+        "official_close": 5139.09,
+        "chart_close": 5139.09,
         "absolute_difference_pct": 0.0,
         "tolerance_pct": 0.1
       },
       "daily_intraday_close_crosscheck": {
         "status": "MATCH",
-        "message": "KOSPI ka20006 5,246.43 / ka20005 5,246.43 / 차이 0.0000%",
-        "trade_date": "2026-12-24",
+        "message": "KOSPI ka20006 5,139.09 / ka20005 5,139.09 / 차이 0.0000%",
+        "trade_date": "2026-12-28",
         "daily_source": "Kiwoom REST ka20006",
         "intraday_source": "Kiwoom REST ka20005",
-        "daily_close": 5246.43,
-        "intraday_close": 5246.43,
-        "intraday_latest_timestamp": "2026-12-24T15:30:00+09:00",
+        "daily_close": 5139.09,
+        "intraday_close": 5139.09,
+        "intraday_latest_timestamp": "2026-12-28T15:30:00+09:00",
         "absolute_difference_pct": 0.0,
         "tolerance_pct": 0.1
       },
@@ -135,14 +135,14 @@
       "issues": [],
       "history_counts": {
         "daily": 1800,
-        "weekly": 383,
+        "weekly": 384,
         "monthly": 89,
         "intraday_5m": 2689,
         "intraday_15m": 931
       },
       "latest_complete_bars": {
-        "daily": "2026-12-24",
-        "intraday_15m": "2026-12-24T15:30:00+09:00"
+        "daily": "2026-12-28",
+        "intraday_15m": "2026-12-28T15:30:00+09:00"
       },
       "target_session_bar_counts": {
         "5m": 78,
@@ -154,24 +154,24 @@
         "source_rows": 78,
         "resampled_rows": 27,
         "open": {
-          "source": 746.56,
-          "resampled": 746.56
+          "source": 730.41,
+          "resampled": 730.41
         },
         "high": {
-          "source": 748.84,
-          "resampled": 748.84
+          "source": 745.32,
+          "resampled": 745.32
         },
         "low": {
-          "source": 733.91,
-          "resampled": 733.91
+          "source": 725.46,
+          "resampled": 725.46
         },
         "close": {
-          "source": 737.23,
-          "resampled": 737.23
+          "source": 737.7,
+          "resampled": 737.7
         },
         "volume": {
-          "source": 537538.0,
-          "resampled": 537538.0
+          "source": 503093.0,
+          "resampled": 503093.0
         },
         "status": "MATCH"
       },
@@ -185,15 +185,15 @@
           "api_id": "ka20006",
           "exchange_name": "KRX",
           "exchange_timezone": "Asia/Seoul",
-          "requested_base_date": "2026-12-24",
+          "requested_base_date": "2026-12-28",
           "pages": 3,
           "source_rows": 1800,
           "usable_rows": 1800,
           "duplicate_rows_removed": 0,
           "invalid_ohlc_rows_removed": 0,
-          "latest_timestamp": "2026-12-24T00:00:00",
-          "raw_file": "kosdaq_ka20006_daily_20261224.json",
-          "raw_sha256": "b9e2940f7605c6a594ff37424d158dceac28405d5d75c1fba9f88ff7921e40ac"
+          "latest_timestamp": "2026-12-28T00:00:00",
+          "raw_file": "kosdaq_ka20006_daily_20261228.json",
+          "raw_sha256": "926c16957e1c8df92f743215bfc80695352d939a24cd1c3e3dbf8f0459f8730d"
         },
         {
           "instrument": "KOSDAQ",
@@ -204,42 +204,42 @@
           "api_id": "ka20005",
           "exchange_name": "KRX",
           "exchange_timezone": "Asia/Seoul",
-          "requested_base_date": "2026-12-24",
+          "requested_base_date": "2026-12-28",
           "pages": 3,
           "source_rows": 2700,
           "usable_rows": 2700,
           "duplicate_rows_removed": 0,
           "invalid_ohlc_rows_removed": 0,
-          "latest_timestamp": "2026-12-24T15:30:00+09:00",
-          "raw_file": "kosdaq_ka20005_5m_20261224.json",
-          "raw_sha256": "4dc36b2fda67d7f7b38021ee395dbe801b58b3999d8534805a9fbe87cb44684c"
+          "latest_timestamp": "2026-12-28T15:30:00+09:00",
+          "raw_file": "kosdaq_ka20005_5m_20261228.json",
+          "raw_sha256": "21e188ab8afa07e5af8ffc1b4641ee4dc4bfb05c39d11845f4277de402151385"
         }
       ],
       "official_close_crosscheck": null,
       "daily_intraday_close_crosscheck": {
         "status": "MATCH",
-        "message": "KOSDAQ ka20006 737.23 / ka20005 737.23 / 차이 0.0000%",
-        "trade_date": "2026-12-24",
+        "message": "KOSDAQ ka20006 737.70 / ka20005 737.70 / 차이 0.0000%",
+        "trade_date": "2026-12-28",
         "daily_source": "Kiwoom REST ka20006",
         "intraday_source": "Kiwoom REST ka20005",
-        "daily_close": 737.23,
-        "intraday_close": 737.23,
-        "intraday_latest_timestamp": "2026-12-24T15:30:00+09:00",
+        "daily_close": 737.7,
+        "intraday_close": 737.7,
+        "intraday_latest_timestamp": "2026-12-28T15:30:00+09:00",
         "absolute_difference_pct": 0.0,
         "tolerance_pct": 0.1
       },
       "daily_report_crosscheck": {
-        "trade_date": "2026-12-24",
+        "trade_date": "2026-12-28",
         "report_source": "Kiwoom REST ka20009",
         "chart_source": "Kiwoom REST ka20006",
         "return_code": 0,
         "return_msg": "정상적으로 처리되었습니다",
-        "raw_file": "kosdaq_ka20009_daily_report_20261224.json",
-        "raw_sha256": "a022ef1ac373df832485f4ce2f9881efa4b91c2cb2226a915c0267d5ca8da4d2",
+        "raw_file": "kosdaq_ka20009_daily_report_20261228.json",
+        "raw_sha256": "a6017acd0c3252c6542da074f0c4604e1247592a56991193db7ee81bfe7de96f",
         "status": "MATCH",
-        "message": "KOSDAQ ka20006 737.23 / ka20009 737.23 / 차이 0.0000%",
-        "chart_close": 737.23,
-        "report_close": 737.23,
+        "message": "KOSDAQ ka20006 737.70 / ka20009 737.70 / 차이 0.0000%",
+        "chart_close": 737.7,
+        "report_close": 737.7,
         "absolute_difference_pct": 0.0,
         "tolerance_pct": 0.1,
         "row_count": 20
@@ -252,15 +252,15 @@
       "can_use_for_decision": true,
       "issues": [],
       "history_counts": {
-        "daily": 2937,
-        "weekly": 627,
+        "daily": 2935,
+        "weekly": 628,
         "monthly": 145,
-        "intraday_5m": 1542,
-        "intraday_15m": 530
+        "intraday_5m": 1475,
+        "intraday_15m": 507
       },
       "latest_complete_bars": {
-        "daily": "2026-12-24",
-        "intraday_15m": "2026-12-24T15:30:00+09:00"
+        "daily": "2026-12-28",
+        "intraday_15m": "2026-12-28T15:30:00+09:00"
       },
       "target_session_bar_counts": {
         "5m": 68,
@@ -277,10 +277,10 @@
           "exchange_name": "OSA",
           "exchange_timezone": "Asia/Tokyo",
           "currency": "JPY",
-          "requested_start": "2014-12-15T00:00:00+09:00",
-          "requested_end_exclusive": "2026-12-25T00:00:00+09:00",
-          "source_rows": 2958,
-          "usable_rows": 2937,
+          "requested_start": "2014-12-19T00:00:00+09:00",
+          "requested_end_exclusive": "2026-12-29T00:00:00+09:00",
+          "source_rows": 2956,
+          "usable_rows": 2935,
           "duplicate_rows_removed": 0,
           "invalid_ohlc_rows_removed": 0,
           "missing_close_dates": [
@@ -306,9 +306,9 @@
             "2018-12-24",
             "2018-12-31"
           ],
-          "latest_timestamp": "2026-12-24T09:00:00+09:00",
-          "raw_file": "nikkei225_yahoo_1d_20261224.json",
-          "raw_sha256": "7d6f1767e5cfb1dfb1ca66dda5d352b68f86246a4e7198281dbf8c2674d8e319"
+          "latest_timestamp": "2026-12-28T09:00:00+09:00",
+          "raw_file": "nikkei225_yahoo_1d_20261228.json",
+          "raw_sha256": "725e75ab2bb859ad420e2b6f716e43813d538fa6fe6c0d1d94617c21b17747f2"
         },
         {
           "instrument": "NIKKEI225",
@@ -319,43 +319,13 @@
           "exchange_name": "OSA",
           "exchange_timezone": "Asia/Tokyo",
           "currency": "JPY",
-          "requested_start": "2026-11-23T00:00:00+09:00",
-          "requested_end_exclusive": "2026-12-25T00:00:00+09:00",
-          "source_rows": 1795,
-          "usable_rows": 1565,
+          "requested_start": "2026-11-27T00:00:00+09:00",
+          "requested_end_exclusive": "2026-12-29T00:00:00+09:00",
+          "source_rows": 1717,
+          "usable_rows": 1497,
           "duplicate_rows_removed": 0,
           "invalid_ohlc_rows_removed": 0,
           "missing_close_dates": [
-            "2026-11-24",
-            "2026-11-24",
-            "2026-11-24",
-            "2026-11-24",
-            "2026-11-24",
-            "2026-11-24",
-            "2026-11-24",
-            "2026-11-24",
-            "2026-11-24",
-            "2026-11-24",
-            "2026-11-25",
-            "2026-11-25",
-            "2026-11-25",
-            "2026-11-25",
-            "2026-11-25",
-            "2026-11-25",
-            "2026-11-25",
-            "2026-11-25",
-            "2026-11-25",
-            "2026-11-25",
-            "2026-11-26",
-            "2026-11-26",
-            "2026-11-26",
-            "2026-11-26",
-            "2026-11-26",
-            "2026-11-26",
-            "2026-11-26",
-            "2026-11-26",
-            "2026-11-26",
-            "2026-11-26",
             "2026-11-27",
             "2026-11-27",
             "2026-11-27",
@@ -555,11 +525,31 @@
             "2026-12-24",
             "2026-12-24",
             "2026-12-24",
-            "2026-12-24"
+            "2026-12-24",
+            "2026-12-25",
+            "2026-12-25",
+            "2026-12-25",
+            "2026-12-25",
+            "2026-12-25",
+            "2026-12-25",
+            "2026-12-25",
+            "2026-12-25",
+            "2026-12-25",
+            "2026-12-25",
+            "2026-12-28",
+            "2026-12-28",
+            "2026-12-28",
+            "2026-12-28",
+            "2026-12-28",
+            "2026-12-28",
+            "2026-12-28",
+            "2026-12-28",
+            "2026-12-28",
+            "2026-12-28"
           ],
-          "latest_timestamp": "2026-12-24T15:30:00+09:00",
-          "raw_file": "nikkei225_yahoo_5m_20261224.json",
-          "raw_sha256": "4e00782f1497cdb409cfcdaabe9f29066c6e3eee398d282ddd7b2240ba0b8b9a"
+          "latest_timestamp": "2026-12-28T15:30:00+09:00",
+          "raw_file": "nikkei225_yahoo_5m_20261228.json",
+          "raw_sha256": "fa49d1304fb8d5e469f1e172fc5ae25e08ba8933101fbbcf2583b0fbc0cea0a2"
         }
       ],
       "official_close_crosscheck": null,
@@ -568,10 +558,10 @@
       "nikkei_official_daily_crosscheck": {
         "source": "https://indexes.nikkei.co.jp/nkave/historical/nikkei_stock_average_daily_en.csv",
         "source_tier": "official_eod",
-        "raw_file": "nikkei225_official_daily_20261224.csv",
-        "raw_sha256": "f572788b01bc80b86e24729e14df216d8471a85b9dcbca79581a613d79813c92",
-        "latest_official_date": "2026-12-24",
-        "target_date": "2026-12-24",
+        "raw_file": "nikkei225_official_daily_20261228.csv",
+        "raw_sha256": "4fd78c6c51228bd5ac66a6a94dfd4ad760c22707817d4a3c16d60990c6da7971",
+        "latest_official_date": "2026-12-28",
+        "target_date": "2026-12-28",
         "status": "MATCH",
         "message": "Nikkei 공식/Yahoo OHLC 최대 차이 0.000003% (허용 0.02%)",
         "maximum_difference_pct": 0.0,
@@ -583,16 +573,16 @@
           "close": 0.0
         },
         "official_ohlc": {
-          "open": 60687.25,
-          "high": 61036.02,
-          "low": 60390.58,
-          "close": 60615.39
+          "open": 60102.01,
+          "high": 60344.83,
+          "low": 59787.45,
+          "close": 59947.27
         },
         "secondary_ohlc": {
-          "open": 60687.25,
-          "high": 61036.0195,
-          "low": 60390.5781,
-          "close": 60615.3906
+          "open": 60102.0117,
+          "high": 60344.8281,
+          "low": 59787.4492,
+          "close": 59947.2695
         }
       },
       "volume_note": "지수 거래량은 공급자 정의 차이 때문에 상대비교 점수에 사용하지 않음"
