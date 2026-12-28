@@ -41,14 +41,15 @@ class YearBoundaryCalendars(unittest.TestCase):
     def mocked_audit(self, root, now, current, previous):
         bodies = {}
         for key, label, path, cadence, hour in a.SPECS:
-            d = {"as_of": now.date().isoformat(), "file": "fixture.zip", "html_sha256": a.sha(b"fixture")}
+            d = {"as_of": now.date().isoformat(), "file": "fixture.zip", "html_sha256": a.sha(b"fixture"),
+                 "start_date": "2026-12-24", "end_date": "2026-12-30"}
             bodies[path] = json.dumps(d).encode()
         def git(root, *args):
             if args[0] in {"rev-parse", "log"}:
                 return b"offline-fixture"
             raise AssertionError("Unexpected Git operation")
         def observed(key, payload):
-            return (a.date(2026, 12, 18) if key == "etf" else
+            return (a.date(2026, 12, 30) if key == "etf" else
                     a.date(2026, 12, 30) if key == "position-bands" else now.date())
         with (patch.object(a, "git", side_effect=git),
               patch.object(a, "publication_evidence", side_effect=lambda read, key, path: (path, None, bodies[path], {})),
@@ -60,18 +61,22 @@ class YearBoundaryCalendars(unittest.TestCase):
               patch.object(a, "validate_cta"), patch.object(a, "verify_bundle")):
             return a.audit(root, root, root, "fixture", "https://offline.invalid/", now, current, previous)
 
-    def test_fixed_friday_pairs_across_both_verified_years(self):
+    def test_actual_week_ends_across_both_verified_years(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            for clock, expected in [("2027-01-02T22:00:00+09:00", "2026-12-18"),
-                                    ("2027-01-04T22:00:00+09:00", "2026-12-18"),
-                                    ("2027-01-09T22:00:00+09:00", "2026-12-18"),
-                                    ("2027-01-16T08:59:59+09:00", "2026-12-18"),
-                                    ("2027-01-16T09:00:00+09:00", "2027-01-15")]:
+            for clock, expected_start, expected_end in [
+                    ("2027-01-02T08:59:59+09:00", "2026-12-18", "2026-12-24"),
+                    ("2027-01-02T09:00:00+09:00", "2026-12-24", "2026-12-30"),
+                    ("2027-01-04T22:00:00+09:00", "2026-12-24", "2026-12-30"),
+                    ("2027-01-09T22:00:00+09:00", "2026-12-30", "2027-01-08"),
+                    ("2027-01-16T08:59:59+09:00", "2026-12-30", "2027-01-08"),
+                    ("2027-01-16T09:00:00+09:00", "2027-01-08", "2027-01-15")]:
                 now, current, previous = self.calendars(root, clock)
                 holidays, evidence = a.calendar_evidence(current, now, previous)
                 self.assertEqual(holidays.years, {2026, 2027})
-                self.assertEqual(a.expected_day("weekly", 9, now, holidays).isoformat(), expected)
+                start, end, nominal = a.weekly_source_period(now, holidays)
+                self.assertEqual((start.isoformat(), end.isoformat()), (expected_start, expected_end))
+                self.assertEqual(a.expected_day("weekly", 9, now, holidays), end)
             now = a.datetime.fromisoformat("2027-01-04T22:00:00+09:00")
             self.assertEqual(a.expected_day("previous-trade", 0, now, holidays), a.date(2026, 12, 30))
             self.assertEqual(a.expected_day("trade", 21, now, holidays), a.date(2027, 1, 4))
@@ -141,22 +146,26 @@ class YearBoundaryCalendars(unittest.TestCase):
 
 
 class PublicationDecisions(unittest.TestCase):
-    def test_weekly_fixed_friday_holiday_does_not_require_a_thursday_substitute(self):
+    def test_shortened_week_uses_actual_thursday_end(self):
         now = a.datetime.fromisoformat("2026-12-26T22:00:00+09:00")
         holidays = {a.date(2026, 12, 25)}
-        required, scheduled, skipped = a.weekly_source_schedule(now, holidays)
-        self.assertEqual(required, a.date(2026, 12, 18))
+        required, scheduled, shortened = a.weekly_source_schedule(now, holidays)
+        self.assertEqual(required, a.date(2026, 12, 24))
         self.assertEqual(scheduled, a.date(2026, 12, 25))
-        self.assertEqual(skipped, [{"start": "2026-12-18", "end": "2026-12-25",
-                                    "official_holidays": ["2026-12-25"]}])
+        self.assertEqual(shortened, [{"week_ending": "2026-12-25", "last_regular_session": "2026-12-24"}])
+        self.assertEqual(a.weekly_source_period(now, holidays)[:2], (a.date(2026, 12, 18), a.date(2026, 12, 24)))
         self.assertEqual(a.expected_day("trade", 21, now, holidays), a.date(2026, 12, 24))
 
-    def test_weekly_pair_with_closed_start_is_not_a_complete_source_period(self):
+    def test_closed_prior_friday_uses_that_weeks_actual_session(self):
         now = a.datetime.fromisoformat("2026-04-11T22:00:00+09:00")
-        required, scheduled, skipped = a.weekly_source_schedule(now, {a.date(2026, 4, 3)})
-        self.assertEqual(required, a.date(2026, 3, 27))
-        self.assertEqual(scheduled, a.date(2026, 4, 10))
-        self.assertEqual(len(skipped), 2)
+        self.assertEqual(a.weekly_source_period(now, {a.date(2026, 4, 3)})[:2],
+                         (a.date(2026, 4, 2), a.date(2026, 4, 10)))
+
+    def test_entirely_closed_week_does_not_guess_or_skip_to_prior_week(self):
+        now = a.datetime.fromisoformat("2026-04-11T22:00:00+09:00")
+        holidays = {a.date(2026, 4, n) for n in range(6, 11)}
+        with self.assertRaisesRegex(ValueError, "주 전체"):
+            a.expected_day("weekly", 9, now, holidays)
 
     def test_regular_weekly_deadline_and_missing_publication_remain_required(self):
         before = a.datetime.fromisoformat("2026-12-19T08:59:59+09:00")

@@ -278,25 +278,28 @@ def trading_day_before(value, holidays, reference_year=None):
         value -= timedelta(days=1)
 
 
-def weekly_source_schedule(now, holidays):
-    """The ETF owner requests fixed Friday pairs, without holiday substitution."""
+def weekly_source_period(now, holidays):
+    """Compare each completed Mon-Fri week's actual last KRX session."""
     require_calendar_year(now.date(), holidays, now.year)
     saturday = now.date() - timedelta(days=(now.weekday() - 5) % 7)
     if now < datetime.combine(saturday, time(9), KST):
         saturday -= timedelta(days=7)
     scheduled = saturday - timedelta(days=1)
-    required = scheduled
-    skipped = []
-    while True:
-        start = required - timedelta(days=7)
-        for value in (start, required):
-            require_calendar_year(value, holidays, now.year)
-        closed = [d for d in (start, required) if d in holidays]
-        if not closed:
-            return required, scheduled, skipped
-        skipped.append({"start": start.isoformat(), "end": required.isoformat(),
-                        "official_holidays": [d.isoformat() for d in closed]})
-        required -= timedelta(days=7)
+    endpoints = []
+    for nominal in (scheduled - timedelta(days=7), scheduled):
+        actual = trading_day_before(nominal, holidays, now.year)
+        if actual < nominal - timedelta(days=4):
+            raise ValueError("해당 월~금 주 전체의 정규 거래일이 없어 주간 비교를 확정할 수 없습니다")
+        endpoints.append(actual)
+    return endpoints[0], endpoints[1], scheduled
+
+
+def weekly_source_schedule(now, holidays):
+    start, end, scheduled = weekly_source_period(now, holidays)
+    shortened = [{"week_ending": nominal.isoformat(), "last_regular_session": actual.isoformat()}
+                 for nominal, actual in ((scheduled - timedelta(days=7), start), (scheduled, end))
+                 if nominal != actual]
+    return end, scheduled, shortened
 
 
 def expected_day(cadence, hour, now, holidays):
@@ -653,10 +656,12 @@ def audit(root, workspace, source, ref, base, now, calendar_path, previous_calen
             expected = expected_day(cadence, hour, now, holidays)
             row["expected_date"] = expected.isoformat() if expected else None
             if cadence == "weekly":
-                _, scheduled, skipped = weekly_source_schedule(now, holidays)
+                _, scheduled, shortened = weekly_source_schedule(now, holidays)
+                period_start, period_end, _ = weekly_source_period(now, holidays)
                 row.update(scheduled_weekly_date=scheduled.isoformat(),
-                           fixed_friday_periods_skipped_for_official_holiday=skipped,
-                           weekly_date_policy="Fixed Friday source pairs; no prior-trading-day substitution. Producer partial/skip evidence is checked separately.")
+                           shortened_trading_weeks=shortened,
+                           expected_weekly_period={"start": period_start.isoformat(), "end": period_end.isoformat()},
+                           weekly_date_policy="Actual last KRX regular session in each completed Mon-Fri week; Saturday09:00 deadline. Entirely closed or unverified weeks remain unresolved.")
         except (ValueError, KeyError, TypeError) as error:
             row.update(expected_date_status="UNRESOLVED", calendar_status="UNRESOLVED")
             row["issues"].append("CALENDAR_UNRESOLVED:" + type(error).__name__ + ":" + str(error)[:180])
@@ -726,6 +731,8 @@ def audit(root, workspace, source, ref, base, now, calendar_path, previous_calen
                     row["public_zip_contents_verified"] = True
             if key == "etf":
                 row["period"] = {"start": d.get("start_date"), "end": d.get("end_date")}
+                if row.get("expected_weekly_period") and row["period"] != row["expected_weekly_period"]:
+                    row["issues"].append("WEEKLY_SOURCE_PERIOD_MISMATCH")
             if key in ("market-raw", "futures"):
                 row["public_assets_verified"] = check_assets(root, commit, path, d, base, stamp)
         except Exception as e:
