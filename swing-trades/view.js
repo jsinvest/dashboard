@@ -2,7 +2,7 @@
 (() => {
   const host = document.getElementById('swingTrades');
   const ui = host.attachShadow({mode:'open'});
-  ui.innerHTML = '<link rel="stylesheet" href="swing-trades/view.css?v=20261230-web4"><main></main>';
+  ui.innerHTML = '<link rel="stylesheet" href="swing-trades/view.css?v=20261230-years5"><main></main>';
   const $ = selector => ui.querySelector(selector);
   const main = $('main');
   const sharedUrl='https://jsinvest.github.io/dashboard/#trades';
@@ -109,6 +109,7 @@
   const signed = s => !s ? '—' : '<strong class="'+(s.startsWith('-')?'negative':/^\+?\d/.test(s)?'positive':'')+'">'+esc(s)+'</strong>';
   const dateLabel = d => new Date(d+'T12:00:00Z').toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'long',timeZone:'Asia/Seoul'});
   const today = () => new Date(Date.now()+32400000).toISOString().slice(0,10);
+  const currentYear=()=>today().slice(0,4);
   const sum = (rows,i) => rows.reduce((v,row)=>v+parseFloat(row[i]),0);
   const lockIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 1 1 10 0v3m-5 4v3"/></svg>';
   let data, key, salt, version, idle, epoch=0, view='hold', selectedDate, historyYear='', query='', monthNo=0;
@@ -124,6 +125,18 @@
     const raw=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(doc)));
     return JSON.stringify({v:2,salt,iv:base64(iv),cipher:base64(new Uint8Array(raw))});
   }
+  let openDate='';
+  function syncDate(){
+    if(!key||openDate===today()||saving||blocked||dirty||$('.typing')||$('dialog[open]'))return;
+    const next=today();
+    if(!historyYear||historyYear===openDate.slice(0,4)){
+      historyYear=next.slice(0,4);monthNo=+next.slice(5,7);query='';
+    }
+    if(!selectedDate||selectedDate===openDate)selectedDate=next;
+    openDate=next;draw();
+  }
+  setInterval(syncDate,30000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncDate();});
   function resetTimer(){
     clearTimeout(idle);
     if(key) idle=setTimeout(()=>saving||dirty||blocked||$('.typing')?resetTimer():lock(),15*60000);
@@ -155,7 +168,7 @@
       failure='비밀번호가 맞지 않습니다.';
       const doc=await decrypt(box,k);
       if(at!==epoch||host.classList.contains('hidden'))return;
-      version=sha; data=doc; key=k;
+      version=sha; data=doc; key=k;openDate=today();
       resetTimer(); draw();
     } catch {
       if(at!==epoch)return;
@@ -222,18 +235,23 @@
     const returns=periods.map(([,v])=>gain(v));
     const canSum=(returns.length||sales.length)&&returns.every(v=>v!==null);
     const sum=canSum?pct(returns.reduce((t,v)=>t+v,0)+sales.reduce((t,h)=>t+h.value,0)):'';
-    return {periods,sales,value:y?.annual||sum,reported:!!y?.annual};
+    const empty=year===currentYear()&&!periods.length&&!all.some(h=>h.year===year);
+    return {periods,sales,value:y?.annual||sum||(empty?'0.00%':''),reported:!!y?.annual,empty};
   }
   function chosenYear(all){
-    const years=[...new Set([...data.returns.map(y=>y.year),...all.map(h=>h.year)])].sort().reverse();
-    if(!years.includes(historyYear))historyYear=years[0];
+    const years=[...new Set([currentYear(),...data.returns.map(y=>y.year),...all.map(h=>h.year)])].sort().reverse();
+    if(!years.includes(historyYear))historyYear=currentYear();
     return years;
   }
   function performance(){
-    const all=ledger(),years=chosenYear(all);
-    const year=view==='month'?historyYear:years[0],a=annual(year,all);
+    const all=ledger();chosenYear(all);
+    const year=view==='month'?historyYear:currentYear(),a=annual(year,all);
     const label=a.reported?'연간 수익률':'누적 수익률';
-    const basis=a.reported?'직접 기록한 연간 값':(a.periods.length+'개 기간'+(a.sales.length?' + 추가 매도 '+a.sales.length+'건':'')+' 단순합 · 복리 미적용');
+    const parts=[];
+    if(a.periods.length)parts.push(a.periods.length+'개 기간');
+    if(a.sales.length)parts.push('매도 '+a.sales.length+'건');
+    const basis=a.empty?'올해 등록된 매도 0건':a.reported?'직접 기록한 연간 값':
+      parts.length?parts.join(' + ')+' 단순합 · 복리 미적용':'확인 가능한 수익률 없음';
     return '<div class="performance"><div><small>'+esc(year)+'년 '+label+'</small>'+signed(a.value)+'</div>'+
       '<small>시드 대비 · '+basis+'</small></div>';
   }
@@ -363,6 +381,10 @@
         row[j]=v;
         if(type==='day'){
           if(j===2||j===3)row[4]=row[3]?percent(String(+((row[3]/row[2]-1)*100).toFixed(2))):'';
+          if(j===3){
+            if(row[3]&&!origin[3])data.days[i].closedOn=selectedDate;
+            if(!row[3])delete data.days[i].closedOn;
+          }
           data.days[i].row=row;
         }else if(type==='history'){
           if(/^\d{4}-/.test(row[0])&&/^\d{4}-/.test(row[1])&&row[0]>row[1])return invalid('매도일이 매수일보다 빠릅니다.');
@@ -423,9 +445,13 @@
     const w=gain(weight),r=gain(result);
     return w>0&&w<=100&&r!==null?w*r/100:null;
   }
+  // Older records have no separate completion date. Their record date is the closing date.
+  const exitDate=d=>d.closedOn||d.date;
   function dayTotals(date){
-    const done=data.days.filter(d=>d.date<=date&&d.row[3]);
-    const day=done.filter(d=>d.date===date);
+    const year=date.slice(0,4);
+    const done=data.days.filter(d=>d.row[3]&&exitDate(d)<=date);
+    const ytd=done.filter(d=>exitDate(d).slice(0,4)===year);
+    const day=ytd.filter(d=>exitDate(d)===date);
     const amount=rows=>{
       const values=rows.map(dayContribution);
       if(values.some(v=>v===null))return '<span class="warn">비중·수익 확인</span>';
@@ -433,39 +459,57 @@
       const digits=Math.abs(total*100-Math.round(total*100))<1e-8?2:4;
       return signed(percent(total.toFixed(digits)));
     };
-    return '<div class="performance" id="dayTotals"><div><small>단타 누적 수익률</small>'+amount(done)+'</div>'+
+    return '<div class="performance" id="dayTotals"><div><small>'+year+'년 누적 수익률</small>'+amount(ytd)+'</div>'+
       '<div><small>당일 수익률</small>'+amount(day)+'</div>'+
-      '<small>'+esc(date)+'까지 완료 '+done.length+'건 · 시드 대비<br>거래별 비중 × 기록 수익률 합계 · 복리 미적용</small></div>';
+      '<div><small>전체 누적 수익률</small>'+amount(done)+'</div>'+
+      '<small>'+esc(date)+'까지 연내 완료 '+ytd.length+'건 · 전체 '+done.length+'건<br>시드 대비 · 비중 × 수익률 합산</small></div>';
   }
   function drawDays(){
-    const dates=[...new Set(data.days.map(d=>d.date))].sort().reverse();
-    if(!dates.includes(selectedDate)) selectedDate=dates[0];
-    const rows=data.days.map((d,i)=>({...d,i})).filter(d=>d.date===selectedDate);
+    const dates=[...new Set([today(),...data.days.flatMap(d=>[d.date,exitDate(d)])])].sort().reverse();
+    if(!dates.includes(selectedDate))selectedDate=today();
+    const rows=[];
+    data.days.forEach((d,i)=>{
+      if(d.date>selectedDate||(d.row[3]&&exitDate(d)<selectedDate))return;
+      const carried=d.date<selectedDate;
+      const later=d.row[3]&&exitDate(d)>selectedDate;
+      const row=later?[...d.row.slice(0,3),'','']:d.row;
+      rows.push({...d,row,i,carried,later,group:carried?'이월 보유':d.group});
+    });
     const open=rows.filter(d=>!d.row[3]);
     const groupTable=g=>{
       const list=rows.filter(d=>d.group===g);
       if(!list.length)return '';
       return '<h3>'+g+' <small>'+list.length+'건'+(g==='보유종목'&&selectedDate===data.asOf?' · 원문 메모 “5%는 보초병입니다”':'')+'</small></h3>'+
-        table(['종목명','비중','매수금액','→','완료금액','수익률','상태','관리'],list.map(({row:[n,w,b,s,r],i,arrow})=>
-          [editable('day',i,0,'<b>'+esc(n)+'</b>'),editable('day',i,1,esc(w)),editable('day',i,2,money(b)),s||arrow?'→':' ',editable('day',i,3,money(s)),editable('day',i,4,signed(r)),s?'<span class="done">완료</span>':'<em>보유</em>',act('change','수정',i)+(s?'':act('finish','완료',i,'accent'))]));
+        table(['종목명','비중','매수금액','→','완료금액','수익률','상태','관리'],list.map(({row:[n,w,b,s,r],i,arrow,carried,date,later})=>{
+          const cell=(j,text)=>later?text:editable('day',i,j,text);
+          return [cell(0,'<b>'+esc(n)+'</b>')+(carried?'<small>'+esc(date)+' 기록</small>':''),cell(1,esc(w)),cell(2,money(b)),s||arrow?'→':' ',cell(3,money(s)),cell(4,signed(r)),s?'<span class="done">완료</span>':'<em>보유</em>',later?'—':act('change','수정',i)+(s?'':act('finish','완료',i,'accent'))];
+        }));
     };
     $('#content').innerHTML='<div class="bar"><select id="date" aria-label="매매일">'+dates.map(d=>'<option value="'+d+'" '+(d===selectedDate?'selected':'')+'>'+dateLabel(d)+'</option>').join('')+'</select>'+act('newDay','＋ 매매 추가','','primary')+'</div>'+
       dayTotals(selectedDate)+stats([['보유 중',open.length+'건'],['보유 비중',fmt(sum(open.map(d=>d.row),1))],['매매 완료',(rows.length-open.length)+'건']])+
-      groupTable('당일 매매')+groupTable('보유종목')+
-      '<p>금액 단위는 원입니다. 보유 중인 거래는 수익률에서 제외합니다. 완료 거래는 기록일 기준이며 수수료·세금을 별도로 차감하지 않습니다.</p>';
+      groupTable('당일 매매')+groupTable('보유종목')+groupTable('이월 보유')+
+      '<p>금액 단위는 원입니다. 보유 중인 거래는 수익률에서 제외합니다. 완료일 기준으로 연도별 집계하며, 별도 완료일이 없는 기존 거래는 기록일을 사용합니다. 세금·수수료는 별도로 차감하지 않습니다.</p>';
     $('#date').onchange=e=>{selectedDate=e.target.value;drawDays();};
   }
-function drawMonths(){
+  function yearPicker(years,sales){
+    return '<div class="year-picker" role="group" aria-label="수익률 연도 선택">'+years.map(year=>{
+      const a=annual(year,sales);
+      return '<button type="button" data-year="'+year+'" aria-pressed="'+(year===historyYear)+'"><span>'+year+'년</span>'+signed(a.value)+'</button>';
+    }).join('')+'</div>';
+  }
+  function drawMonths(){
     const sales=ledger(),years=chosenYear(sales),a=annual(historyYear,sales);
     const y=data.returns.findIndex(r=>r.year===historyYear);
     const bins=Array.from({length:12},(_,i)=>monthStats(sales,historyYear,i+1));
     if(!monthNo){
-      monthNo=bins.findLastIndex(s=>s.records.length)+1||periodRange(a.periods.at(-1)?.[0]||'12월')[1];
+      monthNo=historyYear===currentYear()?Number(today().slice(5,7)):
+        bins.findLastIndex(s=>s.records.length)+1||periodRange(a.periods.at(-1)?.[0]||'12월')[1];
     }
     const months=bins.map((s,i)=>{
       const m=i+1,record=a.periods.find(([p])=>p===m+'월');
       const val=s.total||record?.[1]||'';
-      const note=s.rows.length?s.rows.length+'건'+(s.missing?' · 일부':''):record?'원문':'이력 없음';
+      const combined=a.periods.find(([p])=>{const [l,r]=periodRange(p);return l!==r&&l<=m&&m<=r;});
+      const note=s.rows.length?s.rows.length+'건'+(s.missing?' · 일부':''):record?'원문':combined?esc(combined[0])+' 합산':'기록 없음';
       return '<button data-month="'+m+'" aria-pressed="'+(m===monthNo)+'"><small>'+m+'월</small>'+signed(val)+'<small>'+note+'</small></button>';
     }).join('');
     const labels=a.periods.map(([p,v],i)=>'<div><small>'+esc(p)+'</small>'+editable('period',y,i,signed(v))+
@@ -475,9 +519,9 @@ function drawMonths(){
     const subtotal=validRows.length?pct(validRows.reduce((sum,h)=>sum+h.value,0)):'';
     const reconcile=subtotal?'<p class="reconcile">매도 이력 중 계산 가능 '+validRows.length+'건 합계 '+signed(subtotal)+
       (a.value&&gain(a.value)!==gain(subtotal)?' · 기간별 기록과 차이가 있어 별도로 표시합니다.':'')+'</p>':'';
-    $('#content').innerHTML='<div class="bar"><h3>매도월별 수익률</h3><div class="tools"><select id="year" aria-label="매도 연도">'+
-      years.map(year=>'<option '+(historyYear===year?'selected':'')+' value="'+year+'">'+year+'년</option>').join('')+'</select>'+
-      act('addMonth','＋ 수익률 입력','','primary')+'</div></div><div class="months chooser">'+months+'</div>'+reconcile+
+    $('#content').innerHTML='<div class="bar"><h3>연도별 수익률 <small>연도를 선택하면 월별 내역이 표시됩니다.</small></h3>'+
+      act('addMonth','＋ 수익률 입력','','primary')+'</div>'+yearPicker(years,sales)+
+      '<div class="bar"><h3>'+historyYear+'년 월별 수익률</h3></div><div class="months chooser">'+months+'</div>'+reconcile+
       '<p>매도한 달에 시드 대비 수익을 한 번씩 합산합니다. ‘일부’는 확인 가능한 거래만 더한 값입니다. 거래 이력이 없는 달은 원문에 월별 값이 있는 경우만 표시합니다.</p>'+
       '<section class="year"><div class="bar"><h3>기간별 기록 <small>누적 수익률 기준</small></h3>'+
       (a.reported?'<span>연간 '+editable('annual',y,0,signed(a.value))+'</span>':'')+'</div>'+
@@ -488,13 +532,20 @@ function drawMonths(){
       '<details><summary>집계 기준과 원문 차이</summary><p>월별 값은 매도일 기준입니다. 매도 연도가 없는 원문은 표의 연도를 사용합니다. 연도가 불분명하거나 날짜 표기가 잘못된 건은 해당 월의 합산 제외 목록에서 볼 수 있습니다.</p>'+
       '<p>별표(*)는 원문에 % 기호가 없는 값입니다. 수익 칸의 숫자는 % 단위로 보고 보합·본전은 0%로 처리합니다. 표기가 불명확한 값과 중복은 제외합니다. 원문 기간 수익률은 여러 달로 나누지 않았습니다. 미기재·중복·기간 차이로 월별 합계와 다를 수 있습니다.</p></details>';
     $('#find').oninput=e=>{query=e.target.value;drawHistory();};
-    $('#year').onchange=e=>{historyYear=e.target.value;monthNo=0;query='';draw();};
     drawHistory();
   }
   function drawHistory(){
     const s=monthStats(ledger(),historyYear,monthNo);
     const match=h=>h.row[2].toLowerCase().includes(query.trim().toLowerCase());
     const rows=s.rows.filter(match);
+    const grouped=annual(historyYear,[]).periods.find(([p])=>{
+      const [lo,hi]=periodRange(p);return lo<=monthNo&&monthNo<=hi;
+    });
+    if(!s.records.length&&grouped){
+      const [p,v]=grouped;
+      $('#history').innerHTML='<p class="record-only">'+esc(p)+' 기록 '+signed(v)+' · '+(p.includes('~')?'합산 기록만 있어 월별로 나누지 않았습니다.':'개별 매도 이력은 없습니다.')+'</p>';
+      return;
+    }
     $('#history').innerHTML=monthInfo(s)+(query?' <small>검색 '+rows.length+'건 · 합계는 해당 월 전체</small>':'')+
       saleTable(rows)+extraRows({...s,extra:s.extra.filter(match)},false);
   }
@@ -562,22 +613,28 @@ function drawMonths(){
         const left=+(parseFloat(w)-Number(f.w)).toFixed(4);
         if(left<0)return '매도 비중이 보유 비중보다 큽니다.';
         if(/^\d{4}-/.test(d)&&d>f.d)return '매도일을 확인하세요.';
+        historyYear=f.d.slice(0,4);monthNo=Number(f.d.slice(5,7));query='';
         next.history.unshift({year:f.d.slice(0,4),group:Number(f.d.slice(5,7))+'월 · 직접 입력',row:[d,f.d,n,b,s,f.first,f.w+'%',percent(f.r)],memo:m,target:t});
         if(left)next.holdings[i][5]=fmt(left);else next.holdings.splice(i,1);
       });
   }
   function dayEntry(i,finish){
     const entry=data.days[i], [n,w,b,s,r]=entry?.row||[];
+    const defaultEnd=entry?.row[3]?exitDate(entry):entry&&selectedDate>entry.date?selectedDate:'';
     const form=editor(finish?'단타 완료':entry?'단타 수정':'단타 추가',
       input('d','기록일',entry?.date||today(),'date')+'<label>구분<select name="g"><option>당일 매매</option><option '+(entry?.group==='보유종목'?'selected':'')+'>보유종목</option></select></label>'+
-      input('n','종목명',n)+weight(w)+price('b','매수금액',b)+price('s','완료금액',s,finish)+rate('r','수익률',r,false),
-      '완료금액을 입력하면 가격 기준 수익률을 계산합니다. 직접 입력한 수익률을 우선하며 세금과 수수료는 자동 반영하지 않습니다.',(next,f)=>{
+      input('n','종목명',n)+weight(w)+price('b','매수금액',b)+price('s','완료금액',s,finish)+rate('r','수익률',r,false)+input('end','완료일',defaultEnd,'date',false),
+      '완료일을 비우면 기록일로 집계합니다. 완료금액 입력 시 수익률을 계산하며, 직접 입력한 수익률을 우선합니다.',(next,f)=>{
         if(!f.n)return '종목명을 입력하세요.';
         if(!f.s&&f.r)return '수익률을 기록하려면 완료금액이 필요합니다.';
         const result=f.s?percent(f.r||String(+((f.s/f.b-1)*100).toFixed(2))):'';
         const item={date:f.d,group:f.g,row:[f.n,f.w+'%',f.b,f.s,result],arrow:entry?.arrow||false};
+        if(f.s){
+          item.closedOn=f.end||f.d;
+          if(item.closedOn<f.d)return '완료일은 기록일보다 빠를 수 없습니다.';
+        }
         if(entry)next.days[i]=item;else next.days.unshift(item);
-        selectedDate=f.d;
+        selectedDate=item.closedOn||(entry&&selectedDate>=f.d?selectedDate:f.d);
       });
     const els=form.elements;
     for(const el of [els.b,els.s])el.oninput=()=>{
@@ -589,9 +646,9 @@ function drawMonths(){
   function monthEntry(index){
     const [i,j]=index.split(',').map(Number);
     const edit=index!=='',y=edit?data.returns[i]:null;
-    const [p,v]=y?.periods[j]||[Number(today().slice(5,7))+'월',''];
+    const [p,v]=y?.periods[j]||[(monthNo||Number(today().slice(5,7)))+'월',''];
     editor(edit?'수익률 수정':'수익률 입력',
-      input('y','연도',y?.year||today().slice(0,4),'number',true,'min="1900" max="9999" '+(edit?'readonly':''))+
+      input('y','연도',y?.year||historyYear||currentYear(),'number',true,'min="1900" max="9999" '+(edit?'readonly':''))+
       input('p','기간',p)+input('r','기간 수익률 (%)',v.replace(/%$/,''))+
       rate('a','연간 수익률',y?.annual,false),
       '기간 예시  3월, 7~8월. 연간 수익률은 확인한 경우에만 입력하세요. 기존 연간 값은 기간을 눌러 수정할 수 있습니다.',(next,f)=>{
@@ -641,6 +698,7 @@ function drawMonths(){
     if(admin&&btn.dataset.quick){editCell(btn);return;}
     if($('.typing'))return;
     if((saving||dirty)&&!btn.dataset.month&&!btn.dataset.view){status('저장 중입니다. 잠시 후 다시 시도하세요.');return;}
+    if(btn.dataset.year){historyYear=btn.dataset.year;monthNo=0;query='';draw();return;}
     if(btn.dataset.month){monthNo=+btn.dataset.month;query='';drawMonths();return;}
     const {view:v,action,index}=btn.dataset;
     if(v){view=v;draw(saving?'저장 중…':'');return;}
