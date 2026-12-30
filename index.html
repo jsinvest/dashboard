@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<meta name="referrer" content="strict-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>J's Trading Dashboard</title>
 <meta name="theme-color" content="#0a0c10">
@@ -1371,6 +1372,7 @@ window.addEventListener('hashchange',openCtaRoute);
 document.addEventListener('DOMContentLoaded',openCtaRoute);
 
 function showDashboardTab(tab){
+  if(tab!=='trades'&&window.tradeSavePending?.())return;
   if(tab !== 'trades' && location.hash === '#trades') history.replaceState(null, '', location.pathname + location.search);
   if(tab === 'trades') history.replaceState(null, '', '#trades');
   else window.lockSwingTrades?.();
@@ -2710,21 +2712,28 @@ async function saveDashboardData(){
     alert('관리자 key가 없습니다. 주소를 ?edit=1&key=관리자키 형태로 열어야 저장됩니다.');
     return;
   }
-  sortSchedules();
-  dashboardData.links = publicBookmarkLinks(dashboardData.links);
-  const res = await fetch(DASHBOARD_API, {
-    method:'POST',
-    headers:{
-      'Content-Type':'application/json',
-      'X-Admin-Key': ADMIN_KEY
-    },
-    body: JSON.stringify(dashboardData)
-  });
-  if(!res.ok){
-    const msg = await res.text().catch(()=>String(res.status));
-    alert('서버 저장 실패: ' + msg);
-    throw new Error('save failed '+res.status);
-  }
+  const save=async()=>{
+    sortSchedules();
+    dashboardData.links = publicBookmarkLinks(dashboardData.links);
+    // The trade journal shares the memo collection. Never post a stale copy from this tab.
+    if(typeof window!=='undefined'&&window.readLatestDashboardMemos){
+      dashboardData.memos=await window.readLatestDashboardMemos();
+    }
+    const res = await fetch(DASHBOARD_API, {
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'X-Admin-Key': ADMIN_KEY
+      },
+      body: JSON.stringify(dashboardData)
+    });
+    if(!res.ok){
+      const msg = await res.text().catch(()=>String(res.status));
+      alert('서버 저장 실패: ' + msg);
+      throw new Error('save failed '+res.status);
+    }
+  };
+  return typeof navigator!=='undefined'&&navigator.locks ? navigator.locks.request('js-dashboard-save',save) : save();
 }
 
 // ── 일정 저장: 서버 저장 + 날짜 오름차순 + 요일 자동 계산 ──
@@ -4334,7 +4343,7 @@ async function loadSupplyZone(){
 loadSupplyZone();
 
 </script>
-<script src="swing-trades/view.js?v=20261230-month3"></script>
+<script src="swing-trades/view.js?v=20261230-web4"></script>
 <script src="news/dashboard.js"></script>
 <script src="scripts/dashboard-freshness.js"></script>
 <script src="market-analysis/us-context/view.js?v=20261201-reference"></script>

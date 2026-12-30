@@ -2,19 +2,91 @@
 (() => {
   const host = document.getElementById('swingTrades');
   const ui = host.attachShadow({mode:'open'});
-  ui.innerHTML = '<link rel="stylesheet" href="swing-trades/view.css?v=20261230-month3"><main></main>';
+  ui.innerHTML = '<link rel="stylesheet" href="swing-trades/view.css?v=20261230-web4"><main></main>';
   const $ = selector => ui.querySelector(selector);
   const main = $('main');
   const sharedUrl='https://jsinvest.github.io/dashboard/#trades';
-  const admin=location.hostname==='127.0.0.1' && location.pathname==='/manage/' && !window.showDashboardTab;
-  const session=admin ? (location.hash.slice(1)||sessionStorage.getItem('journal-session')) : '';
-  if(admin){
+  const localOwner=location.hostname==='127.0.0.1' && location.pathname==='/manage/' && !window.showDashboardTab;
+  const editMode=!localOwner&&typeof IS_EDIT_MODE!=='undefined'&&IS_EDIT_MODE;
+  const webOwner=!!(editMode&&typeof ADMIN_KEY==='string'&&ADMIN_KEY.trim());
+  const admin=localOwner||webOwner;
+  const session=localOwner ? (location.hash.slice(1)||sessionStorage.getItem('journal-session')) : '';
+  if(localOwner){
     history.replaceState(null,'',location.pathname);
     if(session)sessionStorage.setItem('journal-session',session);
   }
   let fallback=false;
+  const memoId='js-trades-v2';
+  const dashboardUrl='https://j-dashboard-proxy.love98321.workers.dev/api/dashboard';
+  async function snapshot(){
+    if(typeof DASHBOARD_API==='undefined'||DASHBOARD_API!==dashboardUrl)throw Error('endpoint');
+    const res=await fetch(dashboardUrl,{cache:'no-store',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(9000)});
+    if(!res.ok)throw Error('dashboard');
+    const state=await res.json();
+    if(!['schedules','links','memos'].every(k=>Array.isArray(state[k])))throw Error('schema');
+    const records=state.memos.filter(m=>m?.id===memoId);
+    if(records.length!==1)throw Error('journal');
+    const journal=JSON.parse(records[0].content);
+    if(!journal?.baseIv||journal?.box?.v!==2||!journal.box.iv||!journal.box.cipher)throw Error('journal');
+    return {state,journal};
+  }
+  if(!localOwner)window.readLatestDashboardMemos=async()=> (await snapshot()).state.memos;
+  async function repository(){
+    const url='https://api.github.com/repos/jsinvest/dashboard/contents/swing-trades/records.json?ref=main';
+    const res=await fetch(url,{cache:'no-store',referrerPolicy:'no-referrer',headers:{Accept:'application/vnd.github.raw+json'},signal:AbortSignal.timeout(6500)});
+    if(!res.ok)throw Error('repository');
+    const box=await res.json();
+    if(box?.v!==2||!box.iv||!box.cipher)throw Error('records');
+    return box;
+  }
+  async function combined(forSave=false){
+    const [remote,git]=await Promise.allSettled([snapshot(),repository()]);
+    if(remote.status==='fulfilled'&&git.status==='fulfilled'){
+      const {journal}=remote.value,base=git.value;
+      const fromWeb=journal.baseIv===base.iv;
+      if(!fromWeb&&base.webParent!==journal.box.iv)throw Error('conflict');
+      return {box:fromWeb?journal.box:base,sha:base.iv+':'+journal.box.iv,journal,base};
+    }
+    if(forSave||webOwner)throw Error('source');
+    fallback=true;
+    if(remote.status==='fulfilled')return {box:remote.value.journal.box};
+    if(git.status==='fulfilled')return {box:git.value};
+    const res=await fetch('swing-trades/records.json?ts='+Date.now(),{cache:'no-store'});
+    if(!res.ok)throw Error('records');
+    return {box:await res.json()};
+  }
+  async function publish({sha,box}){
+    const current=await combined(true);
+    if(sha!==current.sha)throw Error('conflict');
+    if(box.salt!==current.box.salt||box.v!==2)throw Error('format');
+    const before=await decrypt(current.box,key),next=await decrypt(box,key);
+    if(next.history.length<453||JSON.stringify(next.history.slice(-453))!==JSON.stringify(before.history.slice(-453)))throw Error('history');
+    const fresh=await snapshot();
+    if(fresh.journal.box.iv!==current.journal.box.iv)throw Error('conflict');
+    const state=fresh.state;
+    const content=JSON.stringify({baseIv:current.base.iv,box});
+    state.memos=state.memos.map(m=>m.id===memoId?{...m,content,updatedAt:new Date().toISOString()}:m);
+    const response=await fetch(dashboardUrl,{
+      method:'POST',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000),
+      headers:{'Content-Type':'application/json','X-Admin-Key':ADMIN_KEY},body:JSON.stringify(state)
+    });
+    if([401,403].includes(response.status))throw Error('denied');
+    if(!response.ok)throw Error('save');
+    for(const ms of [0,500,1200,2500]){
+      if(ms)await new Promise(resolve=>setTimeout(resolve,ms));
+      const check=await snapshot();
+      if(check.journal.box.iv!==box.iv)continue;
+      if(check.journal.box.cipher!==box.cipher||check.journal.baseIv!==current.base.iv)throw Error('verify');
+      dashboardData.memos=check.state.memos;
+      return {sha:current.base.iv+':'+box.iv};
+    }
+    throw Error('verify');
+  }
   async function manage(action,payload={}){
-    if(!admin||!session)throw Error();
+    if(webOwner&&action==='save'){
+      return navigator.locks ? navigator.locks.request('js-dashboard-save',()=>publish(payload)) : publish(payload);
+    }
+    if(!localOwner||!session)throw Error('permission');
     const response=await fetch('/journal',{method:'POST',headers:{'Content-Type':'application/json','X-Session':session},body:JSON.stringify({action,...payload})});
     if(response.status===409)throw Error('conflict');
     if(!response.ok)throw Error('save');
@@ -22,21 +94,9 @@
   }
   async function loadRecord(){
     fallback=false;
-    if(admin)return manage('read');
-    const url='https://api.github.com/repos/jsinvest/dashboard/contents/swing-trades/records.json?ref=main';
-    try{
-      const res=await fetch(url,{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'},signal:AbortSignal.timeout(4500)});
-      if(!res.ok)throw Error();
-      const box=await res.json();
-      if(box.v!==2)throw Error();
-      return {box};
-    }catch{
-      fallback=true;
-      const res=await fetch('swing-trades/records.json?ts='+Date.now(),{cache:'no-store'});
-      if(!res.ok)throw Error();
-      return {box:await res.json()};
-    }
+    return localOwner?manage('read'):combined();
   }
+
   function previous(){
     try{return localStorage.getItem('trades.v1');}catch{return null;}
   }
@@ -74,9 +134,9 @@
     selectedDate=undefined; view='hold'; historyYear=query=''; monthNo=0;dirty=saving=blocked=refresh=false;
     clearTimeout(idle);
     main.innerHTML='<form id="gate" autocomplete="off"><div class="seal">'+lockIcon+'</div><h2>실전매매</h2>'+
-      '<p>'+(admin?'관리자용 · 매매 기록을 등록하고 수정합니다.':'스윙주와 단타 매매 내역, 수익률을 확인하세요.')+'</p>'+
+      '<p>'+(admin?'관리자 모드 · 열람 비밀번호를 입력하면 바로 수정할 수 있습니다.':'스윙주와 단타 매매 내역, 수익률을 확인하세요.')+'</p>'+
       '<div class="entry"><input type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="비밀번호" aria-label="비밀번호" required autocomplete="off"><button class="primary">잠금 해제</button></div>'+
-      '<div role="alert"></div><small>'+(admin?'이 PC의 관리자 권한으로 저장합니다.':'열람 전용 · 메뉴를 떠나면 잠깁니다.')+'</small></form>';
+      '<div role="alert"></div><small>'+(localOwner?'이 PC의 관리자 권한으로 저장합니다.':webOwner?'관리자 모드 · 저장 시 서버에서 권한을 확인합니다.':editMode?'관리자 키가 없어 열람만 가능합니다.':'열람 전용 · 메뉴를 떠나면 잠깁니다.')+'</small></form>';
     $('#gate').onsubmit=unlock;
   }
   async function unlock(e){
@@ -85,7 +145,7 @@
     const at=epoch;
     if(button.disabled) return;
     button.disabled=true; button.textContent='확인 중'; error.textContent='';
-    let failure=admin?'기록을 읽지 못했습니다. 관리 화면을 다시 열고 GitHub 연결을 확인하세요.':'기록을 불러오지 못했습니다. 잠시 후 다시 시도하세요.';
+    let failure=admin?'기록을 읽지 못했습니다. 관리 화면을 다시 열고 서버 연결을 확인하세요.':'기록을 불러오지 못했습니다. 잠시 후 다시 시도하세요.';
     try {
       const {box,sha}=await loadRecord();
       if(at!==epoch)return;
@@ -102,6 +162,7 @@
       error.textContent=failure; button.disabled=false; button.textContent='잠금 해제'; form.reset(); pin.focus();
     }
   }
+  window.tradeSavePending=()=>!!(admin&&key&&(saving||dirty||$('.typing')||$('dialog[open] .primary:disabled')));
   window.lockSwingTrades=()=>{if(key || $('#gate input')?.value || $('#gate button')?.disabled)lock();};
   window.addEventListener('pagehide',lock);
   ['keydown','pointerdown','wheel','touchmove'].forEach(name=>host.addEventListener(name,resetTimer,{passive:true}));
@@ -171,11 +232,9 @@
   function performance(){
     const all=ledger(),years=chosenYear(all);
     const year=view==='month'?historyYear:years[0],a=annual(year,all);
-    const latest=a.periods.at(-1);
     const label=a.reported?'연간 수익률':'누적 수익률';
     const basis=a.reported?'직접 기록한 연간 값':(a.periods.length+'개 기간'+(a.sales.length?' + 추가 매도 '+a.sales.length+'건':'')+' 단순합 · 복리 미적용');
     return '<div class="performance"><div><small>'+esc(year)+'년 '+label+'</small>'+signed(a.value)+'</div>'+
-      (latest?'<div><small>최근 기록 · '+esc(latest[0])+'</small>'+signed(latest[1])+'</div>':'')+
       '<small>시드 대비 · '+basis+'</small></div>';
   }
   function saleTable(rows,compact=false){
@@ -244,7 +303,7 @@
     }catch(e){
       if(at!==epoch)return;
       blocked=true;
-      status(e.message==='conflict'?'다른 창에서 수정했습니다. 이 화면의 변경은 저장되지 않았습니다. 백업 후 새로고침하세요.':'공개 저장을 확인하지 못했습니다. 백업 후 다시 열어 확인하세요.');
+      status(e.message==='denied'?'서버에서 관리자 키를 거부했습니다. 변경은 저장되지 않았습니다.':e.message==='conflict'?'다른 창에서 수정했습니다. 이 화면의 변경은 저장되지 않았습니다. 백업 후 새로고침하세요.':'공개 저장을 확인하지 못했습니다. 백업 후 다시 열어 확인하세요.');
     }finally{
       if(at===epoch){saving=false;setTimeout(refreshWhenReady,80);}
     }
@@ -330,9 +389,9 @@
     const day=view==='day';
     if(admin&&!message)message='셀을 눌러 수정 · Enter 또는 다른 칸을 누르면 바로 공개 · Esc 취소';
     const controls=admin?'<button data-action="backup">백업</button><button data-action="restore">복원</button>':'<button data-action="share">링크 복사</button>';
-    main.innerHTML='<div class="head"><div><h2>실전매매</h2><small>'+(admin?'관리자':'열람 전용')+' · '+(data.updated?'수정 '+esc(data.updated):'기준일 '+esc(data.asOf))+'</small></div>'+
+    main.innerHTML='<div class="head"><div><h2>실전매매</h2><small>'+(admin?'관리자 모드':'열람 전용')+' · '+(data.updated?'수정 '+esc(data.updated):'기준일 '+esc(data.asOf))+'</small></div>'+
       '<div class="tools">'+controls+'<button data-action="lock">'+lockIcon+' 잠금</button></div></div>'+
-      (fallback?'<p class="warn">최근 게시본을 표시합니다. 새로 저장한 내역은 반영까지 몇 분 걸릴 수 있습니다.</p>':'')+
+      (fallback?'<p class="warn">최신 기록을 대조하지 못해 마지막으로 확인한 자료를 표시합니다.</p>':'')+
       '<nav>'+tab('hold','스윙주')+tab('day','단타')+'</nav>'+
       (day?'':'<div class="sub"><button data-view="hold" aria-pressed="'+(view==='hold')+'">보유종목</button>'+tab('month','월별 수익률')+'</div>')+
       '<div role="status">'+esc(message)+'</div>'+(!day?performance():'')+'<div id="content"></div>'+
@@ -358,13 +417,31 @@
        [editable('hold',i,1,'<b>'+esc(n)+'</b>'),editable('hold',i,0,esc(d)),editable('hold',i,2,money(b)),editable('hold',i,3,money(s)),editable('hold',i,4,money(t)),editable('hold',i,5,'<em>'+esc(p)+'</em>'),editable('hold',i,6,esc(m)),act('edit','수정',i)+act('sell','매도',i,'accent')]))+
       '<p>잔여 비중은 100%에서 현재 비중 합계를 뺀 값입니다. 공란은 — 로 표시합니다.</p>'+currentSales();
   }
+  function dayContribution(d){
+    const [,weight,,exit,result]=d.row;
+    if(!exit)return null;
+    const w=gain(weight),r=gain(result);
+    return w>0&&w<=100&&r!==null?w*r/100:null;
+  }
+  function dayTotals(date){
+    const done=data.days.filter(d=>d.date<=date&&d.row[3]);
+    const day=done.filter(d=>d.date===date);
+    const amount=rows=>{
+      const values=rows.map(dayContribution);
+      if(values.some(v=>v===null))return '<span class="warn">비중·수익 확인</span>';
+      const total=values.reduce((sum,n)=>sum+n,0);
+      const digits=Math.abs(total*100-Math.round(total*100))<1e-8?2:4;
+      return signed(percent(total.toFixed(digits)));
+    };
+    return '<div class="performance" id="dayTotals"><div><small>단타 누적 수익률</small>'+amount(done)+'</div>'+
+      '<div><small>당일 수익률</small>'+amount(day)+'</div>'+
+      '<small>'+esc(date)+'까지 완료 '+done.length+'건 · 시드 대비<br>거래별 비중 × 기록 수익률 합계 · 복리 미적용</small></div>';
+  }
   function drawDays(){
     const dates=[...new Set(data.days.map(d=>d.date))].sort().reverse();
     if(!dates.includes(selectedDate)) selectedDate=dates[0];
     const rows=data.days.map((d,i)=>({...d,i})).filter(d=>d.date===selectedDate);
     const open=rows.filter(d=>!d.row[3]);
-    const closed=rows.filter(d=>d.row[3]);
-    const avg=closed.length?closed.reduce((a,d)=>a+parseFloat(d.row[4]),0)/closed.length:null;
     const groupTable=g=>{
       const list=rows.filter(d=>d.group===g);
       if(!list.length)return '';
@@ -373,10 +450,9 @@
           [editable('day',i,0,'<b>'+esc(n)+'</b>'),editable('day',i,1,esc(w)),editable('day',i,2,money(b)),s||arrow?'→':' ',editable('day',i,3,money(s)),editable('day',i,4,signed(r)),s?'<span class="done">완료</span>':'<em>보유</em>',act('change','수정',i)+(s?'':act('finish','완료',i,'accent'))]));
     };
     $('#content').innerHTML='<div class="bar"><select id="date" aria-label="매매일">'+dates.map(d=>'<option value="'+d+'" '+(d===selectedDate?'selected':'')+'>'+dateLabel(d)+'</option>').join('')+'</select>'+act('newDay','＋ 매매 추가','','primary')+'</div>'+
-      stats([['보유 중',open.length+'건'],['보유 비중',fmt(sum(open.map(d=>d.row),1))],['매매 완료',(rows.length-open.length)+'건']])+
-      (Number.isFinite(avg)?'<p>완료 '+closed.length+'건 평균 수익률 '+signed(percent(String(+avg.toFixed(4))))+' · 종목별 수익률의 단순평균으로 비중은 반영하지 않았습니다.</p>':'')+
+      dayTotals(selectedDate)+stats([['보유 중',open.length+'건'],['보유 비중',fmt(sum(open.map(d=>d.row),1))],['매매 완료',(rows.length-open.length)+'건']])+
       groupTable('당일 매매')+groupTable('보유종목')+
-      '<p>금액 단위는 원입니다. 원문 수익률은 입력값 그대로 표시하며, 완료금액이 비어 있으면 보유로 집계합니다.</p>';
+      '<p>금액 단위는 원입니다. 보유 중인 거래는 수익률에서 제외합니다. 완료 거래는 기록일 기준이며 수수료·세금을 별도로 차감하지 않습니다.</p>';
     $('#date').onchange=e=>{selectedDate=e.target.value;drawDays();};
   }
 function drawMonths(){
@@ -459,6 +535,7 @@ function drawMonths(){
         dlg.close(); draw('저장했습니다. 열람자는 메뉴를 다시 열면 최신 기록을 볼 수 있습니다.');
       }catch(err){
         if(at!==epoch)return;
+        if(err.message==='denied')failure='서버에서 관리자 키를 거부했습니다. 변경은 저장되지 않았습니다.';
         if(err.message==='conflict')failure='다른 창에서 변경했습니다. 관리 화면을 다시 열어 주세요.';
         dlg.oncancel=null;
         $('#cancel').disabled=false;
