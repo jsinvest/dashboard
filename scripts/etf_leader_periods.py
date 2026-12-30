@@ -106,7 +106,15 @@ def weekly_sources(work, latest, old, end):
         validation = load(f.with_name('validation.json'))
         require(validation['report_sha256']==h and validation['errors']==r['errors'], 'weekly checksum '+d)
         if d not in approved:
-            require(validation['compared_funds']==20 and not r['errors'] and r['status']=='COMPARED','weekly validation '+d)
+            sc=r.get('scope')
+            expected=20
+            if sc:
+                active, rep=sc['active_codes'],sc['representative_codes']
+                added=[c for c in rep if c not in set(active)]
+                overlaps=[c for c in rep if c in set(active)]
+                expected=len(active)+len(added)
+                require(sc['version']==1 and sc['priority']=='ACTIVE_FIRST_BY_CODE' and len(set(active))==len(active)==20 and len(set(rep))==len(rep)==31 and sc['active_count']==20 and sc['representative_count']==31 and sc['added_count']==len(added) and sc['overlap_count']==len(overlaps) and sc['added_codes']==added and sc['overlap_codes']==overlaps and sc['expected_count']==expected and validation['scope']==sc and [f['code'] for f in r['funds']]==active+added and all(f.get('scope_group')=='REPRESENTATIVE' for f in r['funds'][20:]), 'weekly scope mismatch '+d)
+            require(validation['compared_funds']==expected and validation['expected_funds']==expected and len(r['funds'])==expected and not r['errors'] and r['status']=='COMPARED','weekly validation '+d)
             require(r['start_date']==max(approved), 'review missing weekly interval before advancing')
             approved[d] = h
         reports[d] = (f,r,validation['compared_funds'])
