@@ -1,3 +1,4 @@
+const selectDashboardTab=require('./select_dashboard_tab.cjs');
 // Verify the actual report UI against local expected JSON, without changing the page code.
 const fs=require('fs'),path=require('path'),http=require('http'),crypto=require('crypto'),vm=require('vm');
 const {chromium}=require(require('path').join(require('os').homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
@@ -49,7 +50,7 @@ fs.mkdirSync(output,{recursive:true});
    await page.locator('#dashboardUnlockButton').click();
    await page.waitForFunction(()=>document.getElementById('dashboardLock').hidden);
    }else{assert(await page.locator('#dashboardPassword').count()===0,'Unexpected public authentication gate');}
-   await page.locator('[data-tab="daily-report"]').click();
+   await selectDashboardTab(page,'daily-report');
    await page.waitForFunction(()=>document.querySelector('#dailyReportResults section'));
    assert(await page.locator('#dailyReportDate').count()===0,'Date selector removed');
    const loaded=await page.evaluate(async()=>await(await fetch('daily-reports/latest.json?v='+Date.now())).json());
@@ -99,12 +100,12 @@ fs.mkdirSync(output,{recursive:true});
    // Synthetic valid empty week exercises rendering only; never written to data or published.
    await page.route('**/daily-reports/latest.json?*',route=>route.fulfill({json:{...daily,days:{[daily.latest_date]:{reports:[],held_reports:[],up:0,down:0,source_count:0}}}}));
    await page.reload({waitUntil:'domcontentloaded'});
-   await page.locator('[data-tab="daily-report"]').click();
+   await selectDashboardTab(page,'daily-report');
    await page.waitForFunction(()=>document.querySelector('#dailyReportResults section'));
    assert(await page.locator('#dailyReportResults article').count()===0,'Empty week must not reuse older reports');
    assert((await page.locator('#dailyReportResults').innerText()).includes('선택한 주에 해당 조건의 리포트가 없어요.'),'Valid empty week message');
    await page.unroute('**/daily-reports/latest.json?*');
-   await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-tab="daily-report"]').click();
+   await page.reload({waitUntil:'domcontentloaded'});await selectDashboardTab(page,'daily-report');
    await page.waitForFunction(()=>document.querySelector('#dailyReportResults section'));
    assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),'Overflow');
    assert(!errors.length,JSON.stringify(errors));

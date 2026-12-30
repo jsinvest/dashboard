@@ -464,7 +464,7 @@
   @media(max-width:700px){.signal-filter-row{flex-direction:column}.signal-filter-row select{min-width:0}.signal-headline{align-items:flex-start;flex-direction:column}}
 
 </style>
-<link rel="stylesheet" href="navigation/grouped.css?v=20261230">
+<link rel="stylesheet" href="navigation/grouped.css?v=20261230-side">
 <link rel="stylesheet" href="navigation/setup.css?v=20261230">
 <link rel="stylesheet" href="supply-zone/cash-review.css?v=20260908b">
 <script src="scripts/cash-index-review.js?v=20260908b"></script>
@@ -492,11 +492,13 @@
 </header>
 
 <nav class="tab-menu" aria-label="대시보드 메뉴">
+  <button type="button" id="sidebarToggle" aria-controls="dashboardSidebar" aria-expanded="false" aria-label="하위 메뉴 열기">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="2.5" width="17" height="15" rx="2"/><path d="M8 3v14M4 7h2M4 10h2"/></svg>
+  </button>
   <div class="dashboard-nav-top">
     <button class="tab-btn active" data-tab="all">전체</button>
     <button class="nav-group-btn" type="button" data-nav-group="stocks" aria-controls="nav-submenu-stocks" aria-expanded="false">대표주식</button>
     <button class="tab-btn" data-tab="cta-trend">CTA 추세추종</button>
-    <button class="tab-btn" data-tab="indicator">환율 및 지표</button>
     <button class="tab-btn" data-tab="etf-weights">ETF비중</button>
     <button class="tab-btn" data-tab="schedule">일정</button>
     <button class="tab-btn" data-tab="cash">현금비중관리</button>
@@ -507,28 +509,33 @@
     <button class="nav-group-btn" type="button" data-nav-group="market" aria-controls="nav-submenu-market" aria-expanded="false">시장·선물옵션</button>
     <button class="nav-group-btn" type="button" data-nav-group="live" aria-controls="nav-submenu-live" aria-expanded="false">실시간 수급</button>
   </div>
-  <div class="dashboard-submenu" id="nav-submenu-stocks" data-nav-submenu="stocks" role="group" aria-label="대표주식 하위 메뉴" hidden>
-    <span class="dashboard-submenu-label">대표주식</span>
-    <div class="dashboard-submenu-items">
-      <button class="tab-btn" data-tab="korea">국내</button>
-      <button class="tab-btn" data-tab="global">해외</button>
-      <button class="tab-btn" data-tab="etf">대표ETF</button>
+  <div class="sidebar-shade" aria-hidden="true"></div>
+  <div id="dashboardSidebar" role="group" aria-labelledby="sidebarName" hidden>
+    <div class="sidebar-heading">
+      <span id="sidebarName"></span>
+      <button type="button" id="sidebarClose" aria-label="하위 메뉴 닫기">×</button>
     </div>
-  </div>
-  <div class="dashboard-submenu" id="nav-submenu-market" data-nav-submenu="market" role="group" aria-label="시장분석·선물옵션 하위 메뉴" hidden>
-    <span class="dashboard-submenu-label">시장·선물옵션</span>
-    <div class="dashboard-submenu-items">
-      <button class="tab-btn" data-tab="market">시장분석자료</button>
-      <button class="tab-btn" data-tab="supply">선물옵션 매물대</button>
+    <div class="dashboard-submenu" id="nav-submenu-stocks" data-nav-submenu="stocks" role="group" aria-label="대표주식 하위 메뉴" hidden>
+      <div class="dashboard-submenu-items">
+        <button class="tab-btn" data-tab="korea">국내</button>
+        <button class="tab-btn" data-tab="global">해외</button>
+        <button class="tab-btn" data-tab="etf">대표ETF</button>
+        <button class="tab-btn" data-tab="indicator">환율 및 지표</button>
+      </div>
     </div>
-  </div>
-  <div class="dashboard-submenu" id="nav-submenu-live" data-nav-submenu="live" role="group" aria-label="실시간 수급 하위 메뉴" hidden>
-    <span class="dashboard-submenu-label">실시간 수급</span>
-    <div class="dashboard-submenu-items">
-      <button class="tab-btn" data-tab="flow-integrated">수급 통합</button>
-      <button class="tab-btn" data-tab="program-live">프로그램 수급</button>
-      <button class="tab-btn" data-tab="investor-live">투자자별 수급</button>
-      <button class="tab-btn" data-tab="cvd-live">선물 CVD</button>
+    <div class="dashboard-submenu" id="nav-submenu-market" data-nav-submenu="market" role="group" aria-label="시장분석·선물옵션 하위 메뉴" hidden>
+      <div class="dashboard-submenu-items">
+        <button class="tab-btn" data-tab="market">시장분석자료</button>
+        <button class="tab-btn" data-tab="supply">선물옵션 매물대</button>
+      </div>
+    </div>
+    <div class="dashboard-submenu" id="nav-submenu-live" data-nav-submenu="live" role="group" aria-label="실시간 수급 하위 메뉴" hidden>
+      <div class="dashboard-submenu-items">
+        <button class="tab-btn" data-tab="flow-integrated">수급 통합</button>
+        <button class="tab-btn" data-tab="program-live">프로그램 수급</button>
+        <button class="tab-btn" data-tab="investor-live">투자자별 수급</button>
+        <button class="tab-btn" data-tab="cvd-live">선물 CVD</button>
+      </div>
     </div>
   </div>
 </nav>
@@ -4351,7 +4358,7 @@ loadSupplyZone();
 <script src="live-monitors/dashboard.js?v=20261226-integrated"></script>
 <link rel="stylesheet" href="live-monitors/integrated.css?v=20261226">
 <script src="live-monitors/integrated.js?v=20261226"></script>
-<script src="navigation/grouped.js?v=20261230"></script>
+<script src="navigation/grouped.js?v=20261230-side"></script>
 <script src="navigation/setup.js?v=20261230"></script>
 <script src="etf-weights/view.js?v=20261230-aerospace"></script>
 <link rel="stylesheet" href="report-periods/style.css?v=20261226-sort"><script src="report-periods/app.js?v=20261226-sort" defer></script>

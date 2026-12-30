@@ -1,0 +1,94 @@
+/* Shared screen palette. The original light styles remain available for print. */
+:root {
+  color-scheme: dark;
+  --page: #0a0c10;
+  --panel: #11151d;
+  --inset: #181f2a;
+  --rule: #2b3648;
+  --ink: #e2e8f0;
+  --muted: #a6b6c9;
+  --cyan: #49e4f6;
+  --rise: #ff7a89;
+  --fall: #77b9ff;
+  --flow: #48d9d2;
+  --index: #ffb66e;
+  --violet: #c4a4ff;
+  background: var(--page);
+}
+body {background:var(--page);color:var(--ink)}
+main {padding:clamp(6px,1.3vw,18px)}
+.box,section:not(.box),header:not(#cta-heading) {background:var(--panel);border-color:var(--rule)}
+h1,h2,summary {color:#f0f5fb}
+a,#signals td button,.date-range summary {color:#83deef}
+.muted,small,.subtitle,.note,.settings small,.metrics small,.metrics span,details p,
+.range-source,.latest-note,.cash-basis,.cash-source p,.cash-band-limit,.ownership-note,
+.sb-basis,.sb-latest,.sb-explain,.sb-axis,.sb-dates,.sb-controls span,.sb-formula,.sb-limits,.sb-footer {color:var(--muted)}
+.score,.positive,.alert,.date-range .alert,.range-feedback {color:var(--rise)}
+.negative {color:var(--fall)}
+button,select,.date-range input,.range-form input {background:var(--inset);border-color:#39475a;color:var(--ink)}
+button[aria-pressed=true],button:enabled:hover {background:#102d37;border-color:#28bdce;color:var(--cyan)}
+button:focus-visible,select:focus-visible,.date-range input:focus-visible,.range-form input:focus-visible,
+summary:focus-visible,svg:focus-visible {outline-color:var(--cyan)}
+button:disabled {opacity:.65}
+.date-range,output,th,.sb-caption,.sb-ribbon,.cash-band-info {background:var(--inset);color:#c2d6e7;border-color:var(--rule)}
+td,th,.sb-bounds,.sb-formula,.metrics>div+div {border-color:var(--rule)}
+tbody tr:hover {background:#192635}
+.sb-past,.empty-note,.cash-warning,.ownership-warning {background:#342716;border-color:#cb944d;color:#ffcf85}
+
+/* CTA weekly chart and 13 / 26 week score ranges. */
+.sb-card {--sb-color:var(--fall);background:#151e2a;border-color:#344257}
+.sb-card:nth-child(2) {--sb-color:var(--violet)}
+.sb-eyebrow {color:var(--fall)}
+.sb-percent,.sb-basis {color:#c7d7e9}
+.sb-track,.cash-position {background:#324155}
+.sb-fill {opacity:.62}
+.sb-track:after {background:#cbd5e1}
+#chart {background:var(--panel)}
+#chart text,.plot text {fill:#b5c5d7}
+#chart [fill="#fff0ef"] {fill:#391f2b}
+#chart [stroke="#d7dee3"],#chart [stroke="#d9e0e4"],.plot [stroke="#dce6e6"],.plot [stroke="#e6e0ed"] {stroke:#364256}
+#chart [stroke="#c27380"] {stroke:#ff97a5}
+#chart [stroke="#bf243c"],#chart [stroke="#a82438"],#chart [stroke="#ad3849"] {stroke:var(--rise)}
+#chart [fill="#bf243c"] {fill:var(--rise)}
+#chart [fill="white"],.plot [fill="#fff"] {fill:var(--panel)}
+#chart [stroke="#326c9a"],#chart [stroke="#3e6c9f"] {stroke:var(--fall)}
+#chart [fill="#3e6c9f"] {fill:var(--fall)}
+#chart [stroke="#7662a5"] {stroke:var(--violet)}
+#chart [fill="#7662a5"] {fill:var(--violet)}
+#chart .sb-overlay-text {fill:var(--ink)!important;stroke:var(--panel)}
+#cursor,.plot [id$="-cursor"] {stroke:#c9d5e4}
+
+/* Futures, spot net flow, KOSPI 200 and foreign ownership use distinct colors. */
+section.range-panel {border-top-color:var(--flow)}
+.metrics strong,.cash-band-values strong {color:var(--flow)}
+.legend:before {border-color:var(--flow)}
+.legend.index:before {border-color:var(--index)}
+.overlay input {accent-color:var(--index)}
+.plot [stroke="#126b7a"] {stroke:var(--flow)}
+.plot [fill="#126b7a"],.plot [fill="#246574"],.plot [fill="#37606b"] {fill:var(--flow)}
+.plot [fill="#96520b"],.plot [fill="#b46b23"] {fill:var(--index)}
+.plot [stroke="#b46b23"] {stroke:var(--index)}
+.plot [fill="#e5f1ec"],.plot .cash-band-central {fill:#173934}
+.plot .cash-band-full {fill:#162333;stroke:#62849a}
+.plot [fill="#376958"] {fill:#b0dec9}
+.plot .cash-band-percentile,.plot .cash-band-median {stroke:#92c7ad}
+.cash-position-central {background:#386c5e}
+.cash-position-median {background:#cee9e1}
+.cash-position-current {background:var(--flow);border-color:var(--page)}
+section.ownership-panel {border-top-color:var(--violet);background:#171621}
+.ownership-panel h2,.ownership-metrics strong {color:var(--violet)}
+.ownership-badge,.ownership-panel output {background:#282137;color:#dfcefb;border-color:var(--violet)}
+.ownership-panel .plot [fill="#71518a"],.plot [fill="#8156a6"] {fill:var(--violet)}
+.plot [stroke="#8156a6"] {stroke:var(--violet)}
+.legend.ownership:before {background:var(--violet);border-color:var(--violet)}
+@media(max-width:480px) {
+  .box,.sb-panel,.sb-card {padding:11px}
+  .sb-panel h2 {font-size:18px}
+  .sb-score {font-size:28px}
+  .sb-percent {font-size:17px}
+  .sb-bounds strong {font-size:14px}
+  .sb-controls button {padding:6px 9px}
+  .stats b {font-size:17px}
+  .stats {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .range-form label {min-width:0}
+}

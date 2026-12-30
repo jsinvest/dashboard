@@ -65,7 +65,7 @@ const futuresZip=JSON.parse(fs.readFileSync(path.join(root,'supply-zone/data_bun
     await page.screenshot({path:path.join(output,`us-context-${width}.png`)});
     await page.locator('#marketSourceDetails > summary').click();
    }
-   await page.locator('[data-market-subtab="hit-rate"]').click();
+   await selectDashboardTab.subtab(page,'[data-market-subtab="hit-rate"]');
    await page.waitForFunction(([signals,evaluated])=>document.querySelector('#candidateHitRateStats')?.textContent.includes(signals)&&document.querySelector('#marketViewHitRateStats')?.textContent.includes(evaluated),[Number(candidateSummary.signals).toLocaleString('en-US'),String(marketSummary.evaluated)]);
    const hitText=await page.locator('[data-tab-panel="market"]').innerText();
    assert(!hitText.includes('누적승률 자료를 불러오지 못'));

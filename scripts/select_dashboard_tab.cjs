@@ -6,4 +6,15 @@ module.exports=async function selectDashboardTab(page,tab){
   if(group)await page.locator(`[data-nav-group="${group}"]`).press('Enter');
  }
  await button.press('Enter');
+ const close=page.locator('#sidebarClose');
+ if(await close.isVisible())await close.press('Enter');
+};
+
+// Nested section tabs are docked in a dismissible sidebar on narrow screens.
+module.exports.subtab=async function selectSubtab(page,selector){
+ const button=page.locator(selector);
+ if(!await button.isVisible() && await page.locator('#sidebarToggle').isVisible()){
+  await page.locator('#sidebarToggle').press('Enter');
+ }
+ await button.click();
 };

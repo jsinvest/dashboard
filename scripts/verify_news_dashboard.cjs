@@ -1,3 +1,4 @@
+const selectDashboardTab=require('./select_dashboard_tab.cjs');
 const fs=require('fs'),path=require('path'),http=require('http'),vm=require('vm');
 const {chromium}=require(require('path').join(require('os').homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
 const root=path.resolve(__dirname,'..');
@@ -35,12 +36,12 @@ for(const m of fs.readFileSync(path.join(root,'index.html'),'utf8').matchAll(/<s
    assert(await page.locator('[data-daily-pane="news"]').isVisible(),'News deep link invisible');
    assert(await page.locator('[data-tab="daily-report"]').innerText()==='[당일 체크]','Parent label mismatch');
    assert(await page.locator('[data-tab="news"]').count()===0,'Old top-level news menu remains');
-   await page.locator('[data-daily-tab="report"]').click();
+   await selectDashboardTab.subtab(page,'[data-daily-tab="report"]');
    assert(await page.locator('[data-daily-pane="report"]').isVisible(),'Report subpane invisible');
    await page.waitForFunction(()=>document.querySelector('#dailyReportResults article'));
    const reportCount=await page.locator('#dailyReportResults article').count();
    assert(reportCount>0,'Existing reports missing');
-   await page.locator('[data-daily-tab="news"]').click();
+   await selectDashboardTab.subtab(page,'[data-daily-tab="news"]');
    assert(await page.locator('[data-daily-pane="report"]').isHidden(),'Report pane did not hide');
    assert(await page.locator('#newsList li').count()===expected.length,'Archive count mismatch');
    assert(await page.locator('#newsCalendar').count()===0,'Stale calendar pinned');
@@ -57,10 +58,10 @@ for(const m of fs.readFileSync(path.join(root,'index.html'),'utf8').matchAll(/<s
    await page.locator('#newsEdition').selectOption('all');
    const overflow=await page.locator('.news-shell').evaluate(e=>e.scrollWidth>e.clientWidth+1);
    assert(!overflow,'News panel overflow');
-   await page.locator('[data-tab="report"]').click();
+   await selectDashboardTab(page,'report');
    assert(await page.locator('[data-tab-panel="report"]').isVisible(),'Existing report tab broken');
-   await page.locator('[data-tab="daily-report"]').click();
-   await page.locator('[data-daily-tab="news"]').click();
+   await selectDashboardTab(page,'daily-report');
+   await selectDashboardTab.subtab(page,'[data-daily-tab="news"]');
    assert(await page.locator('[data-daily-pane="news"]').isVisible(),'News tab switch failed');
    for(const r of expected){
     const response=await context.request.get(new URL(r.url,url).href);
