@@ -180,3 +180,15 @@ button.remove:hover{background:#40242c}
 button.primary.danger{background:#ffa1a1;color:#330a14}
 button.primary.danger:hover{background:#ffbdbd}
 .removed summary{margin-bottom:9px}
+
+#pastHoldings h3,#pastHoldings td em{color:#b4c3d6}
+#pastHoldings .sheet{background:#10141b}
+.past-note{color:#c5d0e0;border:1px solid #39495e;background:#1a2431;padding:3px 9px;border-radius:6px;font-size:12px}
+#pastHoldings + #currentHoldings{margin-top:22px;border-top:2px solid var(--teal)}
+#currentHoldings h3{color:var(--teal)}
+@media(max-width:740px){
+  #pastHoldings .sheet{background:none}
+  #pastHoldings tr{background:#10151e}
+  #pastHoldings + #currentHoldings{margin-top:15px}
+  #currentHoldings .bar{margin-top:12px}
+}
