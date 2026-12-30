@@ -2,7 +2,7 @@
 (() => {
   const host = document.getElementById('swingTrades');
   const ui = host.attachShadow({mode:'open'});
-  ui.innerHTML = '<link rel="stylesheet" href="swing-trades/view.css?v=20261230-days6"><main></main>';
+  ui.innerHTML = '<link rel="stylesheet" href="swing-trades/view.css?v=20261230-remove7"><main></main>';
   const $ = selector => ui.querySelector(selector);
   const main = $('main');
   const sharedUrl='https://jsinvest.github.io/dashboard/#trades';
@@ -444,8 +444,8 @@
       '<div class="meter"><span style="width:'+Math.min(w,100)+'%"></span></div>'+
       '<div class="bar"><h3>보유종목 <small>단위 원</small></h3>'+act('add','＋ 종목 추가','','primary')+'</div>'+
       table(['종목명','매매일','매수가','손절가','목표가','현재 비중','비고','관리'],rows.map(([d,n,b,s,t,p,m],i)=>
-       [editable('hold',i,1,'<b>'+esc(n)+'</b>'),editable('hold',i,0,esc(d)),editable('hold',i,2,money(b)),editable('hold',i,3,money(s)),editable('hold',i,4,money(t)),editable('hold',i,5,'<em>'+esc(p)+'</em>'),editable('hold',i,6,esc(m)),act('edit','수정',i)+act('sell','매도',i,'accent')]))+
-      '<p>잔여 비중은 100%에서 현재 비중 합계를 뺀 값입니다. 공란은 — 로 표시합니다.</p>'+currentSales();
+       [editable('hold',i,1,'<b>'+esc(n)+'</b>'),editable('hold',i,0,esc(d)),editable('hold',i,2,money(b)),editable('hold',i,3,money(s)),editable('hold',i,4,money(t)),editable('hold',i,5,'<em>'+esc(p)+'</em>'),editable('hold',i,6,esc(m)),act('edit','수정',i)+act('sell','매도',i,'accent')+act('removeHold','삭제',i,'remove')]))+
+      '<p>잔여 비중은 100%에서 현재 비중 합계를 뺀 값입니다. 공란은 — 로 표시합니다.</p>'+removedList(false)+currentSales();
   }
   function dayContribution(d){
     const [,weight,,exit,result]=d.row;
@@ -470,7 +470,7 @@
     const book={new:[],held:[],done:[],count:0,yearCount:0,ytd:0,daily:0,total:0};
     const closes=new Map();
     data.days.forEach((d,i)=>{
-      if(firstDate(d)>date)return;
+      if(d.removedAt||firstDate(d)>date)return;
       const item={...d,i};
       if(d.row[3]&&exitDate(d)<=date){
         const end=exitDate(d);
@@ -510,7 +510,7 @@
       const cell=(j,text)=>later?text:editable('day',i,j,text);
       const buy=buyDate(d)?esc(buyDate(d)):'미기재 <small>'+esc(d.date)+' 기록</small>';
       return [cell(0,'<b>'+esc(n)+'</b>'),buy,cell(1,esc(w)),cell(2,money(b)),s||arrow?'→':' ',cell(3,money(s)),cell(4,signed(r)),
-        later?'—':act('change','수정',i)+(s?'':act('finish','완료',i,'accent'))];
+        later?'—':act('change','수정',i)+(s?'':act('finish','완료',i,'accent')+act('removeDay','삭제',i,'remove'))];
     }));
   }
   function completedDays(done){
@@ -527,7 +527,7 @@
         dayTable(rows)+'</details>').join('');
   }
   function drawDays(){
-    const dates=[...new Set([today(),...data.days.flatMap(d=>[d.date,firstDate(d),exitDate(d)])])].sort().reverse();
+    const dates=[...new Set([today(),...data.days.filter(d=>!d.removedAt).flatMap(d=>[d.date,firstDate(d),exitDate(d)])])].sort().reverse();
     if(!dates.includes(selectedDate))selectedDate=today();
     const b=dayBook(selectedDate);
     if(!dayTab)dayTab=b.new.length?'new':b.held.length?'held':b.count?'done':'new';
@@ -539,7 +539,7 @@
       '<p>이전 날짜에서 넘어온 종목과 직접 등록한 보유종목입니다. 매수일이 없는 원문은 기록일만 표시합니다.</p>'+(selectedDate===data.asOf?'<p>원문 메모 “5%는 보초병입니다”</p>':''));
     $('#content').innerHTML='<div class="bar"><select id="date" aria-label="조회 기준일">'+dates.map(d=>'<option value="'+esc(d)+'" '+(d===selectedDate?'selected':'')+'>'+dateLabel(d)+'</option>').join('')+'</select>'+act('newDay','＋ 매매 추가','','primary')+'</div>'+
       dayTotals(selectedDate,b)+'<div class="sub day-tabs">'+section('new','당일매매',b.new.length)+section('done','완료종목',b.count)+section('held','보유종목',b.held.length)+'</div>'+
-      '<section id="dayRows">'+body+'</section>'+
+      '<section id="dayRows">'+body+'</section>'+(dayTab==='done'?'':removedList(true))+
       '<p>금액 단위는 원입니다. 완료일 기준으로 거래별 비중 × 수익률을 합산합니다. 완료일이 없는 기존 완료 거래는 기록일로 집계합니다. 세금·수수료는 별도로 차감하지 않습니다.</p>';
     $('#date').onchange=e=>{selectedDate=e.target.value;doneMonth='';drawDays();};
     if($('#doneMonth'))$('#doneMonth').onchange=e=>{doneMonth=e.target.value;drawDays();};
@@ -609,10 +609,10 @@
   const weight=v=>input('w','비중 (%)',v?.replace('%',''),'number',true,'min="0.0001" max="100" step="0.0001" inputmode="decimal"');
   const rate=(name,label,v,required=true)=>input(name,label+' (%)',v?.replace('%',''),'number',required,'step="any" min="-100" max="100000"');
   const percent=s=>s===''?'':(Number(s)>0?'+':'')+s+'%';
-  function editor(title,fields,note,apply){
+  function editor(title,fields,note,apply,submitLabel='저장 및 공개'){
     if(!admin||saving||blocked)return;
     const dlg=$('dialog');
-    dlg.innerHTML='<form autocomplete="off"><h2>'+esc(title)+'</h2><div class="fields">'+fields+'</div><p>'+note+'</p><div role="alert"></div><div class="tools"><button type="button" id="cancel">취소</button><button class="primary">저장 및 공개</button></div></form>';
+    dlg.innerHTML='<form autocomplete="off"><h2>'+esc(title)+'</h2><div class="fields">'+fields+'</div><p>'+note+'</p><div role="alert"></div><div class="tools"><button type="button" id="cancel">취소</button><button class="primary">'+esc(submitLabel)+'</button></div></form>';
     $('#cancel').onclick=()=>dlg.close();
     dlg.showModal();
     const form=dlg.querySelector('form');
@@ -643,11 +643,51 @@
         if(err.message==='conflict')failure='다른 창에서 변경했습니다. 관리 화면을 다시 열어 주세요.';
         dlg.oncancel=null;
         $('#cancel').disabled=false;
-        submit.textContent='저장 및 공개';
+        submit.textContent=submitLabel;
         dlg.querySelector('[role=alert]').textContent=failure; submit.disabled=false;
       }
     };
     return form;
+  }
+  function removedList(day){
+    if(!admin)return '';
+    const items=day?data.days:(data.removedHoldings||[]);
+    const rows=[];
+    items.forEach((item,i)=>{
+      if(!item.removedAt||(day&&item.row[3]))return;
+      const [name,date,weight]=day?[item.row[0],buyDate(item),item.row[1]]:[item.row[1],item.row[0],item.row[5]];
+      rows.push([esc(name),esc(date||'미기재'),esc(weight),esc(item.removedAt),act(day?'undoDay':'undoHold','복원',i)]);
+    });
+    return rows.length?'<details class="removed"><summary>삭제한 종목 '+rows.length+'건 · 관리자 전용</summary>'+
+      table(['종목명','매수일','비중','삭제일','관리'],rows)+'</details>':'';
+  }
+  function changeRemoval(day,i,undo){
+    if(!admin||!Number.isInteger(i)||i<0)return;
+    const item=day?data.days[i]:undo?data.removedHoldings?.[i]:data.holdings[i];
+    // A historical view may show a position that has since closed. Never remove its sale.
+    if(!item||!!item.removedAt!==undo||(day&&item.row[3]))return;
+    const row=undo&&!day?item.row:item;
+    const [name,date,weight,price]=day?[item.row[0],buyDate(item),item.row[1],item.row[2]]:[row[1],row[0],row[5],row[2]];
+    const action=undo?'복원':'삭제';
+    const note=esc(name)+' · 매수일 '+esc(date||'미기재')+' · '+money(price)+'원 · 비중 '+esc(weight)+'<br>'+
+      (undo?'이 종목을 매매 기록에 다시 표시합니다.':'이 종목을 목록에서 삭제할까요? 매도로 집계하지 않으며, 삭제한 종목에서 복원할 수 있습니다.');
+    editor((day?'단타':'스윙주')+' 종목 '+action,'',note,next=>{
+      if(day){
+        if(undo){
+          delete next.days[i].removedAt;
+          if(selectedDate<firstDate(item))selectedDate=firstDate(item);
+          dayTab=openGroup(item,selectedDate);
+        }else next.days[i].removedAt=today();
+      }else if(undo){
+        const previous=next.removedHoldings.splice(i,1)[0];
+        next.holdings.splice(previous.index,0,previous.row);
+      }else{
+        next.removedHoldings??=[];
+        next.removedHoldings.unshift({row:next.holdings.splice(i,1)[0],index:i,removedAt:today()});
+      }
+    },action+' 확인');
+    if(!undo)$('dialog .primary').classList.add('danger');
+    $('#cancel').focus();
   }
   function holding(i){
     const [d,n,b,s,t,w,m]=data.holdings[i]||[today()];
@@ -746,7 +786,7 @@
       const box=JSON.parse(await file.text());
       const restored=box.v===1 ? (await manage('previous',{box})).doc : await decrypt(box,key);
       if(at!==epoch)return;
-      editor('백업 복원','',esc(restored.updated||restored.asOf)+' 기준 보유 '+restored.holdings.length+'종목, 단타 '+restored.days.length+'건으로 공유 기록을 교체합니다. 현재 기록은 먼저 백업하세요.',next=>{Object.assign(next,restored);});
+      editor('백업 복원','',esc(restored.updated||restored.asOf)+' 기준 보유 '+restored.holdings.length+'종목, 단타 '+restored.days.filter(d=>!d.removedAt).length+'건으로 공유 기록을 교체합니다. 현재 기록은 먼저 백업하세요.',next=>{Object.assign(next,{removedHoldings:[]},restored);});
     }catch{if(at===epoch)$('[role=status]').textContent='실전매매 백업 파일을 확인하세요.';}
   }
   ui.addEventListener('click',event=>{
@@ -773,6 +813,8 @@
       case 'restore':$('#restoreFile').click();break;
       case 'add':case 'edit':holding(i);break;
       case 'sell':sell(i);break;
+      case 'removeHold':case 'removeDay':case 'undoHold':case 'undoDay':
+        changeRemoval(action.endsWith('Day'),i,action.startsWith('undo'));break;
       case 'newDay':case 'change':case 'finish':dayEntry(i,action==='finish');break;
       case 'addMonth':case 'period':monthEntry(index);break;
     }
