@@ -2,7 +2,7 @@
 (() => {
   const host = document.getElementById('swingTrades');
   const ui = host.attachShadow({mode:'open'});
-  ui.innerHTML = '<link rel="stylesheet" href="swing-trades/view.css?v=20261230-share2"><main></main>';
+  ui.innerHTML = '<link rel="stylesheet" href="swing-trades/view.css?v=20261230-month3"><main></main>';
   const $ = selector => ui.querySelector(selector);
   const main = $('main');
   const sharedUrl='https://jsinvest.github.io/dashboard/#trades';
@@ -51,7 +51,7 @@
   const today = () => new Date(Date.now()+32400000).toISOString().slice(0,10);
   const sum = (rows,i) => rows.reduce((v,row)=>v+parseFloat(row[i]),0);
   const lockIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 1 1 10 0v3m-5 4v3"/></svg>';
-  let data, key, salt, version, idle, epoch=0, view='hold', selectedDate, historyYear='', query='', limit=40;
+  let data, key, salt, version, idle, epoch=0, view='hold', selectedDate, historyYear='', query='', monthNo=0;
   async function decrypt(box,k) {
     if(box.v!==2 || box.salt!==salt) throw Error('잘못된 자료');
     const raw = await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(box.iv)}, k, bytes(box.cipher));
@@ -66,12 +66,12 @@
   }
   function resetTimer(){
     clearTimeout(idle);
-    if(key) idle=setTimeout(lock,15*60000);
+    if(key) idle=setTimeout(()=>saving||dirty||blocked||$('.typing')?resetTimer():lock(),15*60000);
   }
   function lock(){
     ++epoch;
     key=data=version=salt=null;
-    selectedDate=undefined; view='hold'; historyYear=query=''; limit=40;
+    selectedDate=undefined; view='hold'; historyYear=query=''; monthNo=0;dirty=saving=blocked=refresh=false;
     clearTimeout(idle);
     main.innerHTML='<form id="gate" autocomplete="off"><div class="seal">'+lockIcon+'</div><h2>실전매매</h2>'+
       '<p>'+(admin?'관리자용 · 매매 기록을 등록하고 수정합니다.':'스윙주와 단타 매매 내역, 수익률을 확인하세요.')+'</p>'+
@@ -105,21 +105,230 @@
   window.lockSwingTrades=()=>{if(key || $('#gate input')?.value || $('#gate button')?.disabled)lock();};
   window.addEventListener('pagehide',lock);
   ['keydown','pointerdown','wheel','touchmove'].forEach(name=>host.addEventListener(name,resetTimer,{passive:true}));
-  function performance(){
-    const y=data.returns[0];
-    if(!y?.periods.length)return '';
-    const [period,last]=y.periods.at(-1);
-    const simple=y.periods.every(([,v])=>/^[+-]?\d+(\.\d+)?%$/.test(v));
-    const total=simple ? y.periods.reduce((a,[,v])=>a+parseFloat(v),0) : null;
-    const label=y.annual?'연간 기록':'기간 수익률 단순합';
-    const amount=y.annual||(simple?percent(String(+total.toFixed(4))):'');
-    return '<div class="performance"><div><small>'+esc(y.year)+'년 '+label+'</small>'+signed(amount)+'</div>'+
-      '<div><small>최근 기록 · '+esc(period)+'</small>'+signed(last)+'</div>'+
-      '<small>시드 대비 · 직접 기록'+(y.annual?'':' · 복리 미적용')+'</small></div>';
+// Source rows stay immutable. Owner corrections refer to the original table and row.
+  function saleDate(text,year){
+    const iso=/^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+    const md=/^(\d{1,2})월\s*(\d{1,2})일?$/.exec(text);
+    if(!iso&&!md)return null;
+    const y=iso?iso[1]:year,m=Number(iso?iso[2]:md[1]),d=Number(iso?iso[3]:md[2]);
+    const date=new Date(Date.UTC(Number(y),m-1,d));
+    if(date.getUTCFullYear()!==Number(y)||date.getUTCMonth()!==m-1||date.getUTCDate()!==d)return null;
+    return {year:y,m,d,iso:!!iso};
   }
+  function gain(raw){
+    const v=raw.trim();
+    if(/^(보합|보합마무리|본전)$/.test(v))return 0;
+    if(!/^[+-]?(0|[1-9]\d*)(\.\d+)?%?$/.test(v))return null;
+    return parseFloat(v);
+  }
+  function ledger(){
+    const seen=new Set();
+    return data.history.map((h,i)=>{
+      const fix=h.ref&&data.corrections?.[h.ref],row=fix?.row||h.row;
+      const date=saleDate(row[1],h.year);
+      const uncertain=!date||(!date.iso&&['8-9','16-3','16-4'].includes(h.ref));
+      const year=date?.year||h.year,m=date?.m||parseInt(h.group)||0;
+      const reason=!date?'날짜 확인':uncertain?'연도 확인':'';
+      const id=JSON.stringify([year,...row]);
+      const duplicate=!!h.duplicate&&seen.has(id);
+      if(h.duplicate)seen.add(id);
+      return {...h,year,row,i,m,day:date?.d||0,reason,duplicate,corrected:!!fix,value:gain(row[7])};
+    });
+  }
+  const pct=n=>percent(String(+n.toFixed(4)));
+  function monthStats(all,year,m){
+    const records=all.filter(h=>h.year===year&&h.m===m).sort((a,b)=>b.day-a.day);
+    const rows=records.filter(h=>!h.duplicate&&!h.reason);
+    const valid=rows.filter(h=>h.value!==null);
+    const total=valid.length?pct(valid.reduce((t,h)=>t+h.value,0)):'';
+    const extra=records.filter(h=>h.duplicate||h.reason);
+    return {records,rows,valid,total,extra,missing:rows.length-valid.length};
+  }
+  function periodRange(label){
+    const [lo,hi=lo]=label.replace('월','').split('~').map(Number);
+    return [lo,hi];
+  }
+  function annual(year,all){
+    const y=data.returns.find(y=>y.year===year);
+    const periods=y?.periods||[];
+    // Add later sales only when no manually entered period already covers them.
+    const sales=all.filter(h=>h.year===year&&!h.ref&&!h.reason&&h.value!==null&&!h.duplicate&&
+      !periods.some(([p,,through])=>{
+        const [a,b]=periodRange(p);
+        if(h.m<a||h.m>b)return false;
+        return through ? h.row[1]<=through : !y.source||h.row[1]<data.asOf;
+      }));
+    const returns=periods.map(([,v])=>gain(v));
+    const canSum=(returns.length||sales.length)&&returns.every(v=>v!==null);
+    const sum=canSum?pct(returns.reduce((t,v)=>t+v,0)+sales.reduce((t,h)=>t+h.value,0)):'';
+    return {periods,sales,value:y?.annual||sum,reported:!!y?.annual};
+  }
+  function chosenYear(all){
+    const years=[...new Set([...data.returns.map(y=>y.year),...all.map(h=>h.year)])].sort().reverse();
+    if(!years.includes(historyYear))historyYear=years[0];
+    return years;
+  }
+  function performance(){
+    const all=ledger(),years=chosenYear(all);
+    const year=view==='month'?historyYear:years[0],a=annual(year,all);
+    const latest=a.periods.at(-1);
+    const label=a.reported?'연간 수익률':'누적 수익률';
+    const basis=a.reported?'직접 기록한 연간 값':(a.periods.length+'개 기간'+(a.sales.length?' + 추가 매도 '+a.sales.length+'건':'')+' 단순합 · 복리 미적용');
+    return '<div class="performance"><div><small>'+esc(year)+'년 '+label+'</small>'+signed(a.value)+'</div>'+
+      (latest?'<div><small>최근 기록 · '+esc(latest[0])+'</small>'+signed(latest[1])+'</div>':'')+
+      '<small>시드 대비 · '+basis+'</small></div>';
+  }
+  function saleTable(rows,compact=false){
+    const labels=['종목명','매도일','매수일','매수가','비중','시드 대비 수익'];
+    if(!compact)labels.splice(4,0,'손절가','1차수익');
+    return table(labels,rows.map(h=>{
+      const r=h.row;
+      const badge=h.duplicate?'중복 제외':h.reason||(h.value===null?'수익 확인':h.corrected?'정정':'');
+      const info=[h.memo,h.target?'목표 '+h.target:''].filter(Boolean).join(' · ');
+      const result=h.value!==null&&/^[+-]?[0-9.]+$/.test(r[7])?signed(r[7]+'%')+'<small title="원문에 % 기호 없음">*</small>':signed(r[7]);
+      const cells=[esc(r[2]),esc(r[1]),esc(r[0]),money(r[3]),esc(r[6]),result];
+      if(!compact)cells.splice(4,0,money(r[4]),esc(r[5]));
+      const cols=compact?[2,1,0,3,6,7]:[2,1,0,3,4,5,6,7];
+      const out=cells.map((cell,j)=>editable('history',h.i,cols[j],cell));
+      out[0]='<b>'+out[0]+'</b>'+(badge?' <small class="warn">'+badge+'</small>':'')+
+        (info?'<small>'+esc(info)+'</small>':'');
+      return out;
+    }));
+  }
+  function monthInfo(s){
+    if(!s.rows.length)return '';
+    const label=s.missing?'확인분 합계':'시드 대비 합계';
+    const names=new Set(s.rows.map(h=>h.row[2].toLowerCase().replaceAll(' ','')));
+    return '<div class="sale-total">'+names.size+'종목 · '+s.rows.length+'건 · '+label+' '+signed(s.total)+
+      (s.missing?' <small>수익 미확인 '+s.missing+'건 제외</small>':'')+'</div>';
+  }
+  function extraRows(s,compact){
+    if(!s.extra.length)return '';
+    return '<details class="excluded"><summary>합산 제외 '+s.extra.length+'건 · '+
+      s.extra.map(h=>esc(h.row[2])+' ('+(h.reason||'중복')+')').join(', ')+'</summary>'+saleTable(s.extra,compact)+'</details>';
+  }
+  function currentSales(){
+    const [year,m]=today().split('-'),s=monthStats(ledger(),year,+m);
+    return '<section id="current-sales"><div class="bar"><h3>이번 달 매도종목 <small>'+year+'년 '+Number(m)+'월 · 매도일순</small></h3>'+
+      monthInfo(s)+'</div>'+saleTable(s.rows,true)+extraRows(s,true)+
+      '<p>분할 매도도 거래별로 표시합니다. 별표(*)는 원문에 %가 빠진 숫자로, % 단위로, 보합과 본전은 0%로 계산했습니다.</p></section>';
+  }
+  let dirty=false,saving=false,blocked=false,refresh=false;
+  function editable(type,i,j,html){
+    if(!admin)return html||'—';
+    return '<button type="button" class="quick" title="클릭해서 바로 수정" data-quick="'+type+':'+i+':'+j+'">'+(html||'—')+'</button>';
+  }
+  function status(text){
+    if($('[role=status]'))$('[role=status]').textContent=text;
+  }
+  function refreshWhenReady(){
+    if(refresh&&!saving&&!dirty&&!blocked&&key&&!$('.typing')&&!$('dialog[open]')&&!$('#find:focus')){
+      refresh=false;draw('저장 및 공개 완료');
+    }
+  }
+  async function flushEdits(){
+    if(saving||blocked||!dirty)return;
+    const at=epoch;
+    saving=true;
+    try{
+      while(dirty&&at===epoch){
+        dirty=false;
+        data.updated=new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});
+        const sealed=await encrypt(data);
+        if(at!==epoch)return;
+        const result=await manage('save',{sha:version,box:JSON.parse(sealed)});
+        if(at!==epoch)return;
+        version=result.sha;
+      }
+      refresh=true;status('저장 및 공개 완료');
+    }catch(e){
+      if(at!==epoch)return;
+      blocked=true;
+      status(e.message==='conflict'?'다른 창에서 수정했습니다. 이 화면의 변경은 저장되지 않았습니다. 백업 후 새로고침하세요.':'공개 저장을 확인하지 못했습니다. 백업 후 다시 열어 확인하세요.');
+    }finally{
+      if(at===epoch){saving=false;setTimeout(refreshWhenReady,80);}
+    }
+  }
+  function editCell(btn){
+    if(!key||!admin||blocked||$('.typing'))return;
+    const [type,x,y]=btn.dataset.quick.split(':'),i=+x,j=+y;
+    const item=data.history[i];
+    const origin=type==='history'?(data.corrections?.[item.ref]?.row||item.row):type==='hold'?data.holdings[i]:type==='day'?data.days[i].row:null;
+    const value=origin?origin[j]:type==='period'?data.returns[i].periods[j][1]:data.returns[i].annual;
+    const kind=({hold:['date','name','price','opt','opt','weight','text'],day:['name','weight','price','opt','result'],history:['date','sold','name','price','opt','text','weight','result']})[type]?.[j]||'result';
+    const field=document.createElement('input');
+    field.className='typing';field.maxLength=100;
+    field.setAttribute('aria-label',btn.closest('td')?.dataset.label||'수익률');
+    field.autocomplete='off';
+    const init=value.replace(/%$/,'').replace(/원$/,'');
+    field.value=kind==='text'||kind==='name'?value:init;
+    const start=field.value,at=epoch;
+    let undo=false;
+    if(['weight','result','price','opt'].includes(kind))field.inputMode='decimal';
+    field.onkeydown=e=>{
+      if(e.isComposing)return;
+      if(e.key==='Escape'){e.preventDefault();undo=true;field.blur();}
+      if(e.key==='Enter'){e.preventDefault();field.blur();}
+      if(e.key==='Tab'){
+        const list=Array.from(ui.querySelectorAll('.quick,.typing'));
+        const target=list[list.indexOf(field)+(e.shiftKey?-1:1)];
+        if(target){e.preventDefault();field.blur();if(!field.isConnected)target.click();}
+      }
+    };
+    field.onblur=()=>{
+      if(!field.isConnected||at!==epoch)return;
+      let v=field.value.trim();
+      if(undo||v===start){field.replaceWith(btn);if(undo&&!blocked)status('수정 취소');setTimeout(refreshWhenReady,80);return;}
+      function invalid(msg){
+        status(msg+' · Esc로 취소');
+        field.setAttribute('aria-invalid','true');
+        setTimeout(()=>{if(field.isConnected){field.focus();field.select();}},0);
+      }
+      if(blocked)return invalid('저장 상태를 먼저 확인하세요.');
+      if((kind==='price'||kind==='opt')&&v)v=v.replace(/[,원]/g,'');
+      if(kind==='weight'||kind==='result')v=v.replace(/%$/,'');
+      if(['name','price','date','sold','weight'].includes(kind)&&!v)return invalid('필수 값입니다.');
+      if(['date','sold'].includes(kind)&&!saleDate(v,item?.year||today().slice(0,4)))return invalid('날짜는 YYYY-MM-DD 또는 12월 30일처럼 입력하세요.');
+      if(['price','opt'].includes(kind)&&v&&(!/^\d{1,12}$/.test(v)||+v<1))return invalid('금액을 원 단위 양의 정수로 입력하세요.');
+      if(kind==='weight'){
+        if(!/^\d+(\.\d{1,4})?$/.test(v)||+v<=0||+v>100)return invalid('비중은 0 초과 100 이하입니다.');
+        v=fmt(+v);
+      }
+      if(kind==='result'){
+        if(type==='day'&&!origin[3])return invalid('완료금액을 먼저 입력하세요.');
+        if(!/^[+-]?\d+(\.\d{1,6})?$/.test(v)||+v< -100||+v>100000)return invalid('수익률을 숫자로 입력하세요.');
+        v=percent(String(+v));
+      }
+      if(origin){
+        const row=origin.slice();
+        row[j]=v;
+        if(type==='day'){
+          if(j===2||j===3)row[4]=row[3]?percent(String(+((row[3]/row[2]-1)*100).toFixed(2))):'';
+          data.days[i].row=row;
+        }else if(type==='history'){
+          if(/^\d{4}-/.test(row[0])&&/^\d{4}-/.test(row[1])&&row[0]>row[1])return invalid('매도일이 매수일보다 빠릅니다.');
+          if(item.ref){
+            data.corrections??={};data.corrections[item.ref]={row,at:new Date().toISOString()};
+          }else item.row=row;
+          const dt=saleDate(row[1],item.year);
+          if(dt&&j===1){historyYear=dt.year;monthNo=dt.m;}
+        }else data.holdings[i]=row;
+      }else if(type==='period'){
+        data.returns[i].periods[j][1]=v;
+        data.returns[i].periods[j][2]=today();
+      }else data.returns[i].annual=v;
+      btn.textContent=v||'—';field.replaceWith(btn);
+      dirty=true;status('저장 중…');resetTimer();flushEdits();
+    };
+    btn.replaceWith(field);field.focus();field.select();
+  }
+  if(admin)window.addEventListener('beforeunload',e=>{
+    if(saving||dirty||blocked||$('.typing')){e.preventDefault();e.returnValue='';}
+  });
   const tab = (v,label) => '<button data-view="'+v+'" aria-pressed="'+(v===view||v==='hold'&&view==='month')+'">'+label+'</button>';
   function draw(message=''){
     const day=view==='day';
+    if(admin&&!message)message='셀을 눌러 수정 · Enter 또는 다른 칸을 누르면 바로 공개 · Esc 취소';
     const controls=admin?'<button data-action="backup">백업</button><button data-action="restore">복원</button>':'<button data-action="share">링크 복사</button>';
     main.innerHTML='<div class="head"><div><h2>실전매매</h2><small>'+(admin?'관리자':'열람 전용')+' · '+(data.updated?'수정 '+esc(data.updated):'기준일 '+esc(data.asOf))+'</small></div>'+
       '<div class="tools">'+controls+'<button data-action="lock">'+lockIcon+' 잠금</button></div></div>'+
@@ -146,8 +355,8 @@
       '<div class="meter"><span style="width:'+Math.min(w,100)+'%"></span></div>'+
       '<div class="bar"><h3>보유종목 <small>단위 원</small></h3>'+act('add','＋ 종목 추가','','primary')+'</div>'+
       table(['종목명','매매일','매수가','손절가','목표가','현재 비중','비고','관리'],rows.map(([d,n,b,s,t,p,m],i)=>
-       ['<b>'+esc(n)+'</b>',esc(d),money(b),money(s),money(t),'<em>'+esc(p)+'</em>',esc(m),act('edit','수정',i)+act('sell','매도',i,'accent')]))+
-      '<p>잔여 비중은 100%에서 현재 비중 합계를 뺀 값입니다. 공란은 — 로 표시합니다.</p>';
+       [editable('hold',i,1,'<b>'+esc(n)+'</b>'),editable('hold',i,0,esc(d)),editable('hold',i,2,money(b)),editable('hold',i,3,money(s)),editable('hold',i,4,money(t)),editable('hold',i,5,'<em>'+esc(p)+'</em>'),editable('hold',i,6,esc(m)),act('edit','수정',i)+act('sell','매도',i,'accent')]))+
+      '<p>잔여 비중은 100%에서 현재 비중 합계를 뺀 값입니다. 공란은 — 로 표시합니다.</p>'+currentSales();
   }
   function drawDays(){
     const dates=[...new Set(data.days.map(d=>d.date))].sort().reverse();
@@ -161,7 +370,7 @@
       if(!list.length)return '';
       return '<h3>'+g+' <small>'+list.length+'건'+(g==='보유종목'&&selectedDate===data.asOf?' · 원문 메모 “5%는 보초병입니다”':'')+'</small></h3>'+
         table(['종목명','비중','매수금액','→','완료금액','수익률','상태','관리'],list.map(({row:[n,w,b,s,r],i,arrow})=>
-          ['<b>'+esc(n)+'</b>',esc(w),money(b),s||arrow?'→':' ',money(s),signed(r),s?'<span class="done">완료</span>':'<em>보유</em>',act('change','수정',i)+(s?'':act('finish','완료',i,'accent'))]));
+          [editable('day',i,0,'<b>'+esc(n)+'</b>'),editable('day',i,1,esc(w)),editable('day',i,2,money(b)),s||arrow?'→':' ',editable('day',i,3,money(s)),editable('day',i,4,signed(r)),s?'<span class="done">완료</span>':'<em>보유</em>',act('change','수정',i)+(s?'':act('finish','완료',i,'accent'))]));
     };
     $('#content').innerHTML='<div class="bar"><select id="date" aria-label="매매일">'+dates.map(d=>'<option value="'+d+'" '+(d===selectedDate?'selected':'')+'>'+dateLabel(d)+'</option>').join('')+'</select>'+act('newDay','＋ 매매 추가','','primary')+'</div>'+
       stats([['보유 중',open.length+'건'],['보유 비중',fmt(sum(open.map(d=>d.row),1))],['매매 완료',(rows.length-open.length)+'건']])+
@@ -170,30 +379,49 @@
       '<p>금액 단위는 원입니다. 원문 수익률은 입력값 그대로 표시하며, 완료금액이 비어 있으면 보유로 집계합니다.</p>';
     $('#date').onchange=e=>{selectedDate=e.target.value;drawDays();};
   }
-  function drawMonths(){
-    const years=[...new Set(data.history.map(h=>h.year))].sort().reverse();
-    $('#content').innerHTML='<div class="bar"><h3>시드 대비 수익률</h3>'+act('addMonth','＋ 수익률 입력','','primary')+'</div>'+
-      data.returns.map(({year,annual,periods,source},i)=>
-        '<section class="year"><div class="bar"><h3>'+esc(year)+'년</h3><div>연간 '+(annual?signed(annual):'미기재')+'</div></div>'+
-        '<div class="months">'+periods.map(([p,v],j)=>'<button '+(admin?'data-action="period" data-index="'+i+','+j+'"':'disabled')+'><small>'+esc(p)+'</small>'+signed(v)+'</button>').join('')+'</div>'+
-        (source?'<details><summary>수익률 원문</summary>'+source.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>':'')+'</section>').join('')+
-      '<p>'+(admin?'기간을 누르면 수정할 수 있습니다. ':'')+'월별·연간 수익률은 직접 기록한 값이며, 매매 이력과 별도로 관리합니다.</p>'+
-      '<div class="bar"><h3>매매 이력</h3><div class="tools"><select id="year" aria-label="표 연도"><option value="">전체 연도</option>'+
-      years.map(y=>'<option '+(historyYear===y?'selected':'')+' value="'+y+'">'+y+'년</option>').join('')+'</select><input type="search" id="find" placeholder="종목명 검색" aria-label="종목명 검색" value="'+esc(query)+'"></div></div>'+
-      '<div id="history"></div>';
-    $('#find').oninput=e=>{query=e.target.value;limit=40;drawHistory();};
-    $('#year').onchange=e=>{historyYear=e.target.value;limit=40;drawHistory();};
+function drawMonths(){
+    const sales=ledger(),years=chosenYear(sales),a=annual(historyYear,sales);
+    const y=data.returns.findIndex(r=>r.year===historyYear);
+    const bins=Array.from({length:12},(_,i)=>monthStats(sales,historyYear,i+1));
+    if(!monthNo){
+      monthNo=bins.findLastIndex(s=>s.records.length)+1||periodRange(a.periods.at(-1)?.[0]||'12월')[1];
+    }
+    const months=bins.map((s,i)=>{
+      const m=i+1,record=a.periods.find(([p])=>p===m+'월');
+      const val=s.total||record?.[1]||'';
+      const note=s.rows.length?s.rows.length+'건'+(s.missing?' · 일부':''):record?'원문':'이력 없음';
+      return '<button data-month="'+m+'" aria-pressed="'+(m===monthNo)+'"><small>'+m+'월</small>'+signed(val)+'<small>'+note+'</small></button>';
+    }).join('');
+    const labels=a.periods.map(([p,v],i)=>'<div><small>'+esc(p)+'</small>'+editable('period',y,i,signed(v))+
+      (admin?act('period','설정',y+','+i):'')+'</div>').join('');
+    const raw=data.returns[y]?.source;
+    const validRows=bins.flatMap(s=>s.valid);
+    const subtotal=validRows.length?pct(validRows.reduce((sum,h)=>sum+h.value,0)):'';
+    const reconcile=subtotal?'<p class="reconcile">매도 이력 중 계산 가능 '+validRows.length+'건 합계 '+signed(subtotal)+
+      (a.value&&gain(a.value)!==gain(subtotal)?' · 기간별 기록과 차이가 있어 별도로 표시합니다.':'')+'</p>':'';
+    $('#content').innerHTML='<div class="bar"><h3>매도월별 수익률</h3><div class="tools"><select id="year" aria-label="매도 연도">'+
+      years.map(year=>'<option '+(historyYear===year?'selected':'')+' value="'+year+'">'+year+'년</option>').join('')+'</select>'+
+      act('addMonth','＋ 수익률 입력','','primary')+'</div></div><div class="months chooser">'+months+'</div>'+reconcile+
+      '<p>매도한 달에 시드 대비 수익을 한 번씩 합산합니다. ‘일부’는 확인 가능한 거래만 더한 값입니다. 거래 이력이 없는 달은 원문에 월별 값이 있는 경우만 표시합니다.</p>'+
+      '<section class="year"><div class="bar"><h3>기간별 기록 <small>누적 수익률 기준</small></h3>'+
+      (a.reported?'<span>연간 '+editable('annual',y,0,signed(a.value))+'</span>':'')+'</div>'+
+      '<div class="periods">'+(labels||'별도 기간 기록 없음')+'</div>'+
+      (raw?'<details><summary>원문 확인</summary>'+raw.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>':'')+'</section>'+
+      '<div class="bar"><h3>'+historyYear+'년 '+monthNo+'월 매매 이력</h3><input type="search" id="find" placeholder="이달 종목명 검색" aria-label="종목명 검색" value="'+esc(query)+'"></div>'+
+      '<div id="history"></div>'+
+      '<details><summary>집계 기준과 원문 차이</summary><p>월별 값은 매도일 기준입니다. 매도 연도가 없는 원문은 표의 연도를 사용합니다. 연도가 불분명하거나 날짜 표기가 잘못된 건은 해당 월의 합산 제외 목록에서 볼 수 있습니다.</p>'+
+      '<p>별표(*)는 원문에 % 기호가 없는 값입니다. 수익 칸의 숫자는 % 단위로 보고 보합·본전은 0%로 처리합니다. 표기가 불명확한 값과 중복은 제외합니다. 원문 기간 수익률은 여러 달로 나누지 않았습니다. 미기재·중복·기간 차이로 월별 합계와 다를 수 있습니다.</p></details>';
+    $('#find').oninput=e=>{query=e.target.value;drawHistory();};
+    $('#year').onchange=e=>{historyYear=e.target.value;monthNo=0;query='';draw();};
     drawHistory();
   }
   function drawHistory(){
-    const items=data.history.filter(h=>(!historyYear||h.year===historyYear)&&h.row[2].toLowerCase().includes(query.trim().toLowerCase()));
-    $('#history').innerHTML='<p>원문 표 순서 · '+items.length+'행 · 연도는 표의 위치 기준입니다. 동일한 두 행은 중복으로 표시했습니다.</p>'+
-      table(['종목명','표 구간','매수일','매도일','매수가','손절가','1차수익','비중','시드 대비 수익'],items.slice(0,limit).map(({row:r,year,group,duplicate,memo,target})=>
-        ['<b>'+esc(r[2])+'</b>'+(duplicate?' <small class="warn">중복</small>':'')+(memo||target?'<small>'+esc([memo,target?'목표 '+target:''].filter(Boolean).join(' · '))+'</small>':''),
-         esc(year+' · '+group),esc(r[0]),esc(r[1]),money(r[3]),money(r[4]),esc(r[5]),esc(r[6]),signed(r[7])]))+
-      (items.length>limit?act('more','더 보기 ('+limit+' / '+items.length+')','','more'):'');
+    const s=monthStats(ledger(),historyYear,monthNo);
+    const match=h=>h.row[2].toLowerCase().includes(query.trim().toLowerCase());
+    const rows=s.rows.filter(match);
+    $('#history').innerHTML=monthInfo(s)+(query?' <small>검색 '+rows.length+'건 · 합계는 해당 월 전체</small>':'')+
+      saleTable(rows)+extraRows({...s,extra:s.extra.filter(match)},false);
   }
-
   function input(name,label,value='',type='text',required=true,attrs=''){
     return '<label>'+label+'<input name="'+name+'" type="'+type+'" value="'+esc(value)+'" '+(required?'required':'')+' '+attrs+' maxlength="100"></label>';
   }
@@ -202,7 +430,7 @@
   const rate=(name,label,v,required=true)=>input(name,label+' (%)',v?.replace('%',''),'number',required,'step="any" min="-100" max="100000"');
   const percent=s=>s===''?'':(Number(s)>0?'+':'')+s+'%';
   function editor(title,fields,note,apply){
-    if(!admin)return;
+    if(!admin||saving||blocked)return;
     const dlg=$('dialog');
     dlg.innerHTML='<form autocomplete="off"><h2>'+esc(title)+'</h2><div class="fields">'+fields+'</div><p>'+note+'</p><div role="alert"></div><div class="tools"><button type="button" id="cancel">취소</button><button class="primary">저장 및 공개</button></div></form>';
     $('#cancel').onclick=()=>dlg.close();
@@ -300,7 +528,8 @@
           const [a,b=a]=interval(label);
           return (!edit||j!==k)&&a<=end&&b>=start;
         }))return '기존 기간과 겹치거나 순서가 잘못되었습니다.';
-        const pair=[f.p,f.r===v?v:percent(f.r)];
+        historyYear=f.y;monthNo=end;
+        const pair=[f.p,f.r===v?v:percent(f.r),today()];
         if(edit)dest.periods[j]=pair;else dest.periods.push(pair);
         dest.periods.sort((a,b)=>parseInt(a[0])-parseInt(b[0]));
         if(edit||f.a)dest.annual=percent(f.a);
@@ -331,8 +560,13 @@
   ui.addEventListener('click',event=>{
     const btn=event.target.closest('button');
     if(!btn||!key)return;
+    if(blocked&&btn.dataset.action!=='backup')return;
+    if(admin&&btn.dataset.quick){editCell(btn);return;}
+    if($('.typing'))return;
+    if((saving||dirty)&&!btn.dataset.month&&!btn.dataset.view){status('저장 중입니다. 잠시 후 다시 시도하세요.');return;}
+    if(btn.dataset.month){monthNo=+btn.dataset.month;query='';drawMonths();return;}
     const {view:v,action,index}=btn.dataset;
-    if(v){view=v;draw();return;}
+    if(v){view=v;draw(saving?'저장 중…':'');return;}
     if(!admin&&!['lock','share','more','previous'].includes(action))return;
     const i=index===''?-1:Number(index);
     switch(action){
@@ -347,7 +581,6 @@
       case 'sell':sell(i);break;
       case 'newDay':case 'change':case 'finish':dayEntry(i,action==='finish');break;
       case 'addMonth':case 'period':monthEntry(index);break;
-      case 'more':limit+=60;drawHistory();break;
     }
   });
   lock();
