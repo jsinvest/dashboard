@@ -133,6 +133,7 @@
   .sector-weight-markets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.sector-weight-panel[data-sector-weight-view="KOSPI"] .sector-weight-highlights{grid-template-columns:minmax(0,280px);}.sector-weight-panel[data-sector-weight-view="KOSDAQ"] .sector-weight-highlights{grid-template-columns:repeat(4,minmax(0,1fr));}.sector-weight-panel[data-sector-weight-view="KOSPI"] .sector-weight-markets,.sector-weight-panel[data-sector-weight-view="KOSDAQ"] .sector-weight-markets{grid-template-columns:1fr;}.sector-weight-market{min-width:0;padding:12px 13px;border:1px solid var(--border);border-radius:9px;background:var(--bg2);}.sector-weight-market-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px;}.sector-weight-market-head b{color:var(--accent);font:700 13px 'JetBrains Mono',monospace;}.sector-weight-market-head span{color:var(--text-muted);font-size:10px;text-align:right;}.sector-weight-list{display:grid;gap:7px;}.sector-weight-row{display:grid;grid-template-columns:108px minmax(0,1fr) 47px;align-items:center;gap:8px;font-size:11px;}.sector-weight-name{overflow:hidden;color:var(--text-dim);text-overflow:ellipsis;white-space:nowrap;}.sector-weight-track{height:8px;border-radius:999px;background:var(--bg3);overflow:hidden;}.sector-weight-fill{display:block;min-width:2px;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--accent),#3b82f6);}.sector-weight-market.kosdaq .sector-weight-fill{background:linear-gradient(90deg,#f59e0b,#ef4444);}.sector-weight-value{text-align:right;color:var(--text);font:600 10px 'JetBrains Mono',monospace;}
   .sector-weight-note{padding:10px 11px;border-left:3px solid #f59e0b;background:rgba(245,158,11,.055);color:#cbd5e1;font-size:11px;line-height:1.55;}.sector-weight-note b{color:#f59e0b;}.sector-weight-sources{color:var(--text-muted);font-size:10px;line-height:1.55;}.sector-weight-sources a{color:var(--accent);text-decoration:none;}.sector-weight-sources a:hover{text-decoration:underline;}
   .layout-manager{background:var(--bg2);border-bottom:1px solid var(--border);padding:9px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:relative;z-index:85;}
+  .tab-menu:has([data-tab="trades"].active) + .layout-manager{display:none;}
   .layout-manager-label{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-dim);margin-right:2px;}
   .layout-control-btn{background:var(--bg3);border:1px solid var(--border);color:var(--text-dim);border-radius:5px;padding:6px 10px;font-size:12px;cursor:pointer;}
   .layout-control-btn:hover,.layout-control-btn.active{border-color:var(--accent);color:var(--accent);background:rgba(0,229,255,.08);}
@@ -492,6 +493,7 @@
   <button class="tab-btn" data-tab="report">리포트 검색</button>
   <button class="tab-btn" data-tab="daily-report">[당일 체크]</button>
   <button class="tab-btn" data-tab="leaders">[당일 주도주]</button>
+  <button class="tab-btn" data-tab="trades">[실전매매] 🔒</button>
   <button class="tab-btn" data-tab="market">[시장분석자료]</button>
   <button class="tab-btn" data-tab="supply">[선물옵션매물대]</button>
   <button class="tab-btn" data-tab="flow-integrated">수급 통합</button>
@@ -1118,6 +1120,8 @@
     </div>
   </div>
 
+  <section class="tab-panel hidden" data-tab-panel="trades" id="swingTrades" aria-label="실전매매">실전매매 화면을 불러오는 중입니다.</section>
+
   <!-- run_all 자동 게시: market-analysis/latest.json -->
   <div class="tab-panel" data-tab-panel="market">
     <div class="market-subtabs" role="tablist" aria-label="시장분석자료 하위 메뉴">
@@ -1332,6 +1336,9 @@ window.addEventListener('hashchange',openCtaRoute);
 document.addEventListener('DOMContentLoaded',openCtaRoute);
 
 function showDashboardTab(tab){
+  if(tab !== 'trades' && location.hash === '#trades') history.replaceState(null, '', location.pathname + location.search);
+  if(tab === 'trades') history.replaceState(null, '', '#trades');
+  else window.lockSwingTrades?.();
   if(tab === 'cta-trend') history.replaceState(null, '', '#cta-trend/' + ctaMarket);
   else if(tab === 'flow-integrated') history.replaceState(null, '', '#flow-integrated');
   else if(location.hash === '#flow-integrated') history.replaceState(null, '', location.pathname + location.search);
@@ -1339,7 +1346,7 @@ function showDashboardTab(tab){
   else if(location.hash.startsWith('#cta-trend/')) history.replaceState(null, '', location.pathname + location.search);
   if(tab==='news'){showDailyCheck('news');tab='daily-report';}
   document.querySelectorAll('[data-tab-panel]').forEach(panel=>{
-    panel.classList.toggle('hidden', (tab !== 'all' && panel.dataset.tabPanel !== tab) || (tab === 'all' && !!panel.dataset.liveMonitor));
+    panel.classList.toggle('hidden', (tab !== 'all' && panel.dataset.tabPanel !== tab) || (tab === 'all' && (panel.dataset.liveMonitor || panel.dataset.tabPanel === 'trades')));
   });
   document.querySelectorAll('.tab-btn').forEach(btn=>{
     btn.classList.toggle('active', btn.dataset.tab === tab);
@@ -4291,6 +4298,7 @@ async function loadSupplyZone(){
 loadSupplyZone();
 
 </script>
+<script src="swing-trades/view.js?v=20261230"></script>
 <script src="news/dashboard.js"></script>
 <script src="scripts/dashboard-freshness.js"></script>
 <script src="market-analysis/us-context/view.js?v=20261201-reference"></script>
