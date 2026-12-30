@@ -1,4 +1,5 @@
 const fs=require('fs'),path=require('path'),http=require('http'),vm=require('vm'),assert=require('assert');
+const selectDashboardTab=require('./select_dashboard_tab.cjs');
 const {chromium}=require(require('path').join(require('os').homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
 const root=path.resolve(__dirname,'..'),output=path.resolve(process.argv[3]);
 fs.mkdirSync(output,{recursive:true});
@@ -41,7 +42,7 @@ const futuresZip=JSON.parse(fs.readFileSync(path.join(root,'supply-zone/data_bun
    const health=await page.locator('#dashboardFreshness summary').innerText();assert(health.includes(`5일 이상 지난 자료 ${expected.summary.stale}개`));
    await page.locator('#dashboardFreshness summary').click();
    await page.screenshot({path:path.join(output,`health-${width}.png`)});
-   await page.locator('[data-tab="market"]').click();
+   await selectDashboardTab(page,'market');
    await page.waitForFunction(asOf=>document.querySelector('#marketAIMeta').textContent.includes(asOf),ai.as_of);
    assert((await page.locator('#marketAIContent').innerText()).includes(ai.headline));
    if(ai.publication_kind==='DATA_REFRESH'){
@@ -72,7 +73,7 @@ const futuresZip=JSON.parse(fs.readFileSync(path.join(root,'supply-zone/data_bun
    assert((await page.locator('.sector-weight-heading').innerText()).includes('2026-08-28'));
    assert(await page.locator('.sector-weight-panel[data-reference="fixed"]').count()===1);
    assert(!((await page.locator('#dashboardFreshness').innerText()).includes('시장 섹터 시총 지도')));
-   await page.locator('[data-tab="supply"]').click();
+   await selectDashboardTab(page,'supply');
    await page.waitForFunction(asOf=>document.querySelector('#supplyMeta')?.textContent.includes(asOf),futures.as_of);
    let zip=null;
    const zipLink=page.locator('#futuresValidation a[download="futures_options_data_bundle_latest.zip"]');

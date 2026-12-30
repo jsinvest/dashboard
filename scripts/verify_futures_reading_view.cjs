@@ -1,5 +1,6 @@
 /* Actual menu and direct document QA. No publication or message sending. */
 const fs=require('fs'),path=require('path'),http=require('http'),assert=require('assert/strict');
+const selectDashboardTab=require('./select_dashboard_tab.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const args=Object.fromEntries(process.argv.slice(2).map(x=>{const i=x.indexOf('=');return i<0?[x.replace(/^--/,''),true]:[x.slice(0,i).replace(/^--/,''),x.slice(i+1)]}));
 const repo=path.resolve(args.root||process.cwd()),out=path.resolve(args.output||'reading-view-qa');fs.mkdirSync(out,{recursive:true});
@@ -15,7 +16,7 @@ let server,browser;
   const lock=page.locator('#dashboardPassword');if(await lock.count()&&await lock.isVisible()){
    const credential=process.env.JS_DASHBOARD_QA_PASSWORD;if(!credential)throw Error('Existing dashboard QA credential is required; lock is not bypassed');await lock.fill(credential);await page.locator('#dashboardUnlockButton').click();
   }
-  await page.locator('[data-tab="supply"]').click();const iframe=page.locator('#futuresReadingFrame');await iframe.waitFor({state:'visible',timeout:45000});const frame=page.frameLocator('#futuresReadingFrame');await frame.locator('#direction').waitFor();
+  await selectDashboardTab(page,'supply');const iframe=page.locator('#futuresReadingFrame');await iframe.waitFor({state:'visible',timeout:45000});const frame=page.frameLocator('#futuresReadingFrame');await frame.locator('#direction').waitFor();
   const data=await frame.locator('body').evaluate(()=>window.FuturesReadingData);assert.equal(data.as_of,manifest.as_of);assert.equal(data.contract,manifest.contract);assert.equal(data.code,manifest.code);
   assert((await frame.locator('#direction').innerText()).includes(data.direction.label));assert.equal(await frame.locator('details[open]').count(),0);assert.equal(await page.locator('#futuresLegacyFold').getAttribute('open'),null);
   assert(await frame.locator('[data-window-panel="60"]').isVisible());
@@ -41,7 +42,7 @@ let server,browser;
   await frame.locator('nav a[href="#proof"]').click();assert.equal(await frame.locator('details[open]').count(),1);await frame.locator('#proof > summary').click();
   await page.locator('#futuresLegacyFold > summary').click();await page.locator('#futuresLegacyBody .futures-review').waitFor({state:'attached',timeout:30000});assert((await page.locator('#futuresLegacyBody').innerText()).includes(data.as_of));await page.locator('#futuresLegacyFold > summary').click();
   assert.equal(await frame.locator('body').evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
-  await page.locator('[data-tab="supply"]').click();assert.equal(await frame.locator('details[open]').count(),0);
+  await selectDashboardTab(page,'supply');assert.equal(await frame.locator('details[open]').count(),0);
   assert.equal(errors.length,0,JSON.stringify(errors));results.push({name,width,as_of:data.as_of,contract:data.contract,priority:data.direction.priority,all_below_chart_folded:true,only_target_shortcut_opens:true,reclose_resizes_iframe:true,windows:[30,60],oi_conflicts_excluded:true,legacy_preserved:true,no_document_overflow:true,errors});await context.close();
  }
  const directContext=await browser.newContext({viewport:{width:390,height:844}}),direct=await directContext.newPage();await direct.goto(base+'supply-zone/'+manifest.html.file+'?reading_verify='+Date.now(),{waitUntil:'load'});assert.equal(await direct.locator('details[open]').count(),0);assert((await direct.locator('#direction').innerText()).length>0);await directContext.close();

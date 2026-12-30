@@ -4,6 +4,7 @@ const path = require('path');
 const http = require('http');
 const crypto = require('crypto');
 const vm = require('vm');
+const selectDashboardTab = require('./select_dashboard_tab.cjs');
 const {chromium} = require(require('path').join(require('os').homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
 const root = path.resolve(__dirname, '..');
 const output = process.argv[3];
@@ -54,7 +55,7 @@ const expectedHash = crypto.createHash('sha256').update(JSON.stringify(expected)
       await page.locator('#dashboardPassword').fill(candidate);
       await page.locator('#dashboardUnlockButton').click();
       await page.waitForFunction(()=>document.getElementById('dashboardLock').hidden);
-      await page.locator('[data-tab="supply"]').click();
+      await selectDashboardTab(page,'supply');
       await page.waitForSelector(futuresMode?'.futures-review':'.cash-review',{state:'visible'});
       if(futuresMode) await page.waitForSelector('#supplyIndexContextBody [data-cash-index="DOW"]',{state:'attached'});
       await page.waitForFunction(()=>[...document.querySelectorAll('.cash-review img')].every(i=>i.complete && i.naturalWidth>100));

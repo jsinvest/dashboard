@@ -1,0 +1,22 @@
+.dashboard-header-tools{display:flex;align-items:center;gap:14px;min-width:0}
+#dashboardSetupOpen{flex:0 0 auto;min-height:36px;padding:7px 11px;border:1px solid #00e5ff66;border-radius:7px;background:#00e5ff0a;color:var(--accent);font:12px 'Noto Sans KR',sans-serif;cursor:pointer;white-space:nowrap}
+#dashboardSetupDialog{width:min(540px,calc(100vw - 28px));max-height:calc(100dvh - 32px);overflow-y:auto;margin:auto;padding:25px;border:1px solid #344157;border-radius:17px;background:#111827;color:#e2e8f0;box-shadow:0 20px 70px #0008;font:14px/1.75 'Noto Sans KR',sans-serif}
+#dashboardSetupDialog::backdrop{background:#0009}
+.dashboard-setup-heading{display:flex;align-items:center;gap:11px;margin-bottom:9px}
+.dashboard-setup-heading img{border-radius:10px;flex:0 0 auto}
+.dashboard-setup-heading h2{font-size:21px;line-height:1.4;margin:0}
+.dashboard-setup-intro{font-size:13px;color:#a9b7c9;margin:0 0 15px}
+.dashboard-setup-tabs{display:flex;gap:7px;margin:0 0 15px}
+.dashboard-setup-tabs button{flex:1;min-width:0;min-height:42px;padding:7px;border:1px solid #344157;border-radius:7px;background:#182233;color:#b2bfd1;font:inherit;font-size:13px;cursor:pointer}
+.dashboard-setup-tabs button[aria-selected="true"]{color:#00e5ff;background:#00e5ff12;border-color:#00e5ff}
+#dashboardSetupDialog [hidden]{display:none}
+#dashboardSetupDialog ol{margin:0 0 18px;padding-left:24px}
+#dashboardSetupDialog li{padding:5px 0 5px 3px}
+#dashboardSetupDialog strong{color:#f8fafc;font-weight:600}
+.dashboard-setup-note{font-size:12px;color:#a8b5c8;line-height:1.7;margin:12px 0;padding-top:10px;border-top:1px solid #293447}
+.dashboard-setup-actions{display:flex;justify-content:flex-end;margin-top:18px}
+.dashboard-setup-actions button{min-width:80px;min-height:42px;border:1px solid #42546c;border-radius:8px;background:#1d2a3c;color:#e2e8f0;font:inherit;cursor:pointer}
+#dashboardSetupDialog button:focus-visible,#dashboardSetupOpen:focus-visible{outline:2px solid #00e5ff;outline-offset:2px}
+html.dashboard-setup-open,html.dashboard-setup-open body{overflow:hidden}
+@media(max-width:600px){.dashboard-header-tools{gap:7px}#dashboardSetupOpen{font-size:11px;padding:6px 8px;min-height:36px}header .time-display{font-size:9px}header .kr-time{font-size:9px}#dashboardSetupDialog{padding:18px;max-height:calc(100dvh - 24px)}.dashboard-setup-heading h2{font-size:18px}.dashboard-setup-heading img{width:35px;height:35px}.dashboard-setup-tabs{gap:5px}.dashboard-setup-tabs button{font-size:12px}}
+@media(max-width:360px){.dashboard-header-tools{gap:5px}header .time-display{font-size:8px}header .kr-time{font-size:8px}#dashboardSetupOpen{font-size:10px;padding:6px}}

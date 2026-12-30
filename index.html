@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>J's Trading Dashboard</title>
+<meta name="theme-color" content="#0a0c10">
+<meta name="application-name" content="J 대시보드">
+<meta name="apple-mobile-web-app-title" content="J 대시보드">
+<link rel="icon" href="icons/dashboard.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/dashboard-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="etf-weights/view.css?v=20261228-periods">
 <link rel="stylesheet" href="schedule-calendar/calendar.css?v=20261225-views">
@@ -457,6 +463,8 @@
   @media(max-width:700px){.signal-filter-row{flex-direction:column}.signal-filter-row select{min-width:0}.signal-headline{align-items:flex-start;flex-direction:column}}
 
 </style>
+<link rel="stylesheet" href="navigation/grouped.css?v=20261230">
+<link rel="stylesheet" href="navigation/setup.css?v=20261230">
 <link rel="stylesheet" href="supply-zone/cash-review.css?v=20260908b">
 <script src="scripts/cash-index-review.js?v=20260908b"></script>
 <link rel="stylesheet" href="scripts/futures-price-map.css?v=20261225">
@@ -476,31 +484,54 @@
 <body>
 <header>
   <div class="logo">J<span>'s</span> DASHBOARD</div>
-  <div class="time-display"><span class="kr-time" id="krTime"></span><span id="nyTime" style="margin-left:14px;"></span></div>
+  <div class="dashboard-header-tools">
+    <button type="button" id="dashboardSetupOpen" aria-haspopup="dialog" aria-controls="dashboardSetupDialog">설정하는 법</button>
+    <div class="time-display"><span class="kr-time" id="krTime"></span><span id="nyTime" style="margin-left:14px;"></span></div>
+  </div>
 </header>
 
-<div class="tab-menu">
-  <button class="tab-btn active" data-tab="all">전체</button>
-  <button class="tab-btn" data-tab="korea">국내</button>
-  <button class="tab-btn" data-tab="global">해외</button>
-  <button class="tab-btn" data-tab="cta-trend">CTA 추세추종</button>
-  <button class="tab-btn" data-tab="indicator">환율 및 지표</button>
-  <button class="tab-btn" data-tab="etf">대표ETF</button>
-  <button class="tab-btn" data-tab="etf-weights">ETF비중</button>
-  <button class="tab-btn" data-tab="schedule">일정</button>
-  <button class="tab-btn" data-tab="links">링크 모음</button>
-  <button class="tab-btn" data-tab="cash">현금비중관리</button>
-  <button class="tab-btn" data-tab="report">리포트 검색</button>
-  <button class="tab-btn" data-tab="daily-report">[당일 체크]</button>
-  <button class="tab-btn" data-tab="leaders">[당일 주도주]</button>
-  <button class="tab-btn" data-tab="trades">[실전매매] 🔒</button>
-  <button class="tab-btn" data-tab="market">[시장분석자료]</button>
-  <button class="tab-btn" data-tab="supply">[선물옵션매물대]</button>
-  <button class="tab-btn" data-tab="flow-integrated">수급 통합</button>
-  <button class="tab-btn" data-tab="program-live">[프로그램 수급 🔒]</button>
-  <button class="tab-btn" data-tab="investor-live">[투자자별 수급 🔒]</button>
-  <button class="tab-btn" data-tab="cvd-live">[선물 CVD 🔒]</button>
-</div>
+<nav class="tab-menu" aria-label="대시보드 메뉴">
+  <div class="dashboard-nav-top">
+    <button class="tab-btn active" data-tab="all">전체</button>
+    <button class="nav-group-btn" type="button" data-nav-group="stocks" aria-controls="nav-submenu-stocks" aria-expanded="false">대표주식</button>
+    <button class="tab-btn" data-tab="cta-trend">CTA 추세추종</button>
+    <button class="tab-btn" data-tab="indicator">환율 및 지표</button>
+    <button class="tab-btn" data-tab="etf-weights">ETF비중</button>
+    <button class="tab-btn" data-tab="schedule">일정</button>
+    <button class="tab-btn" data-tab="cash">현금비중관리</button>
+    <button class="tab-btn" data-tab="report">리포트 검색</button>
+    <button class="tab-btn" data-tab="daily-report">[당일 체크]</button>
+    <button class="tab-btn" data-tab="leaders">[당일 주도주]</button>
+    <button class="tab-btn" data-tab="trades">[실전매매] 🔒</button>
+    <button class="nav-group-btn" type="button" data-nav-group="market" aria-controls="nav-submenu-market" aria-expanded="false">시장·선물옵션</button>
+    <button class="nav-group-btn" type="button" data-nav-group="live" aria-controls="nav-submenu-live" aria-expanded="false">실시간 수급</button>
+  </div>
+  <div class="dashboard-submenu" id="nav-submenu-stocks" data-nav-submenu="stocks" role="group" aria-label="대표주식 하위 메뉴" hidden>
+    <span class="dashboard-submenu-label">대표주식</span>
+    <div class="dashboard-submenu-items">
+      <button class="tab-btn" data-tab="korea">국내</button>
+      <button class="tab-btn" data-tab="global">해외</button>
+      <button class="tab-btn" data-tab="etf">대표ETF</button>
+    </div>
+  </div>
+  <div class="dashboard-submenu" id="nav-submenu-market" data-nav-submenu="market" role="group" aria-label="시장분석·선물옵션 하위 메뉴" hidden>
+    <span class="dashboard-submenu-label">시장·선물옵션</span>
+    <div class="dashboard-submenu-items">
+      <button class="tab-btn" data-tab="market">시장분석자료</button>
+      <button class="tab-btn" data-tab="supply">선물옵션 매물대</button>
+    </div>
+  </div>
+  <div class="dashboard-submenu" id="nav-submenu-live" data-nav-submenu="live" role="group" aria-label="실시간 수급 하위 메뉴" hidden>
+    <span class="dashboard-submenu-label">실시간 수급</span>
+    <div class="dashboard-submenu-items">
+      <button class="tab-btn" data-tab="flow-integrated">수급 통합</button>
+      <button class="tab-btn" data-tab="program-live">프로그램 수급</button>
+      <button class="tab-btn" data-tab="investor-live">투자자별 수급</button>
+      <button class="tab-btn" data-tab="cvd-live">선물 CVD</button>
+    </div>
+  </div>
+</nav>
+
 
 <div class="layout-manager" id="layoutManager">
   <span class="layout-manager-label">차트 배치</span>
@@ -521,6 +552,28 @@
     <div class="chart-modal-body" id="modalBody"></div>
   </div>
 </div>
+
+<dialog id="dashboardSetupDialog" aria-labelledby="dashboardSetupTitle">
+  <div class="dashboard-setup-heading"><img src="icons/dashboard-192.png" alt="" width="42" height="42"><h2 id="dashboardSetupTitle">홈 화면 아이콘 설정하는 법</h2></div>
+  <p class="dashboard-setup-intro">휴대폰에서 대시보드를 연 뒤, 사용하는 인터넷 앱을 선택하세요.</p>
+  <div class="dashboard-setup-tabs" role="tablist" aria-label="사용하는 인터넷 앱">
+    <button type="button" role="tab" id="setup-tab-samsung" data-setup-browser="samsung" aria-controls="setup-panel-samsung" aria-selected="true">삼성 인터넷</button>
+    <button type="button" role="tab" id="setup-tab-chrome" data-setup-browser="chrome" aria-controls="setup-panel-chrome" aria-selected="false">크롬</button>
+    <button type="button" role="tab" id="setup-tab-safari" data-setup-browser="safari" aria-controls="setup-panel-safari" aria-selected="false">아이폰</button>
+  </div>
+  <section id="setup-panel-samsung" role="tabpanel" aria-labelledby="setup-tab-samsung" data-setup-panel="samsung">
+    <ol><li>삼성 인터넷의 <strong>더보기 메뉴(≡ 또는 ⋮)</strong>를 누르세요.</li><li><strong>현재 페이지 추가</strong> 또는 <strong>페이지 추가</strong>에서 <strong>홈 화면</strong>을 선택하세요.</li><li>이름과 아이콘을 확인하고 <strong>추가</strong>를 누르세요.</li></ol>
+  </section>
+  <section id="setup-panel-chrome" role="tabpanel" aria-labelledby="setup-tab-chrome" data-setup-panel="chrome" hidden>
+    <ol><li>크롬의 <strong>더보기 메뉴(⋮)</strong>를 누르세요.</li><li><strong>설치 및 바로가기 만들기 → 바로가기 만들기</strong>를 선택하세요. 버전에 따라 <strong>홈 화면에 추가</strong>로 표시됩니다.</li><li>이름을 확인한 뒤 <strong>추가</strong>를 누르세요. 앱 설치 화면이 나오면 <strong>설치</strong>를 선택할 수도 있습니다.</li></ol>
+  </section>
+  <section id="setup-panel-safari" role="tabpanel" aria-labelledby="setup-tab-safari" data-setup-panel="safari" hidden>
+    <ol><li>아이폰의 <strong>Safari</strong>에서 대시보드를 열고 <strong>공유(□↑)</strong>를 누르세요. 공유 버튼이 안 보이면 더보기(…)에서 찾으세요.</li><li>공유 목록에서 <strong>홈 화면에 추가</strong>를 선택하세요.</li><li>이름을 확인한 뒤 <strong>추가</strong>를 누르세요. 웹 앱으로 열기 옵션은 원하는 방식으로 선택하세요.</li></ol>
+  </section>
+  <p class="dashboard-setup-note">카카오톡·텔레그램 안에서 메뉴가 안 보이면, 삼성 인터넷·크롬·Safari에서 다시 열어 주세요. 메뉴 이름과 위치는 버전에 따라 조금 다를 수 있습니다.</p>
+  <p class="dashboard-setup-note">아이콘을 누르면 대시보드가 열립니다. 실시간 수급 갱신은 기존 PC 수집기와 공유 연결이 켜져 있어야 합니다.</p>
+  <form method="dialog" class="dashboard-setup-actions"><button type="submit" id="dashboardSetupClose">닫기</button></form>
+</dialog>
 
 <div class="main">
 
@@ -905,24 +958,6 @@
   </div>
 
 
-  <!-- 링크 모음 -->
-  <div class="tab-panel" data-tab-panel="links">
-    <div class="section-title">링크 모음 · BOOKMARKS</div>
-    <div class="link-card">
-      <div class="mode-note" id="linkModeNote"></div>
-      <div class="link-input-row edit-only">
-        <input id="linkNameInput" type="text" placeholder="사이트 이름 예: 야선지지" />
-        <input id="linkUrlInput" type="text" placeholder="주소 예: https://yasun.gg" />
-        <button onclick="addBookmarkLink()">등록</button>
-      </div>
-      <table class="link-table">
-        <thead><tr><th>사이트</th><th>주소</th><th>관리</th></tr></thead>
-        <tbody id="linkBody"></tbody>
-      </table>
-    </div>
-  </div>
-
-
   <!-- 현금비중관리 -->
   <div class="tab-panel" data-tab-panel="cash">
     <div class="section-title">현금비중관리 · CASH ALLOCATION</div>
@@ -1290,7 +1325,7 @@ function applyDashboardMode(){
   const linkNote = document.getElementById('linkModeNote');
   const msg = IS_EDIT_MODE
     ? '<span class="admin">관리자 모드</span> · 일정 대표 선택·등록·수정·삭제 가능 · 서버 저장'
-    : '<span class="readonly">보기 전용 모드</span> · 일정/링크는 열람만 가능';
+    : '<span class="readonly">보기 전용 모드</span> · 일정은 열람만 가능';
   if(scheduleNote) scheduleNote.innerHTML = msg;
   if(linkNote) linkNote.innerHTML = msg;
 }
@@ -1351,6 +1386,7 @@ function showDashboardTab(tab){
   document.querySelectorAll('.tab-btn').forEach(btn=>{
     btn.classList.toggle('active', btn.dataset.tab === tab);
   });
+  window.DashboardNavigation?.sync(tab);
   if(typeof refreshLayoutManager === 'function') refreshLayoutManager(tab);
   if(typeof window.loadLiveMonitor === 'function') window.loadLiveMonitor(tab);
   if(tab==='etf'||tab==='all') loadAllEtfCharts();
@@ -4306,6 +4342,8 @@ loadSupplyZone();
 <script src="live-monitors/dashboard.js?v=20261226-integrated"></script>
 <link rel="stylesheet" href="live-monitors/integrated.css?v=20261226">
 <script src="live-monitors/integrated.js?v=20261226"></script>
+<script src="navigation/grouped.js?v=20261230"></script>
+<script src="navigation/setup.js?v=20261230"></script>
 <script src="etf-weights/view.js?v=20261230-aerospace"></script>
 <link rel="stylesheet" href="report-periods/style.css?v=20261226-sort"><script src="report-periods/app.js?v=20261226-sort" defer></script>
 <script src="scripts/publication-status.js?v=20261218" defer></script>

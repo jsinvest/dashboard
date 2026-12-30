@@ -1,0 +1,23 @@
+.tab-menu{display:block}
+.dashboard-nav-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.nav-group-btn{background:var(--bg3);border:1px solid var(--border);color:var(--text-dim);border-radius:6px;padding:8px 14px;font:13px 'JetBrains Mono',monospace;cursor:pointer;transition:all .2s;white-space:nowrap}
+.nav-group-btn::after{content:'▾';font-size:10px;margin-left:7px}
+.nav-group-btn:hover,.nav-group-btn.active{border-color:var(--accent);color:var(--accent);background:rgba(0,229,255,.08)}
+.tab-menu button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dashboard-submenu{display:flex;align-items:center;gap:12px;margin-top:10px;padding:9px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg)}
+.dashboard-submenu[hidden]{display:none}
+.dashboard-submenu-label{flex:0 0 auto;color:var(--text-dim);font-size:11px}
+.dashboard-submenu-items{display:flex;flex-wrap:wrap;gap:7px;min-width:0}
+.dashboard-submenu .tab-btn{font-size:12px;padding:7px 12px;min-height:36px;color:#a8b8cc}
+.dashboard-submenu .tab-btn.active,.dashboard-submenu .tab-btn:hover{color:var(--accent)}
+@media(max-width:768px){
+ .tab-menu{overflow:visible;padding:8px 12px}
+ .dashboard-nav-top{flex-wrap:nowrap;overflow-x:auto;gap:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px}
+ .dashboard-nav-top::-webkit-scrollbar{display:none}
+ .nav-group-btn{flex:0 0 auto;min-height:42px;padding:9px 12px;font-size:12px}
+ .dashboard-submenu{display:block;padding:7px;margin-top:7px}
+ .dashboard-submenu-label{display:none}
+ .dashboard-submenu-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ [data-nav-submenu="stocks"] .dashboard-submenu-items{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .dashboard-submenu .tab-btn{min-width:0;min-height:40px;padding:7px 6px;white-space:normal;font-family:inherit}
+}
