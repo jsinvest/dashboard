@@ -2,7 +2,7 @@
 (() => {
   const host = document.getElementById('swingTrades');
   const ui = host.attachShadow({mode:'open'});
-  ui.innerHTML = '<link rel="stylesheet" href="swing-trades/view.css?v=20261230-years5"><main></main>';
+  ui.innerHTML = '<link rel="stylesheet" href="swing-trades/view.css?v=20261230-days6"><main></main>';
   const $ = selector => ui.querySelector(selector);
   const main = $('main');
   const sharedUrl='https://jsinvest.github.io/dashboard/#trades';
@@ -125,14 +125,17 @@
     const raw=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(doc)));
     return JSON.stringify({v:2,salt,iv:base64(iv),cipher:base64(new Uint8Array(raw))});
   }
-  let openDate='';
+  let openDate='',dayTab='',doneMonth='';
   function syncDate(){
     if(!key||openDate===today()||saving||blocked||dirty||$('.typing')||$('dialog[open]'))return;
     const next=today();
     if(!historyYear||historyYear===openDate.slice(0,4)){
       historyYear=next.slice(0,4);monthNo=+next.slice(5,7);query='';
     }
-    if(!selectedDate||selectedDate===openDate)selectedDate=next;
+    if(!selectedDate||selectedDate===openDate){
+      selectedDate=next;doneMonth='';
+      if(dayTab==='new')dayTab='';
+    }
     openDate=next;draw();
   }
   setInterval(syncDate,30000);
@@ -144,7 +147,7 @@
   function lock(){
     ++epoch;
     key=data=version=salt=null;
-    selectedDate=undefined; view='hold'; historyYear=query=''; monthNo=0;dirty=saving=blocked=refresh=false;
+    selectedDate=undefined; dayTab=doneMonth=''; view='hold'; historyYear=query=''; monthNo=0;dirty=saving=blocked=refresh=false;
     clearTimeout(idle);
     main.innerHTML='<form id="gate" autocomplete="off"><div class="seal">'+lockIcon+'</div><h2>실전매매</h2>'+
       '<p>'+(admin?'관리자 모드 · 열람 비밀번호를 입력하면 바로 수정할 수 있습니다.':'스윙주와 단타 매매 내역, 수익률을 확인하세요.')+'</p>'+
@@ -382,8 +385,13 @@
         if(type==='day'){
           if(j===2||j===3)row[4]=row[3]?percent(String(+((row[3]/row[2]-1)*100).toFixed(2))):'';
           if(j===3){
-            if(row[3]&&!origin[3])data.days[i].closedOn=selectedDate;
-            if(!row[3])delete data.days[i].closedOn;
+            if(row[3]&&!origin[3]){
+              data.days[i].closedOn=selectedDate;dayTab='done';doneMonth='';
+            }
+            if(!row[3]){
+              delete data.days[i].closedOn;
+              dayTab=openGroup(data.days[i],selectedDate);
+            }
           }
           data.days[i].row=row;
         }else if(type==='history'){
@@ -447,49 +455,94 @@
   }
   // Older records have no separate completion date. Their record date is the closing date.
   const exitDate=d=>d.closedOn||d.date;
-  function dayTotals(date){
-    const year=date.slice(0,4);
-    const done=data.days.filter(d=>d.row[3]&&exitDate(d)<=date);
-    const ytd=done.filter(d=>exitDate(d).slice(0,4)===year);
-    const day=ytd.filter(d=>exitDate(d)===date);
-    const amount=rows=>{
-      const values=rows.map(dayContribution);
-      if(values.some(v=>v===null))return '<span class="warn">비중·수익 확인</span>';
-      const total=values.reduce((sum,n)=>sum+n,0);
-      const digits=Math.abs(total*100-Math.round(total*100))<1e-8?2:4;
-      return signed(percent(total.toFixed(digits)));
-    };
-    return '<div class="performance" id="dayTotals"><div><small>'+year+'년 누적 수익률</small>'+amount(ytd)+'</div>'+
-      '<div><small>당일 수익률</small>'+amount(day)+'</div>'+
-      '<div><small>전체 누적 수익률</small>'+amount(done)+'</div>'+
-      '<small>'+esc(date)+'까지 연내 완료 '+ytd.length+'건 · 전체 '+done.length+'건<br>시드 대비 · 비중 × 수익률 합산</small></div>';
+  // Imported holdings only have an observation date. Keep it separate from an actual purchase.
+  const buyDate=d=>d.boughtOn||(d.group==='당일 매매'?d.date:'');
+  const firstDate=d=>buyDate(d)||d.date;
+  const openGroup=(d,date)=>d.group==='당일 매매'&&firstDate(d)===date?'new':'held';
+  function dayAmount(total){
+    if(total===null)return '<span class="warn">비중·수익 확인</span>';
+    const digits=Math.abs(total*100-Math.round(total*100))<1e-8?2:4;
+    return signed(percent(total.toFixed(digits).replace(/(\.\d{2}\d*?)0+$/, '$1')));
+  }
+  // Derive the balances from saved closes once, in completion order. A correction also
+  // changes every subsequent balance, without creating a second trade at rollover.
+  function dayBook(date){
+    const book={new:[],held:[],done:[],count:0,yearCount:0,ytd:0,daily:0,total:0};
+    const closes=new Map();
+    data.days.forEach((d,i)=>{
+      if(firstDate(d)>date)return;
+      const item={...d,i};
+      if(d.row[3]&&exitDate(d)<=date){
+        const end=exitDate(d);
+        if(!closes.has(end))closes.set(end,[]);
+        closes.get(end).push(item);
+      }else{
+        if(d.row[3]){item.later=true;item.row=[...d.row.slice(0,3),'',''];}
+        book[openGroup(d,date)].push(item);
+      }
+    });
+    const add=(a,b)=>a===null||b===null?null:a+b;
+    let year='',running=0;
+    for(const end of [...closes.keys()].sort()){
+      if(year!==end.slice(0,4)){year=end.slice(0,4);running=0;}
+      const rows=closes.get(end);
+      const daily=rows.map(dayContribution).reduce(add,0);
+      running=add(running,daily);
+      book.total=add(book.total,daily);
+      book.count+=rows.length;
+      if(year===date.slice(0,4)){book.ytd=running;book.yearCount+=rows.length;}
+      if(end===date)book.daily=daily;
+      book.done.push({end,rows,daily,ytd:running,total:book.total});
+    }
+    book.done.reverse();
+    book.held.sort((a,b)=>buyDate(b).localeCompare(buyDate(a)));
+    return book;
+  }
+  function dayTotals(date,b){
+    return '<div class="performance" id="dayTotals"><div><small>'+esc(date.slice(0,4))+'년 누적 수익률</small>'+dayAmount(b.ytd)+'</div>'+
+      '<div><small>당일 수익률</small>'+dayAmount(b.daily)+'</div>'+
+      '<div><small>전체 누적 수익률</small>'+dayAmount(b.total)+'</div>'+
+      '<small>'+esc(date)+'까지 연내 완료 '+b.yearCount+'건 · 전체 '+b.count+'건<br>시드 대비 · 비중 × 수익률 합산</small></div>';
+  }
+  function dayTable(list){
+    return table(['종목명','매수일','비중','매수금액','→','완료금액','수익률','관리'],list.map(d=>{
+      const {row:[n,w,b,s,r],i,arrow,later}=d;
+      const cell=(j,text)=>later?text:editable('day',i,j,text);
+      const buy=buyDate(d)?esc(buyDate(d)):'미기재 <small>'+esc(d.date)+' 기록</small>';
+      return [cell(0,'<b>'+esc(n)+'</b>'),buy,cell(1,esc(w)),cell(2,money(b)),s||arrow?'→':' ',cell(3,money(s)),cell(4,signed(r)),
+        later?'—':act('change','수정',i)+(s?'':act('finish','완료',i,'accent'))];
+    }));
+  }
+  function completedDays(done){
+    if(!done.length)return '<p class="empty">이 날짜까지 완료한 매매가 없습니다.</p>';
+    const months=[...new Set(done.map(d=>d.end.slice(0,7)))];
+    if(!months.includes(doneMonth))doneMonth=months[0];
+    const picker=months.length>1?'<select id="doneMonth" aria-label="완료 월">'+months.map(m=>
+      '<option value="'+esc(m)+'" '+(m===doneMonth?'selected':'')+'>'+esc(m.slice(0,4))+'년 '+Number(m.slice(5))+'월</option>').join('')+'</select>':'';
+    const days=done.filter(d=>d.end.slice(0,7)===doneMonth);
+    return '<div class="bar"><h3>날짜별 완료종목 <small>완료일 기준 · '+days.length+'일</small></h3>'+picker+'</div>'+
+      days.map(({end,rows,daily,ytd,total},i)=>
+        '<details class="done-day" data-end="'+esc(end)+'" '+(i?'':'open')+'><summary><b>'+dateLabel(end)+' · '+rows.length+'건</b>'+
+        '<span>당일 '+dayAmount(daily)+'</span><span>연간 누적 '+dayAmount(ytd)+'</span><span>전체 누적 '+dayAmount(total)+'</span></summary>'+
+        dayTable(rows)+'</details>').join('');
   }
   function drawDays(){
-    const dates=[...new Set([today(),...data.days.flatMap(d=>[d.date,exitDate(d)])])].sort().reverse();
+    const dates=[...new Set([today(),...data.days.flatMap(d=>[d.date,firstDate(d),exitDate(d)])])].sort().reverse();
     if(!dates.includes(selectedDate))selectedDate=today();
-    const rows=[];
-    data.days.forEach((d,i)=>{
-      if(d.date>selectedDate||(d.row[3]&&exitDate(d)<selectedDate))return;
-      const carried=d.date<selectedDate;
-      const later=d.row[3]&&exitDate(d)>selectedDate;
-      const row=later?[...d.row.slice(0,3),'','']:d.row;
-      rows.push({...d,row,i,carried,later,group:carried?'이월 보유':d.group});
-    });
-    const open=rows.filter(d=>!d.row[3]);
-    const groupTable=g=>{
-      const list=rows.filter(d=>d.group===g);
-      if(!list.length)return '';
-      return '<h3>'+g+' <small>'+list.length+'건'+(g==='보유종목'&&selectedDate===data.asOf?' · 원문 메모 “5%는 보초병입니다”':'')+'</small></h3>'+
-        table(['종목명','비중','매수금액','→','완료금액','수익률','상태','관리'],list.map(({row:[n,w,b,s,r],i,arrow,carried,date,later})=>{
-          const cell=(j,text)=>later?text:editable('day',i,j,text);
-          return [cell(0,'<b>'+esc(n)+'</b>')+(carried?'<small>'+esc(date)+' 기록</small>':''),cell(1,esc(w)),cell(2,money(b)),s||arrow?'→':' ',cell(3,money(s)),cell(4,signed(r)),s?'<span class="done">완료</span>':'<em>보유</em>',later?'—':act('change','수정',i)+(s?'':act('finish','완료',i,'accent'))];
-        }));
-    };
-    $('#content').innerHTML='<div class="bar"><select id="date" aria-label="매매일">'+dates.map(d=>'<option value="'+d+'" '+(d===selectedDate?'selected':'')+'>'+dateLabel(d)+'</option>').join('')+'</select>'+act('newDay','＋ 매매 추가','','primary')+'</div>'+
-      dayTotals(selectedDate)+stats([['보유 중',open.length+'건'],['보유 비중',fmt(sum(open.map(d=>d.row),1))],['매매 완료',(rows.length-open.length)+'건']])+
-      groupTable('당일 매매')+groupTable('보유종목')+groupTable('이월 보유')+
-      '<p>금액 단위는 원입니다. 보유 중인 거래는 수익률에서 제외합니다. 완료일 기준으로 연도별 집계하며, 별도 완료일이 없는 기존 거래는 기록일을 사용합니다. 세금·수수료는 별도로 차감하지 않습니다.</p>';
-    $('#date').onchange=e=>{selectedDate=e.target.value;drawDays();};
+    const b=dayBook(selectedDate);
+    if(!dayTab)dayTab=b.new.length?'new':b.held.length?'held':b.count?'done':'new';
+    const section=(id,label,count)=>'<button type="button" data-day-tab="'+id+'" aria-pressed="'+(dayTab===id)+'">'+label+' <span>'+count+'</span></button>';
+    const list=b[dayTab],isNew=dayTab==='new';
+    const body=dayTab==='done'?completedDays(b.done):
+      '<h3>'+(isNew?'당일매매':'보유종목')+' <small>'+list.length+'건 · 비중 '+fmt(sum(list.map(d=>d.row),1))+'</small></h3>'+
+      dayTable(list)+(isNew?'<p>조회일에 매수한 종목은 완료하면 완료종목으로, 미완료 상태로 날짜가 바뀌면 보유종목으로 이동합니다.</p>':
+      '<p>이전 날짜에서 넘어온 종목과 직접 등록한 보유종목입니다. 매수일이 없는 원문은 기록일만 표시합니다.</p>'+(selectedDate===data.asOf?'<p>원문 메모 “5%는 보초병입니다”</p>':''));
+    $('#content').innerHTML='<div class="bar"><select id="date" aria-label="조회 기준일">'+dates.map(d=>'<option value="'+esc(d)+'" '+(d===selectedDate?'selected':'')+'>'+dateLabel(d)+'</option>').join('')+'</select>'+act('newDay','＋ 매매 추가','','primary')+'</div>'+
+      dayTotals(selectedDate,b)+'<div class="sub day-tabs">'+section('new','당일매매',b.new.length)+section('done','완료종목',b.count)+section('held','보유종목',b.held.length)+'</div>'+
+      '<section id="dayRows">'+body+'</section>'+
+      '<p>금액 단위는 원입니다. 완료일 기준으로 거래별 비중 × 수익률을 합산합니다. 완료일이 없는 기존 완료 거래는 기록일로 집계합니다. 세금·수수료는 별도로 차감하지 않습니다.</p>';
+    $('#date').onchange=e=>{selectedDate=e.target.value;doneMonth='';drawDays();};
+    if($('#doneMonth'))$('#doneMonth').onchange=e=>{doneMonth=e.target.value;drawDays();};
   }
   function yearPicker(years,sales){
     return '<div class="year-picker" role="group" aria-label="수익률 연도 선택">'+years.map(year=>{
@@ -620,21 +673,26 @@
   }
   function dayEntry(i,finish){
     const entry=data.days[i], [n,w,b,s,r]=entry?.row||[];
-    const defaultEnd=entry?.row[3]?exitDate(entry):entry&&selectedDate>entry.date?selectedDate:'';
+    const unknown=entry&&!buyDate(entry);
+    const defaultEnd=entry?.row[3]?exitDate(entry):entry?selectedDate:'';
     const form=editor(finish?'단타 완료':entry?'단타 수정':'단타 추가',
-      input('d','기록일',entry?.date||today(),'date')+'<label>구분<select name="g"><option>당일 매매</option><option '+(entry?.group==='보유종목'?'selected':'')+'>보유종목</option></select></label>'+
+      input('d','매수일',entry?buyDate(entry):today(),'date',!unknown)+'<label>구분<select name="g"><option>당일 매매</option><option '+(entry?.group==='보유종목'?'selected':'')+'>보유종목</option></select></label>'+
       input('n','종목명',n)+weight(w)+price('b','매수금액',b)+price('s','완료금액',s,finish)+rate('r','수익률',r,false)+input('end','완료일',defaultEnd,'date',false),
-      '완료일을 비우면 기록일로 집계합니다. 완료금액 입력 시 수익률을 계산하며, 직접 입력한 수익률을 우선합니다.',(next,f)=>{
+      (unknown?'매수일 미기재 · 원문 기록일 '+esc(entry.date)+'입니다. ':'')+'완료일을 비우면 매수일 또는 기존 기록일로 집계합니다. 직접 입력한 수익률을 우선합니다.',(next,f)=>{
         if(!f.n)return '종목명을 입력하세요.';
         if(!f.s&&f.r)return '수익률을 기록하려면 완료금액이 필요합니다.';
         const result=f.s?percent(f.r||String(+((f.s/f.b-1)*100).toFixed(2))):'';
-        const item={date:f.d,group:f.g,row:[f.n,f.w+'%',f.b,f.s,result],arrow:entry?.arrow||false};
+        if(!f.d&&f.g==='당일 매매')return '당일매매는 매수일을 입력하세요.';
+        const item={date:f.g==='보유종목'&&entry?.group==='보유종목'?entry.date:f.d,group:f.g,row:[f.n,f.w+'%',f.b,f.s,result],arrow:entry?.arrow||false};
+        if(f.g==='보유종목'&&f.d)item.boughtOn=f.d;
         if(f.s){
-          item.closedOn=f.end||f.d;
-          if(item.closedOn<f.d)return '완료일은 기록일보다 빠를 수 없습니다.';
+          item.closedOn=f.end||item.date;
+          if(item.closedOn<firstDate(item))return '완료일이 매수일 또는 최초 기록일보다 빠릅니다.';
         }
         if(entry)next.days[i]=item;else next.days.unshift(item);
-        selectedDate=item.closedOn||(entry&&selectedDate>=f.d?selectedDate:f.d);
+        selectedDate=item.closedOn||(selectedDate>=firstDate(item)?selectedDate:firstDate(item));
+        dayTab=item.closedOn?'done':openGroup(item,selectedDate);
+        doneMonth='';
       });
     const els=form.elements;
     for(const el of [els.b,els.s])el.oninput=()=>{
@@ -698,6 +756,7 @@
     if(admin&&btn.dataset.quick){editCell(btn);return;}
     if($('.typing'))return;
     if((saving||dirty)&&!btn.dataset.month&&!btn.dataset.view){status('저장 중입니다. 잠시 후 다시 시도하세요.');return;}
+    if(btn.dataset.dayTab){dayTab=btn.dataset.dayTab;drawDays();return;}
     if(btn.dataset.year){historyYear=btn.dataset.year;monthNo=0;query='';draw();return;}
     if(btn.dataset.month){monthNo=+btn.dataset.month;query='';drawMonths();return;}
     const {view:v,action,index}=btn.dataset;
