@@ -1,6 +1,6 @@
 (function(global){
  'use strict';
- const intervals={'1m':'1분','5m':'5분','30m':'30분','1d':'일봉','1w':'주봉'},state={payload:null,promise:null,error:null,modes:new Map()},ids=['091160','305720','491820','441800','091170','463050','441540','449450','445290'];
+ const intervals={'1m':'1분','5m':'5분','30m':'30분','1d':'일봉','1w':'주봉'},state={payload:null,promise:null,error:null,modes:new Map()},ids=['091160','305720','491820','441800','091170','463050','441540','449450','445290','0207G0'];
  const validDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
  function validate(p){
   if(p?.schema_version!==1||p.provider!=='Kiwoom REST'||p.session!=='KRX_REGULAR_CLOSE'||p.venue!=='KRX'||p.price_unit!=='KRW'||!validDate(p.as_of)||!validDate(p.previous_trade_date)||p.previous_trade_date>=p.as_of)throw Error('확정 자료 기준·원천 오류');

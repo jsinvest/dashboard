@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="etf-weights/view.css?v=20261228-periods">
 <link rel="stylesheet" href="schedule-calendar/calendar.css?v=20261225-views">
 <script src="schedule-calendar/calendar.js?v=20261225-views"></script>
-<script src="representative-etf/view.js?v=20261225-close"></script>
+<script src="representative-etf/view.js?v=20261230-aerospace"></script>
 <style>
   :root{--bg:#0a0c10;--bg2:#111318;--bg3:#181c24;--border:#1e2330;--accent:#00e5ff;--up:#2ed573;--down:#ff4757;--text:#e2e8f0;--text-dim:#64748b;--text-muted:#334155;}
   *{margin:0;padding:0;box-sizing:border-box;}
@@ -977,6 +977,23 @@
             <button class="tf-btn" data-interval="1w" onclick="setEtfCloseInterval('etf445290','1w')">주봉</button>
           </div>
           <canvas class="naver-canvas" id="etf445290Canvas"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="card-header"><span class="card-title">SOL 우주항공밸류체인</span><span class="card-tag tag-kr">키움 · 0207G0</span></div>
+        <div class="naver-chart-wrap">
+          <div class="naver-chart-info">
+            <div><span class="naver-price" id="etf0207G0Price">--</span><span id="etf0207G0Change" style="margin-left:8px;font-size:12px;"></span></div>
+            <span style="color:#94a3b8;font-size:11px;" id="etf0207G0Date">로딩중...</span>
+          </div>
+          <div class="tf-row" data-chart="etf0207G0">
+            <button class="tf-btn" data-interval="1m" onclick="setEtfCloseInterval('etf0207G0','1m')">1분</button>
+            <button class="tf-btn" data-interval="5m" onclick="setEtfCloseInterval('etf0207G0','5m')">5분</button>
+            <button class="tf-btn" data-interval="30m" onclick="setEtfCloseInterval('etf0207G0','30m')">30분</button>
+            <button class="tf-btn" data-interval="1d" onclick="setEtfCloseInterval('etf0207G0','1d')">일봉</button>
+            <button class="tf-btn" data-interval="1w" onclick="setEtfCloseInterval('etf0207G0','1w')">주봉</button>
+          </div>
+          <canvas class="naver-canvas" id="etf0207G0Canvas"></canvas>
         </div>
       </div>
     </div>
