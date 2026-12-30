@@ -98,3 +98,14 @@ dialog .tools{justify-content:flex-end}
   dialog{padding:18px}
   .fields{gap:12px 8px}
 }
+
+.months button:disabled{cursor:default;opacity:1}
+.performance{display:flex;align-items:center;gap:7%;padding:18px 22px;border-radius:12px;background:linear-gradient(110deg,#152932,#111b24);border:1px solid #294149;margin-bottom:16px}
+.performance>div{display:grid;gap:3px}
+.performance>div strong{font-size:26px;line-height:1.3;letter-spacing:-.6px}
+.performance>small{margin-left:auto;text-align:right}
+@media(max-width:600px){
+ .performance{gap:10px;display:grid;grid-template-columns:1.2fr 1fr;padding:13px}
+ .performance>div strong{font-size:21px}
+ .performance>small{grid-column:1/-1;margin:0;text-align:left}
+}
