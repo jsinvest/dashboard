@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#0a0c10">
 <meta name="application-name" content="J 대시보드">
 <meta name="apple-mobile-web-app-title" content="J 대시보드">
-<link rel="icon" href="icons/dashboard.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/dashboard-180.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/dashboard.svg?v=ant-20261230" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/dashboard-180.png?v=ant-20261230">
+<link rel="manifest" href="manifest.webmanifest?v=ant-20261230">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="etf-weights/view.css?v=20261228-periods">
 <link rel="stylesheet" href="schedule-calendar/calendar.css?v=20261225-views">
@@ -26,6 +26,15 @@
   header{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
   .logo{font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:700;color:var(--accent);letter-spacing:2px;}
   .logo span{color:var(--text-dim);font-weight:400;}
+  header .logo{display:flex;align-items:center;gap:10px;flex:none;}
+  .logo img{width:44px;height:44px;border-radius:10px;}
+  @media(max-width:640px){
+    header .logo{gap:6px;}
+    .logo img{width:38px;height:38px;border-radius:9px;}
+  }
+  @media(max-width:389px){
+    .logo .brand-title{white-space:normal;font-size:12px;line-height:1.2;max-width:9ch;letter-spacing:0;}
+  }
   .time-display{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--text-dim);}
   .kr-time{color:var(--accent);font-weight:600;}
   .search-section{background:var(--bg2);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
@@ -484,7 +493,7 @@
 </head>
 <body>
 <header>
-  <div class="logo">J<span>'s</span> DASHBOARD</div>
+  <div class="logo"><img src="icons/dashboard-192.png?v=ant-20261230" width="44" height="44" alt=""><div class="brand-title">J<span>'s</span> DASHBOARD</div></div>
   <div class="dashboard-header-tools">
     <button type="button" id="dashboardSetupOpen" aria-haspopup="dialog" aria-controls="dashboardSetupDialog">설정하는 법</button>
     <div class="time-display"><span class="kr-time" id="krTime"></span><span id="nyTime" style="margin-left:14px;"></span></div>
@@ -562,7 +571,7 @@
 </div>
 
 <dialog id="dashboardSetupDialog" aria-labelledby="dashboardSetupTitle">
-  <div class="dashboard-setup-heading"><img src="icons/dashboard-192.png" alt="" width="42" height="42"><h2 id="dashboardSetupTitle">홈 화면 아이콘 설정하는 법</h2></div>
+  <div class="dashboard-setup-heading"><img src="icons/dashboard-192.png?v=ant-20261230" alt="" width="42" height="42"><h2 id="dashboardSetupTitle">홈 화면 아이콘 설정하는 법</h2></div>
   <p class="dashboard-setup-intro">휴대폰에서 대시보드를 연 뒤, 사용하는 인터넷 앱을 선택하세요.</p>
   <div class="dashboard-setup-tabs" role="tablist" aria-label="사용하는 인터넷 앱">
     <button type="button" role="tab" id="setup-tab-samsung" data-setup-browser="samsung" aria-controls="setup-panel-samsung" aria-selected="true">삼성 인터넷</button>
