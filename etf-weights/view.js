@@ -28,7 +28,7 @@
   function validScope(d){
     const s=d.scope;
     if(!s)return d.funds.length===20;
-    if(s.version!==1||s.priority!=='ACTIVE_FIRST_BY_CODE'||s.active_count!==20||s.representative_count!==31||!Array.isArray(s.active_codes)||!Array.isArray(s.representative_codes)||s.active_codes.length!==20||s.representative_codes.length!==31||new Set(s.active_codes).size!==20||new Set(s.representative_codes).size!==31||!Array.isArray(s.added_codes)||!Array.isArray(s.overlap_codes)||!/^\w{64}$/.test(s.list_sha256))return false;
+    if(s.version!==1||s.priority!=='ACTIVE_FIRST_BY_CODE'||s.active_count!==20||![31,32].includes(s.representative_count)||!Array.isArray(s.active_codes)||!Array.isArray(s.representative_codes)||s.active_codes.length!==20||s.representative_codes.length!==s.representative_count||new Set(s.active_codes).size!==20||new Set(s.representative_codes).size!==s.representative_count||!Array.isArray(s.added_codes)||!Array.isArray(s.overlap_codes)||!/^\w{64}$/.test(s.list_sha256))return false;
     const a=new Set(s.active_codes),added=s.representative_codes.filter(c=>!a.has(c)),overlap=s.representative_codes.filter(c=>a.has(c));
     const eq=(x,y)=>JSON.stringify(x)===JSON.stringify(y);
     return eq(added,s.added_codes)&&eq(overlap,s.overlap_codes)&&s.added_count===added.length&&s.overlap_count===overlap.length&&s.expected_count===20+added.length&&d.funds.length===s.expected_count&&eq(d.funds.map(f=>f.code),[...s.active_codes,...added])&&d.funds.slice(0,20).every((f,i)=>!representative(f)&&f.rank===i+1)&&d.funds.slice(20).every((f,i)=>representative(f)&&f.rank===21+i&&f.representative_sector&&['theme','reference'].includes(f.role));
@@ -410,7 +410,7 @@
       <select id="epDepth" aria-label="분류 단계">${opts(['대분류','중분류','소분류'].map((s,i)=>[i,s]))}</select>
       <select id="epSort" aria-label="정렬">${opts([[1,'신규 많은 순'],[3,'편출 많은 순'],[5,'순편입 순'],[6,'확대 많은 순'],[7,'축소 많은 순'],[12,'순비중 증가 순'],[-12,'순비중 감소 순']])}</select></div>
       <div id="epTotal"></div><details class="eq-info"><summary>비교 범위 · 중복과 결측 확인</summary>
-      <p>일별 주도섹터와 별도로, 종료일별 검증된 주간 ETF의 양일 구성표만 집계합니다. 기존 기간은 액티브 순자산 상위20 기준이고, 2026-12-30 이후 새 주간 구간은 대표31 중 비중복 추가 ETF를 포함합니다. 기존 월간·분기 역사와 일별 TOP10 선정 범위는 변경하지 않습니다. 상위 20위 진입·이탈 자체는 편입·편출에서 제외합니다. 2026년 11월 13일과 20일 종료 구간은 각각 19개입니다. 실제 집계한 기간과 ETF 수는 아래에서 확인할 수 있습니다.</p>
+      <p>일별 주도섹터와 별도로, 종료일별 검증된 주간 ETF의 양일 구성표만 집계합니다. 기존 기간은 액티브 순자산 상위20 기준이고, 2026-12-30 이후 새 주간 구간은 대표 ETF 중 비중복 추가 ETF를 포함합니다. 기존 월간·분기 역사와 일별 TOP10 선정 범위는 변경하지 않습니다. 상위 20위 진입·이탈 자체는 편입·편출에서 제외합니다. 2026년 11월 13일과 20일 종료 구간은 각각 19개입니다. 실제 집계한 기간과 ETF 수는 아래에서 확인할 수 있습니다.</p>
       <p>신규와 편출은 ETF별 보유 시작·종료, 확대·축소는 계속 보유한 주식의 모든 비중 변동입니다. 순비중은 신규·편출을 포함한 변화의 단순합입니다. 시장 비중이나 실매매액이 아니며 가격과 자산 규모의 영향이 있습니다. 토스 복수 소속은 각 업종에 한 번씩, 전체에는 한 번만 셉니다. 당시 분류는 종료일의 검증된 분류표가 있는 구간만 집계합니다.</p><div id="epIntervals"></div></details><div id="epBins"></div>`;
     function render(){
       const z=w[$('#epMap').value],stats=z.total,sort=Number($('#epSort').value),lev=Number($('#epDepth').value);
