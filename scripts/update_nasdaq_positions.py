@@ -194,15 +194,18 @@ def trend_scores(closes, ends):
 def completed_session(market_now, regular_close_hour):
     today = market_now.date()
     friday = week_start(today) + timedelta(days=4)
-    # Nasdaq's annual cash-market calendar closes Christmas Day and sets
-    # 1 p.m. ET on the preceding Thursday when Christmas falls on Friday.
-    christmas_friday = (friday.month, friday.day) == (12, 25)
-    final_session = friday - timedelta(days=christmas_friday)
-    close_hour = regular_close_hour - 3 if christmas_friday else regular_close_hour
+    final_session = last_session_for_friday(friday)
+    close_hour = regular_close_hour - 3 if (friday.month, friday.day) == (12, 25) else regular_close_hour
     if today > final_session or (today == final_session and market_now.hour >= close_hour):
         return final_session
-    previous_friday = friday - timedelta(days=7)
-    return previous_friday - timedelta(days=(previous_friday.month, previous_friday.day) == (12, 25))
+    return last_session_for_friday(friday - timedelta(days=7))
+
+
+def last_session_for_friday(friday):
+    # Nasdaq cash equities close on Christmas Day and New Year's Day.
+    # When either falls on Friday, Thursday is the final session of the week.
+    holiday = (friday.month, friday.day) in {(12, 25), (1, 1)}
+    return friday - timedelta(days=holiday)
 
 
 def index_weeks(positions, today, prices_file=None, reference_file=None, latest_file=None, *, completed_end=None):
@@ -214,13 +217,15 @@ def index_weeks(positions, today, prices_file=None, reference_file=None, latest_
         return {}
     completed = [start + timedelta(weeks=i) for i in range((end-start).days // 7 + 1)]
     ref = reference_closes(start, end, reference_file)
-    if not reference_file and max(ref) == end - timedelta(days=1):
+    # A blank observation is never proof of a completed session.
+    last_close = max((day for day, close in ref.items() if close is not None), default=None)
+    if not reference_file and last_close == end - timedelta(days=1):
         archive = reference_csv((ROOT / "ndx-reference.csv").read_bytes(), start, end)
-        if end in archive:
+        if archive.get(end) is not None:
             ref[end] = archive[end]
-    if max(ref, default=None) != end:
+    if ref.get(end) is None:
         # FRED can lag the final session. Require Nasdaq's close for that session.
-        if max(ref, default=None) != end - timedelta(days=1):
+        if last_close != end - timedelta(days=1):
             raise ValueError("NDX reference archive does not reach the final week")
         page = unescape(re.sub(r"<[^>]+>", " ", read_source(latest_file, NDX_OFFICIAL).decode("utf-8")))
         mark = re.search(r"DATA\s+AS\s+OF\s+(\d+/\d+/\d{4})\s+([\d,]+\.\d+)", page, re.I)
