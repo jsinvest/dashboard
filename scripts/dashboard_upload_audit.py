@@ -20,6 +20,8 @@ import urllib.request
 import zipfile
 
 from verify_cta_trend import due_week as cta_due_week, validate as validate_cta
+from verify_cta_trend import payload as cta_payload
+from cta_market_calendar import load_nasdaq_calendar, completed_sessions as cta_completed_sessions
 
 KST = timezone(timedelta(hours=9))
 SPECS = [
@@ -101,7 +103,7 @@ def scoped_index_publication(original, published):
         return None
 
 
-def publication_evidence(read, key, legacy_path):
+def publication_evidence(read, key, legacy_path, *, cta_sessions=None):
     """Follow the published manifest's hashed bundle, retaining legacy fallback.
 
     Follow only known evidence members or the explicitly linked dated review.
@@ -111,7 +113,7 @@ def publication_evidence(read, key, legacy_path):
         body = read(legacy_path)
         status = json.loads(body)
         html = read("cta-trend/index.html")
-        checked = validate_cta(html, day(status["week_ending"]))
+        checked = validate_cta(html, day(status["week_ending"]), completed_sessions=cta_sessions)
         if checked != status:
             raise ValueError("CTA HTML과 검증 상태/해시 불일치")
         return legacy_path, None, body, {"cta_html_sha256": sha(html)}
@@ -231,10 +233,12 @@ def verified_calendar_file(path, now, year, current=False):
                       "calendar_year": year, "status": "VERIFIED"}
 
 
-def calendar_evidence(path, now, previous_path=None):
+def calendar_evidence(path, now, previous_path=None, next_path=None):
     holidays = VerifiedHolidays()
     evidence = {"path": str(path), "years": {}, "errors": {}}
     paths = [(now.year, path, True)]
+    if next_path is not None:
+        paths.append((now.year + 1, next_path, False))
     if previous_path is not None or now.month == 1:
         if previous_path is None:
             candidates = sorted(path.parent.parent.glob(
@@ -644,12 +648,14 @@ def completion_exit_code(result):
     return 2 if result["blocking_items"] else 0
 
 
-def audit(root, workspace, source, ref, base, now, calendar_path, previous_calendar=None):
+def audit(root, workspace, source, ref, base, now, calendar_path, previous_calendar=None,
+          next_calendar=None, nasdaq_calendar=None):
     commit = git(root, "rev-parse", ref).decode().strip()
-    holidays, calendar = calendar_evidence(calendar_path, now, previous_calendar)
+    holidays, calendar = calendar_evidence(calendar_path, now, previous_calendar, next_calendar)
     stamp = now.strftime("%Y%m%d%H%M%S")
     def inspect(spec):
         key, label, path, cadence, hour = spec
+        cta_sessions = None
         expected = None
         row = dict(id=key, label=label, path=path, cadence=cadence, expected_date=None, issues=[])
         try:
@@ -666,7 +672,26 @@ def audit(root, workspace, source, ref, base, now, calendar_path, previous_calen
             row.update(expected_date_status="UNRESOLVED", calendar_status="UNRESOLVED")
             row["issues"].append("CALENDAR_UNRESOLVED:" + type(error).__name__ + ":" + str(error)[:180])
         try:
-            path, member, body, metadata = publication_evidence(lambda p: read_object(root, commit, p), key, path)
+            try:
+                path, member, body, metadata = publication_evidence(lambda p: read_object(root, commit, p), key, path)
+            except ValueError:
+                if key != 'cta':
+                    raise
+                status = json.loads(read_object(root, commit, path))
+                panel = cta_payload(read_object(root, commit, 'cta-trend/index.html'))
+                if not any(day(item['weeks'][-1][0]) > day(status['week_ending']) for item in panel.values()):
+                    raise
+                candidates = sorted((workspace / 'reports/dashboard-health/source-calendars').glob('nasdaq_calendar_validation_*.json'))
+                calendar_path_ndx = nasdaq_calendar or (candidates[-1] if candidates else None)
+                if calendar_path_ndx is None:
+                    raise ValueError('Official Nasdaq calendar evidence is required for independently completed extra weeks')
+                ndx_calendar = load_nasdaq_calendar(calendar_path_ndx, now)
+                cta_sessions = cta_completed_sessions(now, holidays, ndx_calendar)
+                row['cta_market_completion_evidence'] = {'latest_closed_sessions': {k: v.isoformat() for k, v in cta_sessions.items()},
+                                                          'nasdaq_calendar': ndx_calendar['evidence'],
+                                                          'KRX_calendar_years': calendar['years'],
+                                                          'Sunday_minimum_deadline_unchanged': True}
+                path, member, body, metadata = publication_evidence(lambda p: read_object(root, commit, p), key, path, cta_sessions=cta_sessions)
             row.update(path=path, zip_member=member, **metadata)
             if key == "index-mtf" and metadata.get("publication_scope"):
                 row["issues"].append("INDEX_AUXILIARY:NIKKEI_NATIVE_DAILY_EXCLUDED")
@@ -713,7 +738,7 @@ def audit(root, workspace, source, ref, base, now, calendar_path, previous_calen
                 row["public_cta_html_sha256"] = sha(public_html)
                 if sha(public_html) != d["html_sha256"]:
                     row["issues"].append("CTA_PUBLIC_HTML_HASH_MISMATCH")
-                validate_cta(public_html, actual)
+                validate_cta(public_html, actual, completed_sessions=cta_sessions)
             if key in ("reports", "report-signals", "daily-report"):
                 row["source_publication_check"] = "REQUIRED_IF_NO_NEW_ROWS; data age alone is not a failure"
             if key == "futures-zip":
@@ -781,6 +806,8 @@ if __name__ == "__main__":
     parser.add_argument("--calendar", type=Path)
     parser.add_argument("--previous-calendar", type=Path,
                         help="Verified prior-year KRX record; January otherwise discovers the latest prior-year record alongside --calendar.")
+    parser.add_argument("--next-calendar", type=Path, help="Verified next-year KRX holiday record when a completed cash week crosses years.")
+    parser.add_argument("--nasdaq-calendar", type=Path, help="Verified official Nasdaq fact-capture record; otherwise discovers the latest private source-calendars record.")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--repair-futures-bundle", action="store_true")
     args = parser.parse_args()
@@ -790,7 +817,8 @@ if __name__ == "__main__":
     else:
         paths = sorted((args.source_root / "output/eod_admin_task" / now.strftime("%Y%m%d")).glob("calendar_validation_*.json"))
         calendar = args.calendar or (paths[-1] if paths else args.source_root / "output/eod_admin_task" / now.strftime("%Y%m%d") / "calendar_validation_REQUIRED.json")
-        payload = audit(args.repo_root, args.workspace_root, args.source_root, args.ref, args.base_url, now, calendar, args.previous_calendar)
+        payload = audit(args.repo_root, args.workspace_root, args.source_root, args.ref, args.base_url, now, calendar, args.previous_calendar,
+                        args.next_calendar, args.nasdaq_calendar)
         output = args.output or args.workspace_root / "reports/dashboard-health" / (now.strftime("%Y%m%d_%H%M%S") + ".json")
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

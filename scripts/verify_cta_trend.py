@@ -25,13 +25,19 @@ def payload(body):
     return json.loads(found[1])
 
 
-def validate(body, week, previous=None):
+def validate(body, week, previous=None, *, completed_sessions=None):
     data = payload(body)
     old = payload(previous) if previous else None
     result = {}
     if set(data) != {'kospi', 'nasdaq'} or week.weekday() != 4:
         raise ValueError('CTA markets or completed week invalid')
+    if completed_sessions is not None and set(completed_sessions) != set(data):
+        raise ValueError('Both market completion ceilings are required')
     for market, item in data.items():
+        ceiling = completed_sessions[market] if completed_sessions is not None else week
+        if (ceiling.weekday() > 4 or ceiling < week - timedelta(days=4)
+                or ceiling > week + timedelta(days=7)):
+            raise ValueError(f'{market}: invalid verified completion ceiling')
         rows = item['weeks']
         if item['status'] != 'ok' or not rows or rows[0][0] != '2010-01-08':
             raise ValueError(f'{market}: incomplete history/status')
@@ -41,14 +47,18 @@ def validate(body, week, previous=None):
                 raise ValueError('Invalid weekly schema')
             d = date.fromisoformat(row[0]); dates.append(d)
             op, hi, lo, cl, score = row[1:]
-            if (d.weekday() > 4 or d > week or
+            if (d.weekday() > 4 or d > ceiling or (d > week and d != ceiling) or
                 not all(isinstance(v, (int, float)) and math.isfinite(v) for v in row[1:]) or
                 not 0 < lo <= min(op, cl) <= max(op, cl) <= hi or not -100 <= score <= 100):
                 raise ValueError(f'{market}: invalid prices/date/score on {d}')
         if dates != sorted(set(dates)):
             raise ValueError('Duplicate or unordered weekly data')
-        if dates[-1] - timedelta(days=dates[-1].weekday()) != week - timedelta(days=4):
+        if dates[-1] - timedelta(days=dates[-1].weekday()) < week - timedelta(days=4):
             raise ValueError(f'{market}: requested completed week missing')
+        if (completed_sessions is not None
+                and dates[-1] - timedelta(days=dates[-1].weekday()) == ceiling - timedelta(days=ceiling.weekday())
+                and dates[-1] != ceiling):
+            raise ValueError(f'{market}: latest row is not the verified final regular session')
         if old and rows[:len(old[market]['weeks'])] != old[market]['weeks']:
             raise ValueError(f'{market}: previously published history changed')
         result[market] = {'last_session': rows[-1][0], 'weeks': len(rows), 'score': rows[-1][5],

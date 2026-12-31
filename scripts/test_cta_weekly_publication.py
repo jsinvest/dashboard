@@ -10,8 +10,13 @@ import dashboard_upload_audit as audit
 
 class CTAWeeklyPublicationTests(unittest.TestCase):
     def setUp(self):
-        self.body = (Path(__file__).resolve().parents[1] / 'cta-trend/index.html').read_bytes()
         self.week = date(2026, 11, 27)
+        # Fix the fixture period instead of treating later real releases as
+        # November data. Production history remains untouched.
+        data = payload((Path(__file__).resolve().parents[1] / 'cta-trend/index.html').read_bytes())
+        for item in data.values():
+            item['weeks'] = [row for row in item['weeks'] if date.fromisoformat(row[0]) <= self.week]
+        self.body = b'<script type="application/json" id="data">' + json.dumps(data).encode() + b'</script>'
 
     def altered(self, edit):
         d = copy.deepcopy(payload(self.body)); edit(d)
