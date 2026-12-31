@@ -5,6 +5,7 @@ from collections import Counter
 from datetime import datetime
 from collect_hankyung_daily import parse, verify_coverage
 from update_report_dashboard import dedupe_key, rebuild_summary
+from hankyung_verified_corrections import apply_verified_corrections
 
 ROOT=Path(__file__).resolve().parents[1]
 def read(p): return json.loads(p.read_text('utf-8'))
@@ -118,6 +119,7 @@ def main(run,messages,apply=False):
         for day,d in old['days'].items():
             for field in ['reports','held_reports']:
                 assert not (Counter(map(canon,d.get(field,[])))-Counter(map(canon,daily['days'][day].get(field,[]))))
+    corrections=apply_verified_corrections(db,sig,daily)
     outputs={'report_data.json':db,'report_signal_data.json':sig,'report-periods/data.json':periods,'daily-reports/latest.json':daily}
     audit=run/'report_merge'/datetime.now().strftime('%Y%m%d_%H%M%S_%f');audit.mkdir(parents=True,exist_ok=True)
     write(audit/'business_held.json',business_held)
@@ -125,7 +127,7 @@ def main(run,messages,apply=False):
     for n,d in outputs.items():
         write(audit/(n.replace('/','_')+'.proposed.json'),d)
         if apply:write(ROOT/n,d)
-    result=dict(status='PASS',applied=apply,added=dict(added),held=len(held),business_held=len(business_held),business_count=len(business),business_range=v['business_range'],source_coverage_verified=True,existing=len(original['report_data.json']['details']),total=len(db['details']),latest=max(r['날짜'] for r in db['details']),events=len(events),preserved=True)
+    result=dict(status='PASS',applied=apply,added=dict(added),held=len(held),business_held=len(business_held),business_count=len(business),business_range=v['business_range'],source_coverage_verified=True,existing=len(original['report_data.json']['details']),total=len(db['details']),latest=max(r['날짜'] for r in db['details']),events=len(events),preserved=True,verified_corrections=corrections)
     write(audit/'validation.json',result);print(json.dumps(result))
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--run',type=Path,required=True);p.add_argument('--messages',type=Path,required=True);p.add_argument('--apply',action='store_true');a=p.parse_args();main(a.run,a.messages,a.apply)
